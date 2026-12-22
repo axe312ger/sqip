@@ -7,7 +7,8 @@ export default defineConfig({
       'packages/**/__tests__/**/*.test.ts',
       'integrations/**/__tests__/**/*.test.ts'
     ],
-    exclude: ['**/*.integration.test.ts'],
+    // node_modules of the integration fixtures link back to our packages
+    exclude: ['**/node_modules/**', '**/*.integration.test.ts'],
     coverage: {
       provider: 'v8',
       include: ['packages/*/src/**/*.ts', 'integrations/*/src/**/*.ts'],
