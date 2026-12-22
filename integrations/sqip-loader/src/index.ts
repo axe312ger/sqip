@@ -42,4 +42,9 @@ const sqipLoader: RawLoaderDefinitionFunction<SqipLoaderOptions> = function (
     })
 }
 
+// Webpack reads the raw flag from the module itself when the loader is loaded
+// as ES module, and from the function when it is loaded via require().
+// Without it, images are handed over as broken utf-8 strings.
+export const raw = true
+
 export default Object.assign(sqipLoader, { raw: true as const })

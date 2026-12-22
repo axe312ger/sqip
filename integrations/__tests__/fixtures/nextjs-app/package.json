@@ -14,5 +14,10 @@
     "sqip-plugin-blur": "file:../../../../packages/sqip-plugin-blur",
     "sqip-plugin-svgo": "file:../../../../packages/sqip-plugin-svgo",
     "sqip-plugin-data-uri": "file:../../../../packages/sqip-plugin-data-uri"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "typescript": "^5.9.3"
   }
 }
