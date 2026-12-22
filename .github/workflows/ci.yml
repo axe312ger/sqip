@@ -1,14 +1,20 @@
 name: CI
 
+# Runs once per pull request update. There is no run for pushes to master:
+# a merged pull request was already tested, and running again doubles the cost.
 on:
   pull_request:
-  push:
-    branches: [master]
+    paths-ignore:
+      - '**/*.md'
+      - 'demo/**'
+      - 'demo-app/**'
+      - 'LICENSE*'
+      - 'renovate.json'
   workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -17,113 +23,46 @@ env:
   TERM: xterm
 
 jobs:
-  # Pull requests only run the jobs and tests affected by their changes.
-  # Pushes to master and manual runs always run everything.
-  changes:
-    name: Detect changes
+  # Everything runs in a single job. Minutes are billed per job and rounded up,
+  # so several short jobs cost more than one job doing all of it.
+  ci:
+    name: CI
     runs-on: ubuntu-latest
-    timeout-minutes: 5
-    outputs:
-      lint: ${{ steps.plan.outputs.lint }}
-      unit: ${{ steps.plan.outputs.unit }}
-      unit-filters: ${{ steps.plan.outputs.unit-filters }}
-      e2e: ${{ steps.plan.outputs.e2e }}
-      integration: ${{ steps.plan.outputs.integration }}
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
+
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
-      - name: Test change detection
-        run: node --test .github/scripts/affected.test.mjs
-      - name: Plan jobs
-        id: plan
-        env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-        run: |
-          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
-            git diff --name-only "$BASE_SHA...HEAD" | node .github/scripts/affected.mjs
-          else
-            node .github/scripts/affected.mjs --all
-          fi
+          cache: npm
 
-  lint:
-    name: Lint
-    needs: changes
-    if: needs.changes.outputs.lint == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-      - uses: ./.github/actions/setup
-      - run: npm run lint
-
-  unit:
-    name: Unit tests (Node ${{ matrix.node }})
-    needs: changes
-    if: needs.changes.outputs.unit == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        node: [22, 24]
-    steps:
-      - uses: actions/checkout@v4
-      - uses: ./.github/actions/setup
+      # The primitive and triangle binaries are compiled from source with Go.
+      # That takes a while, so they are cached until their build scripts change.
+      - name: Restore primitive and triangle binaries
+        id: binaries
+        uses: actions/cache@v4
         with:
-          node-version: ${{ matrix.node }}
-      - name: Run unit tests
-        env:
-          FILTERS: ${{ needs.changes.outputs.unit-filters }}
-        run: npx vitest run $FILTERS
+          path: |
+            packages/sqip-plugin-primitive/primitive-binaries
+            packages/sqip-plugin-triangle/triangle-binaries
+          key: binaries-${{ runner.os }}-${{ hashFiles('packages/*/scripts/bundle-vendor.cjs') }}
 
-  e2e:
-    name: E2E tests
-    needs: changes
-    if: needs.changes.outputs.e2e == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v4
-      - uses: ./.github/actions/setup
-        with:
-          binaries: true
-      - run: npx vitest run e2e
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
 
-  integration:
-    name: Integration tests
-    needs: changes
-    if: needs.changes.outputs.integration == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v4
-      - uses: ./.github/actions/setup
-        with:
-          # Webpack loads the loader from its TypeScript source
-          node-version: 24
-          binaries: true
-      - run: npm run test:integration
+      - name: Build primitive and triangle binaries
+        if: steps.binaries.outputs.cache-hit != 'true'
+        run: npm run build-vendor -w sqip-plugin-primitive -w sqip-plugin-triangle
 
-  # Single check to require in branch protection. Skipped jobs are fine,
-  # failed or cancelled ones are not.
-  ci:
-    name: CI
-    needs: [changes, lint, unit, e2e, integration]
-    if: always()
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - name: Check results
-        env:
-          RESULTS: ${{ join(needs.*.result, ' ') }}
-        run: |
-          echo "Results: $RESULTS"
-          for result in $RESULTS; do
-            if [ "$result" = "failure" ] || [ "$result" = "cancelled" ]; then
-              exit 1
-            fi
-          done
+      - name: Build packages
+        run: npm run build -w sqip && npm run build -w packages -w integrations --if-present
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Unit and e2e tests
+        run: npx vitest run
+
+      - name: Integration tests
+        run: npm run test:integration
