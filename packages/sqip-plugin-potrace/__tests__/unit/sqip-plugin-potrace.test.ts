@@ -1,3 +1,4 @@
+import { vi } from 'vitest'
 import { resolve } from 'path'
 import { readFileSync } from 'fs'
 
@@ -21,6 +22,9 @@ const FILE_DEMO_BEACH = resolve(
   'beach.jpg'
 )
 const fileContent = readFileSync(FILE_DEMO_BEACH)
+
+// Tracing the full size fixture takes several seconds with coverage enabled
+vi.setConfig({ testTimeout: 30000 })
 
 const mockedConfig = {
   input: 'mocked',
