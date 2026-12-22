@@ -39,7 +39,7 @@ Check out the [interactive demo](https://sqip.vercel.app/) to compare all plugin
 
 ## Requirements
 
-- Node.js >= 20 (https://nodejs.org/en/)
+- Node.js >= 22.22 (https://nodejs.org/en/)
 - 64-bit OS (Not all plugins, see below)
 
 <details>

@@ -8,6 +8,9 @@
   "license": "MIT",
   "types": "dist/index.d.ts",
   "main": "dist/index.js",
+  "engines": {
+    "node": ">=22.22.0"
+  },
   "directories": {
     "lib": "dist",
     "test": "__tests__"

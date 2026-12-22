@@ -8,6 +8,9 @@
   "license": "MIT",
   "types": "dist/sqip-plugin-blur.d.ts",
   "main": "dist/sqip-plugin-blur.js",
+  "engines": {
+    "node": ">=22.22.0"
+  },
   "directories": {
     "lib": "dist",
     "test": "__tests__"

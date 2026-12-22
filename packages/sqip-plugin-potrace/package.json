@@ -8,6 +8,9 @@
   "license": "MIT",
   "types": "dist/sqip-plugin-potrace.d.ts",
   "main": "dist/sqip-plugin-potrace.js",
+  "engines": {
+    "node": ">=22.22.0"
+  },
   "directories": {
     "lib": "lib",
     "test": "__tests__"

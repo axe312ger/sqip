@@ -7,6 +7,9 @@
   "homepage": "https://github.com/axe312ger/sqip#readme",
   "license": "MIT",
   "main": "dist/wrapper.js",
+  "engines": {
+    "node": ">=22.22.0"
+  },
   "bin": {
     "sqip": "dist/wrapper.js"
   },
@@ -48,7 +51,7 @@
     "@types/semver": "7.7.1",
     "cheerio": "^1.0.0",
     "execa": "^9.6.1",
-    "semver": "7.7.4",
+    "semver": "7.8.6",
     "svgson": "^5.2.1"
   }
 }
