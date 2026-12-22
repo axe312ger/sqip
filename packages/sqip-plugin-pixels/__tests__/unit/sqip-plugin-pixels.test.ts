@@ -153,7 +153,7 @@ describe('pixels options', () => {
   test('marks result as svg', async () => {
     const { metadata, $ } = await run(fileContent)
     expect(metadata.type).toBe('svg')
-    expect(metadata.mimeType).toBe('image/svg')
+    expect(metadata.mimeType).toBe('image/svg+xml')
     expect($('svg').attr('width')).toBe('1024')
     expect($('svg').attr('height')).toBe('640')
   })

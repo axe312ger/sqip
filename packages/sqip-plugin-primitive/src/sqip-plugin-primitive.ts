@@ -201,7 +201,7 @@ export default class PrimitivePlugin extends SqipPlugin {
     }
 
     metadata.type = 'svg'
-    metadata.mimeType = 'image/svg'
+    metadata.mimeType = 'image/svg+xml'
 
     return Buffer.from(canvas.svg())
   }

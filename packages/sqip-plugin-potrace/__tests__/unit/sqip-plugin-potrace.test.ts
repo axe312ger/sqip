@@ -152,13 +152,13 @@ describe('potrace options', () => {
   test('marks traced result as svg', async () => {
     const { metadata } = await run()
     expect(metadata.type).toBe('svg')
-    expect(metadata.mimeType).toBe('image/svg')
+    expect(metadata.mimeType).toBe('image/svg+xml')
   })
 
   test('marks posterized result as svg', async () => {
     const { metadata } = await run({ posterize: true, steps: 2 })
     expect(metadata.type).toBe('svg')
-    expect(metadata.mimeType).toBe('image/svg')
+    expect(metadata.mimeType).toBe('image/svg+xml')
   })
 
   test('trace has no background by default', async () => {

@@ -207,7 +207,7 @@ export default class TrianglePlugin extends SqipPlugin {
     )
 
     metadata.type = 'svg'
-    metadata.mimeType = 'image/svg'
+    metadata.mimeType = 'image/svg+xml'
 
     return Buffer.from(canvas.svg())
   }
