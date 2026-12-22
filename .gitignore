@@ -11,6 +11,9 @@ packages/*/__tests__/**/*.d.ts.map
 integrations/*/dist
 integrations/__tests__/fixtures/*/.astro
 integrations/__tests__/fixtures/*/dist
+integrations/__tests__/fixtures/*/.next
+integrations/__tests__/fixtures/*/next-env.d.ts
+integrations/__tests__/fixtures/*/package-lock.json
 integrations/*/src/**/*.js
 integrations/*/src/**/*.js.map
 integrations/*/src/**/*.d.ts
