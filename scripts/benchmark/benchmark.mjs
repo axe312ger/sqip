@@ -146,7 +146,8 @@ async function main() {
       json: { type: 'string' },
       smoke: { type: 'boolean' },
       images: { type: 'string' },
-      generators: { type: 'string' }
+      generators: { type: 'string' },
+      'shapes-quality': { type: 'string' }
     }
   })
   const n = positiveInteger(values.shapes, '--shapes')
@@ -170,7 +171,10 @@ async function main() {
       triangle: { pts: Math.max(1, Math.round((n - 2) / 2)) },
       pixels: { pixels: pixelsForBudget(n, inputWidth, inputHeight) },
       potrace: {},
-      shapes: { numberOfShapes: n }
+      shapes: {
+        numberOfShapes: n,
+        ...(values['shapes-quality'] && { quality: values['shapes-quality'] })
+      }
     }
     const samples = Object.fromEntries(generators.map((name) => [name, []]))
     for (let rep = 0; rep < reps; rep++) {
@@ -221,7 +225,7 @@ async function main() {
   }
   const sections = [
     '# SQIP generator benchmark',
-    `Budget: ${n} shapes; repetitions: ${reps}; images: ${images.length}.`,
+    `Budget: ${n} shapes; repetitions: ${reps}; images: ${images.length}.${values['shapes-quality'] ? ` Shapes quality: ${values['shapes-quality']}.` : ''}`,
     ...results.map(
       ({ image, generators }) => `## ${image}\n\n${table(generators)}`
     ),

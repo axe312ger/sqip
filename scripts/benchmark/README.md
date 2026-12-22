@@ -14,7 +14,8 @@ Defaults: eight shapes, three repetitions, and all raster images in
 `demo/public/original` and `__tests__/fixtures`. `--images` accepts filenames,
 stems or repo-relative paths; use a path to disambiguate duplicate filenames.
 `--smoke` runs one repetition on two images (or up to two filtered images).
-`shapes` is skipped if it hasn't been built. Primitive and triangle need their
+`--shapes-quality fast|balanced|best` sets the shapes preset (default: the
+plugin default). `shapes` is skipped if it hasn't been built. Primitive and triangle need their
 usual vendor binaries. See `benchmark.mjs` for comparable budget mappings;
 reported element counts reflect actual output, not the requested budget.
 
