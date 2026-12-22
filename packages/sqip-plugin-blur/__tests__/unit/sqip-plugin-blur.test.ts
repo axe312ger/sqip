@@ -108,3 +108,53 @@ describe('applies blur filter', () => {
     expect(SvgPlugin.cliOptions.length).toBeGreaterThan(0)
   })
 })
+
+describe('blur options', () => {
+  const applyBlur = async (pluginOptions: Record<string, unknown>) => {
+    const svgPlugin = new SvgPlugin({
+      options: {},
+      sqipConfig: mockedConfig,
+      pluginOptions
+    })
+    const result = await svgPlugin.apply(sampleWithoutGroup, mockedMetadata)
+    return result.toString()
+  }
+
+  test('uses filter attribute by default', async () => {
+    const result = await applyBlur({})
+    expect(result).toContain('<g filter="blur(12px)">')
+    expect(result).not.toContain('style=')
+  })
+
+  test('styleBlur uses style attribute instead of filter attribute', async () => {
+    const result = await applyBlur({ styleBlur: true })
+    expect(result).toContain('<g style="filter: blur(12px);">')
+    expect(result).not.toContain('filter="')
+  })
+
+  test('accepts css length as blur value', async () => {
+    const result = await applyBlur({ blur: '1rem' })
+    expect(result).toContain('<g filter="blur(1rem)">')
+  })
+
+  test('falls back to muted color when background color is disabled', async () => {
+    const result = await applyBlur({ backgroundColor: '' })
+    expect(result).toContain(`fill="${mockedMetadata.palette.Muted?.hex}"`)
+  })
+
+  test('legacy blur does not add the background fix', async () => {
+    const result = await applyBlur({ legacyBlur: true })
+    expect(result).toContain('feGaussianBlur')
+    expect(result).toContain('<g filter="url(#b)">')
+    expect(result).not.toContain('width="200%"')
+  })
+
+  test('keeps all original elements within the blurred group', async () => {
+    const { load } = await import('cheerio')
+    const $ = load(await applyBlur({}), { xml: true })
+    expect($('svg > g')).toHaveLength(1)
+    expect($('svg > g > rect[fill="#bada55"]')).toHaveLength(1)
+    expect($('svg > g > polygon')).toHaveLength(1)
+    expect($('svg > polygon')).toHaveLength(0)
+  })
+})

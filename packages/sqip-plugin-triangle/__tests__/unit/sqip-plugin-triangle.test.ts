@@ -54,7 +54,9 @@ mockedFsAccess.mockImplementation(async () =>
 const mockedOsArch = os.arch as MockedFunction<typeof os.arch>
 const mockedOsPlatform = os.platform as MockedFunction<typeof os.platform>
 
-const proccessExitSpy = vi.spyOn(process, 'exit').mockImplementation(() => undefined as never)
+const proccessExitSpy = vi
+  .spyOn(process, 'exit')
+  .mockImplementation(() => undefined as never)
 
 const mockedConfig = {
   input: 'mocked',
@@ -206,8 +208,109 @@ test('throws when input is svg', async () => {
     options: {},
     sqipConfig: mockedConfig
   })
-  const svgMetadata: SqipImageMetadata = { ...triangleMockedMetadata, type: 'svg' }
-  await expect(
-    plugin.apply(Buffer.from('test'), svgMetadata)
-  ).rejects.toThrow('raster image')
+  const svgMetadata: SqipImageMetadata = {
+    ...triangleMockedMetadata,
+    type: 'svg'
+  }
+  await expect(plugin.apply(Buffer.from('test'), svgMetadata)).rejects.toThrow(
+    'raster image'
+  )
+})
+
+describe('triangle options', () => {
+  const fileContent = Buffer.from('mocked image')
+
+  afterEach(() => {
+    mockedExeca.mockClear()
+  })
+
+  const run = async (pluginOptions: Record<string, unknown>) => {
+    const plugin = new TrianglePlugin({
+      pluginOptions,
+      options: {},
+      sqipConfig: mockedConfig
+    })
+    const metadata = { ...triangleMockedMetadata }
+    const result = await plugin.apply(fileContent, metadata)
+    const args = (mockedExeca.mock.calls[1][1] as string[]) || []
+    const arg = (flag: string) => args[args.indexOf(flag) + 1]
+    return { result: result.toString(), metadata, args, arg }
+  }
+
+  test('passes every numeric option to triangle', async () => {
+    const { arg } = await run({
+      bl: 3,
+      nf: 1,
+      bf: 2,
+      ef: 7,
+      pr: 0.1,
+      pth: 11,
+      pts: 12,
+      so: 13,
+      wf: 1,
+      st: 2
+    })
+
+    expect(arg('-bl')).toBe('3')
+    expect(arg('-nf')).toBe('1')
+    expect(arg('-bf')).toBe('2')
+    expect(arg('-ef')).toBe('7')
+    expect(arg('-pr')).toBe('0.1')
+    expect(arg('-pth')).toBe('11')
+    expect(arg('-pts')).toBe('12')
+    expect(arg('-so')).toBe('13')
+    expect(arg('-wf')).toBe('1')
+    expect(arg('-st')).toBe('2')
+  })
+
+  test('boolean flags are omitted by default', async () => {
+    const { args } = await run({})
+    expect(args).not.toContain('-sl')
+    expect(args).not.toContain('-gr')
+    expect(args).not.toContain('-web')
+  })
+
+  test('boolean flags are passed when enabled', async () => {
+    const { args } = await run({ sl: true, gr: true })
+    expect(args).toContain('-sl')
+    expect(args).toContain('-gr')
+  })
+
+  test('resolves palette color names for background', async () => {
+    const { arg } = await run({ bg: 'DarkVibrant' })
+    expect(arg('-bg')).toBe('#040201')
+  })
+
+  test('hands image over as file and reads result from file', async () => {
+    const { arg } = await run({})
+    const mockedWriteFile = fs.writeFile as MockedFunction<typeof fs.writeFile>
+    const mockedUnlink = fs.unlink as MockedFunction<typeof fs.unlink>
+
+    const lastWrite = mockedWriteFile.mock.calls.at(-1)
+    expect(lastWrite?.[0]).toBe(arg('-in'))
+    expect(lastWrite?.[1]).toBe(fileContent)
+    expect(arg('-out')).toMatch(/\.svg$/)
+    expect(mockedFsReadFile.mock.calls.at(-1)?.[0]).toBe(arg('-out'))
+
+    // Temporary files are cleaned up
+    const unlinked = mockedUnlink.mock.calls.slice(-2).map(([file]) => file)
+    expect(unlinked).toEqual([arg('-in'), arg('-out')])
+  })
+
+  test('marks result as svg and strips doctype and background', async () => {
+    mockedFsReadFile.mockImplementationOnce(() =>
+      Promise.resolve(
+        Buffer.from(
+          '<?xml version="1.0" ?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg viewBox="0 0 300 188"><rect x="0" y="0" width="300" height="188" fill="#fff"/><path fill="#abc" d="M0,0 L10,10 L0,10"/></svg>'
+        )
+      )
+    )
+    const { result, metadata } = await run({})
+
+    expect(metadata.type).toBe('svg')
+    expect(metadata.mimeType).toBe('image/svg')
+    expect(result.startsWith('<svg')).toBe(true)
+    expect(result).not.toContain('<rect')
+    expect(result).toContain('<path')
+  })
 })

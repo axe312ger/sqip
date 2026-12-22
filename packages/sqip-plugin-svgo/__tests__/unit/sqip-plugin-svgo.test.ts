@@ -39,7 +39,5 @@ test('throws when svgo returns invalid result', async () => {
     options: {},
     sqipConfig: mockedConfig
   })
-  expect(() =>
-    plugin.apply(Buffer.from('<svg></svg>'))
-  ).toThrow()
+  expect(() => plugin.apply(Buffer.from('<svg></svg>'))).toThrow()
 })

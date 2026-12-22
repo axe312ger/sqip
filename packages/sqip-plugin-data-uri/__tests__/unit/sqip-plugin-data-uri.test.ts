@@ -33,3 +33,44 @@ describe('sqip-plugin-data-uri', () => {
     expect(metadata).toMatchSnapshot()
   })
 })
+
+describe('data uris', () => {
+  const run = () => {
+    const metadata = { ...mockedMetadata }
+    const plugin = new sqipPluginDataUri({
+      pluginOptions: {},
+      options: {},
+      sqipConfig: mockedConfig
+    })
+    plugin.apply(EXAMPLE_SVG, metadata)
+    return metadata as typeof metadata & {
+      dataURI: string
+      dataURIBase64: string
+    }
+  }
+
+  test('base64 data uri decodes to the original svg', () => {
+    const { dataURIBase64 } = run()
+    const prefix = 'data:image/svg+xml;base64,'
+    expect(dataURIBase64.startsWith(prefix)).toBe(true)
+    expect(
+      Buffer.from(dataURIBase64.slice(prefix.length), 'base64').toString()
+    ).toBe(EXAMPLE_SVG.toString())
+  })
+
+  test('mini data uri decodes to the original svg', () => {
+    const { dataURI } = run()
+    const prefix = 'data:image/svg+xml,'
+    expect(dataURI.startsWith(prefix)).toBe(true)
+    // mini-svg-data-uri swaps double quotes with single quotes and shortens
+    // hex colors to color names
+    expect(
+      decodeURIComponent(dataURI.slice(prefix.length)).replace(/'/g, '"')
+    ).toBe(EXAMPLE_SVG.toString().replace('#000', 'black'))
+  })
+
+  test('mini data uri is smaller than base64', () => {
+    const { dataURI, dataURIBase64 } = run()
+    expect(dataURI.length).toBeLessThan(dataURIBase64.length)
+  })
+})
