@@ -624,6 +624,104 @@ describe('metadata', () => {
   })
 })
 
+describe('exif orientation', () => {
+  // Asymmetric 40x20 source image with a red 10x10 marker in its top left
+  // corner and a blue background. EXIF orientation 6 means "rotate 90° CW
+  // for display", so the marker must end up in the top right corner of a
+  // 20x40 displayed image.
+  async function createExifRotatedImage(): Promise<Buffer> {
+    const { default: sharp } = await import('sharp')
+    const width = 40
+    const height = 20
+    const raw = Buffer.alloc(width * height * 3)
+    for (let y = 0; y < height; y++) {
+      for (let x = 0; x < width; x++) {
+        const offset = (y * width + x) * 3
+        const isMarker = x < 10 && y < 10
+        raw[offset] = isMarker ? 250 : 20
+        raw[offset + 1] = 20
+        raw[offset + 2] = isMarker ? 20 : 250
+      }
+    }
+    return sharp(raw, { raw: { width, height, channels: 3 } })
+      .jpeg()
+      .withMetadata({ orientation: 6 })
+      .toBuffer()
+  }
+
+  async function readPixel(
+    buffer: Buffer,
+    x: number,
+    y: number
+  ): Promise<{ r: number; g: number; b: number }> {
+    const { default: sharp } = await import('sharp')
+    const { data, info } = await sharp(buffer)
+      .raw()
+      .toBuffer({ resolveWithObject: true })
+    const offset = (y * info.width + x) * info.channels
+    return { r: data[offset], g: data[offset + 1], b: data[offset + 2] }
+  }
+
+  beforeEach(() => {
+    mockedPrimitive.prototype.apply.mockClear()
+  })
+
+  test('reports original and resized geometry of the oriented image', async () => {
+    const input = await createExifRotatedImage()
+    const result = (await sqip({
+      ...mockedConfig,
+      input,
+      outputFileName: 'exif'
+    })) as SqipResult
+
+    // Raw pixels are 40x20, displayed (EXIF oriented) size is 20x40
+    expect(result.metadata.originalWidth).toBe(20)
+    expect(result.metadata.originalHeight).toBe(40)
+    // Default width 300 applied to the oriented image
+    expect(result.metadata.width).toBe(300)
+    expect(result.metadata.height).toBe(600)
+  })
+
+  test('hands the oriented pixels to plugins', async () => {
+    const input = await createExifRotatedImage()
+    await sqip({
+      ...mockedConfig,
+      input,
+      outputFileName: 'exif',
+      plugins: ['primitive']
+    })
+
+    const [buffer, metadata] = mockedPrimitive.prototype.apply.mock.calls[0]
+    expect(metadata.originalWidth).toBe(20)
+    expect(metadata.originalHeight).toBe(40)
+    expect(metadata.width).toBe(300)
+    expect(metadata.height).toBe(600)
+
+    const topLeft = await readPixel(buffer, 5, 5)
+    const topRight = await readPixel(buffer, 294, 5)
+    // Marker rotated from top left into the top right of the displayed image
+    expect(topRight.r).toBeGreaterThan(200)
+    expect(topRight.b).toBeLessThan(100)
+    expect(topLeft.b).toBeGreaterThan(200)
+    expect(topLeft.r).toBeLessThan(100)
+  })
+
+  test('passes images without EXIF orientation through unchanged', async () => {
+    const input = await fs.readFile(FILE_DEMO_BEACH)
+    await sqip({
+      ...mockedConfig,
+      input,
+      outputFileName: 'plain',
+      width: 0,
+      plugins: ['primitive']
+    })
+
+    const [buffer] = mockedPrimitive.prototype.apply.mock.calls[0]
+    // No orientation: the original buffer must not be re-encoded
+    expect(buffer.equals(input)).toBe(true)
+  })
+})
+
 describe('multiple files', () => {
   test('glob results in an array of results', async () => {
     const results = (await sqip({
