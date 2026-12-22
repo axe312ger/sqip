@@ -260,7 +260,8 @@ async function processFile({
             'right-mid': '',
             middle: ' '
           },
-          style: { 'padding-left': 0, 'padding-right': 0 }
+          // Empty border and head styles disable the colors of the table
+          style: { 'padding-left': 0, 'padding-right': 0, border: [], head: [] }
         }
       : undefined
 
@@ -492,8 +493,8 @@ export async function sqip(
 
   debug(`Finished`)
 
-  // Return as array when input was array or results is only one file
-  if (Array.isArray(input) || results.length === 0) {
+  // Multiple input files result in an array of results
+  if (results.length > 1) {
     return results
   }
   return results[0]

@@ -81,7 +81,9 @@ export function parseColor({ palette, color }: ParseColorOptions): string {
   return palette[color]?.hex || color
 }
 
-export async function findBackgroundColor(imageBuffer: Buffer): Promise<string> {
+export async function findBackgroundColor(
+  imageBuffer: Buffer
+): Promise<string> {
   const image = sharp(imageBuffer)
   const { width, height } = await image.metadata()
 
@@ -102,7 +104,7 @@ export async function findBackgroundColor(imageBuffer: Buffer): Promise<string> 
     // Top right corner
     image
       .clone()
-      .extract({ left: 1, top: 1, width: 1, height: 1 })
+      .extract({ left: width - 1, top: 0, width: 1, height: 1 })
       .raw()
       .toBuffer(),
     // Bottom left corner
