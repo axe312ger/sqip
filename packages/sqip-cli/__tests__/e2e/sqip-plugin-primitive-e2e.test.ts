@@ -6,8 +6,8 @@ import { load as cheerioLoad } from 'cheerio'
 import { execa } from 'execa'
 
 function isValidStdout(stdout: string) {
-  expect(stdout).toMatch(/Processing: \/([A-z0-9-_+]+\/)*[A-z0-9-_]+\.jpg/)
-  expect(stdout).toMatch(/Stored at: \/([A-z0-9-_+]+\/)*[A-z0-9-_]+\.svg/)
+  expect(stdout).toMatch(/Processing: \/([A-z0-9-_+.]+\/)*[A-z0-9-_]+\.jpg/)
+  expect(stdout).toMatch(/Stored at: \/([A-z0-9-_+.]+\/)*[A-z0-9-_]+\.svg/)
   expect(stdout).toMatch(/originalWidth.+originalHeight.+width.+height.+type/)
   expect(stdout).toMatch(
     /Vibrant.+DarkVibrant.+LightVibrant.+Muted.+DarkMuted.+LightMuted/
