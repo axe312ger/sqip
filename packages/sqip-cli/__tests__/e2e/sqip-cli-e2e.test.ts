@@ -39,8 +39,8 @@ const getTmpPath = (extension: string) =>
 vi.setConfig({ testTimeout: 20000 })
 
 function isValidStdout(stdout: string) {
-  expect(stdout).toMatch(/Processing: \/([A-z0-9-_+]+\/)*[A-z0-9-_]+\.jpg/)
-  expect(stdout).toMatch(/Stored at: \/([A-z0-9-_+]+\/)*[A-z0-9-_]+\.svg/)
+  expect(stdout).toMatch(/Processing: \/([A-z0-9-_+.]+\/)*[A-z0-9-_]+\.jpg/)
+  expect(stdout).toMatch(/Stored at: \/([A-z0-9-_+.]+\/)*[A-z0-9-_]+\.svg/)
   expect(stdout).toMatch(/originalWidth.+originalHeight.+width.+height.+type/)
   expect(stdout).toMatch(
     /Vibrant.+DarkVibrant.+LightVibrant.+Muted.+DarkMuted.+LightMuted/
@@ -279,7 +279,9 @@ describe('cli api', () => {
     expect(stdout).not.toMatch(/[│┌┐└┘├┤┬┴┼─]/)
     // eslint-disable-next-line no-control-regex
     expect(stdout).not.toMatch(/\x1b\[/)
-    expect(stdout).toMatch(/^beach +1024 +640 +300 +188 +svg +image\/svg$/m)
+    expect(stdout).toMatch(
+      /^beach +1024 +640 +300 +188 +svg +image\/svg\+xml$/m
+    )
 
     await remove(tmpOutputFile)
   })
@@ -311,6 +313,55 @@ describe('cli api', () => {
     }
 
     await remove(tmpOutputDir)
+  })
+
+  test('glob input without --output stores one file per image in the current folder', async () => {
+    const cwd = getTmpPath('')
+    await mkdirp(cwd)
+
+    await execa(
+      cliCmd,
+      [cliPath, '-i', resolve(inputFile, '..', '*.jpg'), '-p', 'pixels'],
+      { cwd }
+    )
+
+    expect((await readdir(cwd)).sort()).toEqual([
+      'CMYK-example.svg',
+      'beach.svg'
+    ])
+
+    await remove(cwd)
+  })
+
+  test('refuses to overwrite the input image', async () => {
+    const cwd = getTmpPath('')
+    await mkdirp(cwd)
+    const input = resolve(cwd, 'beach.svg')
+    await execa(cliCmd, [cliPath, '-i', inputFile, '-p', 'pixels', '-o', input])
+    const original = await readFile(input)
+
+    const result = await execa(
+      cliCmd,
+      [cliPath, '-i', 'beach.svg', '-p', 'pixels'],
+      { cwd, reject: false }
+    )
+
+    expect(result.exitCode).toBe(1)
+    expect(result.stderr).toContain('Refusing to overwrite the input image')
+    expect(await readFile(input)).toEqual(original)
+
+    await remove(cwd)
+  })
+
+  test('fails for unknown options', async () => {
+    const result = await execa(
+      cliCmd,
+      [cliPath, '-i', inputFile, '-p', 'pixels', '--widht', '100'],
+      { reject: false }
+    )
+
+    expect(result.exitCode).toBe(1)
+    expect(result.stderr).toContain('Unknown option: --widht')
   })
 
   test('fails for missing input file', async () => {

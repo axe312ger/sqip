@@ -186,7 +186,14 @@ export default async function sqipCLI(): Promise<undefined> {
 
   debug(`Generated CLI options:\n`, optionList)
 
-  const args = commandLineArgs(optionList, { partial: true })
+  let args
+  try {
+    args = commandLineArgs(optionList)
+  } catch (err) {
+    // Typos like --widht must not be ignored silently
+    console.error(err instanceof Error ? err.message : err)
+    return process.exit(1)
+  }
 
   debug(`Parsed CLI args:\n`, args)
 
@@ -216,8 +223,6 @@ export default async function sqipCLI(): Promise<undefined> {
 
   const { input, output, width } = args
   const fromStdin = Buffer.isBuffer(input)
-  const name = fromStdin ? 'stdin' : path.parse(input).name
-  const guessedOutput = path.resolve(process.cwd(), `${name}.svg`)
 
   // Build list of plugins with options based on passed arguments
   const pluginsOptions = resolvedPlugins.map(({ name }) => {
@@ -233,7 +238,8 @@ export default async function sqipCLI(): Promise<undefined> {
   const options: SqipOptions = {
     input,
     outputFileName: fromStdin ? 'stdin' : undefined,
-    output: fromStdin ? output : output || guessedOutput,
+    // The library names each file within the current folder, also for globs
+    output: fromStdin ? output : output || process.cwd(),
     width,
     plugins: pluginsOptions,
     silent: fromStdin ? (args.silent ?? true) : args.silent || false,

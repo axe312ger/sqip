@@ -80,6 +80,8 @@ describe('sqip-plugin-cli', () => {
   })
 
   it('no args: show help and require input option', async () => {
+    process.argv = ['', '']
+
     await sqipCLI()
 
     expect(mockedSqip).not.toHaveBeenCalled()
@@ -173,6 +175,24 @@ describe('sqip-plugin-cli', () => {
     ) as { name: string; options: Record<string, unknown> } | undefined
     expect(mockedPlugin).toBeDefined()
     expect(mockedPlugin?.options).toEqual({ 'mocked-plugin-option': true })
+  })
+
+  it('rejects unknown options', async () => {
+    process.argv = ['', '', '-i', 'mocked-image.jpg', '--widht', '100']
+
+    await sqipCLI()
+
+    expect(mockedSqip).not.toHaveBeenCalled()
+    expect(errorSpy).toHaveBeenCalledWith('Unknown option: --widht')
+    expect(proccessExitSpy).toHaveBeenCalledWith(1)
+  })
+
+  it('stores results in the current folder by default', async () => {
+    process.argv = ['', '', '-i', '/some/images/*.jpg']
+
+    await sqipCLI()
+
+    expect(mockedSqip.mock.calls[0][0].output).toBe(process.cwd())
   })
 
   it('handles resolvePlugins errors gracefully', async () => {
