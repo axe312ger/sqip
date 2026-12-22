@@ -129,7 +129,7 @@ export default class sqipPluginPotrace extends SqipPlugin {
   ): Promise<Buffer> {
     if (metadata.type === 'svg') {
       throw new Error(
-        'The pixels plugin needs a raster image as input. Check if you run this plugin in the first place.'
+        'The potrace plugin needs a raster image as input. Check if you run this plugin in the first place.'
       )
     }
 
@@ -168,6 +168,9 @@ export default class sqipPluginPotrace extends SqipPlugin {
         threshold,
         blackOnWhite
       })
+
+      metadata.type = 'svg'
+      metadata.mimeType = 'image/svg'
 
       return Buffer.from(result)
     }

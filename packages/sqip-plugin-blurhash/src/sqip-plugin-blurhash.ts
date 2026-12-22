@@ -130,6 +130,8 @@ export default class BlurhashPlugin extends SqipPlugin {
       })
       .toBuffer()
 
+    metadata.type = 'pixel'
+    metadata.mimeType = 'image/jpeg'
     metadata.blurhash = hash
     metadata.dataURIBase64 = `data:image/jpeg;base64,${resizedImageBuf.toString('base64')}`
 
