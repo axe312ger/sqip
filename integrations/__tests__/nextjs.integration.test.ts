@@ -8,7 +8,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const fixtureDir = path.resolve(__dirname, 'fixtures/nextjs-app')
 const buildDir = path.join(fixtureDir, '.next')
 
-describe('sqip-loader Next.js integration', () => {
+describe('sqip-webpack-loader Next.js integration', () => {
   beforeAll(() => {
     // Clean previous build artifacts
     fs.rmSync(buildDir, { recursive: true, force: true })
@@ -29,7 +29,7 @@ describe('sqip-loader Next.js integration', () => {
     })
   })
 
-  test('next build succeeds with sqip-loader', () => {
+  test('next build succeeds with sqip-webpack-loader', () => {
     expect(fs.existsSync(buildDir)).toBe(true)
   })
 

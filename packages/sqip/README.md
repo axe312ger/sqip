@@ -120,7 +120,7 @@ npm install -g sqip-cli
 
 ## Bundler Integrations
 
-SQIP integrates with Webpack, Vite, and frameworks built on them. See the [main README](https://github.com/axe312ger/sqip#bundler-integrations) for details on `sqip-loader` and `vite-plugin-sqip`.
+SQIP integrates with Webpack, Vite, and frameworks built on them. See the [main README](https://github.com/axe312ger/sqip#bundler-integrations) for details on `sqip-webpack-loader` and `vite-plugin-sqip`.
 
 ## Part of SQIP
 

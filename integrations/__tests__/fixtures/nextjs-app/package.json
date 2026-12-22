@@ -8,7 +8,7 @@
     "next": "^15.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "sqip-loader": "file:../../../sqip-loader",
+    "sqip-webpack-loader": "file:../../../sqip-webpack-loader",
     "sqip": "file:../../../../packages/sqip",
     "sqip-plugin-primitive": "file:../../../../packages/sqip-plugin-primitive",
     "sqip-plugin-blur": "file:../../../../packages/sqip-plugin-blur",

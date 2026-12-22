@@ -14,7 +14,7 @@ module.exports = {
         test: /\.(jpe?g|png|gif|webp|avif|tiff?)$/i,
         use: [
           {
-            loader: 'sqip-loader',
+            loader: 'sqip-webpack-loader',
             options: {
               plugins: [
                 { name: 'primitive', options: { numberOfPrimitives: 4, mode: 0 } },
