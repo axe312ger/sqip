@@ -1,5 +1,6 @@
-import { resolve } from 'path'
-import { readFile } from 'fs-extra'
+import { basename, resolve } from 'path'
+import { tmpdir } from 'os'
+import fs, { readFile } from 'fs-extra'
 import sharp from 'sharp'
 
 import {
@@ -45,6 +46,17 @@ describe('locateFiles', () => {
     const result = await locateFiles(DIR_FIXTURES)
     expect(result).toHaveLength(4)
     expect(cleanResultArray(result)).toMatchSnapshot()
+  })
+  test('whole directory skips non-image files', async () => {
+    const dir = await fs.mkdtemp(resolve(tmpdir(), 'sqip-locate-test-'))
+    try {
+      await fs.copyFile(FILE_JPG, resolve(dir, 'beach.jpg'))
+      await fs.writeFile(resolve(dir, 'README.md'), '# not an image')
+      const result = await locateFiles(dir)
+      expect(result.map((file) => basename(file))).toEqual(['beach.jpg'])
+    } finally {
+      await fs.remove(dir)
+    }
   })
   test('whole directory with glob "*"', async () => {
     const result = await locateFiles(`${DIR_FIXTURES}/*`)

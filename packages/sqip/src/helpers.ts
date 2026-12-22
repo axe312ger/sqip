@@ -5,6 +5,7 @@ import Debug from 'debug'
 import expandTilde from 'expand-tilde'
 import fastGlob from 'fast-glob'
 import fs from 'fs-extra'
+import mime from 'mime'
 import sharp from 'sharp'
 
 import type { Palette } from '@behold/sharp-vibrant/lib/color.js'
@@ -29,6 +30,7 @@ export function isError(error: unknown): error is NodeJS.ErrnoException {
 export async function locateFiles(input: string): Promise<string[]> {
   const enhancedInput = expandTilde(input)
   let globPattern = enhancedInput
+  let isDirectory = false
   try {
     const stat = await fs.lstat(enhancedInput)
 
@@ -42,6 +44,7 @@ export async function locateFiles(input: string): Promise<string[]> {
         `input ${input} is a directory. Enhancing with * to match all files.`
       )
       globPattern = `${path.resolve(enhancedInput)}/*`
+      isDirectory = true
     }
   } catch (err) {
     if (isError(err) && err.code !== 'ENOENT') {
@@ -51,11 +54,16 @@ export async function locateFiles(input: string): Promise<string[]> {
   }
 
   // Find all files matching the enhanced glob
-  const files = await fastGlob(globPattern, {
+  let files = await fastGlob(globPattern, {
     onlyFiles: true,
     extglob: true,
     absolute: true
   })
+
+  // A folder may hold other files, like a README, keep only images
+  if (isDirectory) {
+    files = files.filter((file) => mime.getType(file)?.startsWith('image/'))
+  }
 
   // Test if files are found
   if (!files.length) {
