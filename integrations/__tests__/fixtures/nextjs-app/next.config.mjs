@@ -15,7 +15,7 @@ const nextConfig = {
       resourceQuery: /sqip/,
       use: [
         {
-          loader: 'sqip-loader',
+          loader: 'sqip-webpack-loader',
           options: {
             plugins: [
               {

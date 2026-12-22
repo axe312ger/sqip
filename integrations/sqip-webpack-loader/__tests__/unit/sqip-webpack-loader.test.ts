@@ -34,7 +34,7 @@ function createLoaderContext(options: Record<string, unknown> = {}) {
   }
 }
 
-describe('sqip-loader', () => {
+describe('sqip-webpack-loader', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     vi.mocked(sqip).mockResolvedValue(mockResult)

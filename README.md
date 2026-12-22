@@ -550,17 +550,17 @@ DEBUG=sqip* sqip --input...
 
 SQIP integrates with most common JavaScript frameworks and bundlers via two official packages. Together they cover **Webpack, Turbopack, Vite, Rollup** and any framework built on top of them — including **Next.js, Nuxt, SvelteKit, Astro, Remix**, and more.
 
-| Package | Bundlers | Frameworks |
-|---|---|---|
-| [`sqip-loader`](./integrations/sqip-loader) | Webpack 5, Turbopack | Next.js, Nuxt (Webpack mode), any Webpack-based setup |
-| [`vite-plugin-sqip`](./integrations/vite-plugin-sqip) | Vite, Rollup | Astro, SvelteKit, Nuxt (Vite mode), Remix (Vite mode), any Vite-based setup |
+| Package                                                     | Bundlers             | Frameworks                                                                  |
+| ----------------------------------------------------------- | -------------------- | --------------------------------------------------------------------------- |
+| [`sqip-webpack-loader`](./integrations/sqip-webpack-loader) | Webpack 5, Turbopack | Next.js, Nuxt (Webpack mode), any Webpack-based setup                       |
+| [`vite-plugin-sqip`](./integrations/vite-plugin-sqip)       | Vite, Rollup         | Astro, SvelteKit, Nuxt (Vite mode), Remix (Vite mode), any Vite-based setup |
 
-### sqip-loader
+### sqip-webpack-loader
 
 Webpack/Turbopack loader. Receives raw image buffers and emits JS modules with SQIP metadata.
 
 ```bash
-npm install sqip-loader sqip sqip-plugin-primitive sqip-plugin-blur sqip-plugin-svgo sqip-plugin-data-uri
+npm install sqip-webpack-loader sqip sqip-plugin-primitive sqip-plugin-blur sqip-plugin-svgo sqip-plugin-data-uri
 ```
 
 **webpack.config.js:**
@@ -573,10 +573,13 @@ module.exports = {
         test: /\.(jpe?g|png|gif|webp)$/i,
         use: [
           {
-            loader: 'sqip-loader',
+            loader: 'sqip-webpack-loader',
             options: {
               plugins: [
-                { name: 'primitive', options: { numberOfPrimitives: 8, mode: 0 } },
+                {
+                  name: 'primitive',
+                  options: { numberOfPrimitives: 8, mode: 0 }
+                },
                 'blur',
                 'svgo',
                 'data-uri'
@@ -598,7 +601,7 @@ import placeholder from './photo.jpg'
 // placeholder.svg → "<svg ...>...</svg>"
 ```
 
-For a full **Next.js** reference implementation using `sqip-loader` in `next.config.mjs`, see [`integrations/__tests__/fixtures/nextjs-app/`](./integrations/__tests__/fixtures/nextjs-app/).
+For a full **Next.js** reference implementation using `sqip-webpack-loader` in `next.config.mjs`, see [`integrations/__tests__/fixtures/nextjs-app/`](./integrations/__tests__/fixtures/nextjs-app/).
 
 For a standalone **Webpack** reference, see [`integrations/__tests__/fixtures/webpack-app/`](./integrations/__tests__/fixtures/webpack-app/).
 
@@ -729,7 +732,6 @@ ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
 OTHER DEALINGS IN THE SOFTWARE.
 
 For more information, please refer to [<http://unlicense.org/>](http://unlicense.org/)
-
 
 ---
 

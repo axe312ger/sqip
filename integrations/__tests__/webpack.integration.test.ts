@@ -22,7 +22,7 @@ function runWebpack(config: webpack.Configuration): Promise<webpack.Stats> {
   })
 }
 
-describe('sqip-loader webpack integration', () => {
+describe('sqip-webpack-loader webpack integration', () => {
   test('produces a module with metadata and svg from a JPEG', async () => {
     const outputDir = await fs.mkdtemp(
       path.join(os.tmpdir(), 'sqip-webpack-test-')
@@ -45,7 +45,7 @@ describe('sqip-loader webpack integration', () => {
                 {
                   loader: path.resolve(
                     fixturesDir,
-                    '../../sqip-loader/src/index.ts'
+                    '../../sqip-webpack-loader/src/index.ts'
                   ),
                   options: {
                     plugins: [

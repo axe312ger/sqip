@@ -1,4 +1,4 @@
-// @ts-expect-error -- sqip-loader produces a virtual module
+// @ts-expect-error -- sqip-webpack-loader produces a virtual module
 import placeholder from '../public/test.jpg?sqip'
 
 export default function Home() {
