@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { gzipSync } from 'node:zlib'
-import { rasterize, rmse, ssim, svgMetrics } from './metrics.mjs'
+import { rasterize, rmse, ssim, svgMetrics } from './metrics.ts'
 
 test('RMSE uses all RGB channels on the 0–255 scale', () => {
   const black = Buffer.from([0, 0, 0])

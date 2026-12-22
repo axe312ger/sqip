@@ -9,7 +9,7 @@ import { basename, extname, join, relative } from 'node:path'
 import { performance } from 'node:perf_hooks'
 import { parseArgs } from 'node:util'
 import sharp from 'sharp'
-import { rasterize, rmse, ssim, svgMetrics } from './metrics.mjs'
+import { rasterize, rmse, ssim, svgMetrics } from './metrics.ts'
 
 const root = join(import.meta.dirname, '..', '..')
 const imageDirectories = ['demo/public/original', '__tests__/fixtures']

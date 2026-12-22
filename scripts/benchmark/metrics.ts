@@ -2,7 +2,11 @@ import { gzipSync } from 'node:zlib'
 import sharp from 'sharp'
 
 // Compare packed 8-bit RGB on a white matte, including transparent SVGs.
-export function rasterize(input, width, height) {
+export function rasterize(
+  input: Buffer | string,
+  width: number,
+  height: number
+): Promise<Buffer> {
   return sharp(input)
     .toColourspace('srgb')
     .flatten({ background: '#fff' })
@@ -11,7 +15,7 @@ export function rasterize(input, width, height) {
     .toBuffer()
 }
 
-export function rmse(a, b) {
+export function rmse(a: Uint8Array, b: Uint8Array): number {
   if (!a.length || a.length !== b.length) {
     throw new RangeError('RMSE requires equally sized, nonempty RGB buffers')
   }
@@ -20,10 +24,15 @@ export function rmse(a, b) {
   return Math.sqrt(squaredError / a.length)
 }
 
-const luminance = (rgb, i) =>
+const luminance = (rgb: Uint8Array, i: number): number =>
   0.299 * rgb[i] + 0.587 * rgb[i + 1] + 0.114 * rgb[i + 2]
 
-export function ssim(a, b, width, height) {
+export function ssim(
+  a: Uint8Array,
+  b: Uint8Array,
+  width: number,
+  height: number
+): number {
   if (
     !Number.isInteger(width) ||
     !Number.isInteger(height) ||
@@ -77,7 +86,11 @@ export function ssim(a, b, width, height) {
   return total / windows
 }
 
-export function svgMetrics(svg) {
+export function svgMetrics(svg: string | Buffer): {
+  rawBytes: number
+  gzipBytes: number
+  elements: number
+} {
   const content = Buffer.from(svg)
   const markup = content
     .toString()

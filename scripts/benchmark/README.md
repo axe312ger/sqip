@@ -31,5 +31,5 @@ Per-image rows report median time and mean metrics over repetitions. Aggregate
 rows take the median of image times and mean of image metrics. Markdown goes
 to stdout; optional JSON also includes unrounded per-repetition samples and
 plugin options. Primitive output can vary between runs, and timings depend on
-machine load. Reuse the metrics via `metrics.mjs` (`rasterize`, `rmse`, `ssim`,
+machine load. Reuse the metrics via `metrics.ts` (plain TypeScript, run natively by Node ≥ 22.18 type stripping) (`rasterize`, `rmse`, `ssim`,
 `svgMetrics`).
