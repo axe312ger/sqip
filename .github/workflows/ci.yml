@@ -41,7 +41,7 @@ jobs:
       # That takes a while, so they are cached until their build scripts change.
       - name: Restore primitive and triangle binaries
         id: binaries
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             packages/sqip-plugin-primitive/primitive-binaries
