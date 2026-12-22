@@ -220,7 +220,6 @@ export default class TrianglePlugin extends SqipPlugin {
     return Buffer.from(canvas.svg())
   }
 
-  // Sanity check: use the exit state of 'type' to check for Triangle availability
   async checkForTriangle(): Promise<undefined> {
     const platform = os.platform()
     const trianglePath = path.join(
@@ -242,7 +241,7 @@ export default class TrianglePlugin extends SqipPlugin {
       if (platform === 'win32') {
         await execa('where', ['triangle'])
       } else {
-        await execa('type', ['triangle'])
+        await execa('sh', ['-c', 'command -v triangle'])
       }
     } catch {
       throw new Error(

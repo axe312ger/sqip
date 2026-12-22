@@ -19,6 +19,11 @@ const builds = [
     filename: 'primitive-linux-x64'
   },
   {
+    os: 'linux',
+    arch: 'arm64',
+    filename: 'primitive-linux-arm64'
+  },
+  {
     os: 'windows',
     arch: 'amd64',
     filename: 'primitive-win32-x64.exe'

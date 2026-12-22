@@ -208,7 +208,6 @@ export default class PrimitivePlugin extends SqipPlugin {
     return Buffer.from(canvas.svg())
   }
 
-  // Sanity check: use the exit state of 'type' to check for Primitive availability
   async checkForPrimitive(): Promise<undefined> {
     const platform = os.platform()
     const primitivePath = path.join(
@@ -230,7 +229,7 @@ export default class PrimitivePlugin extends SqipPlugin {
       if (platform === 'win32') {
         await execa('where', ['primitive'])
       } else {
-        await execa('type', ['primitive'])
+        await execa('sh', ['-c', 'command -v primitive'])
       }
     } catch {
       throw new Error(

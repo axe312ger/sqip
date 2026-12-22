@@ -18,7 +18,7 @@ Generates triangulated SVG art using Delaunay triangulation with edge detection,
 npm install sqip sqip-plugin-triangle
 ```
 
-> **Note:** This plugin ships with pre-built 64-bit Triangle binaries for macOS, Linux, and Windows.
+> **Note:** This plugin ships with pre-built Triangle binaries for macOS and Linux (x64 and ARM64) and Windows (x64). If the bundled binary is unavailable, install [Triangle](https://github.com/esimov/triangle) separately and make sure `triangle` is on your `PATH`.
 
 ## Options
 

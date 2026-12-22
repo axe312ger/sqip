@@ -1,5 +1,6 @@
 import { vi, type MockedFunction } from 'vitest'
 import { execa } from 'execa'
+import { constants } from 'fs'
 import fs from 'fs/promises'
 import os from 'os'
 import path from 'path'
@@ -89,24 +90,42 @@ describe('checkForTriangle', () => {
     proccessExitSpy.mockRestore()
   })
 
-  test('bundled executable exists', async () => {
+  test('prefers the bundled Linux ARM64 executable over PATH', async () => {
+    mockedOsPlatform.mockReturnValueOnce('linux')
+    mockedOsArch.mockReturnValueOnce('arm64')
     mockedFsAccess.mockImplementationOnce(async () => Promise.resolve())
 
     await trianglePlugin.checkForTriangle()
 
+    expect(mockedFsAccess).toHaveBeenCalledWith(
+      expect.stringMatching(/triangle-linux-arm64$/),
+      constants.X_OK
+    )
     expect(global.process.exit).not.toHaveBeenCalled()
     expect(mockedExeca).not.toHaveBeenCalled()
   })
 
-  test('uses where for windows, type for POSIX', async () => {
+  test('uses where for Windows', async () => {
     mockedOsPlatform.mockImplementationOnce(() => 'win32')
     await trianglePlugin.checkForTriangle()
     expect(mockedExeca).toHaveBeenCalledWith('where', ['triangle'])
     expect(mockedFsAccess.mock.calls[0][0]).toMatch(/\.exe$/)
+  })
 
-    mockedOsPlatform.mockImplementationOnce(() => 'linux')
+  test('uses the shell PATH lookup when the Linux ARM64 bundle is unavailable', async () => {
+    mockedOsPlatform.mockReturnValueOnce('linux')
+    mockedOsArch.mockReturnValueOnce('arm64')
+
     await trianglePlugin.checkForTriangle()
-    expect(mockedExeca).toHaveBeenCalledWith('type', ['triangle'])
+
+    expect(mockedFsAccess).toHaveBeenCalledWith(
+      expect.stringMatching(/triangle-linux-arm64$/),
+      constants.X_OK
+    )
+    expect(mockedExeca).toHaveBeenCalledWith('sh', [
+      '-c',
+      'command -v triangle'
+    ])
   })
 
   test('bundled executable does not exist but triangle is globally installed', async () => {
