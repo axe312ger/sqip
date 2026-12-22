@@ -24,7 +24,7 @@ exclude disk reads and metric computation. Generator order rotates each
 repetition. Quality compares sRGB renders on white at 128 px on the longer
 side: RGB RMSE (lower is better) and mean luminance SSIM over 8×8 windows
 (higher is better). Size is SVG bytes before postprocessing, raw and gzip
-level 9; elements exclude structural wrappers and shapes in `defs`.
+level 9; elements count drawn shapes and `<use>` references, excluding structural wrappers and shapes in `defs`.
 
 Per-image rows report median time and mean metrics over repetitions. Aggregate
 rows take the median of image times and mean of image metrics. Markdown goes

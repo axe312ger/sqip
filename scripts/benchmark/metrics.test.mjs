@@ -26,12 +26,12 @@ test('SSIM averages full and partial luminance windows', () => {
 
 test('SVG metrics count nested graphics, not wrappers, definitions, or comments', async () => {
   const svg = Buffer.from(
-    '<svg xmlns="http://www.w3.org/2000/svg" width="2" height="1"><defs><rect id="unused"/></defs><!-- <path/> --><g><rect width="1" height="1" fill="blue"/><circle/></g></svg>'
+    '<svg xmlns="http://www.w3.org/2000/svg" width="2" height="1"><defs><rect id="unused"/></defs><!-- <path/> --><g><rect width="1" height="1" fill="blue"/><circle/><use href="#unused"/></g></svg>'
   )
   assert.deepEqual(svgMetrics(svg), {
     rawBytes: svg.length,
     gzipBytes: gzipSync(svg, { level: 9 }).length,
-    elements: 2
+    elements: 3
   })
   assert.deepEqual(
     await rasterize(svg, 2, 1),

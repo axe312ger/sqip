@@ -87,7 +87,7 @@ export function svgMetrics(svg) {
     gzipBytes: gzipSync(content, { level: 9 }).length,
     elements:
       markup.match(
-        /<(?:path|polygon|polyline|rect|ellipse|circle|line)(?=[\s/>])/g
+        /<(?:path|polygon|polyline|rect|ellipse|circle|line|use)(?=[\s/>])/g
       )?.length ?? 0
   }
 }
