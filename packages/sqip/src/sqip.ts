@@ -14,7 +14,7 @@ import mime from 'mime'
 
 import { OptionDefinition } from 'command-line-args'
 
-import { findBackgroundColor, locateFiles } from './helpers.js'
+import { findBackgroundColor, locateFiles, PALETTE_KEYS } from './helpers.js'
 
 export { loadSVG, parseColor } from './helpers.js'
 
@@ -28,16 +28,6 @@ const mainKeys = [
   'height',
   'type',
   'mimeType'
-]
-
-const PALETTE_KEYS: (keyof Palette)[] = [
-  'Background',
-  'Vibrant',
-  'DarkVibrant',
-  'LightVibrant',
-  'Muted',
-  'DarkMuted',
-  'LightMuted'
 ]
 
 export interface SqipResult {

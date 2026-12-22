@@ -150,11 +150,13 @@ export default class PrimitivePlugin extends SqipPlugin {
       removeBackgroundElement
     } = this.options
 
-    const { width, height, palette } = metadata
+    const { width, height, palette, backgroundColor } = metadata
 
-    const bg = String(
-      userBg ? parseColor({ color: userBg, palette }) : palette['Muted']?.hex
-    )
+    const bg = parseColor({
+      color: userBg || 'Muted',
+      palette,
+      backgroundColor
+    })
       .replace('#', '')
       .toLowerCase()
 
