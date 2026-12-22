@@ -38,7 +38,7 @@ const defaultOptionList: SqipCliOptionDefinition[] = [
     alias: 'i',
     type: String,
     description:
-      'Input file path. Can also be provided via stdin: command | sqip'
+      'Input file path. Use "-" or pipe data into sqip to read the image from stdin: command | sqip'
   },
   {
     name: 'output',
@@ -58,8 +58,7 @@ const defaultOptionList: SqipCliOptionDefinition[] = [
   {
     name: 'silent',
     type: Boolean,
-    description:
-      'Supress all output. Defaults to true when reading from stdin.'
+    description: 'Supress all output. Defaults to true when reading from stdin.'
   },
   {
     name: 'parseable-output',
@@ -72,7 +71,7 @@ const defaultOptionList: SqipCliOptionDefinition[] = [
     name: 'print',
     type: Boolean,
     description:
-      'Print resulting svg to stdout. Defaults to true when reading from stdin.'
+      'Print resulting svg to stdout. Defaults to true when reading from stdin without --output.'
   }
 ]
 
@@ -96,14 +95,41 @@ Save input.jpg as result.svg with 25 shapes and no blur
 $ sqip -i input.jpg -n 25 -b 0 -o result.svg
 
 Process an image from stdin
-$ curl -s https://example.com/image.jpg | sqip -p pixels blur svgo`
+$ curl -s https://example.com/image.jpg | sqip -p pixels blur svgo
+
+Read stdin explicitly and save the result to a file
+$ sqip -i - -o result.svg < input.jpg`
     }
   ]
   const usage = commandLineUsage(sections)
   console.log(usage)
 }
 
+// Checks if something other than a terminal is attached to stdin: a shell
+// pipe (cmd | sqip), a redirected file (sqip < file) or a socket (how Node.js
+// passes piped stdio to child processes on POSIX systems).
+function stdinHasData(): boolean {
+  try {
+    const stats = fstatSync(0)
+    return stats.isFIFO() || stats.isFile() || stats.isSocket()
+  } catch {
+    // fd 0 is closed or can not be inspected (e.g. on some Windows shells)
+    return false
+  }
+}
 
+// Reads the whole stdin into a buffer. When not explicitly requested via
+// "--input -", stdin is only read when data is piped or redirected into it.
+async function readStdin(explicit: boolean): Promise<Buffer | undefined> {
+  if (!explicit && !stdinHasData()) {
+    return undefined
+  }
+
+  const chunks: Buffer[] = await process.stdin.toArray()
+  const buffer = Buffer.concat(chunks)
+
+  return buffer.length > 0 ? buffer : undefined
+}
 
 export default async function sqipCLI(): Promise<undefined> {
   const pluginDetectionArgs = commandLineArgs(defaultOptionList, {
@@ -169,29 +195,22 @@ export default async function sqipCLI(): Promise<undefined> {
     return process.exit(0)
   }
 
-  // Detect piped stdin when no --input flag is provided.
-  // Use fstatSync to check if fd 0 is a pipe (FIFO) — this reliably detects
-  // shell pipes (e.g., cat img | sqip) without hanging in non-TTY environments.
-  if (!args.input) {
-    const stdinIsPiped = (() => {
-      try { return fstatSync(0).isFIFO() } catch { return false }
-    })()
+  // Read the image from stdin when requested via "--input -" or when no
+  // --input is given and data is piped or redirected into the process.
+  // A given --input path always takes precedence over stdin.
+  if (!args.input || args.input === '-') {
+    const explicit = args.input === '-'
+    args.input = await readStdin(explicit)
 
-    if (stdinIsPiped) {
-      const chunks = await process.stdin.toArray()
-      const stdinBuffer = Buffer.concat(chunks)
-
-      if (stdinBuffer.length > 0) {
-        args.input = stdinBuffer
-      }
+    if (!args.input && explicit) {
+      console.error('No image data received on stdin')
+      return process.exit(1)
     }
   }
 
   if (!args.input) {
     showHelp({ optionList })
-    console.error(
-      `\nPlease provide the following arguments: input`
-    )
+    console.error(`\nPlease provide the following arguments: input`)
     return process.exit(1)
   }
 
@@ -217,9 +236,11 @@ export default async function sqipCLI(): Promise<undefined> {
     output: fromStdin ? output : output || guessedOutput,
     width,
     plugins: pluginsOptions,
-    silent: fromStdin ? args.silent ?? true : args.silent || false,
+    silent: fromStdin ? (args.silent ?? true) : args.silent || false,
     parseableOutput: args['parseable-output'],
-    print: fromStdin ? args.print ?? true : args.print || false
+    // Piped input without a target file prints the result, so it can be piped
+    // further. With --output the file is written and stdout stays clean.
+    print: fromStdin ? (args.print ?? !output) : args.print || false
   }
 
   debug(`Final sqip options:`, options)

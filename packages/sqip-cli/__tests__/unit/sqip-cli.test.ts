@@ -40,18 +40,36 @@ const errorSpy = vi
   .spyOn(global.console, 'error')
   .mockImplementation(() => null)
 
-const proccessExitSpy = vi.spyOn(process, 'exit').mockImplementation(() => undefined as never)
+const proccessExitSpy = vi
+  .spyOn(process, 'exit')
+  .mockImplementation(() => undefined as never)
 
 const originalArgv = process.argv
 
+type StdinKind = 'fifo' | 'file' | 'socket' | 'tty'
+
+// Fakes the result of fstatSync(0), so tests do not depend on what is attached
+// to the stdin of the test runner itself.
+function mockStdinKind(kind: StdinKind) {
+  mockedFstatSync.mockReturnValue({
+    isFIFO: () => kind === 'fifo',
+    isFile: () => kind === 'file',
+    isSocket: () => kind === 'socket'
+  } as ReturnType<typeof fstatSync>)
+}
+
 describe('sqip-plugin-cli', () => {
+  beforeEach(() => {
+    mockStdinKind('tty')
+  })
+
   afterEach(() => {
     logSpy.mockClear()
     errorSpy.mockClear()
     proccessExitSpy.mockClear()
     mockedSqip.mockClear()
     mockedResolvePlugins.mockClear()
-    mockedFstatSync.mockRestore()
+    mockedFstatSync.mockReset()
     process.argv = originalArgv
   })
 
@@ -183,26 +201,93 @@ describe('sqip-plugin-cli', () => {
     const fakeImageBuffer = Buffer.from('fake-image-data')
 
     const originalToArray = process.stdin.toArray
+    const toArrayMock = vi.fn()
+
+    beforeEach(() => {
+      toArrayMock.mockReset()
+      process.stdin.toArray = toArrayMock as typeof process.stdin.toArray
+    })
 
     afterEach(() => {
       process.stdin.toArray = originalToArray
     })
 
-    function mockStdin(data: Buffer) {
-      mockedFstatSync.mockReturnValue({ isFIFO: () => true } as ReturnType<typeof fstatSync>)
-      process.stdin.toArray = (() => Promise.resolve([data])) as typeof process.stdin.toArray
+    function mockStdin(data: Buffer, kind: StdinKind = 'fifo') {
+      mockStdinKind(kind)
+      toArrayMock.mockResolvedValue(data.length ? [data] : [])
     }
 
-    it('reads input from stdin when no --input flag', async () => {
-      mockStdin(fakeImageBuffer)
+    it.each(['fifo', 'file', 'socket'] as const)(
+      'reads input from stdin when no --input flag is given (%s)',
+      async (kind) => {
+        mockStdin(fakeImageBuffer, kind)
+        process.argv = ['', '', '-p', 'mocked']
+
+        await sqipCLI()
+
+        expect(errorSpy).not.toHaveBeenCalled()
+        expect(mockedSqip).toHaveBeenCalledTimes(1)
+        const callArgs = mockedSqip.mock.calls[0][0]
+        expect(Buffer.isBuffer(callArgs.input)).toBe(true)
+        expect(callArgs.input).toEqual(fakeImageBuffer)
+      }
+    )
+
+    it('concatenates multiple stdin chunks', async () => {
+      mockStdinKind('fifo')
+      toArrayMock.mockResolvedValue([
+        Buffer.from('fake-'),
+        Buffer.from('image')
+      ])
       process.argv = ['', '', '-p', 'mocked']
 
       await sqipCLI()
 
-      expect(mockedSqip).toHaveBeenCalled()
-      const callArgs = mockedSqip.mock.calls[0][0]
-      expect(Buffer.isBuffer(callArgs.input)).toBe(true)
-      expect(callArgs.input).toEqual(fakeImageBuffer)
+      expect(mockedSqip.mock.calls[0][0].input).toEqual(
+        Buffer.from('fake-image')
+      )
+    })
+
+    it('does not touch stdin when it is a terminal', async () => {
+      mockStdin(fakeImageBuffer, 'tty')
+      process.argv = ['', '', '-p', 'mocked']
+
+      await sqipCLI()
+
+      expect(toArrayMock).not.toHaveBeenCalled()
+      expect(mockedSqip).not.toHaveBeenCalled()
+      expect(errorSpy).toHaveBeenCalledWith(
+        '\nPlease provide the following arguments: input'
+      )
+      expect(proccessExitSpy).toHaveBeenCalledWith(1)
+    })
+
+    it('does not read stdin when it can not be inspected', async () => {
+      mockedFstatSync.mockImplementation(() => {
+        throw new Error('EBADF')
+      })
+      process.argv = ['', '', '-p', 'mocked']
+
+      await sqipCLI()
+
+      expect(toArrayMock).not.toHaveBeenCalled()
+      expect(mockedSqip).not.toHaveBeenCalled()
+      expect(proccessExitSpy).toHaveBeenCalledWith(1)
+    })
+
+    it('shows help when piped stdin is empty', async () => {
+      mockStdin(Buffer.alloc(0))
+      process.argv = ['', '', '-p', 'mocked']
+
+      await sqipCLI()
+
+      expect(toArrayMock).toHaveBeenCalled()
+      expect(mockedSqip).not.toHaveBeenCalled()
+      expect(logSpy.mock.calls[0][0]).toMatch(/Examples/)
+      expect(errorSpy).toHaveBeenCalledWith(
+        '\nPlease provide the following arguments: input'
+      )
+      expect(proccessExitSpy).toHaveBeenCalledWith(1)
     })
 
     it('--input flag takes precedence over stdin', async () => {
@@ -211,64 +296,108 @@ describe('sqip-plugin-cli', () => {
 
       await sqipCLI()
 
+      expect(toArrayMock).not.toHaveBeenCalled()
       expect(mockedSqip).toHaveBeenCalled()
       const callArgs = mockedSqip.mock.calls[0][0]
       expect(callArgs.input).toBe('mocked-image.jpg')
+      expect(callArgs.outputFileName).toBeUndefined()
+      expect(callArgs.print).toBe(false)
+      expect(callArgs.silent).toBe(false)
     })
 
-    it('defaults print to true for stdin input', async () => {
-      mockStdin(fakeImageBuffer)
-      process.argv = ['', '', '-p', 'mocked']
+    it('"--input -" reads stdin even when it looks like a terminal', async () => {
+      mockStdin(fakeImageBuffer, 'tty')
+      process.argv = ['', '', '-i', '-', '-p', 'mocked']
 
       await sqipCLI()
 
-      expect(mockedSqip).toHaveBeenCalled()
+      expect(errorSpy).not.toHaveBeenCalled()
+      expect(mockedSqip).toHaveBeenCalledTimes(1)
       const callArgs = mockedSqip.mock.calls[0][0]
-      expect(callArgs.print).toBe(true)
-    })
-
-    it('does not set output when input is from stdin', async () => {
-      mockStdin(fakeImageBuffer)
-      process.argv = ['', '', '-p', 'mocked']
-
-      await sqipCLI()
-
-      expect(mockedSqip).toHaveBeenCalled()
-      const callArgs = mockedSqip.mock.calls[0][0]
-      expect(callArgs.output).toBeUndefined()
-    })
-
-    it('sets outputFileName to stdin for stdin input', async () => {
-      mockStdin(fakeImageBuffer)
-      process.argv = ['', '', '-p', 'mocked']
-
-      await sqipCLI()
-
-      expect(mockedSqip).toHaveBeenCalled()
-      const callArgs = mockedSqip.mock.calls[0][0]
+      expect(callArgs.input).toEqual(fakeImageBuffer)
       expect(callArgs.outputFileName).toBe('stdin')
     })
 
-    it('respects -o flag with stdin input', async () => {
+    it('"--input -" fails without help screen when stdin is empty', async () => {
+      mockStdin(Buffer.alloc(0))
+      process.argv = ['', '', '-i', '-', '-p', 'mocked']
+
+      // process.exit is mocked, so execution continues after the error.
+      // We only care about the first reported error.
+      await sqipCLI()
+
+      expect(mockedSqip).not.toHaveBeenCalled()
+      expect(errorSpy.mock.calls[0][0]).toBe('No image data received on stdin')
+      expect(proccessExitSpy).toHaveBeenCalledWith(1)
+    })
+
+    it('defaults to printing the result silently', async () => {
+      mockStdin(fakeImageBuffer)
+      process.argv = ['', '', '-p', 'mocked']
+
+      await sqipCLI()
+
+      const callArgs = mockedSqip.mock.calls[0][0]
+      expect(callArgs.print).toBe(true)
+      expect(callArgs.silent).toBe(true)
+    })
+
+    it('does not guess an output file for stdin input', async () => {
+      mockStdin(fakeImageBuffer)
+      process.argv = ['', '', '-p', 'mocked']
+
+      await sqipCLI()
+
+      const callArgs = mockedSqip.mock.calls[0][0]
+      expect(callArgs.output).toBeUndefined()
+      expect(callArgs.outputFileName).toBe('stdin')
+    })
+
+    it('writes to -o without printing', async () => {
       mockStdin(fakeImageBuffer)
       process.argv = ['', '', '-p', 'mocked', '-o', '/tmp/out.svg']
 
       await sqipCLI()
 
-      expect(mockedSqip).toHaveBeenCalled()
       const callArgs = mockedSqip.mock.calls[0][0]
       expect(callArgs.output).toBe('/tmp/out.svg')
+      expect(callArgs.print).toBe(false)
+      expect(callArgs.silent).toBe(true)
     })
 
-    it('defaults silent to true for stdin input', async () => {
+    it('prints with -o when --print is given', async () => {
       mockStdin(fakeImageBuffer)
+      process.argv = ['', '', '-p', 'mocked', '-o', '/tmp/out.svg', '--print']
+
+      await sqipCLI()
+
+      const callArgs = mockedSqip.mock.calls[0][0]
+      expect(callArgs.output).toBe('/tmp/out.svg')
+      expect(callArgs.print).toBe(true)
+    })
+
+    it('passes width and plugin options for stdin input', async () => {
+      mockStdin(fakeImageBuffer)
+      process.argv = ['', '', '-w', '42', '--mocked-mocked-plugin-option']
+
+      await sqipCLI()
+
+      const callArgs = mockedSqip.mock.calls[0][0]
+      expect(callArgs.width).toBe(42)
+      expect(callArgs.plugins).toEqual([
+        { name: 'mocked', options: { 'mocked-plugin-option': true } }
+      ])
+    })
+
+    it('reports errors of the library for stdin input', async () => {
+      mockStdin(fakeImageBuffer)
+      mockedSqip.mockRejectedValueOnce(new Error('unsupported image format'))
       process.argv = ['', '', '-p', 'mocked']
 
       await sqipCLI()
 
-      expect(mockedSqip).toHaveBeenCalled()
-      const callArgs = mockedSqip.mock.calls[0][0]
-      expect(callArgs.silent).toBe(true)
+      expect(errorSpy).toHaveBeenCalled()
+      expect(proccessExitSpy).toHaveBeenCalledWith(1)
     })
   })
 })

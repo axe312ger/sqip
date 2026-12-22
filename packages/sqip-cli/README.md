@@ -71,19 +71,39 @@ sqip -i input.jpg -o output.svg
 sqip -i input.jpg --print
 ```
 
+### Read from stdin
+
+Pipe or redirect an image into `sqip`. The resulting SVG is printed to stdout without any other output, so it can be piped further:
+
+```bash
+# Pipe from another command
+curl -s https://example.com/image.jpg | sqip -p pixels -p svgo > placeholder.svg
+
+# Redirect a file
+sqip -p pixels < input.jpg
+
+# Explicitly read from stdin with "-"
+sqip -i - -p pixels < input.jpg
+
+# Write to a file instead of stdout
+cat input.jpg | sqip -p pixels -o placeholder.svg
+```
+
+When reading from stdin, `--silent` is on by default and `--print` is on as long as no `--output` is given. An `--input` path always takes precedence over stdin.
+
 ## Options
 
 | Option              | Short | Description                                                     |
 | ------------------- | ----- | --------------------------------------------------------------- |
 | `--help`            | `-h`  | Show help (include `-p` flags to see plugin-specific options)   |
 | `--version`         |       | Show version number                                             |
-| `--input`           | `-i`  | Input file, directory, or glob pattern                          |
+| `--input`           | `-i`  | Input file, directory, or glob pattern. Use `-` for stdin       |
 | `--output`          | `-o`  | Output file or directory                                        |
 | `--plugins`         | `-p`  | One or more plugins (can be repeated: `-p primitive -p blur`)   |
 | `--width`           | `-w`  | Width of the resulting image (0 or negative = original)         |
-| `--silent`          |       | Suppress all output                                             |
+| `--silent`          |       | Suppress all output (default for stdin input)                   |
 | `--parseable-output`|       | Machine-readable output (no preview images, no table borders)   |
-| `--print`           |       | Print resulting SVG to stdout                                   |
+| `--print`           |       | Print resulting SVG to stdout (default for stdin without `-o`)  |
 
 ### Plugin-Specific Options
 

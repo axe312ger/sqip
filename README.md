@@ -214,6 +214,7 @@ sqip -h -p primitive -p blur -p svgo
 sqip CLI
 
   Usage: sqip --input [path]
+         command | sqip
 
   "SQIP" (pronounced skwɪb like the non-magical folk of magical descent) is a
   SVG-based LQIP technique - https://github.com/technopagan/sqip
@@ -224,18 +225,23 @@ Options
   --version string                            Show version number
   -p, --plugins string[]                      One or more plugins. E.g. "-p
                                               primitive blur"
-  -i, --input string
+  -i, --input string                          Input file path. Use "-" or pipe
+                                              data into sqip to read the image
+                                              from stdin: command | sqip
   -o, --output string                         Define the path of the resulting
                                               file. By default SQIP will guess
                                               the output file name.
   -w, --width number                          Width of the resulting file.
                                               Negative values and 0 will fall
                                               back to original image width.
-  --silent                                    Supress all output
+  --silent                                    Supress all output. Defaults to
+                                              true when reading from stdin.
   --parseable-output                          Ensure the output is parseable.
                                               Will suppress the preview images
                                               and the table borders.
   --print                                     Print resulting svg to stdout.
+                                              Defaults to true when reading
+                                              from stdin without --output.
   -n, --primitive-numberOfPrimitives number   The number of primitive shapes to
                                               use to build the SQIP SVG
   -m, --primitive-mode number                 The style of primitives to use:
@@ -256,6 +262,12 @@ Examples
 
   Save input.jpg as result.svg with 25 shapes and no blur
   $ sqip -i input.jpg -n 25 -b 0 -o result.svg
+
+  Process an image from stdin
+  $ curl -s https://example.com/image.jpg | sqip -p pixels blur svgo
+
+  Read stdin explicitly and save the result to a file
+  $ sqip -i - -o result.svg < input.jpg
 ```
 
 </details>
@@ -285,6 +297,26 @@ sqip -p primitive -p blur -p svgo \
 -i "demo/*.jpg" \
 -b 6
 ```
+
+##### Read the image from stdin
+
+Pipe or redirect an image into `sqip` and the resulting SVG is printed to stdout, without any other output. This makes it easy to chain `sqip` with other tools:
+
+```sh
+# Pipe from another command
+curl -s https://example.com/image.jpg | sqip -p pixels -p svgo > placeholder.svg
+
+# Redirect a file
+sqip -p pixels < input.jpg
+
+# Explicitly read from stdin with "-"
+sqip -i - -p pixels < input.jpg
+
+# Write to a file instead of stdout
+cat input.jpg | sqip -p pixels -o placeholder.svg
+```
+
+When reading from stdin, `--silent` is enabled by default and `--print` is enabled as long as no `--output` is given. An `--input` path always takes precedence over stdin.
 
 [For further configuration options see here](#config)
 
@@ -377,7 +409,7 @@ No output at all on STDOUT. The process will still return an error code & messag
 
 ### `--print`
 
-Outputs resulting SVG to STDOUT. Ignores `--silent` and works with `--parseable-output`.
+Outputs resulting SVG to STDOUT. Ignores `--silent` and works with `--parseable-output`. Enabled by default when the image is read from stdin and no `--output` is given.
 
 ## Plugins
 

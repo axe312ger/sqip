@@ -14,6 +14,13 @@ const mockedConfig = {
   input: 'mocked'
 }
 
+const FILE_TRANSPARENT_PNG = resolve(
+  __dirname,
+  '../../../..',
+  '__tests__',
+  'fixtures',
+  'transparent-background.png'
+)
 const FILE_NOT_EXIST = '/this/file/does/not/exist.jpg'
 const FILE_DEMO_BEACH = resolve(
   __dirname,
@@ -227,11 +234,150 @@ describe('node api', () => {
     chalk.default.level = originalLevel
   })
 
-  test('throws when buffer input is missing outputFileName', async () => {
-    const input = await fs.readFile(FILE_DEMO_BEACH)
-    await expect(
-      sqip({ ...mockedConfig, input })
-    ).rejects.toThrow('OutputFileName is required when passing image as buffer')
+  describe('buffer input', () => {
+    test('detects mime type of jpg from buffer contents', async () => {
+      const input = await fs.readFile(FILE_DEMO_BEACH)
+      const result = (await sqip({
+        ...mockedConfig,
+        input,
+        outputFileName: 'from-buffer'
+      })) as SqipResult
+      expect(result.metadata.mimeType).toBe('image/jpeg')
+    })
+
+    test('detects mime type of png from buffer contents', async () => {
+      const input = await fs.readFile(FILE_TRANSPARENT_PNG)
+      const result = (await sqip({
+        ...mockedConfig,
+        input,
+        outputFileName: 'from-buffer'
+      })) as SqipResult
+      expect(result.metadata.mimeType).toBe('image/png')
+    })
+
+    test('uses outputFileName as filename in metadata', async () => {
+      const input = await fs.readFile(FILE_DEMO_BEACH)
+      const result = (await sqip({
+        ...mockedConfig,
+        input,
+        outputFileName: 'from-buffer'
+      })) as SqipResult
+      expect(result.metadata.filename).toBe('from-buffer')
+    })
+
+    test('rejects buffers that are not an image', async () => {
+      await expect(
+        sqip({
+          ...mockedConfig,
+          input: Buffer.from('this is not an image'),
+          outputFileName: 'from-buffer'
+        })
+      ).rejects.toThrow()
+    })
+
+    test('writes result to output path', async () => {
+      const output = resolve(
+        tmpdir(),
+        `sqip-buffer-test-${new Date().getTime()}.svg`
+      )
+      const input = await fs.readFile(FILE_DEMO_BEACH)
+      await sqip({
+        ...mockedConfig,
+        input,
+        outputFileName: 'from-buffer',
+        output
+      })
+      expect((await fs.readFile(output)).toString()).toBe(EXAMPLE_SVG)
+      await fs.unlink(output)
+    })
   })
 
+  describe('print', () => {
+    const stdoutSpy = vi.spyOn(process.stdout, 'write')
+
+    // The result is only printed when a plugin marks the result as SVG
+    const markAsSvg = () =>
+      mockedPrimitive.prototype.apply.mockImplementationOnce(
+        async (_buffer: Buffer, metadata: SqipImageMetadata) => {
+          metadata.type = 'svg'
+          return Buffer.from(EXAMPLE_SVG)
+        }
+      )
+
+    // Only look at what sqip writes itself, console.log ends up in
+    // process.stdout.write as well.
+    const rawSvgWrites = () =>
+      stdoutSpy.mock.calls.filter(([chunk]) => chunk === `${EXAMPLE_SVG}\n`)
+
+    beforeEach(() => {
+      stdoutSpy.mockImplementation(() => true)
+    })
+
+    afterEach(() => {
+      stdoutSpy.mockReset()
+    })
+
+    afterAll(() => {
+      stdoutSpy.mockRestore()
+    })
+
+    test('prints plain svg to stdout when silent', async () => {
+      markAsSvg()
+      await sqip({
+        ...mockedConfig,
+        input: FILE_DEMO_BEACH,
+        silent: true,
+        print: true
+      })
+      expect(stdoutSpy.mock.calls).toEqual([[`${EXAMPLE_SVG}\n`]])
+      expect(logSpy).not.toHaveBeenCalled()
+    })
+
+    test('prints plain svg for buffer input', async () => {
+      markAsSvg()
+      await sqip({
+        ...mockedConfig,
+        input: await fs.readFile(FILE_DEMO_BEACH),
+        outputFileName: 'from-buffer',
+        print: true
+      })
+      expect(stdoutSpy.mock.calls).toEqual([[`${EXAMPLE_SVG}\n`]])
+    })
+
+    test('prints svg once as part of the report when not silent', async () => {
+      markAsSvg()
+      await sqip({
+        ...mockedConfig,
+        input: FILE_DEMO_BEACH,
+        silent: false,
+        parseableOutput: true,
+        print: true
+      })
+      expect(logSpy).toHaveBeenCalledWith(`Resulting SVG:\n${EXAMPLE_SVG}`)
+      expect(rawSvgWrites()).toHaveLength(0)
+    })
+
+    test('does not print by default', async () => {
+      markAsSvg()
+      await sqip({ ...mockedConfig, input: FILE_DEMO_BEACH, silent: true })
+      expect(stdoutSpy).not.toHaveBeenCalled()
+    })
+
+    test('does not print results that are not svg', async () => {
+      await sqip({
+        ...mockedConfig,
+        input: FILE_DEMO_BEACH,
+        silent: true,
+        print: true
+      })
+      expect(stdoutSpy).not.toHaveBeenCalled()
+    })
+  })
+
+  test('throws when buffer input is missing outputFileName', async () => {
+    const input = await fs.readFile(FILE_DEMO_BEACH)
+    await expect(sqip({ ...mockedConfig, input })).rejects.toThrow(
+      'OutputFileName is required when passing image as buffer'
+    )
+  })
 })
