@@ -7,6 +7,9 @@
   "homepage": "https://github.com/axe312ger/sqip#readme",
   "license": "MIT",
   "typings": "dist/sqip-plugin-svgo.d.ts",
+  "engines": {
+    "node": ">=22.22.0"
+  },
   "main": "dist/sqip-plugin-svgo.js",
   "directories": {
     "lib": "dist",

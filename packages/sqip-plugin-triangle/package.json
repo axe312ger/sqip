@@ -8,6 +8,9 @@
   "license": "MIT",
   "main": "dist/sqip-plugin-triangle.js",
   "typings": "dist/sqip-plugin-triangle.d.ts",
+  "engines": {
+    "node": ">=22.22.0"
+  },
   "directories": {
     "lib": "dist",
     "test": "__tests__"

@@ -4,7 +4,7 @@
 
 Most important notes:
 
-- **Node.js >= 20 is now required** (v0 supported Node.js >= 8)
+- **Node.js >= 22.22 is now required** (v0 supported Node.js >= 8)
 - The API is now async — `sqip()` returns a Promise
 - The `filename` option has been renamed to `input` (supports files, globs, and Buffers)
 - The new plugin-based system requires a different configuration — pass `plugins` array instead of flat options

@@ -40,6 +40,6 @@
     "sqip-plugin-svgo": "^1.0.0-alpha.47"
   },
   "engines": {
-    "node": ">=20.0.0"
+    "node": ">=22.22.0"
   }
 }

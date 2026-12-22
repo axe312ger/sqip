@@ -14,7 +14,7 @@ SQIP uses a `monorepo` pattern to manage its many dependencies via [npm workspac
 
 ### Requirements
 
-- Node.js >= 20
+- Node.js >= 22.22
 - npm (comes with Node.js)
 
 ### Installation and repo setup
