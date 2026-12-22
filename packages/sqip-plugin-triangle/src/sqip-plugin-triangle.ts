@@ -1,4 +1,4 @@
-import { access, writeFile, unlink, readFile } from 'fs/promises'
+import { access, writeFile, readFile, mkdtemp, rm } from 'fs/promises'
 import { constants } from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
@@ -149,57 +149,61 @@ export default class TrianglePlugin extends SqipPlugin {
     }
     await this.checkForTriangle()
 
-    const { filename, palette, backgroundColor } = metadata
+    const { palette, backgroundColor } = metadata
 
-    const tmpFile = path.join(os.tmpdir(), `${filename}-${Date.now()}`)
-    const tmpSvgFile = path.join(os.tmpdir(), `${filename}-${Date.now()}.svg`)
+    // Private per-run directory: concurrent runs never share input or output paths
+    const tmpDir = await mkdtemp(path.join(os.tmpdir(), 'sqip-triangle-'))
+    const tmpFile = path.join(tmpDir, 'input')
+    const tmpSvgFile = path.join(tmpDir, 'output.svg')
 
-    await writeFile(tmpFile, imageBuffer)
+    let result: Buffer
+    try {
+      await writeFile(tmpFile, imageBuffer)
 
-    const bg = parseColor({
-      color: this.options.bg,
-      palette,
-      backgroundColor
-    }).toLowerCase()
+      const bg = parseColor({
+        color: this.options.bg,
+        palette,
+        backgroundColor
+      }).toLowerCase()
 
-    const triangleArgs = [
-      '-in',
-      tmpFile,
-      '-bl',
-      this.options.bl.toString(),
-      '-nf',
-      this.options.nf.toString(),
-      '-bf',
-      this.options.bf.toString(),
-      '-ef',
-      this.options.ef.toString(),
-      '-pr',
-      this.options.pr.toString(),
-      '-pth',
-      this.options.pth.toString(),
-      '-pts',
-      this.options.pts.toString(),
-      '-so',
-      this.options.so.toString(),
-      this.options.sl ? '-sl' : null,
-      '-wf',
-      this.options.wf.toString(),
-      '-st',
-      this.options.st.toString(),
-      this.options.gr ? '-gr' : null,
-      this.options.web ? '-web' : null,
-      '-bg',
-      bg,
-      '-out',
-      tmpSvgFile
-    ].filter((v) => v !== null) as string[]
+      const triangleArgs = [
+        '-in',
+        tmpFile,
+        '-bl',
+        this.options.bl.toString(),
+        '-nf',
+        this.options.nf.toString(),
+        '-bf',
+        this.options.bf.toString(),
+        '-ef',
+        this.options.ef.toString(),
+        '-pr',
+        this.options.pr.toString(),
+        '-pth',
+        this.options.pth.toString(),
+        '-pts',
+        this.options.pts.toString(),
+        '-so',
+        this.options.so.toString(),
+        this.options.sl ? '-sl' : null,
+        '-wf',
+        this.options.wf.toString(),
+        '-st',
+        this.options.st.toString(),
+        this.options.gr ? '-gr' : null,
+        this.options.web ? '-web' : null,
+        '-bg',
+        bg,
+        '-out',
+        tmpSvgFile
+      ].filter((v) => v !== null) as string[]
 
-    await execa(triangleExecutable, triangleArgs)
+      await execa(triangleExecutable, triangleArgs)
 
-    const result = await readFile(tmpSvgFile)
-
-    await unlink(tmpFile)
-    await unlink(tmpSvgFile)
+      result = await readFile(tmpSvgFile)
+    } finally {
+      await rm(tmpDir, { recursive: true, force: true })
+    }
 
     const { svg: canvas } = await loadSVG(
       result

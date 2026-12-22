@@ -2,6 +2,7 @@ import { vi, type MockedFunction } from 'vitest'
 import { execa } from 'execa'
 import fs from 'fs/promises'
 import os from 'os'
+import path from 'path'
 
 import TrianglePlugin from '../../src/sqip-plugin-triangle'
 import { SqipImageMetadata, mockedMetadata } from 'sqip'
@@ -51,6 +52,11 @@ mockedFsReadFile.mockImplementation(() =>
 mockedFsAccess.mockImplementation(async () =>
   Promise.reject(new Error('Mocked: Binary not available'))
 )
+
+const TMP_DIR = path.join('tmp', 'triangle-mocked')
+const mockedMkdtemp = fs.mkdtemp as MockedFunction<typeof fs.mkdtemp>
+const mockedRm = fs.rm as MockedFunction<typeof fs.rm>
+mockedMkdtemp.mockResolvedValue(TMP_DIR)
 const mockedOsArch = os.arch as MockedFunction<typeof os.arch>
 const mockedOsPlatform = os.platform as MockedFunction<typeof os.platform>
 
@@ -284,7 +290,6 @@ describe('triangle options', () => {
   test('hands image over as file and reads result from file', async () => {
     const { arg } = await run({})
     const mockedWriteFile = fs.writeFile as MockedFunction<typeof fs.writeFile>
-    const mockedUnlink = fs.unlink as MockedFunction<typeof fs.unlink>
 
     const lastWrite = mockedWriteFile.mock.calls.at(-1)
     expect(lastWrite?.[0]).toBe(arg('-in'))
@@ -292,9 +297,13 @@ describe('triangle options', () => {
     expect(arg('-out')).toMatch(/\.svg$/)
     expect(mockedFsReadFile.mock.calls.at(-1)?.[0]).toBe(arg('-out'))
 
-    // Temporary files are cleaned up
-    const unlinked = mockedUnlink.mock.calls.slice(-2).map(([file]) => file)
-    expect(unlinked).toEqual([arg('-in'), arg('-out')])
+    // Input and output live in a fresh temp dir that is removed recursively
+    expect(arg('-in')).toBe(path.join(TMP_DIR, 'input'))
+    expect(arg('-out')).toBe(path.join(TMP_DIR, 'output.svg'))
+    expect(mockedRm).toHaveBeenCalledWith(TMP_DIR, {
+      recursive: true,
+      force: true
+    })
   })
 
   test('marks result as svg and strips doctype and background', async () => {
@@ -312,5 +321,77 @@ describe('triangle options', () => {
     expect(result.startsWith('<svg')).toBe(true)
     expect(result).not.toContain('<rect')
     expect(result).toContain('<path')
+  })
+})
+
+describe('temporary files', () => {
+  const fileContent = Buffer.from('mocked image')
+  const newPlugin = () =>
+    new TrianglePlugin({
+      pluginOptions: {},
+      options: {},
+      sqipConfig: mockedConfig
+    })
+
+  beforeEach(() => {
+    mockedExeca.mockClear()
+    mockedRm.mockClear()
+    mockedMkdtemp.mockReset()
+    mockedMkdtemp.mockResolvedValue(TMP_DIR)
+  })
+
+  test('concurrent runs with the same filename get distinct paths', async () => {
+    // Frozen clock: timestamp-based names collide for both runs
+    const dateNow = vi.spyOn(Date, 'now').mockReturnValue(1_700_000_000_000)
+    mockedMkdtemp
+      .mockResolvedValueOnce(path.join('tmp', 'run-1'))
+      .mockResolvedValueOnce(path.join('tmp', 'run-2'))
+    const metadata = { ...triangleMockedMetadata, filename: 'same-name' }
+    try {
+      await Promise.all([
+        newPlugin().apply(fileContent, { ...metadata }),
+        newPlugin().apply(fileContent, { ...metadata })
+      ])
+    } finally {
+      dateNow.mockRestore()
+    }
+
+    const runs = mockedExeca.mock.calls
+      .map(([, args]) => args as string[])
+      .filter((args) => args.includes('-out'))
+    expect(runs).toHaveLength(2)
+    const valueOf = (args: string[], flag: string) =>
+      args[args.indexOf(flag) + 1]
+    expect(new Set(runs.map((a) => valueOf(a, '-in'))).size).toBe(2)
+    expect(new Set(runs.map((a) => valueOf(a, '-out'))).size).toBe(2)
+  })
+
+  test.each([
+    [
+      'write',
+      () =>
+        vi.mocked(fs.writeFile).mockRejectedValueOnce(new Error('write failed'))
+    ],
+    [
+      'exec',
+      () => {
+        vi.mocked(fs.access).mockResolvedValueOnce(undefined)
+        vi.mocked(execa).mockRejectedValueOnce(new Error('exec failed'))
+      }
+    ],
+    [
+      'read',
+      () =>
+        vi.mocked(fs.readFile).mockRejectedValueOnce(new Error('read failed'))
+    ]
+  ])('removes the temp dir when %s fails', async (_stage, failNext) => {
+    failNext()
+    await expect(
+      newPlugin().apply(fileContent, { ...triangleMockedMetadata })
+    ).rejects.toThrow(/failed$/)
+    expect(mockedRm).toHaveBeenCalledWith(TMP_DIR, {
+      recursive: true,
+      force: true
+    })
   })
 })
