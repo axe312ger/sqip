@@ -25,7 +25,7 @@ runs:
     - name: Restore primitive and triangle binaries
       if: inputs.binaries == 'true'
       id: binaries
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       with:
         path: |
           packages/sqip-plugin-primitive/primitive-binaries
