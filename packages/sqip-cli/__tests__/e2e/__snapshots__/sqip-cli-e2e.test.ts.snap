@@ -16,9 +16,9 @@ Options
  --version string Show version number
  -p, --plugins string[] One or more plugins. E.g. "-p
  primitive blur"
- -i, --input string Input file path. Can also be
- provided via stdin: command |
- sqip
+ -i, --input string Input file path. Use "-" or pipe
+ data into sqip to read the image
+ from stdin: command | sqip
  -o, --output string Define the path of the resulting
  file. By default SQIP will guess
  the output file name.
@@ -32,7 +32,7 @@ Options
  and the table borders.
  --print Print resulting svg to stdout.
  Defaults to true when reading
- from stdin.
+ from stdin without --output.
  -n, --primitive-numberOfPrimitives number The number of primitive shapes to
  use to build the SQIP SVG
  -m, --primitive-mode number The style of primitives to use:
@@ -90,5 +90,8 @@ Examples
 
  Process an image from stdin
  $ curl -s https://example.com/image.jpg | sqip -p pixels blur svgo
+
+ Read stdin explicitly and save the result to a file
+ $ sqip -i - -o result.svg < input.jpg
 "
 `;

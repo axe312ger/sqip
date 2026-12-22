@@ -289,7 +289,9 @@ async function processFile({
     console.log(paletteTable.toString())
 
     Object.keys(metadata)
-      .filter((key) => ![...mainKeys, 'palette', 'backgroundColor'].includes(key))
+      .filter(
+        (key) => ![...mainKeys, 'palette', 'backgroundColor'].includes(key)
+      )
       .forEach((key) => {
         console.log(chalk.bold(`${key}:`))
         console.log(metadata[key])
@@ -302,7 +304,7 @@ async function processFile({
 
   // Print to stdout even when silent (for piping)
   if (silent && print && metadata.type === 'svg') {
-    process.stdout.write(result.content.toString())
+    process.stdout.write(`${result.content.toString()}\n`)
   }
 
   return result
@@ -342,9 +344,9 @@ async function processImage({
   let mimeType: string
 
   if (filePath === '-') {
-    // Input from stdin — detect format from buffer contents
+    // Input is a buffer without a file path, detect format from its contents
     const sharpMeta = await sharp(buffer).metadata()
-    filename = config.outputFileName || 'stdin'
+    filename = config.outputFileName || '-'
     mimeType = sharpMeta.format
       ? mime.getType(sharpMeta.format) || `image/${sharpMeta.format}`
       : 'unknown'

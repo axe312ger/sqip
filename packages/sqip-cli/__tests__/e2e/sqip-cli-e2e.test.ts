@@ -1,6 +1,6 @@
 import { resolve } from 'path'
 import { tmpdir } from 'os'
-import { stat, remove, readFile } from 'fs-extra'
+import { stat, remove, readFile, pathExists } from 'fs-extra'
 
 import { load as cheerioLoad } from 'cheerio'
 import { vi } from 'vitest'
@@ -62,7 +62,7 @@ describe('cli api', () => {
       }
     )
 
-    expect(stdout).toMatch('')
+    expect(stdout).toBe('')
   })
   test('basic svg structure is applied', async () => {
     const { stdout } = await execa(
@@ -106,37 +106,208 @@ describe('cli api', () => {
     await remove(tmpOutputFile)
   })
 
-  test('reads image from stdin and prints SVG', async () => {
-    const { stdout } = await execa(
-      'cat',
-      [inputFile, '|', cliCmd, cliPath, '-p', 'pixels'],
-      { shell: true, stripFinalNewline: true }
-    )
+  describe('stdin', () => {
+    const stdinOutputFile = resolve(process.cwd(), 'stdin.svg')
 
-    // stdin mode defaults to --print, so stdout should contain an SVG
-    expect(stdout).toContain('<svg')
-    expect(stdout).toContain('</svg>')
-  })
+    // Ensures stdout contains nothing but a single parseable svg
+    function isPlainSvg(stdout: string) {
+      expect(stdout.startsWith('<svg')).toBe(true)
+      expect(stdout.endsWith('</svg>')).toBe(true)
+      expect(stdout).not.toMatch(/Processing:|Stored at:|originalWidth/)
 
-  test('stdin with -o writes file to given path', async () => {
-    const tmpOutputFile = resolve(
-      tmpdir(),
-      `sqip-stdin-e2e-test-${new Date().getTime()}.svg`
-    )
+      const $ = cheerioLoad(stdout, { xml: true })
+      expect($('svg')).toHaveLength(1)
+    }
 
-    await execa(
-      'cat',
-      [inputFile, '|', cliCmd, cliPath, '-p', 'pixels', '-o', tmpOutputFile],
-      { shell: true, stripFinalNewline: true }
-    )
+    async function getTmpOutputFile() {
+      return resolve(
+        tmpdir(),
+        `sqip-stdin-e2e-test-${new Date().getTime()}-${Math.round(
+          Math.random() * 100000
+        )}.svg`
+      )
+    }
 
-    // Does the new file exist
-    expect(await stat(tmpOutputFile)).toBeTruthy()
+    afterEach(async () => {
+      // stdin input must never result in a guessed output file
+      const exists = await pathExists(stdinOutputFile)
+      await remove(stdinOutputFile)
+      expect(exists).toBe(false)
+    })
 
-    const content = await readFile(tmpOutputFile)
-    const $ = cheerioLoad(content, { xml: true })
-    expect($('svg')).toHaveLength(1)
+    test('shell pipe prints nothing but the SVG', async () => {
+      const { stdout, stderr } = await execa(
+        'cat',
+        [`"${inputFile}"`, '|', cliCmd, `"${cliPath}"`, '-p', 'pixels'],
+        { shell: true, stripFinalNewline: true }
+      )
 
-    await remove(tmpOutputFile)
+      isPlainSvg(stdout)
+      expect(stderr).toBe('')
+    })
+
+    test('shell redirection is read as stdin', async () => {
+      const { stdout } = await execa(cliCmd, [cliPath, '-p', 'pixels'], {
+        stdin: { file: inputFile },
+        stripFinalNewline: true
+      })
+
+      isPlainSvg(stdout)
+    })
+
+    test('input written by a parent node process is read as stdin', async () => {
+      const { stdout } = await execa(cliCmd, [cliPath, '-p', 'pixels'], {
+        input: await readFile(inputFile),
+        stripFinalNewline: true
+      })
+
+      isPlainSvg(stdout)
+    })
+
+    test('"--input -" reads from stdin', async () => {
+      const { stdout } = await execa(
+        cliCmd,
+        [cliPath, '-i', '-', '-p', 'pixels'],
+        {
+          input: await readFile(inputFile),
+          stripFinalNewline: true
+        }
+      )
+
+      isPlainSvg(stdout)
+    })
+
+    test('result equals the one of file input', async () => {
+      const tmpOutputFile = await getTmpOutputFile()
+
+      await execa(cliCmd, [
+        cliPath,
+        '-i',
+        inputFile,
+        '-o',
+        tmpOutputFile,
+        '-p',
+        'pixels',
+        '--silent'
+      ])
+      const { stdout } = await execa(cliCmd, [cliPath, '-p', 'pixels'], {
+        input: await readFile(inputFile),
+        stripFinalNewline: true
+      })
+
+      expect(stdout).toBe((await readFile(tmpOutputFile)).toString())
+
+      await remove(tmpOutputFile)
+    })
+
+    test('output can be piped into another process', async () => {
+      const { stdout } = await execa(
+        'cat',
+        [
+          `"${inputFile}"`,
+          '|',
+          cliCmd,
+          `"${cliPath}"`,
+          '-p',
+          'pixels',
+          '|',
+          'head',
+          '-c',
+          '4'
+        ],
+        { shell: true, stripFinalNewline: true }
+      )
+
+      expect(stdout).toBe('<svg')
+    })
+
+    test('-o writes file to given path and prints nothing', async () => {
+      const tmpOutputFile = await getTmpOutputFile()
+
+      const { stdout } = await execa(
+        cliCmd,
+        [cliPath, '-p', 'pixels', '-o', tmpOutputFile],
+        {
+          input: await readFile(inputFile),
+          stripFinalNewline: true
+        }
+      )
+
+      expect(stdout).toBe('')
+
+      const content = await readFile(tmpOutputFile)
+      const $ = cheerioLoad(content, { xml: true })
+      expect($('svg')).toHaveLength(1)
+
+      await remove(tmpOutputFile)
+    })
+
+    test('-o with --print writes file and prints the SVG', async () => {
+      const tmpOutputFile = await getTmpOutputFile()
+
+      const { stdout } = await execa(
+        cliCmd,
+        [cliPath, '-p', 'pixels', '-o', tmpOutputFile, '--print'],
+        {
+          input: await readFile(inputFile),
+          stripFinalNewline: true
+        }
+      )
+
+      isPlainSvg(stdout)
+      expect(stdout).toBe((await readFile(tmpOutputFile)).toString())
+
+      await remove(tmpOutputFile)
+    })
+
+    test('--input takes precedence over stdin', async () => {
+      const tmpOutputFile = await getTmpOutputFile()
+
+      const { stdout } = await execa(
+        cliCmd,
+        [cliPath, '-i', inputFile, '-o', tmpOutputFile, '-p', 'pixels'],
+        {
+          input: 'this is not an image',
+          stripFinalNewline: true
+        }
+      )
+
+      isValidStdout(stdout)
+
+      await remove(tmpOutputFile)
+    })
+
+    test('fails for data which is not an image', async () => {
+      const result = await execa(cliCmd, [cliPath, '-p', 'pixels'], {
+        input: 'this is not an image',
+        reject: false
+      })
+
+      expect(result.exitCode).toBe(1)
+      expect(result.stdout).not.toContain('<svg')
+    })
+
+    test('empty stdin shows help', async () => {
+      const result = await execa(cliCmd, [cliPath, '-p', 'pixels'], {
+        input: '',
+        reject: false
+      })
+
+      expect(result.exitCode).toBe(1)
+      expect(result.stderr).toContain(
+        'Please provide the following arguments: input'
+      )
+    })
+
+    test('"--input -" with empty stdin fails with a clear message', async () => {
+      const result = await execa(cliCmd, [cliPath, '-i', '-', '-p', 'pixels'], {
+        input: '',
+        reject: false
+      })
+
+      expect(result.exitCode).toBe(1)
+      expect(result.stderr).toBe('No image data received on stdin')
+      expect(result.stdout).toBe('')
+    })
   })
 })
