@@ -326,6 +326,17 @@ async function processImage({
   buffer,
   config
 }: ProcessImageOptions): Promise<SqipResult> {
+  // Normalize EXIF orientation once, up front, so every downstream consumer
+  // (palette, background sampling, metadata, resizing and plugins) works on
+  // identically displayed pixels.
+  //
+  // Images without an EXIF orientation (or orientation 1, which is a no-op) are
+  // passed through untouched to avoid needless re-encoding.
+  const { orientation } = await sharp(buffer).metadata()
+  if (orientation && orientation !== 1) {
+    buffer = await sharp(buffer).autoOrient().toBuffer()
+  }
+
   // Extract the palette from the image. We delegate to node-vibrant (which is
   // using jimp internally), and it only supports some image formats. In
   // particular, it does not support WebP and HEIC yet.
