@@ -1,0 +1,18 @@
+done aaron-burden-151465-unsplash.jpg
+done anthony-esau-173126-unsplash.jpg
+done aron-visuals-974734-unsplash.jpg
+done beach.jpg
+done charles-550068-unsplash.jpg
+done eric-marty-780304-unsplash.jpg
+done ian-dooley-298769-unsplash.jpg
+done meric-dagli-487815-unsplash.jpg
+done mona-lisa.jpg
+done quino-al-101314-unsplash.jpg
+done shane-young-769905-unsplash.jpg
+done CMYK-example.jpg
+done beach.jpg
+done transparent-background.png
+| approach | N | SSIM | RMSE | median ms | raw B | gzip B | elements |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| A64 | 8 | 0.4925 | 32.68 | 7 | 679 | 360 | 9.0 |
+| primitive | 8 | 0.4718 | 42.64 | 1362 | 1395 | 518 | 9.0 |

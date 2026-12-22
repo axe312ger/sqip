@@ -1,0 +1,1800 @@
+{
+ "summary": [
+  {
+   "name": "A64",
+   "N": 8,
+   "ssim": 0.5104437014673637,
+   "rmse": 31.264405983840934,
+   "ms": 6.566457999999784,
+   "raw": 662.8571428571429,
+   "gz": 354.2857142857143,
+   "el": 9
+  },
+  {
+   "name": "A128",
+   "N": 8,
+   "ssim": 0.5103025873828543,
+   "rmse": 31.27288318408961,
+   "ms": 25.09377100000006,
+   "raw": 687.5,
+   "gz": 362.92857142857144,
+   "el": 9
+  },
+  {
+   "name": "B64",
+   "N": 8,
+   "ssim": 0.5053682336229456,
+   "rmse": 31.771779345229003,
+   "ms": 3.855937499999982,
+   "raw": 654.0714285714286,
+   "gz": 351.7142857142857,
+   "el": 9
+  },
+  {
+   "name": "B128",
+   "N": 8,
+   "ssim": 0.5058233427389229,
+   "rmse": 31.248089565014237,
+   "ms": 12.887250000000222,
+   "raw": 672.5714285714286,
+   "gz": 363.85714285714283,
+   "el": 9
+  },
+  {
+   "name": "C64",
+   "N": 8,
+   "ssim": 0.5197397454271694,
+   "rmse": 30.819011696773604,
+   "ms": 19.254083500000092,
+   "raw": 613.0714285714286,
+   "gz": 335.42857142857144,
+   "el": 9
+  },
+  {
+   "name": "C128",
+   "N": 8,
+   "ssim": 0.5361492236097768,
+   "rmse": 29.94421351879327,
+   "ms": 60.08291649999978,
+   "raw": 653.5714285714286,
+   "gz": 355,
+   "el": 9
+  },
+  {
+   "name": "BC64",
+   "N": 8,
+   "ssim": 0.5107763538529029,
+   "rmse": 30.91581106168855,
+   "ms": 19.455332999999882,
+   "raw": 630.7857142857143,
+   "gz": 342.7857142857143,
+   "el": 9
+  },
+  {
+   "name": "D64",
+   "N": 8,
+   "ssim": 0.49532365842255804,
+   "rmse": 32.054687807685966,
+   "ms": 3.238895500000126,
+   "raw": 660.5714285714286,
+   "gz": 354.7142857142857,
+   "el": 9
+  },
+  {
+   "name": "D128",
+   "N": 8,
+   "ssim": 0.4973125228388781,
+   "rmse": 31.92695036717856,
+   "ms": 5.7026250000001255,
+   "raw": 675.7142857142857,
+   "gz": 364.07142857142856,
+   "el": 9
+  },
+  {
+   "name": "BD64",
+   "N": 8,
+   "ssim": 0.49152675370500193,
+   "rmse": 32.13700681203883,
+   "ms": 2.1568959999997332,
+   "raw": 681.7142857142857,
+   "gz": 352.2142857142857,
+   "el": 9
+  },
+  {
+   "name": "BD128",
+   "N": 8,
+   "ssim": 0.49523789982712685,
+   "rmse": 31.923810877548586,
+   "ms": 3.2104370000001836,
+   "raw": 706.0714285714286,
+   "gz": 366.64285714285717,
+   "el": 9
+  },
+  {
+   "name": "CD64",
+   "N": 8,
+   "ssim": 0.501914949119873,
+   "rmse": 31.39622833002377,
+   "ms": 8.47129149999978,
+   "raw": 615.0714285714286,
+   "gz": 337.64285714285717,
+   "el": 9
+  },
+  {
+   "name": "CD128",
+   "N": 8,
+   "ssim": 0.518818405813178,
+   "rmse": 30.94279851996534,
+   "ms": 9.860042000000135,
+   "raw": 634.8571428571429,
+   "gz": 348.57142857142856,
+   "el": 9
+  }
+ ],
+ "rows": {
+  "A64": [
+   {
+    "img": "aaron-burden-151465-unsplash.jpg",
+    "ms": 4.849500000000035,
+    "ssim": 0.10514935227488888,
+    "rmse": 39.594826319449375,
+    "rawBytes": 739,
+    "gzipBytes": 371,
+    "elements": 9
+   },
+   {
+    "img": "anthony-esau-173126-unsplash.jpg",
+    "ms": 5.249833000000081,
+    "ssim": 0.39509093138363904,
+    "rmse": 42.41100516817539,
+    "rawBytes": 655,
+    "gzipBytes": 354,
+    "elements": 9
+   },
+   {
+    "img": "aron-visuals-974734-unsplash.jpg",
+    "ms": 7.188374999999951,
+    "ssim": 0.6458962884903285,
+    "rmse": 18.70729750615145,
+    "rawBytes": 667,
+    "gzipBytes": 361,
+    "elements": 9
+   },
+   {
+    "img": "beach.jpg",
+    "ms": 5.855332999999973,
+    "ssim": 0.6137515659927063,
+    "rmse": 27.4011118568131,
+    "rawBytes": 698,
+    "gzipBytes": 365,
+    "elements": 9
+   },
+   {
+    "img": "charles-550068-unsplash.jpg",
+    "ms": 9.332041000000117,
+    "ssim": 0.5740576838870757,
+    "rmse": 31.510959316803056,
+    "rawBytes": 655,
+    "gzipBytes": 355,
+    "elements": 9
+   },
+   {
+    "img": "eric-marty-780304-unsplash.jpg",
+    "ms": 7.272792000000209,
+    "ssim": 0.47910197034330015,
+    "rmse": 25.45653704493823,
+    "rawBytes": 669,
+    "gzipBytes": 364,
+    "elements": 9
+   },
+   {
+    "img": "ian-dooley-298769-unsplash.jpg",
+    "ms": 7.006916999999703,
+    "ssim": 0.8915123290502988,
+    "rmse": 13.052893667238514,
+    "rawBytes": 629,
+    "gzipBytes": 356,
+    "elements": 9
+   },
+   {
+    "img": "meric-dagli-487815-unsplash.jpg",
+    "ms": 6.390124999999898,
+    "ssim": 0.4294140989189751,
+    "rmse": 44.481008767016206,
+    "rawBytes": 655,
+    "gzipBytes": 346,
+    "elements": 9
+   },
+   {
+    "img": "mona-lisa.jpg",
+    "ms": 5.5795420000004015,
+    "ssim": 0.4458055166846415,
+    "rmse": 24.339958164898153,
+    "rawBytes": 614,
+    "gzipBytes": 342,
+    "elements": 9
+   },
+   {
+    "img": "quino-al-101314-unsplash.jpg",
+    "ms": 5.064374999999927,
+    "ssim": 0.24776835150621884,
+    "rmse": 36.910791453656124,
+    "rawBytes": 637,
+    "gzipBytes": 332,
+    "elements": 9
+   },
+   {
+    "img": "shane-young-769905-unsplash.jpg",
+    "ms": 6.74279099999967,
+    "ssim": 0.62022906321668,
+    "rmse": 24.367846673380804,
+    "rawBytes": 630,
+    "gzipBytes": 349,
+    "elements": 9
+   },
+   {
+    "img": "CMYK-example.jpg",
+    "ms": 7.822541999999885,
+    "ssim": 0.34707750608191973,
+    "rmse": 61.787692533569185,
+    "rawBytes": 628,
+    "gzipBytes": 344,
+    "elements": 9
+   },
+   {
+    "img": "beach.jpg",
+    "ms": 5.589167000000089,
+    "ssim": 0.6314152550923209,
+    "rmse": 27.2306924623515,
+    "rawBytes": 742,
+    "gzipBytes": 364,
+    "elements": 9
+   },
+   {
+    "img": "transparent-background.png",
+    "ms": 8.320332999999664,
+    "ssim": 0.7199419076200987,
+    "rmse": 20.44906283933189,
+    "rawBytes": 662,
+    "gzipBytes": 357,
+    "elements": 9
+   }
+  ],
+  "A128": [
+   {
+    "img": "aaron-burden-151465-unsplash.jpg",
+    "ms": 12.931125000000009,
+    "ssim": 0.11315551549613363,
+    "rmse": 39.01581515828264,
+    "rawBytes": 703,
+    "gzipBytes": 372,
+    "elements": 9
+   },
+   {
+    "img": "anthony-esau-173126-unsplash.jpg",
+    "ms": 15.590333999999984,
+    "ssim": 0.42972534234015153,
+    "rmse": 42.62371476200599,
+    "rawBytes": 698,
+    "gzipBytes": 361,
+    "elements": 9
+   },
+   {
+    "img": "aron-visuals-974734-unsplash.jpg",
+    "ms": 27.454167000000098,
+    "ssim": 0.6486791944979262,
+    "rmse": 17.747946609801907,
+    "rawBytes": 654,
+    "gzipBytes": 369,
+    "elements": 9
+   },
+   {
+    "img": "beach.jpg",
+    "ms": 24.873708999999963,
+    "ssim": 0.6397862778896795,
+    "rmse": 25.53091021295722,
+    "rawBytes": 784,
+    "gzipBytes": 380,
+    "elements": 9
+   },
+   {
+    "img": "charles-550068-unsplash.jpg",
+    "ms": 30.731541000000107,
+    "ssim": 0.5697217009476985,
+    "rmse": 30.919345335684564,
+    "rawBytes": 566,
+    "gzipBytes": 315,
+    "elements": 9
+   },
+   {
+    "img": "eric-marty-780304-unsplash.jpg",
+    "ms": 33.957290999999714,
+    "ssim": 0.46665863888563003,
+    "rmse": 25.58314830535018,
+    "rawBytes": 767,
+    "gzipBytes": 386,
+    "elements": 9
+   },
+   {
+    "img": "ian-dooley-298769-unsplash.jpg",
+    "ms": 16.780416000000514,
+    "ssim": 0.8779366642073725,
+    "rmse": 12.986358085449877,
+    "rawBytes": 694,
+    "gzipBytes": 361,
+    "elements": 9
+   },
+   {
+    "img": "meric-dagli-487815-unsplash.jpg",
+    "ms": 25.31383300000016,
+    "ssim": 0.39390039899837126,
+    "rmse": 50.49315104740521,
+    "rawBytes": 639,
+    "gzipBytes": 365,
+    "elements": 9
+   },
+   {
+    "img": "mona-lisa.jpg",
+    "ms": 19.67149999999947,
+    "ssim": 0.4578958754818116,
+    "rmse": 24.067382847978358,
+    "rawBytes": 744,
+    "gzipBytes": 373,
+    "elements": 9
+   },
+   {
+    "img": "quino-al-101314-unsplash.jpg",
+    "ms": 15.329499999999825,
+    "ssim": 0.2548033554182045,
+    "rmse": 36.459193547274836,
+    "rawBytes": 592,
+    "gzipBytes": 320,
+    "elements": 9
+   },
+   {
+    "img": "shane-young-769905-unsplash.jpg",
+    "ms": 34.21666699999969,
+    "ssim": 0.6036388490650599,
+    "rmse": 24.65606681649316,
+    "rawBytes": 689,
+    "gzipBytes": 377,
+    "elements": 9
+   },
+   {
+    "img": "CMYK-example.jpg",
+    "ms": 27.84941600000002,
+    "ssim": 0.37482978466186123,
+    "rmse": 60.107445763345346,
+    "rawBytes": 715,
+    "gzipBytes": 372,
+    "elements": 9
+   },
+   {
+    "img": "beach.jpg",
+    "ms": 17.887291999999434,
+    "ssim": 0.6014494368576669,
+    "rmse": 26.84014697395179,
+    "rawBytes": 746,
+    "gzipBytes": 378,
+    "elements": 9
+   },
+   {
+    "img": "transparent-background.png",
+    "ms": 34.813500000000204,
+    "ssim": 0.7120551886123938,
+    "rmse": 20.789739111273494,
+    "rawBytes": 634,
+    "gzipBytes": 352,
+    "elements": 9
+   }
+  ],
+  "B64": [
+   {
+    "img": "aaron-burden-151465-unsplash.jpg",
+    "ms": 2.953875000000039,
+    "ssim": 0.11127433611382327,
+    "rmse": 39.146852326745424,
+    "rawBytes": 627,
+    "gzipBytes": 357,
+    "elements": 9
+   },
+   {
+    "img": "anthony-esau-173126-unsplash.jpg",
+    "ms": 3.385334000000057,
+    "ssim": 0.42099010528516184,
+    "rmse": 42.78902406589981,
+    "rawBytes": 665,
+    "gzipBytes": 363,
+    "elements": 9
+   },
+   {
+    "img": "aron-visuals-974734-unsplash.jpg",
+    "ms": 4.621959000000061,
+    "ssim": 0.6240771594077862,
+    "rmse": 18.413316365255703,
+    "rawBytes": 633,
+    "gzipBytes": 358,
+    "elements": 9
+   },
+   {
+    "img": "beach.jpg",
+    "ms": 3.398624999999811,
+    "ssim": 0.5868393046325479,
+    "rmse": 28.834203570983483,
+    "rawBytes": 692,
+    "gzipBytes": 364,
+    "elements": 9
+   },
+   {
+    "img": "charles-550068-unsplash.jpg",
+    "ms": 4.7495420000000195,
+    "ssim": 0.5407877801063168,
+    "rmse": 33.078146553856456,
+    "rawBytes": 630,
+    "gzipBytes": 353,
+    "elements": 9
+   },
+   {
+    "img": "eric-marty-780304-unsplash.jpg",
+    "ms": 5.620750000000044,
+    "ssim": 0.4787347651498364,
+    "rmse": 26.521715012183883,
+    "rawBytes": 619,
+    "gzipBytes": 350,
+    "elements": 9
+   },
+   {
+    "img": "ian-dooley-298769-unsplash.jpg",
+    "ms": 2.7995419999997466,
+    "ssim": 0.896258678463008,
+    "rmse": 12.711599949821963,
+    "rawBytes": 657,
+    "gzipBytes": 352,
+    "elements": 9
+   },
+   {
+    "img": "meric-dagli-487815-unsplash.jpg",
+    "ms": 4.068750000000364,
+    "ssim": 0.45633514248346896,
+    "rmse": 45.59564426275052,
+    "rawBytes": 689,
+    "gzipBytes": 358,
+    "elements": 9
+   },
+   {
+    "img": "mona-lisa.jpg",
+    "ms": 3.783374999999978,
+    "ssim": 0.45622855706755183,
+    "rmse": 25.071462179997066,
+    "rawBytes": 717,
+    "gzipBytes": 359,
+    "elements": 9
+   },
+   {
+    "img": "quino-al-101314-unsplash.jpg",
+    "ms": 3.2517500000003565,
+    "ssim": 0.2249427745877951,
+    "rmse": 39.17688018687132,
+    "rawBytes": 615,
+    "gzipBytes": 327,
+    "elements": 9
+   },
+   {
+    "img": "shane-young-769905-unsplash.jpg",
+    "ms": 4.52087500000016,
+    "ssim": 0.5953866291841271,
+    "rmse": 24.97370158127491,
+    "rawBytes": 691,
+    "gzipBytes": 354,
+    "elements": 9
+   },
+   {
+    "img": "CMYK-example.jpg",
+    "ms": 5.232292000000598,
+    "ssim": 0.35682486172801714,
+    "rmse": 59.234926954691886,
+    "rawBytes": 566,
+    "gzipBytes": 318,
+    "elements": 9
+   },
+   {
+    "img": "beach.jpg",
+    "ms": 3.247957999999926,
+    "ssim": 0.6135855930771589,
+    "rmse": 28.486351126826218,
+    "rawBytes": 698,
+    "gzipBytes": 362,
+    "elements": 9
+   },
+   {
+    "img": "transparent-background.png",
+    "ms": 3.9284999999999854,
+    "ssim": 0.7128895834346387,
+    "rmse": 20.77108669604752,
+    "rawBytes": 658,
+    "gzipBytes": 349,
+    "elements": 9
+   }
+  ],
+  "B128": [
+   {
+    "img": "aaron-burden-151465-unsplash.jpg",
+    "ms": 7.133042000000046,
+    "ssim": 0.11695830270425643,
+    "rmse": 39.190913926253366,
+    "rawBytes": 709,
+    "gzipBytes": 374,
+    "elements": 9
+   },
+   {
+    "img": "anthony-esau-173126-unsplash.jpg",
+    "ms": 9.653667000000041,
+    "ssim": 0.3875076113956893,
+    "rmse": 43.51234184951629,
+    "rawBytes": 596,
+    "gzipBytes": 347,
+    "elements": 9
+   },
+   {
+    "img": "aron-visuals-974734-unsplash.jpg",
+    "ms": 17.30054099999984,
+    "ssim": 0.634232683033011,
+    "rmse": 18.211315489178844,
+    "rawBytes": 659,
+    "gzipBytes": 372,
+    "elements": 9
+   },
+   {
+    "img": "beach.jpg",
+    "ms": 10.548791999999594,
+    "ssim": 0.6098254668545157,
+    "rmse": 27.700791580145623,
+    "rawBytes": 683,
+    "gzipBytes": 377,
+    "elements": 9
+   },
+   {
+    "img": "charles-550068-unsplash.jpg",
+    "ms": 14.855875000000196,
+    "ssim": 0.5725254949911803,
+    "rmse": 32.69272350330277,
+    "rawBytes": 665,
+    "gzipBytes": 357,
+    "elements": 9
+   },
+   {
+    "img": "eric-marty-780304-unsplash.jpg",
+    "ms": 19.94066699999985,
+    "ssim": 0.4710471676479523,
+    "rmse": 26.43504231890586,
+    "rawBytes": 615,
+    "gzipBytes": 360,
+    "elements": 9
+   },
+   {
+    "img": "ian-dooley-298769-unsplash.jpg",
+    "ms": 10.789082999999664,
+    "ssim": 0.9002728604900213,
+    "rmse": 12.54956472372257,
+    "rawBytes": 742,
+    "gzipBytes": 373,
+    "elements": 9
+   },
+   {
+    "img": "meric-dagli-487815-unsplash.jpg",
+    "ms": 17.18145800000002,
+    "ssim": 0.4195737590649893,
+    "rmse": 47.135587436046414,
+    "rawBytes": 737,
+    "gzipBytes": 369,
+    "elements": 9
+   },
+   {
+    "img": "mona-lisa.jpg",
+    "ms": 10.00720900000033,
+    "ssim": 0.4611161115672154,
+    "rmse": 23.900381968421218,
+    "rawBytes": 654,
+    "gzipBytes": 372,
+    "elements": 9
+   },
+   {
+    "img": "quino-al-101314-unsplash.jpg",
+    "ms": 9.869916999999987,
+    "ssim": 0.23087141308971068,
+    "rmse": 38.428747807965784,
+    "rawBytes": 654,
+    "gzipBytes": 346,
+    "elements": 9
+   },
+   {
+    "img": "shane-young-769905-unsplash.jpg",
+    "ms": 14.723250000000007,
+    "ssim": 0.6048997900741937,
+    "rmse": 23.593126112750202,
+    "rawBytes": 697,
+    "gzipBytes": 378,
+    "elements": 9
+   },
+   {
+    "img": "CMYK-example.jpg",
+    "ms": 20.365249999999833,
+    "ssim": 0.3921672857527581,
+    "rmse": 55.6224974441814,
+    "rawBytes": 634,
+    "gzipBytes": 340,
+    "elements": 9
+   },
+   {
+    "img": "beach.jpg",
+    "ms": 11.051250000000437,
+    "ssim": 0.5754680898518503,
+    "rmse": 27.907425203884657,
+    "rawBytes": 628,
+    "gzipBytes": 367,
+    "elements": 9
+   },
+   {
+    "img": "transparent-background.png",
+    "ms": 22.91949999999997,
+    "ssim": 0.7050607618275788,
+    "rmse": 20.592794545924264,
+    "rawBytes": 743,
+    "gzipBytes": 362,
+    "elements": 9
+   }
+  ],
+  "C64": [
+   {
+    "img": "aaron-burden-151465-unsplash.jpg",
+    "ms": 22.64749999999998,
+    "ssim": 0.11174061747550268,
+    "rmse": 39.138375268012744,
+    "rawBytes": 606,
+    "gzipBytes": 334,
+    "elements": 9
+   },
+   {
+    "img": "anthony-esau-173126-unsplash.jpg",
+    "ms": 19.44991700000014,
+    "ssim": 0.40094164075261335,
+    "rmse": 42.247444552073866,
+    "rawBytes": 642,
+    "gzipBytes": 333,
+    "elements": 9
+   },
+   {
+    "img": "aron-visuals-974734-unsplash.jpg",
+    "ms": 18.33795800000007,
+    "ssim": 0.6408994839458898,
+    "rmse": 18.583365619201707,
+    "rawBytes": 621,
+    "gzipBytes": 348,
+    "elements": 9
+   },
+   {
+    "img": "beach.jpg",
+    "ms": 14.875750000000153,
+    "ssim": 0.6696215871985738,
+    "rmse": 25.31820151837409,
+    "rawBytes": 540,
+    "gzipBytes": 302,
+    "elements": 9
+   },
+   {
+    "img": "charles-550068-unsplash.jpg",
+    "ms": 19.537250000000313,
+    "ssim": 0.5561931454808292,
+    "rmse": 31.50564455120632,
+    "rawBytes": 607,
+    "gzipBytes": 343,
+    "elements": 9
+   },
+   {
+    "img": "eric-marty-780304-unsplash.jpg",
+    "ms": 23.784208000000035,
+    "ssim": 0.4634021370627241,
+    "rmse": 25.99035074226066,
+    "rawBytes": 670,
+    "gzipBytes": 366,
+    "elements": 9
+   },
+   {
+    "img": "ian-dooley-298769-unsplash.jpg",
+    "ms": 17.63145799999984,
+    "ssim": 0.8851870581994077,
+    "rmse": 13.096503846072665,
+    "rawBytes": 618,
+    "gzipBytes": 351,
+    "elements": 9
+   },
+   {
+    "img": "meric-dagli-487815-unsplash.jpg",
+    "ms": 18.011708,
+    "ssim": 0.4177537153432709,
+    "rmse": 49.281731218198345,
+    "rawBytes": 657,
+    "gzipBytes": 355,
+    "elements": 9
+   },
+   {
+    "img": "mona-lisa.jpg",
+    "ms": 18.839332999999897,
+    "ssim": 0.4669372933029645,
+    "rmse": 24.428894031747348,
+    "rawBytes": 605,
+    "gzipBytes": 339,
+    "elements": 9
+   },
+   {
+    "img": "quino-al-101314-unsplash.jpg",
+    "ms": 19.058250000000044,
+    "ssim": 0.283157305865549,
+    "rmse": 36.39233213515306,
+    "rawBytes": 616,
+    "gzipBytes": 318,
+    "elements": 9
+   },
+   {
+    "img": "shane-young-769905-unsplash.jpg",
+    "ms": 22.172832999999628,
+    "ssim": 0.6305796952783043,
+    "rmse": 23.505756944581904,
+    "rawBytes": 686,
+    "gzipBytes": 355,
+    "elements": 9
+   },
+   {
+    "img": "CMYK-example.jpg",
+    "ms": 21.141209000000345,
+    "ssim": 0.3971417503385039,
+    "rmse": 56.100599224998966,
+    "rawBytes": 527,
+    "gzipBytes": 288,
+    "elements": 9
+   },
+   {
+    "img": "beach.jpg",
+    "ms": 14.817541000000347,
+    "ssim": 0.6529423036375326,
+    "rmse": 25.59522279034703,
+    "rawBytes": 580,
+    "gzipBytes": 336,
+    "elements": 9
+   },
+   {
+    "img": "transparent-background.png",
+    "ms": 19.615583000000697,
+    "ssim": 0.6998587020987054,
+    "rmse": 20.281741312601742,
+    "rawBytes": 608,
+    "gzipBytes": 328,
+    "elements": 9
+   }
+  ],
+  "C128": [
+   {
+    "img": "aaron-burden-151465-unsplash.jpg",
+    "ms": 70.62533300000001,
+    "ssim": 0.12561669420609115,
+    "rmse": 38.830145403504375,
+    "rawBytes": 701,
+    "gzipBytes": 371,
+    "elements": 9
+   },
+   {
+    "img": "anthony-esau-173126-unsplash.jpg",
+    "ms": 60.357875000000035,
+    "ssim": 0.4402571697749191,
+    "rmse": 41.234989114306124,
+    "rawBytes": 587,
+    "gzipBytes": 337,
+    "elements": 9
+   },
+   {
+    "img": "aron-visuals-974734-unsplash.jpg",
+    "ms": 60.04945799999996,
+    "ssim": 0.6597288282689676,
+    "rmse": 17.38692533456877,
+    "rawBytes": 701,
+    "gzipBytes": 365,
+    "elements": 9
+   },
+   {
+    "img": "beach.jpg",
+    "ms": 46.66841599999998,
+    "ssim": 0.6432470452929296,
+    "rmse": 25.576851360572775,
+    "rawBytes": 709,
+    "gzipBytes": 373,
+    "elements": 9
+   },
+   {
+    "img": "charles-550068-unsplash.jpg",
+    "ms": 59.89212499999985,
+    "ssim": 0.5768961170179521,
+    "rmse": 30.914774902814134,
+    "rawBytes": 594,
+    "gzipBytes": 348,
+    "elements": 9
+   },
+   {
+    "img": "eric-marty-780304-unsplash.jpg",
+    "ms": 80.181333,
+    "ssim": 0.47393894552681737,
+    "rmse": 25.536747004878006,
+    "rawBytes": 645,
+    "gzipBytes": 365,
+    "elements": 9
+   },
+   {
+    "img": "ian-dooley-298769-unsplash.jpg",
+    "ms": 51.30620799999997,
+    "ssim": 0.9087716068523691,
+    "rmse": 11.958320950324941,
+    "rawBytes": 618,
+    "gzipBytes": 347,
+    "elements": 9
+   },
+   {
+    "img": "meric-dagli-487815-unsplash.jpg",
+    "ms": 55.07250000000022,
+    "ssim": 0.4874863601337008,
+    "rmse": 42.85290439913235,
+    "rawBytes": 651,
+    "gzipBytes": 351,
+    "elements": 9
+   },
+   {
+    "img": "mona-lisa.jpg",
+    "ms": 60.04766699999982,
+    "ssim": 0.4911059850038945,
+    "rmse": 23.14476357954647,
+    "rawBytes": 672,
+    "gzipBytes": 371,
+    "elements": 9
+   },
+   {
+    "img": "quino-al-101314-unsplash.jpg",
+    "ms": 60.11637499999961,
+    "ssim": 0.2657915387660039,
+    "rmse": 36.862646235722146,
+    "rawBytes": 638,
+    "gzipBytes": 337,
+    "elements": 9
+   },
+   {
+    "img": "shane-young-769905-unsplash.jpg",
+    "ms": 78.62341699999979,
+    "ssim": 0.6208599156254717,
+    "rmse": 23.446788524014195,
+    "rawBytes": 699,
+    "gzipBytes": 362,
+    "elements": 9
+   },
+   {
+    "img": "CMYK-example.jpg",
+    "ms": 72.94345799999974,
+    "ssim": 0.4316857400496825,
+    "rmse": 56.10176717686558,
+    "rawBytes": 687,
+    "gzipBytes": 346,
+    "elements": 9
+   },
+   {
+    "img": "beach.jpg",
+    "ms": 44.93866600000001,
+    "ssim": 0.6835349586095518,
+    "rmse": 25.176401737084735,
+    "rawBytes": 632,
+    "gzipBytes": 358,
+    "elements": 9
+   },
+   {
+    "img": "transparent-background.png",
+    "ms": 62.759000000000015,
+    "ssim": 0.6971682254085236,
+    "rmse": 20.194963539771127,
+    "rawBytes": 616,
+    "gzipBytes": 339,
+    "elements": 9
+   }
+  ],
+  "BC64": [
+   {
+    "img": "aaron-burden-151465-unsplash.jpg",
+    "ms": 23.154459000000088,
+    "ssim": 0.135400356498373,
+    "rmse": 38.896639891320554,
+    "rawBytes": 673,
+    "gzipBytes": 347,
+    "elements": 9
+   },
+   {
+    "img": "anthony-esau-173126-unsplash.jpg",
+    "ms": 20.268124999999827,
+    "ssim": 0.3857351143742344,
+    "rmse": 42.176162635562974,
+    "rawBytes": 561,
+    "gzipBytes": 317,
+    "elements": 9
+   },
+   {
+    "img": "aron-visuals-974734-unsplash.jpg",
+    "ms": 18.811750000000075,
+    "ssim": 0.6539993158571313,
+    "rmse": 17.870015216325346,
+    "rawBytes": 662,
+    "gzipBytes": 352,
+    "elements": 9
+   },
+   {
+    "img": "beach.jpg",
+    "ms": 16.229749999999967,
+    "ssim": 0.6358927119124682,
+    "rmse": 25.491049797755814,
+    "rawBytes": 630,
+    "gzipBytes": 359,
+    "elements": 9
+   },
+   {
+    "img": "charles-550068-unsplash.jpg",
+    "ms": 20.64645799999971,
+    "ssim": 0.5154015008687137,
+    "rmse": 31.165923583281035,
+    "rawBytes": 564,
+    "gzipBytes": 326,
+    "elements": 9
+   },
+   {
+    "img": "eric-marty-780304-unsplash.jpg",
+    "ms": 24.537790999999743,
+    "ssim": 0.4750749042830697,
+    "rmse": 25.358664981588394,
+    "rawBytes": 623,
+    "gzipBytes": 351,
+    "elements": 9
+   },
+   {
+    "img": "ian-dooley-298769-unsplash.jpg",
+    "ms": 18.24383399999988,
+    "ssim": 0.8964258970861657,
+    "rmse": 12.61253874437781,
+    "rawBytes": 652,
+    "gzipBytes": 353,
+    "elements": 9
+   },
+   {
+    "img": "meric-dagli-487815-unsplash.jpg",
+    "ms": 19.43462499999987,
+    "ssim": 0.4240785004481207,
+    "rmse": 46.87941221064622,
+    "rawBytes": 649,
+    "gzipBytes": 352,
+    "elements": 9
+   },
+   {
+    "img": "mona-lisa.jpg",
+    "ms": 19.476040999999896,
+    "ssim": 0.4511066909885926,
+    "rmse": 25.046780964354614,
+    "rawBytes": 658,
+    "gzipBytes": 354,
+    "elements": 9
+   },
+   {
+    "img": "quino-al-101314-unsplash.jpg",
+    "ms": 19.199540999999954,
+    "ssim": 0.2574996107083894,
+    "rmse": 36.58541576993247,
+    "rawBytes": 625,
+    "gzipBytes": 328,
+    "elements": 9
+   },
+   {
+    "img": "shane-young-769905-unsplash.jpg",
+    "ms": 24.085415999999896,
+    "ssim": 0.6196384378984741,
+    "rmse": 24.074371395177,
+    "rawBytes": 686,
+    "gzipBytes": 354,
+    "elements": 9
+   },
+   {
+    "img": "CMYK-example.jpg",
+    "ms": 22.69879200000014,
+    "ssim": 0.3932795035779836,
+    "rmse": 59.099297082176406,
+    "rawBytes": 596,
+    "gzipBytes": 327,
+    "elements": 9
+   },
+   {
+    "img": "beach.jpg",
+    "ms": 16.093832999998995,
+    "ssim": 0.6051764217530293,
+    "rmse": 26.333875793792995,
+    "rawBytes": 638,
+    "gzipBytes": 340,
+    "elements": 9
+   },
+   {
+    "img": "transparent-background.png",
+    "ms": 19.112082999999984,
+    "ssim": 0.7021599876858945,
+    "rmse": 21.23120679734808,
+    "rawBytes": 614,
+    "gzipBytes": 339,
+    "elements": 9
+   }
+  ],
+  "D64": [
+   {
+    "img": "aaron-burden-151465-unsplash.jpg",
+    "ms": 2.696124999999938,
+    "ssim": 0.1062575653226257,
+    "rmse": 39.004577194230606,
+    "rawBytes": 653,
+    "gzipBytes": 358,
+    "elements": 9
+   },
+   {
+    "img": "anthony-esau-173126-unsplash.jpg",
+    "ms": 3.1361249999999927,
+    "ssim": 0.3977831447340115,
+    "rmse": 43.30887136325167,
+    "rawBytes": 635,
+    "gzipBytes": 358,
+    "elements": 9
+   },
+   {
+    "img": "aron-visuals-974734-unsplash.jpg",
+    "ms": 3.3226660000000265,
+    "ssim": 0.6281298528890835,
+    "rmse": 18.88156862070605,
+    "rawBytes": 634,
+    "gzipBytes": 350,
+    "elements": 9
+   },
+   {
+    "img": "beach.jpg",
+    "ms": 2.7960410000000593,
+    "ssim": 0.6168823595264832,
+    "rmse": 28.024388327773245,
+    "rawBytes": 674,
+    "gzipBytes": 361,
+    "elements": 9
+   },
+   {
+    "img": "charles-550068-unsplash.jpg",
+    "ms": 3.678584000000228,
+    "ssim": 0.5303768219554013,
+    "rmse": 33.388142072052325,
+    "rawBytes": 630,
+    "gzipBytes": 358,
+    "elements": 9
+   },
+   {
+    "img": "eric-marty-780304-unsplash.jpg",
+    "ms": 4.961250000000291,
+    "ssim": 0.4634226689834546,
+    "rmse": 25.50856901315631,
+    "rawBytes": 630,
+    "gzipBytes": 354,
+    "elements": 9
+   },
+   {
+    "img": "ian-dooley-298769-unsplash.jpg",
+    "ms": 3.0956249999999272,
+    "ssim": 0.8621356029405359,
+    "rmse": 14.50503525656238,
+    "rawBytes": 660,
+    "gzipBytes": 356,
+    "elements": 9
+   },
+   {
+    "img": "meric-dagli-487815-unsplash.jpg",
+    "ms": 3.4680410000000848,
+    "ssim": 0.3934185635787925,
+    "rmse": 47.350233450777594,
+    "rawBytes": 666,
+    "gzipBytes": 356,
+    "elements": 9
+   },
+   {
+    "img": "mona-lisa.jpg",
+    "ms": 3.1551250000002256,
+    "ssim": 0.44575873838763935,
+    "rmse": 25.64304998624187,
+    "rawBytes": 670,
+    "gzipBytes": 361,
+    "elements": 9
+   },
+   {
+    "img": "quino-al-101314-unsplash.jpg",
+    "ms": 2.576791999999841,
+    "ssim": 0.20626563327823455,
+    "rmse": 38.918809247397256,
+    "rawBytes": 679,
+    "gzipBytes": 342,
+    "elements": 9
+   },
+   {
+    "img": "shane-young-769905-unsplash.jpg",
+    "ms": 3.336833999999726,
+    "ssim": 0.6104212772891994,
+    "rmse": 23.653707188716343,
+    "rawBytes": 688,
+    "gzipBytes": 345,
+    "elements": 9
+   },
+   {
+    "img": "CMYK-example.jpg",
+    "ms": 4.280292000000372,
+    "ssim": 0.3775291673709049,
+    "rmse": 61.07045776925938,
+    "rawBytes": 695,
+    "gzipBytes": 356,
+    "elements": 9
+   },
+   {
+    "img": "beach.jpg",
+    "ms": 2.8964169999999285,
+    "ssim": 0.5993174721167182,
+    "rmse": 28.329738589363416,
+    "rawBytes": 650,
+    "gzipBytes": 358,
+    "elements": 9
+   },
+   {
+    "img": "transparent-background.png",
+    "ms": 3.924834000001283,
+    "ssim": 0.6968323495427278,
+    "rmse": 21.178481228115242,
+    "rawBytes": 684,
+    "gzipBytes": 353,
+    "elements": 9
+   }
+  ],
+  "D128": [
+   {
+    "img": "aaron-burden-151465-unsplash.jpg",
+    "ms": 3.234042000000045,
+    "ssim": 0.10186942594750237,
+    "rmse": 39.32245722689658,
+    "rawBytes": 773,
+    "gzipBytes": 373,
+    "elements": 9
+   },
+   {
+    "img": "anthony-esau-173126-unsplash.jpg",
+    "ms": 4.443875000000048,
+    "ssim": 0.4270513167747431,
+    "rmse": 42.237978738018036,
+    "rawBytes": 616,
+    "gzipBytes": 357,
+    "elements": 9
+   },
+   {
+    "img": "aron-visuals-974734-unsplash.jpg",
+    "ms": 5.7817079999999805,
+    "ssim": 0.6422491064693442,
+    "rmse": 17.99434540357798,
+    "rawBytes": 688,
+    "gzipBytes": 375,
+    "elements": 9
+   },
+   {
+    "img": "beach.jpg",
+    "ms": 4.476874999999836,
+    "ssim": 0.6056865340471069,
+    "rmse": 26.80997220019073,
+    "rawBytes": 820,
+    "gzipBytes": 381,
+    "elements": 9
+   },
+   {
+    "img": "charles-550068-unsplash.jpg",
+    "ms": 7.155624999999873,
+    "ssim": 0.5699677818140844,
+    "rmse": 32.82296761951072,
+    "rawBytes": 618,
+    "gzipBytes": 365,
+    "elements": 9
+   },
+   {
+    "img": "eric-marty-780304-unsplash.jpg",
+    "ms": 7.177791999999954,
+    "ssim": 0.46886498069762333,
+    "rmse": 25.168322106623645,
+    "rawBytes": 656,
+    "gzipBytes": 371,
+    "elements": 9
+   },
+   {
+    "img": "ian-dooley-298769-unsplash.jpg",
+    "ms": 5.547292000000198,
+    "ssim": 0.8667429214323996,
+    "rmse": 14.165008193003036,
+    "rawBytes": 630,
+    "gzipBytes": 357,
+    "elements": 9
+   },
+   {
+    "img": "meric-dagli-487815-unsplash.jpg",
+    "ms": 6.666165999999976,
+    "ssim": 0.3459897416231919,
+    "rmse": 52.185964078607626,
+    "rawBytes": 613,
+    "gzipBytes": 362,
+    "elements": 9
+   },
+   {
+    "img": "mona-lisa.jpg",
+    "ms": 5.6235420000002705,
+    "ssim": 0.44507101129016946,
+    "rmse": 24.73449861047577,
+    "rawBytes": 650,
+    "gzipBytes": 365,
+    "elements": 9
+   },
+   {
+    "img": "quino-al-101314-unsplash.jpg",
+    "ms": 4.002790999999888,
+    "ssim": 0.23382193155155181,
+    "rmse": 37.83334561522648,
+    "rawBytes": 645,
+    "gzipBytes": 335,
+    "elements": 9
+   },
+   {
+    "img": "shane-young-769905-unsplash.jpg",
+    "ms": 6.340916999999536,
+    "ssim": 0.6198993857657777,
+    "rmse": 23.530687572821574,
+    "rawBytes": 712,
+    "gzipBytes": 372,
+    "elements": 9
+   },
+   {
+    "img": "CMYK-example.jpg",
+    "ms": 7.6900830000004134,
+    "ssim": 0.3358282635538223,
+    "rmse": 62.18514957372911,
+    "rawBytes": 608,
+    "gzipBytes": 338,
+    "elements": 9
+   },
+   {
+    "img": "beach.jpg",
+    "ms": 5.037667000000511,
+    "ssim": 0.59744163506702,
+    "rmse": 26.90729043671684,
+    "rawBytes": 719,
+    "gzipBytes": 375,
+    "elements": 9
+   },
+   {
+    "img": "transparent-background.png",
+    "ms": 6.932250000001659,
+    "ssim": 0.7018912837099555,
+    "rmse": 21.079317765101642,
+    "rawBytes": 712,
+    "gzipBytes": 371,
+    "elements": 9
+   }
+  ],
+  "BD64": [
+   {
+    "img": "aaron-burden-151465-unsplash.jpg",
+    "ms": 2.043083000000024,
+    "ssim": 0.10357554700988904,
+    "rmse": 39.514506019699944,
+    "rawBytes": 755,
+    "gzipBytes": 356,
+    "elements": 9
+   },
+   {
+    "img": "anthony-esau-173126-unsplash.jpg",
+    "ms": 1.9201660000001084,
+    "ssim": 0.3759428344777196,
+    "rmse": 43.9660976308498,
+    "rawBytes": 692,
+    "gzipBytes": 363,
+    "elements": 9
+   },
+   {
+    "img": "aron-visuals-974734-unsplash.jpg",
+    "ms": 2.957915999999841,
+    "ssim": 0.6392830945289543,
+    "rmse": 18.226807270281153,
+    "rawBytes": 672,
+    "gzipBytes": 362,
+    "elements": 9
+   },
+   {
+    "img": "beach.jpg",
+    "ms": 2.0552080000002206,
+    "ssim": 0.5928018070796294,
+    "rmse": 27.393016331722215,
+    "rawBytes": 752,
+    "gzipBytes": 359,
+    "elements": 9
+   },
+   {
+    "img": "charles-550068-unsplash.jpg",
+    "ms": 2.1653339999998025,
+    "ssim": 0.5584840086845934,
+    "rmse": 33.48982133314128,
+    "rawBytes": 693,
+    "gzipBytes": 358,
+    "elements": 9
+   },
+   {
+    "img": "eric-marty-780304-unsplash.jpg",
+    "ms": 3.6469170000000304,
+    "ssim": 0.4442159620182404,
+    "rmse": 26.676631718608338,
+    "rawBytes": 605,
+    "gzipBytes": 350,
+    "elements": 9
+   },
+   {
+    "img": "ian-dooley-298769-unsplash.jpg",
+    "ms": 2.148457999999664,
+    "ssim": 0.8709369022984088,
+    "rmse": 14.663873884615946,
+    "rawBytes": 685,
+    "gzipBytes": 354,
+    "elements": 9
+   },
+   {
+    "img": "meric-dagli-487815-unsplash.jpg",
+    "ms": 2.559834000000592,
+    "ssim": 0.3724399136806559,
+    "rmse": 48.972434035313555,
+    "rawBytes": 589,
+    "gzipBytes": 335,
+    "elements": 9
+   },
+   {
+    "img": "mona-lisa.jpg",
+    "ms": 1.8029999999998836,
+    "ssim": 0.4325859694760222,
+    "rmse": 25.84077474718751,
+    "rawBytes": 723,
+    "gzipBytes": 363,
+    "elements": 9
+   },
+   {
+    "img": "quino-al-101314-unsplash.jpg",
+    "ms": 1.9776249999995343,
+    "ssim": 0.21468519819708273,
+    "rmse": 39.096388241491205,
+    "rawBytes": 646,
+    "gzipBytes": 336,
+    "elements": 9
+   },
+   {
+    "img": "shane-young-769905-unsplash.jpg",
+    "ms": 2.0354999999999563,
+    "ssim": 0.608900516516064,
+    "rmse": 24.646494409676155,
+    "rawBytes": 773,
+    "gzipBytes": 359,
+    "elements": 9
+   },
+   {
+    "img": "CMYK-example.jpg",
+    "ms": 2.9888750000000073,
+    "ssim": 0.354925722122191,
+    "rmse": 59.44934536685852,
+    "rawBytes": 675,
+    "gzipBytes": 338,
+    "elements": 9
+   },
+   {
+    "img": "beach.jpg",
+    "ms": 2.3893329999991693,
+    "ssim": 0.6070769917378144,
+    "rmse": 26.95277324649698,
+    "rawBytes": 629,
+    "gzipBytes": 356,
+    "elements": 9
+   },
+   {
+    "img": "transparent-background.png",
+    "ms": 2.4608749999988504,
+    "ssim": 0.7055200840427612,
+    "rmse": 21.029131132601023,
+    "rawBytes": 655,
+    "gzipBytes": 342,
+    "elements": 9
+   }
+  ],
+  "BD128": [
+   {
+    "img": "aaron-burden-151465-unsplash.jpg",
+    "ms": 2.5207080000000133,
+    "ssim": 0.11142641581724567,
+    "rmse": 39.16511591012431,
+    "rawBytes": 702,
+    "gzipBytes": 366,
+    "elements": 9
+   },
+   {
+    "img": "anthony-esau-173126-unsplash.jpg",
+    "ms": 3.04629100000011,
+    "ssim": 0.3363110544255814,
+    "rmse": 44.83571084299741,
+    "rawBytes": 668,
+    "gzipBytes": 362,
+    "elements": 9
+   },
+   {
+    "img": "aron-visuals-974734-unsplash.jpg",
+    "ms": 3.9425830000000133,
+    "ssim": 0.6394342300025547,
+    "rmse": 19.16218577736736,
+    "rawBytes": 717,
+    "gzipBytes": 373,
+    "elements": 9
+   },
+   {
+    "img": "beach.jpg",
+    "ms": 2.654667000000245,
+    "ssim": 0.5972547586713527,
+    "rmse": 27.233066460723197,
+    "rawBytes": 735,
+    "gzipBytes": 365,
+    "elements": 9
+   },
+   {
+    "img": "charles-550068-unsplash.jpg",
+    "ms": 3.2799580000000788,
+    "ssim": 0.5486487135010151,
+    "rmse": 34.509988987253564,
+    "rawBytes": 736,
+    "gzipBytes": 366,
+    "elements": 9
+   },
+   {
+    "img": "eric-marty-780304-unsplash.jpg",
+    "ms": 5.155333000000155,
+    "ssim": 0.47859774266391364,
+    "rmse": 26.392139042813646,
+    "rawBytes": 694,
+    "gzipBytes": 379,
+    "elements": 9
+   },
+   {
+    "img": "ian-dooley-298769-unsplash.jpg",
+    "ms": 3.0846249999995052,
+    "ssim": 0.8719252250553283,
+    "rmse": 13.373438840536439,
+    "rawBytes": 711,
+    "gzipBytes": 374,
+    "elements": 9
+   },
+   {
+    "img": "meric-dagli-487815-unsplash.jpg",
+    "ms": 3.5243749999999636,
+    "ssim": 0.3693137735543598,
+    "rmse": 47.82375187992415,
+    "rawBytes": 635,
+    "gzipBytes": 358,
+    "elements": 9
+   },
+   {
+    "img": "mona-lisa.jpg",
+    "ms": 3.1409160000002885,
+    "ssim": 0.42481908957453335,
+    "rmse": 25.076517470333126,
+    "rawBytes": 673,
+    "gzipBytes": 366,
+    "elements": 9
+   },
+   {
+    "img": "quino-al-101314-unsplash.jpg",
+    "ms": 2.807875000000422,
+    "ssim": 0.2185033229955358,
+    "rmse": 38.63360364866774,
+    "rawBytes": 663,
+    "gzipBytes": 351,
+    "elements": 9
+   },
+   {
+    "img": "shane-young-769905-unsplash.jpg",
+    "ms": 4.063583000000108,
+    "ssim": 0.6284598816077418,
+    "rmse": 24.075889554594905,
+    "rawBytes": 748,
+    "gzipBytes": 372,
+    "elements": 9
+   },
+   {
+    "img": "CMYK-example.jpg",
+    "ms": 4.314833999999792,
+    "ssim": 0.3980226992832451,
+    "rmse": 58.83436626327928,
+    "rawBytes": 733,
+    "gzipBytes": 355,
+    "elements": 9
+   },
+   {
+    "img": "beach.jpg",
+    "ms": 3.103000000000975,
+    "ssim": 0.5856307653690144,
+    "rmse": 27.231909969242274,
+    "rawBytes": 724,
+    "gzipBytes": 369,
+    "elements": 9
+   },
+   {
+    "img": "transparent-background.png",
+    "ms": 4.197416999999405,
+    "ssim": 0.7249829250583546,
+    "rmse": 20.58566763782286,
+    "rawBytes": 746,
+    "gzipBytes": 377,
+    "elements": 9
+   }
+  ],
+  "CD64": [
+   {
+    "img": "aaron-burden-151465-unsplash.jpg",
+    "ms": 9.125,
+    "ssim": 0.10307832062247983,
+    "rmse": 39.22807789414487,
+    "rawBytes": 571,
+    "gzipBytes": 333,
+    "elements": 9
+   },
+   {
+    "img": "anthony-esau-173126-unsplash.jpg",
+    "ms": 8.458000000000084,
+    "ssim": 0.3819082986431932,
+    "rmse": 44.22806604602868,
+    "rawBytes": 658,
+    "gzipBytes": 344,
+    "elements": 9
+   },
+   {
+    "img": "aron-visuals-974734-unsplash.jpg",
+    "ms": 8.432874999999967,
+    "ssim": 0.6278210937848627,
+    "rmse": 19.259871683665025,
+    "rawBytes": 647,
+    "gzipBytes": 349,
+    "elements": 9
+   },
+   {
+    "img": "beach.jpg",
+    "ms": 6.535624999999982,
+    "ssim": 0.6016740407489285,
+    "rmse": 25.873905472019487,
+    "rawBytes": 608,
+    "gzipBytes": 343,
+    "elements": 9
+   },
+   {
+    "img": "charles-550068-unsplash.jpg",
+    "ms": 8.388958999999886,
+    "ssim": 0.5264368661914964,
+    "rmse": 33.89292945280942,
+    "rawBytes": 542,
+    "gzipBytes": 301,
+    "elements": 9
+   },
+   {
+    "img": "eric-marty-780304-unsplash.jpg",
+    "ms": 9.868583000000399,
+    "ssim": 0.4720882049282441,
+    "rmse": 25.325460047056442,
+    "rawBytes": 627,
+    "gzipBytes": 353,
+    "elements": 9
+   },
+   {
+    "img": "ian-dooley-298769-unsplash.jpg",
+    "ms": 8.102499999999964,
+    "ssim": 0.8867493110778869,
+    "rmse": 13.659815654886788,
+    "rawBytes": 657,
+    "gzipBytes": 351,
+    "elements": 9
+   },
+   {
+    "img": "meric-dagli-487815-unsplash.jpg",
+    "ms": 8.484582999999475,
+    "ssim": 0.4246765983369819,
+    "rmse": 45.14863049732864,
+    "rawBytes": 568,
+    "gzipBytes": 321,
+    "elements": 9
+   },
+   {
+    "img": "mona-lisa.jpg",
+    "ms": 8.59912499999973,
+    "ssim": 0.4158472659260031,
+    "rmse": 26.694177155182143,
+    "rawBytes": 628,
+    "gzipBytes": 345,
+    "elements": 9
+   },
+   {
+    "img": "quino-al-101314-unsplash.jpg",
+    "ms": 7.953833000000486,
+    "ssim": 0.2530439870553804,
+    "rmse": 37.90223976774677,
+    "rawBytes": 596,
+    "gzipBytes": 316,
+    "elements": 9
+   },
+   {
+    "img": "shane-young-769905-unsplash.jpg",
+    "ms": 9.295084000000315,
+    "ssim": 0.611033180335565,
+    "rmse": 23.655352113078976,
+    "rawBytes": 655,
+    "gzipBytes": 358,
+    "elements": 9
+   },
+   {
+    "img": "CMYK-example.jpg",
+    "ms": 9.608500000000276,
+    "ssim": 0.392431040517738,
+    "rmse": 57.888105433726324,
+    "rawBytes": 640,
+    "gzipBytes": 346,
+    "elements": 9
+   },
+   {
+    "img": "beach.jpg",
+    "ms": 8.03533299999981,
+    "ssim": 0.6360637118592425,
+    "rmse": 25.803634221994777,
+    "rawBytes": 647,
+    "gzipBytes": 349,
+    "elements": 9
+   },
+   {
+    "img": "transparent-background.png",
+    "ms": 8.526334000000134,
+    "ssim": 0.6939573676502202,
+    "rmse": 20.98693118066442,
+    "rawBytes": 567,
+    "gzipBytes": 318,
+    "elements": 9
+   }
+  ],
+  "CD128": [
+   {
+    "img": "aaron-burden-151465-unsplash.jpg",
+    "ms": 10.292374999999993,
+    "ssim": 0.10453987465109237,
+    "rmse": 39.29751904707482,
+    "rawBytes": 624,
+    "gzipBytes": 345,
+    "elements": 9
+   },
+   {
+    "img": "anthony-esau-173126-unsplash.jpg",
+    "ms": 9.781791999999996,
+    "ssim": 0.430495277505157,
+    "rmse": 42.935843144383426,
+    "rawBytes": 596,
+    "gzipBytes": 347,
+    "elements": 9
+   },
+   {
+    "img": "aron-visuals-974734-unsplash.jpg",
+    "ms": 10.596332999999959,
+    "ssim": 0.6270616373013256,
+    "rmse": 18.269790169652666,
+    "rawBytes": 587,
+    "gzipBytes": 346,
+    "elements": 9
+   },
+   {
+    "img": "beach.jpg",
+    "ms": 7.272375000000011,
+    "ssim": 0.6760066662117636,
+    "rmse": 25.779466478712926,
+    "rawBytes": 633,
+    "gzipBytes": 355,
+    "elements": 9
+   },
+   {
+    "img": "charles-550068-unsplash.jpg",
+    "ms": 9.938292000000274,
+    "ssim": 0.5628821810670473,
+    "rmse": 31.316815798645692,
+    "rawBytes": 702,
+    "gzipBytes": 365,
+    "elements": 9
+   },
+   {
+    "img": "eric-marty-780304-unsplash.jpg",
+    "ms": 12.884625000000142,
+    "ssim": 0.46310867380948123,
+    "rmse": 25.551688272994024,
+    "rawBytes": 671,
+    "gzipBytes": 362,
+    "elements": 9
+   },
+   {
+    "img": "ian-dooley-298769-unsplash.jpg",
+    "ms": 9.563834000000497,
+    "ssim": 0.8813284026660281,
+    "rmse": 13.944210004408957,
+    "rawBytes": 673,
+    "gzipBytes": 367,
+    "elements": 9
+   },
+   {
+    "img": "meric-dagli-487815-unsplash.jpg",
+    "ms": 9.470540999999685,
+    "ssim": 0.4732757618709728,
+    "rmse": 45.39920085998751,
+    "rawBytes": 618,
+    "gzipBytes": 350,
+    "elements": 9
+   },
+   {
+    "img": "mona-lisa.jpg",
+    "ms": 9.551583000000392,
+    "ssim": 0.4274264714126393,
+    "rmse": 25.14901747949825,
+    "rawBytes": 705,
+    "gzipBytes": 367,
+    "elements": 9
+   },
+   {
+    "img": "quino-al-101314-unsplash.jpg",
+    "ms": 9.097083000000566,
+    "ssim": 0.26146941827261944,
+    "rmse": 37.544782084394974,
+    "rawBytes": 603,
+    "gzipBytes": 323,
+    "elements": 9
+   },
+   {
+    "img": "shane-young-769905-unsplash.jpg",
+    "ms": 11.37720900000022,
+    "ssim": 0.6042687569310009,
+    "rmse": 24.08282758804324,
+    "rawBytes": 680,
+    "gzipBytes": 368,
+    "elements": 9
+   },
+   {
+    "img": "CMYK-example.jpg",
+    "ms": 11.660291999999572,
+    "ssim": 0.41127829366065893,
+    "rmse": 57.64786644031205,
+    "rawBytes": 561,
+    "gzipBytes": 298,
+    "elements": 9
+   },
+   {
+    "img": "beach.jpg",
+    "ms": 7.849458000000595,
+    "ssim": 0.6301491627738643,
+    "rmse": 25.95882281173076,
+    "rawBytes": 610,
+    "gzipBytes": 341,
+    "elements": 9
+   },
+   {
+    "img": "transparent-background.png",
+    "ms": 9.974124999998821,
+    "ssim": 0.7101671032508413,
+    "rmse": 20.321329099675417,
+    "rawBytes": 625,
+    "gzipBytes": 346,
+    "elements": 9
+   }
+  ]
+ }
+}

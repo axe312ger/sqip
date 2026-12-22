@@ -5,7 +5,7 @@ import { performance } from 'node:perf_hooks'
 import sharp from 'sharp'
 import { sqip } from '../../packages/sqip/dist/sqip.js'
 import { PRESETS } from '../../packages/sqip-plugin-shapes/dist/sqip-plugin-shapes.js'
-import { rasterize, rmse, ssim } from '../../scripts/benchmark/metrics.mjs'
+import { rasterize, rmse, ssim } from '../../scripts/benchmark/metrics.ts'
 const over = JSON.parse(process.argv[2] || '{}'), opts = JSON.parse(process.argv[3] || '{}')
 Object.assign(PRESETS[opts.quality || 'balanced'], over)
 const root = join(import.meta.dirname, '..', '..')

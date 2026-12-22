@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises'
 import { performance } from 'node:perf_hooks'
 import sharp from 'sharp'
 import { sqip } from '../../packages/sqip/dist/sqip.js'
-import { rasterize, rmse, ssim } from '../../scripts/benchmark/metrics.mjs'
+import { rasterize, rmse, ssim } from '../../scripts/benchmark/metrics.ts'
 const input = await readFile('demo/public/original/mona-lisa.jpg')
 const orig = await rasterize(input, 85, 128)
 const heart = 'M.5 .25C.5 .1 .3 0 .2 0 .1 0 0 .1 0 .3 0 .6 .3 .8 .5 1 .7 .8 1 .6 1 .3 1 .1 .9 0 .8 0 .7 0 .5 .1 .5 .25z'

@@ -1,0 +1,282 @@
+{
+ "summary": [
+  {
+   "name": "A64",
+   "N": 8,
+   "ssim": 0.49251136121521216,
+   "rmse": 32.67762366968056,
+   "ms": 6.597864750000099,
+   "raw": 679,
+   "gz": 360.35714285714283,
+   "el": 9
+  },
+  {
+   "name": "primitive",
+   "N": 8,
+   "ssim": 0.47183934827914487,
+   "rmse": 42.641312958239396,
+   "ms": 1362.0514585,
+   "raw": 1394.857142857143,
+   "gz": 518,
+   "el": 9
+  }
+ ],
+ "rows": {
+  "A64": [
+   {
+    "img": "aaron-burden-151465-unsplash.jpg",
+    "ms": 9.249249499999962,
+    "ssim": 0.10966433823810799,
+    "rmse": 39.51397226179937,
+    "rawBytes": 687,
+    "gzipBytes": 354,
+    "elements": 9
+   },
+   {
+    "img": "anthony-esau-173126-unsplash.jpg",
+    "ms": 7.79662449999978,
+    "ssim": 0.4182045024549701,
+    "rmse": 43.40092384929406,
+    "rawBytes": 728,
+    "gzipBytes": 370,
+    "elements": 9
+   },
+   {
+    "img": "aron-visuals-974734-unsplash.jpg",
+    "ms": 8.681833499999811,
+    "ssim": 0.6189260004562127,
+    "rmse": 19.56969891972852,
+    "rawBytes": 639,
+    "gzipBytes": 362,
+    "elements": 9
+   },
+   {
+    "img": "beach.jpg",
+    "ms": 4.579458500000328,
+    "ssim": 0.5661115857017891,
+    "rmse": 28.30897582003218,
+    "rawBytes": 676,
+    "gzipBytes": 366,
+    "elements": 9
+   },
+   {
+    "img": "charles-550068-unsplash.jpg",
+    "ms": 5.984708500000124,
+    "ssim": 0.5789497161179079,
+    "rmse": 33.57445919835428,
+    "rawBytes": 647,
+    "gzipBytes": 346,
+    "elements": 9
+   },
+   {
+    "img": "eric-marty-780304-unsplash.jpg",
+    "ms": 11.344958500000757,
+    "ssim": 0.4762707336829062,
+    "rmse": 25.98208078917885,
+    "rawBytes": 646,
+    "gzipBytes": 370,
+    "elements": 9
+   },
+   {
+    "img": "ian-dooley-298769-unsplash.jpg",
+    "ms": 6.722708500000408,
+    "ssim": 0.8649346663497194,
+    "rmse": 13.654420475780427,
+    "rawBytes": 697,
+    "gzipBytes": 368,
+    "elements": 9
+   },
+   {
+    "img": "meric-dagli-487815-unsplash.jpg",
+    "ms": 6.47302099999979,
+    "ssim": 0.37483427825386856,
+    "rmse": 47.45340658549845,
+    "rawBytes": 649,
+    "gzipBytes": 349,
+    "elements": 9
+   },
+   {
+    "img": "mona-lisa.jpg",
+    "ms": 4.22893749999821,
+    "ssim": 0.43714746009969807,
+    "rmse": 25.981960819633027,
+    "rawBytes": 671,
+    "gzipBytes": 368,
+    "elements": 9
+   },
+   {
+    "img": "quino-al-101314-unsplash.jpg",
+    "ms": 3.9676874999986467,
+    "ssim": 0.22347045169556265,
+    "rmse": 39.78506823434848,
+    "rawBytes": 718,
+    "gzipBytes": 348,
+    "elements": 9
+   },
+   {
+    "img": "shane-young-769905-unsplash.jpg",
+    "ms": 17.372291499999847,
+    "ssim": 0.6231949398866241,
+    "rmse": 24.088359515077073,
+    "rawBytes": 676,
+    "gzipBytes": 374,
+    "elements": 9
+   },
+   {
+    "img": "CMYK-example.jpg",
+    "ms": 4.74402100000043,
+    "ssim": 0.33426497664615373,
+    "rmse": 63.803682428363736,
+    "rawBytes": 656,
+    "gzipBytes": 347,
+    "elements": 9
+   },
+   {
+    "img": "beach.jpg",
+    "ms": 3.055645500000537,
+    "ssim": 0.5690438568158905,
+    "rmse": 30.911046139487095,
+    "rawBytes": 700,
+    "gzipBytes": 369,
+    "elements": 9
+   },
+   {
+    "img": "transparent-background.png",
+    "ms": 11.075666500000807,
+    "ssim": 0.7001415506135582,
+    "rmse": 21.45867633895221,
+    "rawBytes": 716,
+    "gzipBytes": 354,
+    "elements": 9
+   }
+  ],
+  "primitive": [
+   {
+    "img": "aaron-burden-151465-unsplash.jpg",
+    "ms": 855.2107494999999,
+    "ssim": 0.12446705421794811,
+    "rmse": 38.917013445880904,
+    "rawBytes": 1557,
+    "gzipBytes": 577,
+    "elements": 9
+   },
+   {
+    "img": "anthony-esau-173126-unsplash.jpg",
+    "ms": 830.010896,
+    "ssim": 0.43478881917903056,
+    "rmse": 41.594392395281346,
+    "rawBytes": 1500,
+    "gzipBytes": 594,
+    "elements": 9
+   },
+   {
+    "img": "aron-visuals-974734-unsplash.jpg",
+    "ms": 1220.0869789999997,
+    "ssim": 0.6355157273995834,
+    "rmse": 19.788916862638168,
+    "rawBytes": 1499,
+    "gzipBytes": 540,
+    "elements": 9
+   },
+   {
+    "img": "beach.jpg",
+    "ms": 592.2232915000004,
+    "ssim": 0.6403828506855453,
+    "rmse": 23.767513416645347,
+    "rawBytes": 1223,
+    "gzipBytes": 471,
+    "elements": 9
+   },
+   {
+    "img": "charles-550068-unsplash.jpg",
+    "ms": 1525.5136250000005,
+    "ssim": 0.5538796935965696,
+    "rmse": 31.85655991900551,
+    "rawBytes": 1409,
+    "gzipBytes": 522,
+    "elements": 9
+   },
+   {
+    "img": "eric-marty-780304-unsplash.jpg",
+    "ms": 2101.7519999999986,
+    "ssim": 0.4845206811060634,
+    "rmse": 24.535217715885167,
+    "rawBytes": 1316,
+    "gzipBytes": 517,
+    "elements": 9
+   },
+   {
+    "img": "ian-dooley-298769-unsplash.jpg",
+    "ms": 1674.4295004999985,
+    "ssim": 0.8974418187871016,
+    "rmse": 12.640870436491186,
+    "rawBytes": 1096,
+    "gzipBytes": 483,
+    "elements": 9
+   },
+   {
+    "img": "meric-dagli-487815-unsplash.jpg",
+    "ms": 2254.807999999999,
+    "ssim": 0.4622348003073827,
+    "rmse": 43.619177655175086,
+    "rawBytes": 1410,
+    "gzipBytes": 494,
+    "elements": 9
+   },
+   {
+    "img": "mona-lisa.jpg",
+    "ms": 1327.620667000001,
+    "ssim": 0.43560078981635364,
+    "rmse": 23.86872228639965,
+    "rawBytes": 1592,
+    "gzipBytes": 534,
+    "elements": 9
+   },
+   {
+    "img": "quino-al-101314-unsplash.jpg",
+    "ms": 1386.8329374999994,
+    "ssim": 0.2512745279619972,
+    "rmse": 37.76432091039808,
+    "rawBytes": 1493,
+    "gzipBytes": 523,
+    "elements": 9
+   },
+   {
+    "img": "shane-young-769905-unsplash.jpg",
+    "ms": 1627.5513545000013,
+    "ssim": 0.6165220129267119,
+    "rmse": 24.559592504444673,
+    "rawBytes": 1409,
+    "gzipBytes": 524,
+    "elements": 9
+   },
+   {
+    "img": "CMYK-example.jpg",
+    "ms": 1758.2713125000028,
+    "ssim": 0.4100691634694003,
+    "rmse": 55.96295936103554,
+    "rawBytes": 1127,
+    "gzipBytes": 444,
+    "elements": 9
+   },
+   {
+    "img": "beach.jpg",
+    "ms": 802.9186874999941,
+    "ssim": 0.6029670184930692,
+    "rmse": 24.246600250301416,
+    "rawBytes": 1498,
+    "gzipBytes": 532,
+    "elements": 9
+   },
+   {
+    "img": "transparent-background.png",
+    "ms": 1337.2699795000008,
+    "ssim": 0.056085917961270874,
+    "rmse": 193.85652425576959,
+    "rawBytes": 1399,
+    "gzipBytes": 497,
+    "elements": 9
+   }
+  ]
+ }
+}

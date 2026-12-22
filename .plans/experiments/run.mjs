@@ -3,7 +3,7 @@ import { join, basename } from 'node:path'
 import { performance } from 'node:perf_hooks'
 import { parseArgs } from 'node:util'
 import sharp from 'sharp'
-import { rasterize, rmse, ssim, svgMetrics } from '../../scripts/benchmark/metrics.mjs'
+import { rasterize, rmse, ssim, svgMetrics } from '../../scripts/benchmark/metrics.ts'
 import { loadLevel, generate, resetLevels, toSvg, hashStr, dims } from './lib.mjs'
 
 const root = join(import.meta.dirname, '..', '..')

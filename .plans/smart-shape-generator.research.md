@@ -1,10 +1,10 @@
 # Research: placement approaches for `sqip-plugin-shapes`
 
-Task 3 of lane `bau/smart-shape-generator` (base 28bc630). Code: `.plans/experiments/` (uncommitted, lane-local):
+Task 3 of lane `bau/smart-shape-generator` (base 28bc630). Code: `.plans/experiments/` (committed; judge = `scripts/benchmark/metrics.ts`, run e.g. `node .plans/experiments/run.mjs --N 8 --reps 1 --approaches A64,B64,C64 --images beach.jpg`):
 `lib.mjs` (rasterizer, closed-form eval, approaches, SVG serializer), `run.mjs` (harness), `tune.mjs`, `custom.mjs`. Plain JS, integer params, no deps beyond sharp; ports to TS directly. Raw results: `main{8,16}.json`, `pol{8,16}.json`, `prim{8,16}.json`.
 
 ## Setup (all approaches share it)
-- Judge: `scripts/benchmark/metrics.mjs` (rasterize/rmse/ssim/svgMetrics), SVG rendered by sharp, scored at 128 px longer side against the original, flattened on white — same as `benchmark.mjs`. 14 images (11 demo + 3 fixtures incl. CMYK and the transparent PNG). N = 8 and 16 shapes (+ background rect = 9/17 elements).
+- Judge: `scripts/benchmark/metrics.ts` (rasterize/rmse/ssim/svgMetrics), SVG rendered by sharp, scored at 128 px longer side against the original, flattened on white — same as `benchmark.mjs`. 14 images (11 demo + 3 fixtures incl. CMYK and the transparent PNG). N = 8 and 16 shapes (+ background rect = 9/17 elements).
 - Working image: sharp resize to 32/64/128 px longer side, RGB floats. Canvas starts as mean colour of the image (background).
 - Shapes: triangle, rect (rotated), ellipse (rotated); optional polygon (custom unit-box path). All params are integers at working resolution, so the SVG is exactly what was optimised (`viewBox="0 0 w h"`, integer coordinates; rect/polygon corners rounded before rasterisation).
 - Software scanline rasterizer (pixel-centre sampling, even-odd polygon fill, analytic rotated-ellipse spans).
@@ -148,3 +148,6 @@ Why: best quality at equal/ lower bytes; deterministic; cheap; no new deps; cust
 - Timing: machine loaded; medians over 3 reps; excludes image decode for shapes, includes it for primitive.
 - Transparency policy for the real plugin (preserve alpha vs flatten) is undecided — experiments flatten on white like the judge.
 - Not tried: SSIM-direct objective, joint (all-shape) simulated annealing, palette backgrounds (mean only), Voronoi/smart blob extraction beyond moments.
+
+## Rerun from committed harness (audit round 2)
+`node .plans/experiments/run.mjs --N 8 --reps 1 --approaches A64,B64,C64 --images beach.jpg` (judge `metrics.ts`) → `.plans/experiments/rerun-beach-n8.md`: C64 0.6613 SSIM / 25.46 RMSE vs A64 0.6226 / 27.32 and B64 0.6002 / 28.66 — same ordering as the full tables above (C > A ≈ B).
