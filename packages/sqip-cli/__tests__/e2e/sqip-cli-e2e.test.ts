@@ -36,7 +36,8 @@ const getTmpPath = (extension: string) =>
     )}${extension}`
   )
 
-vi.setConfig({ testTimeout: 20000 })
+// primitive runs take over 20 s on a loaded machine
+vi.setConfig({ testTimeout: 60000 })
 
 function isValidStdout(stdout: string) {
   expect(stdout).toMatch(/Processing: \/([A-z0-9-_+.]+\/)*[A-z0-9-_]+\.jpg/)
