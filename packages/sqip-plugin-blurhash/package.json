@@ -7,6 +7,7 @@
   "homepage": "https://github.com/axe312ger/sqip#readme",
   "license": "ISC",
   "main": "dist/sqip-plugin-blurhash.js",
+  "types": "dist/sqip-plugin-blurhash.d.ts",
   "engines": {
     "node": ">=22.22.0"
   },
@@ -15,7 +16,7 @@
     "test": "__tests__"
   },
   "files": [
-    "lib"
+    "dist"
   ],
   "repository": {
     "type": "git",
