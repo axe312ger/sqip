@@ -18,7 +18,7 @@ Generates SVG shapes that approximate the input image using [Primitive](https://
 npm install sqip sqip-plugin-primitive
 ```
 
-> **Note:** This plugin ships with pre-built 64-bit Primitive binaries for macOS, Linux, and Windows. On non-64-bit systems, you'll need to install [Go](https://golang.org/doc/install) and [Primitive](https://github.com/fogleman/primitive) manually.
+> **Note:** This plugin ships with pre-built Primitive binaries for macOS and Linux (x64 and ARM64) and Windows (x64). If the bundled binary is unavailable, install [Primitive](https://github.com/hashbite/primitive) separately and make sure `primitive` is on your `PATH`.
 
 ## Options
 

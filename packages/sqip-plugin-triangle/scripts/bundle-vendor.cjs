@@ -19,6 +19,11 @@ const builds = [
     filename: 'triangle-linux-x64'
   },
   {
+    os: 'linux',
+    arch: 'arm64',
+    filename: 'triangle-linux-arm64'
+  },
+  {
     os: 'windows',
     arch: 'amd64',
     filename: 'triangle-win32-x64.exe'

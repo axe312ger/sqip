@@ -1,5 +1,6 @@
 import { vi, type MockedFunction } from 'vitest'
 import { execa } from 'execa'
+import { constants } from 'fs'
 import fs from 'fs/promises'
 import os from 'os'
 
@@ -73,24 +74,42 @@ describe('checkForPrimitive', () => {
     proccessExitSpy.mockReset()
   })
 
-  test('bundled executable exists', async () => {
+  test('prefers the bundled Linux ARM64 executable over PATH', async () => {
+    mockedOsPlatform.mockReturnValueOnce('linux')
+    mockedOsArch.mockReturnValueOnce('arm64')
     mockedFsAccess.mockImplementationOnce(async () => Promise.resolve())
 
     await primitivePlugin.checkForPrimitive()
 
+    expect(mockedFsAccess).toHaveBeenCalledWith(
+      expect.stringMatching(/primitive-linux-arm64$/),
+      constants.X_OK
+    )
     expect(global.process.exit).not.toHaveBeenCalled()
     expect(mockedExeca).not.toHaveBeenCalled()
   })
 
-  test('uses where for windows, type for POSIX', async () => {
+  test('uses where for Windows', async () => {
     mockedOsPlatform.mockImplementationOnce(() => 'win32')
     await primitivePlugin.checkForPrimitive()
     expect(mockedExeca).toHaveBeenCalledWith('where', ['primitive'])
     expect(mockedFsAccess.mock.calls[0][0]).toMatch(/\.exe$/)
+  })
 
-    mockedOsPlatform.mockImplementationOnce(() => 'linux')
+  test('uses the shell PATH lookup when the Linux ARM64 bundle is unavailable', async () => {
+    mockedOsPlatform.mockReturnValueOnce('linux')
+    mockedOsArch.mockReturnValueOnce('arm64')
+
     await primitivePlugin.checkForPrimitive()
-    expect(mockedExeca).toHaveBeenCalledWith('type', ['primitive'])
+
+    expect(mockedFsAccess).toHaveBeenCalledWith(
+      expect.stringMatching(/primitive-linux-arm64$/),
+      constants.X_OK
+    )
+    expect(mockedExeca).toHaveBeenCalledWith('sh', [
+      '-c',
+      'command -v primitive'
+    ])
   })
 
   test('bundled executable does not exist but primitive is globally installed', async () => {
