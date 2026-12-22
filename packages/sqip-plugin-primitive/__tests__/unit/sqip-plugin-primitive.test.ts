@@ -301,7 +301,7 @@ describe('primitive options', () => {
   test('marks result as svg', async () => {
     const { metadata } = await run({})
     expect(metadata.type).toBe('svg')
-    expect(metadata.mimeType).toBe('image/svg')
+    expect(metadata.mimeType).toBe('image/svg+xml')
   })
 
   test('keeps and stretches solid background rectangle', async () => {

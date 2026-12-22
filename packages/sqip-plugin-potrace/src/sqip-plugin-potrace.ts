@@ -170,7 +170,7 @@ export default class sqipPluginPotrace extends SqipPlugin {
       })
 
       metadata.type = 'svg'
-      metadata.mimeType = 'image/svg'
+      metadata.mimeType = 'image/svg+xml'
 
       return Buffer.from(result)
     }
@@ -196,7 +196,7 @@ export default class sqipPluginPotrace extends SqipPlugin {
     })
 
     metadata.type = 'svg'
-    metadata.mimeType = 'image/svg'
+    metadata.mimeType = 'image/svg+xml'
 
     return Buffer.from(result)
   }

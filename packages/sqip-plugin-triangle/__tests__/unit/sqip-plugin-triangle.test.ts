@@ -308,7 +308,7 @@ describe('triangle options', () => {
     const { result, metadata } = await run({})
 
     expect(metadata.type).toBe('svg')
-    expect(metadata.mimeType).toBe('image/svg')
+    expect(metadata.mimeType).toBe('image/svg+xml')
     expect(result.startsWith('<svg')).toBe(true)
     expect(result).not.toContain('<rect')
     expect(result).toContain('<path')

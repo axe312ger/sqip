@@ -92,7 +92,7 @@ export const variants = [
     resultFileType: 'svg',
     task: async ({ path, dist }) => {
       const { svg_base64encoded } = sqipLegacy({ filename: path })
-      const dataURI = `data:image/svg;base64,${svg_base64encoded}`
+      const dataURI = `data:image/svg+xml;base64,${svg_base64encoded}`
       await writeImage({ dataURI, dist })
       return dataURI
     }
