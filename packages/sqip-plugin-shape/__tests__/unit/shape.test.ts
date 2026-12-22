@@ -2,7 +2,7 @@ import { mkdtempSync, writeFileSync } from 'fs'
 import { tmpdir } from 'os'
 import { join } from 'path'
 
-import { createShapeSymbol, presets } from '../../src/shape'
+import { createShapeSymbol, presets } from '../../src/shape.js'
 
 describe('createShapeSymbol', () => {
   test.each(Object.keys(presets))('preset %s', async (name) => {
