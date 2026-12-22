@@ -1,7 +1,13 @@
 import { resolve } from 'path'
 import { readFile } from 'fs-extra'
+import sharp from 'sharp'
 
-import { loadSVG, locateFiles, parseColor, findBackgroundColor } from '../../src/helpers'
+import {
+  loadSVG,
+  locateFiles,
+  parseColor,
+  findBackgroundColor
+} from '../../src/helpers'
 
 const DIR_ROOT = resolve(__dirname, '../../../..')
 const DIR_FIXTURES = resolve(DIR_ROOT, '__tests__', 'fixtures')
@@ -97,5 +103,67 @@ describe('findBackgroundColor', () => {
     expect(color).toMatch(/^#[0-9a-f]+$/i)
     // The alpha byte should indicate transparency (00)
     expect(color.slice(7, 9)).toBe('00')
+  })
+})
+
+describe('findBackgroundColor with generated images', () => {
+  const RED = [255, 0, 0]
+  const GREEN = [0, 255, 0]
+  const BLUE = [0, 0, 255]
+
+  // Creates a 4x4 png filled with one color and individually colored corners
+  async function createImage({
+    fill,
+    topLeft = fill,
+    topRight = fill,
+    bottomLeft = fill,
+    bottomRight = fill
+  }: {
+    fill: number[]
+    topLeft?: number[]
+    topRight?: number[]
+    bottomLeft?: number[]
+    bottomRight?: number[]
+  }) {
+    const size = 4
+    const pixels = Array.from({ length: size * size }, () => fill)
+    pixels[0] = topLeft
+    pixels[size - 1] = topRight
+    pixels[size * (size - 1)] = bottomLeft
+    pixels[size * size - 1] = bottomRight
+
+    return sharp(Buffer.from(pixels.flat()), {
+      raw: { width: size, height: size, channels: 3 }
+    })
+      .png()
+      .toBuffer()
+  }
+
+  test('returns the color of a solid image', async () => {
+    const buffer = await createImage({ fill: GREEN })
+    expect(await findBackgroundColor(buffer)).toBe('#00ff00')
+  })
+
+  test('returns the most common color of the four corners', async () => {
+    const buffer = await createImage({
+      fill: RED,
+      topLeft: GREEN,
+      topRight: BLUE,
+      bottomLeft: BLUE,
+      bottomRight: BLUE
+    })
+    expect(await findBackgroundColor(buffer)).toBe('#0000ff')
+  })
+
+  test('takes the top right corner into account', async () => {
+    // The inner pixels are red and must not be used as corner
+    const buffer = await createImage({
+      fill: RED,
+      topLeft: GREEN,
+      topRight: BLUE,
+      bottomLeft: BLUE,
+      bottomRight: RED
+    })
+    expect(await findBackgroundColor(buffer)).toBe('#0000ff')
   })
 })

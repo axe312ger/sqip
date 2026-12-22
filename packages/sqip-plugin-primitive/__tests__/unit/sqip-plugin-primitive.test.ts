@@ -32,8 +32,7 @@ vi.mock('os', async () => {
 const mockedExeca = execa as unknown as MockedFunction<typeof execa>
 mockedExeca.mockImplementation((() => {
   return {
-    stdout:
-      '<svg viewBox="0 0 1024 768"><rect fill="#bada5500"/><g></g></svg>'
+    stdout: '<svg viewBox="0 0 1024 768"><rect fill="#bada5500"/><g></g></svg>'
   }
 }) as any)
 
@@ -45,7 +44,9 @@ mockedFsAccess.mockImplementation(async () =>
 const mockedOsArch = os.arch as MockedFunction<typeof os.arch>
 const mockedOsPlatform = os.platform as MockedFunction<typeof os.platform>
 
-const proccessExitSpy = vi.spyOn(process, 'exit').mockImplementation(() => undefined as never)
+const proccessExitSpy = vi
+  .spyOn(process, 'exit')
+  .mockImplementation(() => undefined as never)
 
 const mockedConfig = {
   input: 'mocked',
@@ -231,7 +232,89 @@ test('throws when input is svg', async () => {
     sqipConfig: mockedConfig
   })
   const svgMetadata: SqipImageMetadata = { ...sqipMockedMetadata, type: 'svg' }
-  await expect(
-    plugin.apply(Buffer.from('test'), svgMetadata)
-  ).rejects.toThrow('raster image')
+  await expect(plugin.apply(Buffer.from('test'), svgMetadata)).rejects.toThrow(
+    'raster image'
+  )
+})
+
+describe('primitive options', () => {
+  const fileContent = Buffer.from(
+    'iVBORw0KGgoAAAANSUhEUgAAAQAAAAEAAQMAAABmvDolAAAAA1BMVEW10NBjBBbqAAAAH0lEQVRoge3BAQ0AAADCoPdPbQ43oAAAAAAAAAAAvg0hAAABmmDh1QAAAABJRU5ErkJggg==',
+    'base64'
+  )
+
+  afterEach(() => {
+    mockedExeca.mockClear()
+  })
+
+  const run = async (pluginOptions: Record<string, unknown>) => {
+    const plugin = new PrimitivePlugin({
+      pluginOptions,
+      options: {},
+      sqipConfig: mockedConfig
+    })
+    const metadata = { ...sqipMockedMetadata }
+    const result = await plugin.apply(fileContent, metadata)
+    const call = mockedExeca.mock.calls[1] as unknown as [
+      string,
+      string[],
+      { input: Buffer }
+    ]
+    const args = call[1]
+    const arg = (flag: string) => args[args.indexOf(flag) + 1]
+    return { result: result.toString(), metadata, arg, execaOptions: call[2] }
+  }
+
+  test('passes every option to primitive', async () => {
+    const { arg } = await run({
+      numberOfPrimitives: 42,
+      mode: 3,
+      rep: 2,
+      alpha: 64,
+      cores: 4,
+      background: '#123456'
+    })
+
+    expect(arg('-n')).toBe('42')
+    expect(arg('-m')).toBe('3')
+    expect(arg('-rep')).toBe('2')
+    expect(arg('-a')).toBe('64')
+    expect(arg('-j')).toBe('4')
+    expect(arg('-bg')).toBe('123456')
+  })
+
+  test('reads from stdin, writes to stdout and uses larger dimension as size', async () => {
+    const { arg, execaOptions } = await run({})
+
+    expect(arg('-i')).toBe('-')
+    expect(arg('-o')).toBe('-')
+    expect(arg('-s')).toBe('1024')
+    // Image is handed over as png
+    expect(execaOptions.input.subarray(1, 4).toString()).toBe('PNG')
+  })
+
+  test('resolves palette color names for background', async () => {
+    const { arg } = await run({ background: 'DarkVibrant' })
+    expect(arg('-bg')).toBe('040201')
+  })
+
+  test('marks result as svg', async () => {
+    const { metadata } = await run({})
+    expect(metadata.type).toBe('svg')
+    expect(metadata.mimeType).toBe('image/svg')
+  })
+
+  test('keeps and stretches solid background rectangle', async () => {
+    mockedExeca.mockImplementationOnce((() => ({ stdout: '' })) as any)
+    mockedExeca.mockImplementationOnce((() => ({
+      stdout:
+        '<svg viewBox="0 0 1024 768"><rect x="0" y="0" width="1024" height="768" fill="#bada55"/><g></g></svg>'
+    })) as any)
+
+    const { result } = await run({ background: '#bada55' })
+
+    expect(result).toContain('fill="#bada55"')
+    expect(result).toContain('width="100%"')
+    expect(result).toContain('height="100%"')
+  })
 })

@@ -1,6 +1,14 @@
 import { resolve } from 'path'
 import { tmpdir } from 'os'
-import { stat, remove, readFile, pathExists } from 'fs-extra'
+import {
+  stat,
+  remove,
+  readFile,
+  pathExists,
+  readJSON,
+  readdir,
+  mkdirp
+} from 'fs-extra'
 
 import { load as cheerioLoad } from 'cheerio'
 import { vi } from 'vitest'
@@ -20,6 +28,14 @@ const outputFile = resolve(process.cwd(), 'beach.svg')
 const cliPath = resolve(__dirname, '..', '..', 'dist', 'wrapper.js')
 const cliCmd = `node`
 
+const getTmpPath = (extension: string) =>
+  resolve(
+    tmpdir(),
+    `sqip-cli-e2e-test-${new Date().getTime()}-${Math.round(
+      Math.random() * 100000
+    )}${extension}`
+  )
+
 vi.setConfig({ testTimeout: 20000 })
 
 function isValidStdout(stdout: string) {
@@ -32,6 +48,11 @@ function isValidStdout(stdout: string) {
 }
 
 describe('cli api', () => {
+  afterEach(async () => {
+    // Without --output, the cli stores the result in the working directory
+    await remove(outputFile)
+  })
+
   test('no config exists programm and shows help', async () => {
     await expect(() =>
       execa(cliCmd, [cliPath], {
@@ -104,6 +125,216 @@ describe('cli api', () => {
     expect(await stat(tmpOutputFile)).toBeTruthy()
 
     await remove(tmpOutputFile)
+  })
+
+  test('--version prints the version of the package', async () => {
+    const { stdout } = await execa(cliCmd, [cliPath, '--version'])
+    const { version } = await readJSON(
+      resolve(__dirname, '..', '..', 'package.json')
+    )
+    expect(stdout).toBe(version)
+  })
+
+  test('default plugins create a blurred and optimized svg', async () => {
+    const tmpOutputFile = getTmpPath('.svg')
+
+    const { stdout } = await execa(cliCmd, [
+      cliPath,
+      '-i',
+      inputFile,
+      '-o',
+      tmpOutputFile
+    ])
+    isValidStdout(stdout)
+
+    const content = (await readFile(tmpOutputFile)).toString()
+    const $ = cheerioLoad(content, { xml: true })
+    expect($('svg')).toHaveLength(1)
+    // primitive, blur and svgo were applied
+    expect($('svg g > *:not(g):not(rect)')).toHaveLength(8)
+    expect(content).toContain('blur(12px)')
+    expect(content).not.toContain('\n')
+
+    await remove(tmpOutputFile)
+  })
+
+  test('plugin options are passed to plugins', async () => {
+    const { stdout } = await execa(cliCmd, [
+      cliPath,
+      '-i',
+      inputFile,
+      '-p',
+      'pixels',
+      '--pixels-pixels',
+      '4',
+      '--silent',
+      '--print'
+    ])
+
+    const $ = cheerioLoad(stdout, { xml: true })
+    expect($('svg > g > rect')).toHaveLength(4 * 3)
+  })
+
+  test('multiple plugins can be chained', async () => {
+    const { stdout } = await execa(cliCmd, [
+      cliPath,
+      '-i',
+      inputFile,
+      '-p',
+      'pixels',
+      '-p',
+      'blur',
+      '-p',
+      'svgo',
+      '--blur-blur',
+      '5',
+      '--silent',
+      '--print'
+    ])
+
+    const $ = cheerioLoad(stdout, { xml: true })
+    expect($('svg > g').attr('filter')).toBe('blur(5px)')
+    expect(stdout).not.toContain('\n')
+  })
+
+  test('--width sets the width of the result', async () => {
+    const { stdout } = await execa(cliCmd, [
+      cliPath,
+      '-i',
+      inputFile,
+      '-p',
+      'pixels',
+      '-w',
+      '100',
+      '--silent',
+      '--print'
+    ])
+
+    const $ = cheerioLoad(stdout, { xml: true })
+    expect($('svg').attr('width')).toBe('100')
+    expect($('svg').attr('height')).toBe('63')
+  })
+
+  test('--print adds the svg to the report', async () => {
+    const tmpOutputFile = getTmpPath('.svg')
+
+    const { stdout } = await execa(cliCmd, [
+      cliPath,
+      '-i',
+      inputFile,
+      '-o',
+      tmpOutputFile,
+      '-p',
+      'pixels',
+      '--print'
+    ])
+
+    isValidStdout(stdout)
+    expect(stdout).toContain(
+      `Resulting SVG:\n${(await readFile(tmpOutputFile)).toString()}`
+    )
+
+    await remove(tmpOutputFile)
+  })
+
+  test('--silent with --print prints nothing but the svg', async () => {
+    const tmpOutputFile = getTmpPath('.svg')
+
+    const { stdout } = await execa(cliCmd, [
+      cliPath,
+      '-i',
+      inputFile,
+      '-o',
+      tmpOutputFile,
+      '-p',
+      'pixels',
+      '--silent',
+      '--print'
+    ])
+
+    expect(stdout).toBe((await readFile(tmpOutputFile)).toString())
+
+    await remove(tmpOutputFile)
+  })
+
+  test('--parseable-output prints plain tables without colors', async () => {
+    const tmpOutputFile = getTmpPath('.svg')
+
+    const { stdout } = await execa(
+      cliCmd,
+      [
+        cliPath,
+        '-i',
+        inputFile,
+        '-o',
+        tmpOutputFile,
+        '-p',
+        'pixels',
+        '--parseable-output'
+      ],
+      { env: { FORCE_COLOR: '1' } }
+    )
+
+    isValidStdout(stdout)
+    expect(stdout).not.toMatch(/[│┌┐└┘├┤┬┴┼─]/)
+    // eslint-disable-next-line no-control-regex
+    expect(stdout).not.toMatch(/\x1b\[/)
+    expect(stdout).toMatch(/^beach +1024 +640 +300 +188 +svg +image\/svg$/m)
+
+    await remove(tmpOutputFile)
+  })
+
+  test('glob input stores one file per image in output directory', async () => {
+    const tmpOutputDir = getTmpPath('')
+    await mkdirp(tmpOutputDir)
+
+    const { stdout } = await execa(cliCmd, [
+      cliPath,
+      '-i',
+      resolve(inputFile, '..', '*.jpg'),
+      '-o',
+      tmpOutputDir,
+      '-p',
+      'pixels'
+    ])
+
+    expect(stdout.match(/Processing: /g)).toHaveLength(2)
+    expect((await readdir(tmpOutputDir)).sort()).toEqual([
+      'CMYK-example.svg',
+      'beach.svg'
+    ])
+    for (const file of await readdir(tmpOutputDir)) {
+      const $ = cheerioLoad(await readFile(resolve(tmpOutputDir, file)), {
+        xml: true
+      })
+      expect($('svg')).toHaveLength(1)
+    }
+
+    await remove(tmpOutputDir)
+  })
+
+  test('fails for missing input file', async () => {
+    const result = await execa(
+      cliCmd,
+      [cliPath, '-i', '/this/file/does/not/exist.jpg', '-p', 'pixels'],
+      { reject: false }
+    )
+
+    expect(result.exitCode).toBe(1)
+    expect(result.stderr).toContain('Unable to find any files')
+  })
+
+  test('fails for unknown plugins', async () => {
+    const result = await execa(
+      cliCmd,
+      [cliPath, '-i', inputFile, '-p', 'i-dont-exist'],
+      { reject: false }
+    )
+
+    expect(result.exitCode).toBe(1)
+    expect(result.stderr).toContain(
+      'Unable to load plugin "sqip-plugin-i-dont-exist"'
+    )
   })
 
   describe('stdin', () => {

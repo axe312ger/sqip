@@ -4,7 +4,15 @@ import { vi, type MockedClass } from 'vitest'
 
 import fs from 'fs-extra'
 
-import { sqip, SqipImageMetadata, SqipResult } from '../../src/sqip'
+import {
+  sqip,
+  resolvePlugins,
+  mockedMetadata,
+  SqipPlugin,
+  SqipImageMetadata,
+  SqipResult
+} from '../../src/sqip'
+import pixels from 'sqip-plugin-pixels'
 import primitive from 'sqip-plugin-primitive'
 import blur from 'sqip-plugin-blur'
 import svgo from 'sqip-plugin-svgo'
@@ -21,6 +29,9 @@ const FILE_TRANSPARENT_PNG = resolve(
   'fixtures',
   'transparent-background.png'
 )
+const DIR_FIXTURES = resolve(__dirname, '../../../..', '__tests__', 'fixtures')
+const GLOB_FIXTURES = `${DIR_FIXTURES}/*.{jpg,png}`
+const FIXTURE_NAMES = ['CMYK-example', 'beach', 'transparent-background']
 const FILE_NOT_EXIST = '/this/file/does/not/exist.jpg'
 const FILE_DEMO_BEACH = resolve(
   __dirname,
@@ -379,5 +390,393 @@ describe('node api', () => {
     await expect(sqip({ ...mockedConfig, input })).rejects.toThrow(
       'OutputFileName is required when passing image as buffer'
     )
+  })
+})
+
+describe('plugins', () => {
+  const allMocks = [mockedPrimitive, mockedBlur, mockedSVGO, mockedDatauri]
+
+  beforeEach(() => {
+    allMocks.forEach((mock) => {
+      mock.mockClear()
+      mock.prototype.apply.mockClear()
+    })
+  })
+
+  test('uses primitive, blur, svgo and data-uri by default', async () => {
+    await sqip({ input: FILE_DEMO_BEACH })
+
+    allMocks.forEach((mock) => {
+      expect(mock).toHaveBeenCalledTimes(1)
+      expect(mock.prototype.apply).toHaveBeenCalledTimes(1)
+    })
+    expect(mockedPrimitive.mock.calls[0][0].pluginOptions).toEqual({
+      numberOfPrimitives: 8,
+      mode: 0
+    })
+  })
+
+  test('only applies configured plugins', async () => {
+    await sqip({ input: FILE_DEMO_BEACH, plugins: ['primitive', 'svgo'] })
+
+    expect(mockedPrimitive.prototype.apply).toHaveBeenCalledTimes(1)
+    expect(mockedSVGO.prototype.apply).toHaveBeenCalledTimes(1)
+    expect(mockedBlur.prototype.apply).not.toHaveBeenCalled()
+    expect(mockedDatauri.prototype.apply).not.toHaveBeenCalled()
+  })
+
+  test('applies plugins in configured order', async () => {
+    await sqip({
+      input: FILE_DEMO_BEACH,
+      plugins: ['svgo', 'blur', 'primitive']
+    })
+
+    const order = [mockedSVGO, mockedBlur, mockedPrimitive].map(
+      (mock) => mock.prototype.apply.mock.invocationCallOrder[0]
+    )
+    expect(order).toEqual([...order].sort((a, b) => a - b))
+  })
+
+  test('passes plugin options and sqip config to plugins', async () => {
+    await sqip({
+      input: FILE_DEMO_BEACH,
+      width: 123,
+      plugins: [
+        { name: 'primitive', options: { numberOfPrimitives: 42 } },
+        'blur',
+        { name: 'sqip-plugin-svgo' }
+      ]
+    })
+
+    const primitiveArgs = mockedPrimitive.mock.calls[0][0]
+    expect(primitiveArgs.pluginOptions).toEqual({ numberOfPrimitives: 42 })
+    expect(primitiveArgs.sqipConfig.input).toBe(FILE_DEMO_BEACH)
+    expect(primitiveArgs.sqipConfig.width).toBe(123)
+
+    // Plugins without options get an empty object
+    expect(mockedBlur.mock.calls[0][0].pluginOptions).toEqual({})
+    expect(mockedSVGO.mock.calls[0][0].pluginOptions).toEqual({})
+  })
+
+  test('hands result and metadata of a plugin over to the next one', async () => {
+    const firstResult = Buffer.from('<svg id="first"/>')
+    mockedPrimitive.prototype.apply.mockImplementationOnce(
+      async (_buffer: Buffer, metadata: SqipImageMetadata) => {
+        metadata.type = 'svg'
+        metadata.custom = 'from-primitive'
+        return firstResult
+      }
+    )
+
+    const result = (await sqip({
+      input: FILE_DEMO_BEACH,
+      plugins: ['primitive', 'blur']
+    })) as SqipResult
+
+    const [buffer, metadata] = mockedBlur.prototype.apply.mock.calls[0]
+    expect(buffer).toBe(firstResult)
+    expect(metadata.custom).toBe('from-primitive')
+    expect(result.content).toBe(firstResult)
+    expect(result.metadata.type).toBe('svg')
+    expect(result.metadata.custom).toBe('from-primitive')
+  })
+
+  test('passes resized image to the first plugin', async () => {
+    await sqip({ input: FILE_DEMO_BEACH, width: 64, plugins: ['primitive'] })
+
+    const [buffer, metadata] = mockedPrimitive.prototype.apply.mock.calls[0]
+    const { default: sharp } = await import('sharp')
+    const { width, height } = await sharp(buffer).metadata()
+    expect(width).toBe(64)
+    expect(height).toBe(40)
+    expect(metadata.width).toBe(64)
+    expect(metadata.originalWidth).toBe(1024)
+  })
+
+  test('rejects and names the plugin when a plugin throws', async () => {
+    logSpy.mockImplementation(() => null)
+    const dirSpy = vi
+      .spyOn(global.console, 'dir')
+      .mockImplementation(() => null)
+    mockedPrimitive.prototype.apply.mockImplementationOnce(async () => {
+      throw new Error('plugin exploded')
+    })
+
+    await expect(
+      sqip({ input: FILE_DEMO_BEACH, plugins: ['primitive', 'blur'] })
+    ).rejects.toThrow('plugin exploded')
+
+    expect(logSpy).toHaveBeenCalledWith('Error thrown in plugin primitive.')
+    expect(mockedBlur.prototype.apply).not.toHaveBeenCalled()
+
+    dirSpy.mockRestore()
+    logSpy.mockReset()
+  })
+
+  describe('resolvePlugins', () => {
+    test('resolves short and full plugin names', async () => {
+      const [short, full] = await resolvePlugins([
+        'pixels',
+        'sqip-plugin-pixels'
+      ])
+      expect(short.Plugin).toBe(pixels)
+      expect(full.Plugin).toBe(pixels)
+      expect(short.name).toBe('pixels')
+    })
+
+    test('keeps options of plugin config objects', async () => {
+      const [plugin] = await resolvePlugins([
+        { name: 'pixels', options: { pixels: 4 } }
+      ])
+      expect(plugin.options).toEqual({ pixels: 4 })
+      expect(plugin.Plugin).toBe(pixels)
+    })
+
+    test('throws when plugin config has no name', async () => {
+      await expect(
+        resolvePlugins([{ options: {} } as unknown as string])
+      ).rejects.toThrow('Unable to read plugin name')
+    })
+  })
+
+  test('SqipPlugin base class stores config and returns image untouched', () => {
+    logSpy.mockImplementationOnce(() => null)
+    const sqipConfig = { input: 'mocked', plugins: [] }
+    const plugin = new SqipPlugin({
+      sqipConfig,
+      pluginOptions: {},
+      options: {}
+    })
+    const buffer = Buffer.from('untouched')
+
+    expect(plugin.sqipConfig).toBe(sqipConfig)
+    expect(plugin.options).toEqual({})
+    expect(plugin.apply(buffer, mockedMetadata)).toBe(buffer)
+  })
+})
+
+describe('parseableOutput', () => {
+  test('prints tables without borders and colors', async () => {
+    logSpy.mockImplementation(() => null)
+    const chalk = await import('chalk')
+    const originalLevel = chalk.default.level
+
+    await sqip({
+      ...mockedConfig,
+      input: FILE_DEMO_BEACH,
+      silent: false,
+      parseableOutput: true
+    })
+
+    const output = logSpy.mock.calls.map(([line]) => String(line)).join('\n')
+    expect(output).not.toMatch(/[│┌┐└┘├┤┬┴┼─]/)
+    // eslint-disable-next-line no-control-regex
+    expect(output).not.toMatch(/\x1b\[/)
+    expect(output).toMatch(
+      /^beach +1024 +640 +300 +188 +unknown +image\/jpeg$/m
+    )
+    expect(output).toMatch(/^Background +Vibrant +DarkVibrant/m)
+
+    chalk.default.level = originalLevel
+    logSpy.mockReset()
+  })
+
+  test('prints tables with borders by default', async () => {
+    logSpy.mockImplementation(() => null)
+
+    await sqip({ ...mockedConfig, input: FILE_DEMO_BEACH, silent: false })
+
+    const output = logSpy.mock.calls.map(([line]) => String(line)).join('\n')
+    expect(output).toMatch(/[│┌┐└┘]/)
+    expect(output).toContain('originalWidth')
+
+    logSpy.mockReset()
+  })
+})
+
+describe('metadata', () => {
+  test('contains image information of a jpg', async () => {
+    const { metadata } = (await sqip({
+      ...mockedConfig,
+      input: FILE_DEMO_BEACH
+    })) as SqipResult
+
+    expect(metadata.filename).toBe('beach')
+    expect(metadata.mimeType).toBe('image/jpeg')
+    expect(metadata.originalWidth).toBe(1024)
+    expect(metadata.originalHeight).toBe(640)
+    expect(metadata.backgroundColor).toMatch(/^#[0-9a-f]{6}$/)
+    for (const swatch of Object.values(metadata.palette)) {
+      expect(swatch?.hex).toMatch(/^#[0-9a-f]{6}$/)
+    }
+  })
+
+  test('contains image information of a png with transparency', async () => {
+    const { metadata } = (await sqip({
+      ...mockedConfig,
+      input: FILE_TRANSPARENT_PNG
+    })) as SqipResult
+
+    expect(metadata.filename).toBe('transparent-background')
+    expect(metadata.mimeType).toBe('image/png')
+    // 8 digit hex with alpha channel set to fully transparent
+    expect(metadata.backgroundColor).toMatch(/^#[0-9a-f]{6}00$/)
+  })
+})
+
+describe('multiple files', () => {
+  test('glob results in an array of results', async () => {
+    const results = (await sqip({
+      ...mockedConfig,
+      input: GLOB_FIXTURES
+    })) as SqipResult[]
+
+    expect(Array.isArray(results)).toBe(true)
+    expect(results.map(({ metadata }) => metadata.filename).sort()).toEqual(
+      FIXTURE_NAMES
+    )
+  })
+
+  test('directory results in an array of results', async () => {
+    const results = (await sqip({
+      ...mockedConfig,
+      input: DIR_FIXTURES
+    })) as SqipResult[]
+
+    expect(Array.isArray(results)).toBe(true)
+    expect(results.length).toBeGreaterThanOrEqual(FIXTURE_NAMES.length)
+  })
+
+  test('glob matching a single file results in a single result', async () => {
+    const result = (await sqip({
+      ...mockedConfig,
+      input: `${DIR_FIXTURES}/bea*.jpg`
+    })) as SqipResult
+
+    expect(Array.isArray(result)).toBe(false)
+    expect(result.metadata.filename).toBe('beach')
+  })
+
+  test('logs every processed file', async () => {
+    logSpy.mockImplementation(() => null)
+    await sqip({
+      ...mockedConfig,
+      input: GLOB_FIXTURES,
+      silent: false,
+      parseableOutput: true
+    })
+    const processed = logSpy.mock.calls
+      .map(([line]) => String(line))
+      .filter((line) => line.startsWith('Processing: '))
+    expect(processed).toHaveLength(FIXTURE_NAMES.length)
+    logSpy.mockReset()
+  })
+})
+
+describe('output handling', () => {
+  let dir: string
+
+  beforeEach(async () => {
+    dir = await fs.mkdtemp(resolve(tmpdir(), 'sqip-output-test-'))
+  })
+
+  afterEach(async () => {
+    await fs.remove(dir)
+  })
+
+  test('creates file at given path', async () => {
+    const output = resolve(dir, 'custom-name.svg')
+    await sqip({ ...mockedConfig, input: FILE_DEMO_BEACH, output })
+
+    expect((await fs.readFile(output)).toString()).toBe(EXAMPLE_SVG)
+  })
+
+  test('stores file within existing directory', async () => {
+    await sqip({ ...mockedConfig, input: FILE_DEMO_BEACH, output: dir })
+
+    expect(await fs.readdir(dir)).toEqual(['beach.svg'])
+    expect((await fs.readFile(resolve(dir, 'beach.svg'))).toString()).toBe(
+      EXAMPLE_SVG
+    )
+  })
+
+  test('uses outputFileName within existing directory', async () => {
+    await sqip({
+      ...mockedConfig,
+      input: FILE_DEMO_BEACH,
+      output: dir,
+      outputFileName: 'renamed'
+    })
+
+    expect(await fs.readdir(dir)).toEqual(['renamed.svg'])
+  })
+
+  test('stores one file per input within existing directory', async () => {
+    await sqip({ ...mockedConfig, input: GLOB_FIXTURES, output: dir })
+
+    expect((await fs.readdir(dir)).sort()).toEqual(
+      FIXTURE_NAMES.map((name) => `${name}.svg`)
+    )
+  })
+
+  // @todo the overwrite protection in processFile never takes effect, as its
+  // error is swallowed. Existing files have always been replaced.
+  test('replaces existing files', async () => {
+    const output = resolve(dir, 'existing.svg')
+    await fs.writeFile(output, 'old content')
+
+    await sqip({ ...mockedConfig, input: FILE_DEMO_BEACH, output })
+
+    expect((await fs.readFile(output)).toString()).toBe(EXAMPLE_SVG)
+  })
+
+  test('does not write a file when no output is given', async () => {
+    const cwdFiles = await fs.readdir(process.cwd())
+    await sqip({ ...mockedConfig, input: FILE_DEMO_BEACH })
+    expect(await fs.readdir(process.cwd())).toEqual(cwdFiles)
+  })
+
+  test('reports location of stored file when not silent', async () => {
+    logSpy.mockImplementation(() => null)
+    const output = resolve(dir, 'reported.svg')
+    await sqip({
+      ...mockedConfig,
+      input: FILE_DEMO_BEACH,
+      output,
+      silent: false,
+      parseableOutput: true
+    })
+    expect(logSpy).toHaveBeenCalledWith(`Stored at: ${output}`)
+    logSpy.mockReset()
+  })
+})
+
+describe('input errors', () => {
+  test('throws when file is not readable', async () => {
+    const dir = await fs.mkdtemp(resolve(tmpdir(), 'sqip-unreadable-test-'))
+    const file = resolve(dir, 'unreadable.jpg')
+    await fs.copyFile(FILE_DEMO_BEACH, file)
+    await fs.chmod(file, 0o000)
+
+    try {
+      await expect(sqip({ ...mockedConfig, input: file })).rejects.toThrow(
+        `Unable to read file ${file}`
+      )
+    } finally {
+      await fs.chmod(file, 0o644)
+      await fs.remove(dir)
+    }
+  })
+
+  test('throws when glob does not match any file', async () => {
+    await expect(
+      sqip({ ...mockedConfig, input: `${DIR_FIXTURES}/*.does-not-exist` })
+    ).rejects.toThrow('Unable to find any files')
+  })
+
+  test('throws when file is not an image', async () => {
+    await expect(
+      sqip({ ...mockedConfig, input: resolve(__dirname, 'sqip.test.ts') })
+    ).rejects.toThrow()
   })
 })

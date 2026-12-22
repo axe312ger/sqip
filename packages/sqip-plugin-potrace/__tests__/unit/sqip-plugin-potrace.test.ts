@@ -2,6 +2,8 @@ import { resolve } from 'path'
 import { readFileSync } from 'fs'
 
 import { load as cheerioLoad } from 'cheerio'
+import potrace from '@gatsbyjs/potrace'
+import sharp from 'sharp'
 
 import sqipPluginPotrace from '../../src/sqip-plugin-potrace'
 import { SqipImageMetadata, mockedMetadata } from 'sqip'
@@ -109,9 +111,124 @@ describe('sqip-plugin-potrace', () => {
       options: {},
       sqipConfig: mockedConfig
     })
-    const svgMetadata: SqipImageMetadata = { ...potraceMockedMetadata, type: 'svg' }
+    const svgMetadata: SqipImageMetadata = {
+      ...potraceMockedMetadata,
+      type: 'svg'
+    }
     await expect(
       plugin.apply(Buffer.from('test'), svgMetadata)
     ).rejects.toThrow('raster image')
+  })
+})
+
+describe('potrace options', () => {
+  // Tracing the full size fixture is slow, a small version is sufficient here
+  let smallImage: Buffer
+
+  beforeAll(async () => {
+    smallImage = await sharp(fileContent).resize(300).toBuffer()
+  })
+
+  const run = async (pluginOptions: Record<string, unknown> = {}) => {
+    const plugin = new sqipPluginPotrace({
+      pluginOptions,
+      options: {},
+      sqipConfig: mockedConfig
+    })
+    const metadata = { ...potraceMockedMetadata }
+    const result = await plugin.apply(smallImage, metadata)
+    return {
+      plugin,
+      metadata,
+      svg: result.toString(),
+      $: cheerioLoad(result, { xml: true })
+    }
+  }
+
+  test('marks traced result as svg', async () => {
+    const { metadata } = await run()
+    expect(metadata.type).toBe('svg')
+    expect(metadata.mimeType).toBe('image/svg')
+  })
+
+  test('marks posterized result as svg', async () => {
+    const { metadata } = await run({ posterize: true, steps: 2 })
+    expect(metadata.type).toBe('svg')
+    expect(metadata.mimeType).toBe('image/svg')
+  })
+
+  test('trace has no background by default', async () => {
+    const { $ } = await run()
+    expect($('svg > rect')).toHaveLength(0)
+  })
+
+  test('accepts palette color names for color and background', async () => {
+    const { $ } = await run({
+      color: 'DarkVibrant',
+      background: 'LightMuted'
+    })
+    expect($('svg path').attr('fill')).toBe('#040201')
+    expect($('svg > rect').attr('fill')).toBe('#040202')
+  })
+
+  test('posterize accepts custom colors', async () => {
+    const { $ } = await run({
+      posterize: true,
+      steps: 2,
+      color: '#123456',
+      background: 'Muted'
+    })
+    expect($('svg path').first().attr('fill')).toBe('#123456')
+    expect($('svg > rect').attr('fill')).toBe('#040204')
+  })
+
+  test('posterize creates one path per step', async () => {
+    expect(
+      (await run({ posterize: true, steps: 2 })).$('svg path')
+    ).toHaveLength(2)
+    expect(
+      (await run({ posterize: true, steps: 3 })).$('svg path')
+    ).toHaveLength(3)
+  })
+
+  test('threshold changes the traced shape', async () => {
+    const dark = await run({ threshold: 40 })
+    const bright = await run({ threshold: 200 })
+    expect(dark.$('svg path').attr('d')).not.toBe(
+      bright.$('svg path').attr('d')
+    )
+    // A higher threshold turns more of the image into the shape
+    expect(bright.svg.length).not.toBe(dark.svg.length)
+  })
+
+  test('blackOnWhite inverts the traced shape', async () => {
+    const regular = await run({ threshold: 120 })
+    const inverted = await run({ threshold: 120, blackOnWhite: false })
+    expect(inverted.$('svg path').attr('d')).not.toBe(
+      regular.$('svg path').attr('d')
+    )
+  })
+
+  test('turdSize suppresses speckles', async () => {
+    const detailed = await run({ turdSize: 0 })
+    const clean = await run({ turdSize: 500 })
+    expect(clean.svg.length).toBeLessThan(detailed.svg.length)
+  })
+
+  test('maps turnPolicy names to potrace constants', async () => {
+    const mapped = new sqipPluginPotrace({
+      pluginOptions: { turnPolicy: 'TURNPOLICY_BLACK' },
+      options: {},
+      sqipConfig: mockedConfig
+    })
+    const fallback = new sqipPluginPotrace({
+      pluginOptions: { turnPolicy: 'DOES_NOT_EXIST' },
+      options: {},
+      sqipConfig: mockedConfig
+    })
+    expect(mapped.options.turnPolicy).toBe(potrace.Potrace.TURNPOLICY_BLACK)
+    expect(fallback.options.turnPolicy).toBe(
+      potrace.Potrace.TURNPOLICY_MINORITY
+    )
   })
 })

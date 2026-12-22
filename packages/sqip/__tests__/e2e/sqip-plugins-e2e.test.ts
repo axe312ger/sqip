@@ -1,0 +1,236 @@
+import { resolve } from 'path'
+
+import { load as cheerioLoad } from 'cheerio'
+import { isBlurhashValid } from 'blurhash'
+import sharp from 'sharp'
+import { vi } from 'vitest'
+
+import { sqip, SqipResult, PluginType } from '../../src/sqip'
+
+// Runs the node api with the real plugins and their binaries, nothing is
+// mocked. Ensures all plugins work on their own and combined with each other.
+
+const DIR_FIXTURES = resolve(__dirname, '../../../..', '__tests__', 'fixtures')
+const FILE_DEMO_BEACH = resolve(DIR_FIXTURES, 'beach.jpg')
+const FILE_TRANSPARENT = resolve(DIR_FIXTURES, 'transparent-background.png')
+
+vi.setConfig({ testTimeout: 30000 })
+
+const run = async (plugins?: PluginType[], input = FILE_DEMO_BEACH) =>
+  (await sqip({ input, ...(plugins ? { plugins } : {}) })) as SqipResult
+
+function expectSvg(result: SqipResult) {
+  expect(result.metadata.type).toBe('svg')
+
+  const content = result.content.toString()
+  expect(content.startsWith('<svg')).toBe(true)
+
+  const $ = cheerioLoad(content, { xml: true })
+  expect($('svg')).toHaveLength(1)
+  return { $, content }
+}
+
+describe('plugins e2e', () => {
+  test('default plugins create a blurred, optimized svg with data uris', async () => {
+    const result = await run()
+    const { $, content } = expectSvg(result)
+
+    // primitive: 8 shapes
+    expect($('svg g > *:not(g):not(rect)')).toHaveLength(8)
+    // blur
+    expect(content).toContain('blur(12px)')
+    // svgo
+    expect(content).not.toContain('\n')
+    // data-uri
+    expect(result.metadata.dataURI).toMatch(/^data:image\/svg\+xml,%3csvg/)
+    expect(
+      Buffer.from(
+        String(result.metadata.dataURIBase64).replace(
+          'data:image/svg+xml;base64,',
+          ''
+        ),
+        'base64'
+      ).toString()
+    ).toBe(content)
+
+    expect(result.metadata.width).toBe(300)
+    expect(result.metadata.height).toBe(188)
+    expect(content.length).toBeLessThan(1500)
+  })
+
+  test('primitive', async () => {
+    const result = await run([
+      { name: 'primitive', options: { numberOfPrimitives: 4, mode: 1 } }
+    ])
+    const { $ } = expectSvg(result)
+
+    // Mode 1 creates triangles only
+    expect($('svg > g > polygon')).toHaveLength(4)
+    expect($('svg > rect')).toHaveLength(1)
+  })
+
+  test('triangle', async () => {
+    const result = await run(['triangle'])
+    const { $ } = expectSvg(result)
+
+    expect($('svg path, svg polygon').length).toBeGreaterThan(10)
+    expect($('svg rect')).toHaveLength(0)
+  })
+
+  test('pixels', async () => {
+    const result = await run(['pixels'])
+    const { $ } = expectSvg(result)
+
+    expect($('svg > g > rect')).toHaveLength(8 * 5)
+    expect($('svg').attr('width')).toBe('300')
+    expect($('svg').attr('height')).toBe('188')
+  })
+
+  test('pixels with options', async () => {
+    const result = await run([{ name: 'pixels', options: { pixels: 4 } }])
+    const { $ } = expectSvg(result)
+
+    expect($('svg > g > rect')).toHaveLength(4 * 3)
+  })
+
+  test('pixels keeps transparency', async () => {
+    const result = await run(['pixels'], FILE_TRANSPARENT)
+    const { $ } = expectSvg(result)
+
+    expect(result.metadata.backgroundColor).toMatch(/^#[0-9a-f]{6}00$/)
+    expect($('svg > g > rect').length).toBeGreaterThan(0)
+    expect($('svg > g > rect').length).toBeLessThan(8 * 8)
+  })
+
+  test('potrace', async () => {
+    const result = await run(['potrace'])
+    const { $ } = expectSvg(result)
+
+    expect($('svg path')).toHaveLength(1)
+    expect($('svg path').attr('fill')).toBe(
+      result.metadata.palette.Vibrant?.hex
+    )
+  })
+
+  test('potrace posterize', async () => {
+    const result = await run([
+      { name: 'potrace', options: { posterize: true, steps: 3 } }
+    ])
+    const { $ } = expectSvg(result)
+
+    expect($('svg path')).toHaveLength(3)
+    expect($('svg > rect').attr('fill')).toBe(
+      result.metadata.palette.DarkMuted?.hex
+    )
+  })
+
+  test('blurhash', async () => {
+    const result = await run(['blurhash'])
+
+    expect(result.metadata.type).toBe('pixel')
+    expect(result.metadata.mimeType).toBe('image/jpeg')
+    expect(isBlurhashValid(String(result.metadata.blurhash)).result).toBe(true)
+    expect(result.metadata.dataURIBase64).toMatch(/^data:image\/jpeg;base64,/)
+    expect((await sharp(result.content).metadata()).format).toBe('jpeg')
+  })
+
+  test.each([['pixels'], ['potrace'], ['triangle'], ['primitive']])(
+    '%s combined with blur, svgo and data-uri',
+    async (plugin) => {
+      const plain = await run([plugin])
+      const result = await run([plugin, 'blur', 'svgo', 'data-uri'])
+      const { $, content } = expectSvg(result)
+
+      // blur wraps everything into one blurred group
+      expect($('svg > g')).toHaveLength(1)
+      expect($('svg > g').attr('filter')).toBe('blur(12px)')
+      // svgo
+      expect(content).not.toContain('\n')
+      // data-uri
+      expect(String(result.metadata.dataURI).length).toBeGreaterThan(
+        content.length
+      )
+      expect(result.metadata.dataURIBase64).toMatch(
+        /^data:image\/svg\+xml;base64,/
+      )
+      // Still the same image
+      expect(result.metadata.width).toBe(plain.metadata.width)
+      expect(result.metadata.height).toBe(plain.metadata.height)
+    }
+  )
+
+  test('svgo reduces the size of the result', async () => {
+    const plain = await run(['pixels'])
+    const optimized = await run(['pixels', 'svgo'])
+
+    expectSvg(optimized)
+    expect(optimized.content.length).toBeLessThan(plain.content.length * 0.8)
+  })
+
+  test('legacy blur', async () => {
+    const result = await run([
+      'pixels',
+      { name: 'blur', options: { legacyBlur: true, blur: 20 } }
+    ])
+    const { $ } = expectSvg(result)
+
+    expect($('svg filter#b > feGaussianBlur').attr('stdDeviation')).toBe('20')
+    expect($('svg > g').attr('filter')).toBe('url(#b)')
+  })
+
+  test('raster plugins refuse to run after a plugin that created a svg', async () => {
+    vi.spyOn(console, 'log').mockImplementation(() => null)
+    vi.spyOn(console, 'dir').mockImplementation(() => null)
+
+    await expect(run(['pixels', 'primitive'])).rejects.toThrow(
+      'needs a raster image'
+    )
+
+    vi.restoreAllMocks()
+  })
+
+  test('multiple files are processed with real plugins', async () => {
+    const results = (await sqip({
+      input: `${DIR_FIXTURES}/*.{jpg,png}`,
+      plugins: ['pixels', 'svgo']
+    })) as unknown as SqipResult[]
+
+    expect(results.map(({ metadata }) => metadata.filename).sort()).toEqual([
+      'CMYK-example',
+      'beach',
+      'transparent-background'
+    ])
+    results.forEach((result) => expectSvg(result))
+  })
+
+  test.each(['webp', 'png', 'tiff', 'gif', 'avif'] as const)(
+    'accepts %s as input',
+    async (format) => {
+      const input = await sharp(FILE_DEMO_BEACH)
+        .resize(200)
+        .toFormat(format)
+        .toBuffer()
+      const result = (await sqip({
+        input,
+        outputFileName: `from-${format}`,
+        plugins: ['pixels']
+      })) as SqipResult
+
+      expectSvg(result)
+      expect(result.metadata.originalWidth).toBe(200)
+      expect(result.metadata.originalHeight).toBe(125)
+    }
+  )
+
+  test('width resizes the result of real plugins', async () => {
+    const result = (await sqip({
+      input: FILE_DEMO_BEACH,
+      width: 100,
+      plugins: ['pixels']
+    })) as SqipResult
+    const { $ } = expectSvg(result)
+
+    expect($('svg').attr('width')).toBe('100')
+    expect($('svg').attr('height')).toBe('63')
+  })
+})
