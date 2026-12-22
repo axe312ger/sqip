@@ -146,12 +146,16 @@ export default class sqipPluginPotrace extends SqipPlugin {
       steps
     } = this.options
 
-    const { palette } = metadata
+    const { palette, backgroundColor: detectedBackground } = metadata
 
     if (this.options.posterize) {
       const background =
         (userBackground === 'COLOR_AUTO' && palette.DarkMuted?.hex) ||
-        parseColor({ color: userBackground, palette })
+        parseColor({
+          color: userBackground,
+          palette,
+          backgroundColor: detectedBackground
+        })
       const color =
         (userColor === 'COLOR_AUTO' && palette.LightVibrant?.hex) ||
         parseColor({ color: userColor, palette })
@@ -178,7 +182,11 @@ export default class sqipPluginPotrace extends SqipPlugin {
     const background =
       userBackground === 'COLOR_AUTO'
         ? 'transparent'
-        : parseColor({ color: userBackground, palette })
+        : parseColor({
+            color: userBackground,
+            palette,
+            backgroundColor: detectedBackground
+          })
     const color =
       (userColor === 'COLOR_AUTO' && palette.Vibrant?.hex) ||
       parseColor({ color: userColor, palette })

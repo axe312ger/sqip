@@ -64,6 +64,8 @@ export default class SVGPlugin extends SqipPlugin {
     }
   }
 
+  public options: BlurOptions
+
   async apply(
     imageBuffer: Buffer,
     metadata: SqipImageMetadata
@@ -103,14 +105,11 @@ export default class SVGPlugin extends SqipPlugin {
       else
         group.attr('filter', `blur(${cssBlur})`)
 
-      const bg = String(
-        this.options.backgroundColor
-          ? parseColor({
-              color: this.options.backgroundColor as string, // @todo TypeScript of our plugins really needs some love
-              palette: metadata.palette
-            })
-          : metadata.palette['Muted']?.hex
-      ).toLowerCase()
+      const bg = parseColor({
+        color: this.options.backgroundColor || 'Muted',
+        palette: metadata.palette,
+        backgroundColor: metadata.backgroundColor
+      }).toLowerCase()
 
       if (!bg.match(/[0-9a-f]{6}00/)) {
         const imageBorderFix = SVG(

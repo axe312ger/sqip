@@ -83,8 +83,9 @@ export default class PixelsPlugin extends SqipPlugin {
       backgroundColor === 'DETECT'
         ? metadata.backgroundColor
         : parseColor({
-            color: this.options.backgroundColor as string, // @todo TypeScript of our plugins really needs some love
-            palette: metadata.palette
+            color: backgroundColor,
+            palette: metadata.palette,
+            backgroundColor: metadata.backgroundColor
           })
 
     const pixelSize = Math.ceil(

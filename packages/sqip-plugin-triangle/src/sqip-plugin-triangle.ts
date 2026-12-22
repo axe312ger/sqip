@@ -149,14 +149,18 @@ export default class TrianglePlugin extends SqipPlugin {
     }
     await this.checkForTriangle()
 
-    const { filename, palette } = metadata
+    const { filename, palette, backgroundColor } = metadata
 
     const tmpFile = path.join(os.tmpdir(), `${filename}-${Date.now()}`)
     const tmpSvgFile = path.join(os.tmpdir(), `${filename}-${Date.now()}.svg`)
 
     await writeFile(tmpFile, imageBuffer)
 
-    const bg = parseColor({ color: this.options.bg, palette }).toLowerCase()
+    const bg = parseColor({
+      color: this.options.bg,
+      palette,
+      backgroundColor
+    }).toLowerCase()
 
     const triangleArgs = [
       '-in',

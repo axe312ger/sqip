@@ -99,6 +99,29 @@ describe('parseColor', () => {
     } as any
     expect(parseColor({ palette, color: 'Muted' })).toBe('Muted')
   })
+
+  test('uses the detected background when a requested palette key is missing', () => {
+    const palette = {} as any
+    expect(
+      parseColor({ palette, color: 'Muted', backgroundColor: '#ffffffff' })
+    ).toBe('#ffffffff')
+  })
+
+  test('keeps literal colors even when a background fallback is provided', () => {
+    const palette = {} as any
+    expect(
+      parseColor({ palette, color: '#00ff00', backgroundColor: '#ffffffff' })
+    ).toBe('#00ff00')
+  })
+
+  test('keeps the swatch hex over the background fallback', () => {
+    const palette = {
+      Vibrant: { hex: '#ff0000' }
+    } as any
+    expect(
+      parseColor({ palette, color: 'Vibrant', backgroundColor: '#ffffffff' })
+    ).toBe('#ff0000')
+  })
 })
 
 describe('findBackgroundColor', () => {

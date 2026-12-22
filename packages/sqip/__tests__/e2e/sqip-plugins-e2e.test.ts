@@ -233,4 +233,109 @@ describe('plugins e2e', () => {
     expect($('svg').attr('width')).toBe('100')
     expect($('svg').attr('height')).toBe('63')
   })
+
+  describe('blank palette backgrounds', () => {
+    const createBlank = (alpha: number) =>
+      sharp({
+        create: {
+          width: 16,
+          height: 16,
+          channels: 4,
+          background: { r: 255, g: 255, b: 255, alpha }
+        }
+      })
+        .png()
+        .toBuffer()
+
+    test.each(['Muted', 'Vibrant'])(
+      'white input requests %s background without palette',
+      async (backgroundColor) => {
+        const result = (await sqip({
+          input: await createBlank(1),
+          outputFileName: 'white',
+          plugins: [
+            'pixels',
+            { name: 'blur', options: { backgroundColor } }
+          ]
+        })) as SqipResult
+        const { $ } = expectSvg(result)
+
+        // Blank images yield no palette entry, so the requested palette name
+        // must resolve to the detected background instead of staying a name.
+        expect(result.metadata.palette.Vibrant).toBeFalsy()
+        expect(result.metadata.backgroundColor).toBe('#ffffffff')
+        expect($('svg > g > rect').first().attr('fill')).toBe('#ffffffff')
+      }
+    )
+
+    test.each(['Muted', 'Vibrant'])(
+      'transparent input requests %s background without palette',
+      async (backgroundColor) => {
+        const result = (await sqip({
+          input: await createBlank(0),
+          outputFileName: 'transparent',
+          plugins: [
+            'pixels',
+            { name: 'blur', options: { backgroundColor } }
+          ]
+        })) as SqipResult
+        const { content } = expectSvg(result)
+
+        // Requested palette names are absent on a blank image, so the lookup
+        // resolves to the detected transparent background color.
+        expect(result.metadata.palette[backgroundColor]).toBeFalsy()
+        expect(result.metadata.backgroundColor).toBe('#ffffff00')
+        // Fully transparent fallback legitimately omits the blur rect, but no
+        // palette *name* may leak into the SVG as an invalid CSS color.
+        expect(content).not.toMatch(/fill="(muted|vibrant)"/i)
+      }
+    )
+
+    test('transparent input keeps its exact alpha in metadata', async () => {
+      const result = (await sqip({
+        input: await createBlank(0),
+        outputFileName: 'transparent',
+        plugins: ['pixels']
+      })) as SqipResult
+      const { $, content } = expectSvg(result)
+
+      expect(result.metadata.backgroundColor).toBe('#ffffff00')
+      // Fully transparent pixels are skipped, nothing invalid is emitted.
+      expect($('svg > g > rect')).toHaveLength(0)
+      expect(content).not.toMatch(/fill="(muted|vibrant|darkmuted)"/i)
+    })
+
+    test.each([
+      ['trace', { background: 'Muted' }],
+      ['posterize', { posterize: true, background: 'Muted' }]
+    ])('potrace %s resolves a missing background palette key', async (_mode, options) => {
+      const result = (await sqip({
+        input: await createBlank(1),
+        outputFileName: 'white',
+        plugins: [{ name: 'potrace', options }]
+      })) as SqipResult
+      const { content } = expectSvg(result)
+
+      expect(result.metadata.palette.Muted).toBeFalsy()
+      expect(content).not.toContain('"Muted"')
+      expect(content).toContain('#ffffffff')
+    })
+
+    test('potrace keeps literal backgrounds and automatic colors', async () => {
+      const literal = (await sqip({
+        input: await createBlank(1),
+        outputFileName: 'white',
+        plugins: [{ name: 'potrace', options: { background: '#ff0000' } }]
+      })) as SqipResult
+      expect(literal.content.toString()).toContain('fill="#ff0000"')
+
+      const automatic = (await sqip({
+        input: FILE_DEMO_BEACH,
+        plugins: ['potrace']
+      })) as SqipResult
+      expect(automatic.content.toString()).toContain(
+        `fill="${automatic.metadata.palette.Vibrant?.hex}"`
+      )
+    })
+  })
 })

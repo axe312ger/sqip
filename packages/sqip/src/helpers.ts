@@ -82,11 +82,37 @@ https://github.com/micromatch/micromatch#matching-features`
 interface ParseColorOptions {
   palette: Palette
   color: string
+  backgroundColor?: string
 }
 
-export function parseColor({ palette, color }: ParseColorOptions): string {
-  // @todo test, fallback to or detect transparent as color (for bg)
-  return palette[color]?.hex || color
+export const PALETTE_KEYS: (keyof Palette)[] = [
+  'Background',
+  'Vibrant',
+  'DarkVibrant',
+  'LightVibrant',
+  'Muted',
+  'DarkMuted',
+  'LightMuted'
+]
+
+export function parseColor({
+  palette,
+  color,
+  backgroundColor
+}: ParseColorOptions): string {
+  const swatch = palette[color]?.hex
+  if (swatch) {
+    return swatch
+  }
+
+  // A requested palette key may be missing entirely (e.g. blank images yield
+  // no palette at all). Falling back to the detected background keeps literal
+  // colors and swatches untouched while avoiding invalid CSS color names.
+  if (backgroundColor && PALETTE_KEYS.includes(color)) {
+    return backgroundColor
+  }
+
+  return color
 }
 
 export async function findBackgroundColor(
@@ -144,20 +170,7 @@ export async function findBackgroundColor(
   }, {})
 
   // Find the most frequent color, taking into account transparency
-  const backgroundColor = Object.keys(colorCount).reduce((a, b) =>
+  return Object.keys(colorCount).reduce((a, b) =>
     colorCount[a] > colorCount[b] ? a : b
   )
-
-  // If you want to detect and handle (semi) transparent backgrounds specifically
-  const isTransparent = (color: string) => {
-    // Extract the alpha value from the hex color
-    const alpha = parseInt(color.slice(7, 9), 16) / 255
-    return alpha < 1
-  }
-
-  // Example usage: Check if the background is transparent
-  if (isTransparent(backgroundColor)) {
-    return backgroundColor
-  }
-  return backgroundColor
 }
