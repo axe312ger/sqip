@@ -1,6 +1,6 @@
 # Contributing to SQIP
 
-[![CI](https://github.com/axe312ger/sqip/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/axe312ger/sqip/actions/workflows/ci.yml) [![Maintainability](https://api.codeclimate.com/v1/badges/fc81fa5e535561c0a6ff/maintainability)](https://codeclimate.com/github/axe312ger/sqip/maintainability)
+[![CI](https://github.com/axe312ger/sqip/actions/workflows/ci.yml/badge.svg)](https://github.com/axe312ger/sqip/actions/workflows/ci.yml) [![Maintainability](https://api.codeclimate.com/v1/badges/fc81fa5e535561c0a6ff/maintainability)](https://codeclimate.com/github/axe312ger/sqip/maintainability)
 
 [![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-v1.4%20adopted-ff69b4.svg)](CODE_OF_CONDUCT.md)
 

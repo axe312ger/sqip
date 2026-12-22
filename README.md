@@ -3,7 +3,7 @@
 [![npm](https://img.shields.io/npm/v/sqip.svg)](https://www.npmjs.com/package/sqip)
 [![npm](https://img.shields.io/npm/dm/sqip.svg)](https://www.npmjs.com/package/sqip)
 
-[![CI](https://github.com/axe312ger/sqip/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/axe312ger/sqip/actions/workflows/ci.yml)
+[![CI](https://github.com/axe312ger/sqip/actions/workflows/ci.yml/badge.svg)](https://github.com/axe312ger/sqip/actions/workflows/ci.yml)
 [![codecov](https://codecov.io/gh/axe312ger/sqip/branch/master/graph/badge.svg)](https://codecov.io/gh/axe312ger/sqip)
 [![Maintainability](https://api.codeclimate.com/v1/badges/fc81fa5e535561c0a6ff/maintainability)](https://codeclimate.com/github/axe312ger/sqip/maintainability)
 [![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-v1.4%20adopted-ff69b4.svg)](CODE_OF_CONDUCT.md)
