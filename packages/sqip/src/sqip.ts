@@ -185,20 +185,24 @@ async function processFile({
 
   // Write result svg if desired
   if (output) {
-    try {
-      // Test if output path already exists
-      const stats = await fs.stat(output)
+    outputPath = output
+    if ((await fs.stat(output).catch(() => null))?.isDirectory()) {
+      // Plugins that set no type leave the input MIME type, keep .svg for them
+      const extension =
+        (metadata.type !== 'unknown' && mime.getExtension(metadata.mimeType)) ||
+        'svg'
+      outputPath = path.resolve(output, `${outputFileName}.${extension}`)
+    }
 
-      // Throw if it is a file and already exists
-      if (!stats.isDirectory()) {
-        throw new Error(
-          `File ${output} already exists. Overwriting is not yet supported.`
-        )
-      }
-      outputPath = path.resolve(output, `${outputFileName}.svg`)
-    } catch {
-      // Output directory or file does not exist. We will create it later on.
-      outputPath = output
+    // Replacing older results is fine, replacing the source image is not
+    if (
+      filePath !== '-' &&
+      (await fs.realpath(outputPath).catch(() => null)) ===
+        (await fs.realpath(filePath))
+    ) {
+      throw new Error(
+        `Refusing to overwrite the input image ${filePath}. Choose another output path.`
+      )
     }
 
     debug(`Writing ${outputPath}`)

@@ -719,8 +719,48 @@ describe('output handling', () => {
     )
   })
 
-  // @todo the overwrite protection in processFile never takes effect, as its
-  // error is swallowed. Existing files have always been replaced.
+  test('names the file after the MIME type of the result', async () => {
+    mockedPrimitive.prototype.apply.mockImplementationOnce(
+      async (_buffer: Buffer, metadata: SqipImageMetadata) => {
+        metadata.type = 'pixel'
+        metadata.mimeType = 'image/jpeg'
+        return Buffer.from('jpeg')
+      }
+    )
+    await sqip({ ...mockedConfig, input: FILE_DEMO_BEACH, output: dir })
+
+    expect(await fs.readdir(dir)).toEqual(['beach.jpg'])
+  })
+
+  test('refuses to overwrite the input image', async () => {
+    const input = resolve(dir, 'beach.jpg')
+    await fs.copyFile(FILE_DEMO_BEACH, input)
+    const original = await fs.readFile(input)
+
+    await expect(
+      sqip({ ...mockedConfig, input, output: input })
+    ).rejects.toThrow(`Refusing to overwrite the input image ${input}`)
+    expect(await fs.readFile(input)).toEqual(original)
+  })
+
+  test('refuses to overwrite the input image within the output directory', async () => {
+    const input = resolve(dir, 'beach.jpg')
+    await fs.copyFile(FILE_DEMO_BEACH, input)
+    const original = await fs.readFile(input)
+    mockedPrimitive.prototype.apply.mockImplementationOnce(
+      async (_buffer: Buffer, metadata: SqipImageMetadata) => {
+        metadata.type = 'pixel'
+        metadata.mimeType = 'image/jpeg'
+        return Buffer.from('jpeg')
+      }
+    )
+
+    await expect(sqip({ ...mockedConfig, input, output: dir })).rejects.toThrow(
+      'Refusing to overwrite the input image'
+    )
+    expect(await fs.readFile(input)).toEqual(original)
+  })
+
   test('replaces existing files', async () => {
     const output = resolve(dir, 'existing.svg')
     await fs.writeFile(output, 'old content')
