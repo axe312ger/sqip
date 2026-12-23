@@ -383,5 +383,8 @@ describe('sqip-plugin-shape-transform', () => {
     expect($('symbol')).toHaveLength(1)
     expect($('use')).toHaveLength(count)
     expect($('use').attr('href')).toBe(`#${$('symbol').attr('id')}`)
+    expect($('symbol').attr('id') === first('symbol').attr('id')).toBe(
+      shape === 'heart'
+    )
   })
 })
