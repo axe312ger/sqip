@@ -144,6 +144,7 @@ describe('loadShape', () => {
     ['rotated circles', '<circle r="10" transform="rotate(45)"/>', 0.785],
     ['tiny shapes', '<path d="M0 0h1v1H0zM.25 .25v.5h.5v-.5z"/>', 0.75],
     ['tiny circles', '<circle r=".04"/>', 0.785],
+    ['tiny rounded rects', '<rect width="1" height="1" rx=".5"/>', 0.785],
     ['bow ties', '<path d="M0 0L30 30 0 30 30 0z"/>', 0.5]
   ])('draws %s', async (_, markup, expected) => {
     const symbol = await createShapeSymbol(`<svg>${markup}</svg>`)
@@ -179,6 +180,12 @@ describe('loadShape', () => {
         `<!DOCTYPE svg [<!ENTITY a "javascript:x">]><svg><a href="&a;"><path d="M0 0h40v40H0z"/></a></svg>`
       )
     ).rejects.toThrow('external')
+  })
+
+  test('rejects shapes too thin to render', async () => {
+    await expect(
+      loadShape('<svg><rect width="40" height=".0001"/></svg>')
+    ).rejects.toThrow('too thin')
   })
 
   test('rejects malformed transforms quickly', async () => {

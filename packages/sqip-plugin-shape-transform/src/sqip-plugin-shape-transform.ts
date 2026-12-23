@@ -186,6 +186,9 @@ export default class ShapePlugin extends SqipPlugin {
       el.replace(use)
     }
 
+    for (const el of canvas.find('use')) {
+      replacedSymbols.delete(el.node.getAttribute('href'))
+    }
     canvas.find('defs > symbol').forEach((el) => {
       if (replacedSymbols.has(`#${el.node.getAttribute('id')}`)) el.remove()
     })

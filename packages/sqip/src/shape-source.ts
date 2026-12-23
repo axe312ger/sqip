@@ -96,7 +96,7 @@ export function localBBox(el: SvgElement): Box {
   }
 }
 
-// Geometry as path data, corners of rounded rects are kept square
+// Geometry as path data
 function toPathData(tag: string, attributes: Record<string, string>): string {
   const n = (name: string) => Number(attributes[name] ?? 0)
   switch (tag) {
@@ -105,8 +105,17 @@ function toPathData(tag: string, attributes: Record<string, string>): string {
     case 'polygon':
     case 'polyline':
       return `M${attributes.points}z`
-    case 'rect':
-      return `M${n('x')} ${n('y')}h${n('width')}v${n('height')}h${-n('width')}z`
+    case 'rect': {
+      const [w, h] = [n('width'), n('height')]
+      // A missing radius takes the value of the other one
+      const rx = Math.min(Number(attributes.rx ?? attributes.ry ?? 0), w / 2)
+      const ry = Math.min(Number(attributes.ry ?? attributes.rx ?? 0), h / 2)
+      if (!(rx > 0 && ry > 0)) {
+        return `M${n('x')} ${n('y')}h${w}v${h}h${-w}z`
+      }
+      const corner = (x: number, y: number) => `a${rx} ${ry} 0 0 1 ${x} ${y}`
+      return `M${n('x') + rx} ${n('y')}h${w - 2 * rx}${corner(rx, ry)}v${h - 2 * ry}${corner(-rx, ry)}h${2 * rx - w}${corner(-rx, -ry)}v${2 * ry - h}${corner(rx, -ry)}z`
+    }
     default: {
       const rx = n(tag === 'circle' ? 'r' : 'rx')
       const ry = n(tag === 'circle' ? 'r' : 'ry')
@@ -404,6 +413,10 @@ export async function loadShape(shape: string): Promise<ShapeSource> {
     ])
   )
   const size = Math.max(box.width, box.height)
+  // Would round to an empty viewBox, which is not rendered
+  if (Math.min(box.width, box.height) < size / 200) {
+    throw new Error('shape is too thin, it looks like a line')
+  }
   const zoom =
     size < MIN_SIZE ? 10 ** Math.ceil(Math.log10(MIN_SIZE / size)) : 1
 

@@ -2,13 +2,19 @@ import { gzipSync } from 'node:zlib'
 import sharp from 'sharp'
 
 // Compare packed 8-bit RGB on a white matte, including transparent SVGs.
-export function rasterize(
+export async function rasterize(
   input: Buffer | string,
   width: number,
   height: number
 ): Promise<Buffer> {
-  return sharp(input)
-    .autoOrient()
+  // Its own step: sharp resizes before it rotates within one pipeline
+  const upright =
+    typeof input === 'string'
+      ? input
+      : (await sharp(input).metadata()).orientation
+        ? await sharp(input).autoOrient().toBuffer()
+        : input
+  return sharp(upright)
     .toColourspace('srgb')
     .flatten({ background: '#fff' })
     .resize(width, height, { fit: 'fill' })

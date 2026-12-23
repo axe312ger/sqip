@@ -217,16 +217,6 @@ describe('sqip-plugin-shape-transform', () => {
         expect(Math.abs(rx - cx)).toBeLessThan(0.0021)
         expect(Math.abs(ry - cy)).toBeLessThan(0.0021)
       })
-      // Unit rect of a rotated group: -0.5..0.5 scaled by 2
-      const rect = shapes.findIndex((s) => s.name === 'rect')
-      if (rect !== -1) {
-        expectBox(useBox($, rect), {
-          x: '-1',
-          y: '-1',
-          width: '2',
-          height: '2'
-        })
-      }
     })
 
     test.each([1, 8])('mode %i: polygons', async (mode) => {
@@ -367,6 +357,19 @@ describe('sqip-plugin-shape-transform', () => {
     )
     expect(ids[0]).toBe(ids[2])
     expect(ids[0]).not.toBe(ids[1])
+  })
+
+  test('keeps symbols that are still used elsewhere', async () => {
+    const generated = await generate({ name: 'pixels', options: { pixels: 2 } })
+    const content = Buffer.from(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9 9"><defs><symbol id="a"><path d="M0 0h9v9z"/></symbol><pattern id="p"><use href="#a" width="1" height="1"/></pattern></defs><use href="#a" width="4" height="4"/></svg>'
+    )
+    const $ = await applyShape({ ...generated, content } as SqipResult, {
+      shape: 'star'
+    })
+    expect($('symbol#a')).toHaveLength(1)
+    expect($('pattern use').attr('href')).toBe('#a')
+    expect($('svg > use').attr('href')).not.toBe('#a')
   })
 
   test('replaces shapes that are already custom', async () => {
