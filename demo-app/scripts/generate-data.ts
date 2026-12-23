@@ -4,13 +4,10 @@ import { promises as fs, existsSync } from 'fs'
 import { gzipSync, brotliCompressSync } from 'zlib'
 
 import sharp from 'sharp'
-import lqipModern from 'lqip-modern'
-import { sqip, resolvePlugins } from 'sqip'
-import type { SqipImageMetadata } from 'sqip'
 import Vibrant from '@behold/sharp-vibrant'
 
 import { variants } from '../src/data/variants.js'
-import type { VariantConfig } from '../src/data/variants.js'
+import { runVariant, runDerivedVariant, runBlurTestBase } from './run-variant.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 
@@ -77,96 +74,6 @@ function formatBytes(bytes: number): string {
 async function getDimensions(filePath: string): Promise<Dimensions> {
   const meta = await sharp(filePath).metadata()
   return { width: meta.width || 0, height: meta.height || 0 }
-}
-
-function dataURItoBuffer(dataURI: string): Buffer {
-  const base64Match = dataURI.match(/^data:[^;]+;base64,(.+)$/)
-  if (base64Match) {
-    return Buffer.from(base64Match[1], 'base64')
-  }
-  const svgMatch = dataURI.match(/^data:[^,]+,(.+)$/)
-  if (svgMatch) {
-    return Buffer.from(decodeURIComponent(svgMatch[1]))
-  }
-  return Buffer.from(dataURI)
-}
-
-async function runVariant(
-  variant: VariantConfig,
-  imagePath: string,
-  dist: string
-): Promise<Buffer | string> {
-  if (variant.thumbnail) {
-    const buf = await sharp(imagePath).resize(300).jpeg({ quality: 80 }).toBuffer()
-    await fs.writeFile(dist, buf)
-    return buf
-  }
-
-  if (variant.lqipModern) {
-    const opts: Record<string, unknown> = {
-      outputFormat: variant.lqipModern.outputFormat,
-    }
-    if (variant.lqipModern.resize) opts.resize = variant.lqipModern.resize
-    const result = await lqipModern(imagePath, opts as any)
-    await fs.writeFile(dist, result.content)
-    return result.content
-  }
-
-  // sqip variant
-  const plugins = variant.sqipConfig!.plugins
-  const result = await sqip({ input: imagePath, plugins, silent: true })
-  const { content, metadata } = Array.isArray(result) ? result[0] : result
-
-  // Blurhash outputs a JPEG as dataURIBase64; SVG plugins output dataURI
-  const dataURI = (metadata.dataURIBase64 || metadata.dataURI) as string | undefined
-  if (dataURI) {
-    const buf = dataURItoBuffer(dataURI)
-    await fs.writeFile(dist, buf)
-    return buf
-  }
-
-  await fs.writeFile(dist, content)
-  return content
-}
-
-/**
- * For variants with `deriveFrom`, apply only the variant's own plugins
- * (e.g. blur, svgo, data-uri) on a cached base SVG buffer.
- * This ensures non-deterministic plugins like primitive run only once.
- */
-async function runDerivedVariant(
-  variant: VariantConfig,
-  baseSvg: Buffer,
-  dist: string,
-  baseMetadata: SqipImageMetadata
-): Promise<Buffer | string> {
-  let buffer: Buffer = Buffer.from(baseSvg)
-
-  // Clone metadata so plugin mutations (e.g. data-uri setting dataURI)
-  // don't leak between variants
-  const metadata: SqipImageMetadata = { ...baseMetadata }
-
-  const plugins = await resolvePlugins(variant.sqipConfig!.plugins)
-
-  for (const { options: pluginOptions, Plugin } of plugins) {
-    const plugin = new Plugin({
-      sqipConfig: { input: '', plugins: [], silent: true },
-      pluginOptions: pluginOptions || {},
-      options: {},
-    })
-    buffer = await plugin.apply(buffer, metadata)
-  }
-
-  // Check if data-uri plugin set a dataURI on the metadata
-  const dataURI = (metadata.dataURIBase64 || metadata.dataURI) as string | undefined
-  if (dataURI) {
-    const buf = dataURItoBuffer(dataURI)
-    await fs.writeFile(dist, buf)
-    return buf
-  }
-
-  await fs.writeFile(dist, buffer)
-  return buffer
 }
 
 async function main() {
@@ -239,18 +146,7 @@ async function main() {
     // Generate the shared base primitive SVG for blur-test derived variants.
     // This runs primitive once so all blur-test variants compare the same shapes.
     const hasDerived = variants.some((v) => v.deriveFrom)
-    let blurTestBase: { svg: Buffer; metadata: SqipImageMetadata } | undefined
-    if (hasDerived) {
-      const baseResult = await sqip({
-        input: imagePath,
-        plugins: ['primitive'],
-        silent: true,
-      })
-      const { content, metadata: baseMeta } = Array.isArray(baseResult)
-        ? baseResult[0]
-        : baseResult
-      blurTestBase = { svg: content, metadata: baseMeta }
-    }
+    const blurTestBase = hasDerived ? await runBlurTestBase(imagePath) : undefined
 
     const results: VariantResult[] = []
 
@@ -261,17 +157,17 @@ async function main() {
       const start = performance.now()
 
       try {
-        let result: Buffer | string
+        let result: Buffer
         if (variant.deriveFrom && blurTestBase) {
           result = await runDerivedVariant(
             variant,
             blurTestBase.svg,
-            dist,
             blurTestBase.metadata
           )
         } else {
-          result = await runVariant(variant, imagePath, dist)
+          result = await runVariant(variant, imagePath)
         }
+        await fs.writeFile(dist, result)
         const processTimeMs = Math.round(performance.now() - start)
         const sizes = getSizes(result)
 
