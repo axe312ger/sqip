@@ -5,10 +5,11 @@ import {
   SqipImageMetadata,
   SqipPlugin,
   SqipPluginOptions,
+  loadShape,
   parseColor
 } from 'sqip'
 
-import { type Ring, parsePath } from './path.js'
+import { shapeToRings } from './path.js'
 import { mulberry32 } from './prng.js'
 import type { Level, RGB, ShapeKind } from './raster.js'
 import { type Preset, ShapeSearch } from './search.js'
@@ -62,7 +63,7 @@ const AUTO_ALPHAS = [0.3, 0.5, 0.8, 1]
 interface ShapesOptions extends PluginOptions {
   numberOfShapes?: number
   shape?: ShapeType
-  /** SVG path `d` for shape "custom", in a unit box (0..1) */
+  /** Shape "custom": path to an .svg file, SVG markup or path data */
   path?: string
   /** 0 = auto per shape, 1–255 = fixed */
   alpha?: number
@@ -113,7 +114,7 @@ export function parseHexColor(color: string): { rgb: RGB; visible: boolean } {
   }
 }
 
-function validate(options: ShapesConfig): Ring[] | null {
+function validate(options: ShapesConfig): void {
   const { numberOfShapes, shape, alpha, quality, seed, path } = options
   if (!Number.isSafeInteger(numberOfShapes) || numberOfShapes < 1) {
     throw new Error('numberOfShapes must be a positive integer')
@@ -132,11 +133,11 @@ function validate(options: ShapesConfig): Ring[] | null {
     )
   }
   if (!Number.isSafeInteger(seed)) throw new Error('seed must be an integer')
-  if (shape !== 'custom') return null
-  if (!path?.trim()) {
-    throw new Error('Shape "custom" needs a path option (SVG path data)')
+  if (shape === 'custom' && !path?.trim()) {
+    throw new Error(
+      'Shape "custom" needs a path option (.svg file, SVG markup or path data)'
+    )
   }
-  return parsePath(path)
 }
 
 export default class ShapesPlugin extends SqipPlugin {
@@ -158,7 +159,7 @@ export default class ShapesPlugin extends SqipPlugin {
         name: 'path',
         type: String,
         description:
-          'SVG path "d" for shape "custom", in a unit box (0..1); arcs are not supported',
+          'Shape for "custom": a path to an .svg file, SVG markup or raw SVG path data',
         defaultValue: DEFAULTS.path
       },
       {
@@ -190,13 +191,12 @@ export default class ShapesPlugin extends SqipPlugin {
   }
 
   public options: ShapesConfig
-  private customRings: Ring[] | null
 
   constructor(options: ShapesPluginOptions) {
     super(options)
     const { pluginOptions } = options
     this.options = Object.assign({}, DEFAULTS, pluginOptions)
-    this.customRings = validate(this.options)
+    validate(this.options)
   }
 
   async apply(
@@ -215,9 +215,13 @@ export default class ShapesPlugin extends SqipPlugin {
         : parseHexColor(
             parseColor({
               color: this.options.background,
-              palette: metadata.palette
+              palette: metadata.palette,
+              backgroundColor: metadata.backgroundColor
             })
           )
+
+    const custom =
+      shape === 'custom' ? await loadShape(this.options.path) : null
 
     const preset = PRESETS[quality]
     const images = await Promise.all(
@@ -232,7 +236,7 @@ export default class ShapesPlugin extends SqipPlugin {
     const search = new ShapeSearch({
       kinds: shape === 'combo' ? COMBO : [shape],
       alphas: alpha ? [Math.round((alpha / 255) * 1000) / 1000] : AUTO_ALPHAS,
-      custom: this.customRings,
+      custom: custom && shapeToRings(custom),
       random: mulberry32(seed)
     })
     const shapes = search.place(levels, numberOfShapes, backgroundRgb, preset)
@@ -244,11 +248,11 @@ export default class ShapesPlugin extends SqipPlugin {
       viewHeight: finest.height,
       background: !background || background.visible ? backgroundRgb : null,
       shapes,
-      customPath: shape === 'custom' ? this.options.path.trim() : null
+      custom
     })
 
     metadata.type = 'svg'
-    metadata.mimeType = 'image/svg'
+    metadata.mimeType = 'image/svg+xml'
 
     return Buffer.from(svg)
   }
@@ -304,8 +308,7 @@ function flatten(image: RgbaImage, background: RGB): Level {
   for (let i = 0; i < pixels; i++) {
     const a = image.data[4 * i + 3] / 255
     for (let ch = 0; ch < 3; ch++) {
-      target[3 * i + ch] =
-        image.data[4 * i + ch] * a + background[ch] * (1 - a)
+      target[3 * i + ch] = image.data[4 * i + ch] * a + background[ch] * (1 - a)
     }
   }
   return {

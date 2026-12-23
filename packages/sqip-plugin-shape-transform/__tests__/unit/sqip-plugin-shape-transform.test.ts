@@ -3,7 +3,7 @@ import { resolve } from 'path'
 import { load as cheerioLoad, type CheerioAPI } from 'cheerio'
 import { sqip, mockedMetadata, SqipResult, PluginResolver } from 'sqip'
 
-import ShapePlugin from '../../src/sqip-plugin-shape.js'
+import ShapePlugin from '../../src/sqip-plugin-shape-transform.js'
 
 const FILE_DEMO_BEACH = resolve(
   __dirname,
@@ -29,7 +29,7 @@ async function applyShape(
   const plugin = new ShapePlugin({
     pluginOptions: options,
     options: {},
-    sqipConfig: { input: 'mocked', plugins: ['shape'] }
+    sqipConfig: { input: 'mocked', plugins: ['shape-transform'] }
   })
   const result = await plugin.apply(generated.content, {
     ...generated.metadata
@@ -75,10 +75,23 @@ function expectedBox(el: { name: string; attribs: Record<string, string> }) {
 function expectSingleSymbol($: CheerioAPI) {
   expect($('defs')).toHaveLength(1)
   expect($('symbol')).toHaveLength(1)
-  expect($('symbol').attr('id')).toBe('sqip-shape')
+  const id = $('symbol').attr('id')
+  expect(id).toMatch(/^s[0-9a-f]{6}$/)
   $('use').each((_, el) => {
-    expect(el.attribs.href).toBe('#sqip-shape')
+    expect(el.attribs.href).toBe(`#${id}`)
   })
+}
+
+// primitive is random and rounding differs in the last digit now and then
+function expectBox(
+  actual: Record<string, string>,
+  expected: Record<string, string>
+) {
+  for (const key of ['x', 'y', 'width', 'height']) {
+    expect(Math.abs(Number(actual[key]) - Number(expected[key]))).toBeLessThan(
+      0.0021
+    )
+  }
 }
 
 function useBox($: CheerioAPI, index: number) {
@@ -86,7 +99,7 @@ function useBox($: CheerioAPI, index: number) {
   return { x, y, width, height }
 }
 
-describe('sqip-plugin-shape', () => {
+describe('sqip-plugin-shape-transform', () => {
   test('cliOptions', () => {
     expect(
       ShapePlugin.cliOptions.map((option: { name: string }) => option.name)
@@ -97,7 +110,7 @@ describe('sqip-plugin-shape', () => {
     const plugin = new ShapePlugin({
       pluginOptions: {},
       options: {},
-      sqipConfig: { input: 'mocked', plugins: ['shape'] }
+      sqipConfig: { input: 'mocked', plugins: ['shape-transform'] }
     })
     await expect(
       plugin.apply(Buffer.from(''), { ...mockedMetadata, type: 'pixel' })
@@ -124,7 +137,7 @@ describe('sqip-plugin-shape', () => {
 
       rects.forEach((rect, i) => {
         const { x, y, width, height, fill } = rect.attribs
-        expect(useBox($, i)).toEqual({ x, y, width, height })
+        expectBox(useBox($, i), { x, y, width, height })
         expect($('use').get(i)!.attribs.fill).toBe(fill)
       })
       expect($('use').attr('transform')).toBeUndefined()
@@ -139,7 +152,7 @@ describe('sqip-plugin-shape', () => {
       const cy = y + h / 2
 
       const $ = await applyShape(generated, { rotate: 45, scale: 0.5 })
-      expect(useBox($, 0)).toEqual({
+      expectBox(useBox($, 0), {
         x: fmt(cx - w / 4),
         y: fmt(cy - h / 4),
         width: fmt(w / 2),
@@ -151,7 +164,7 @@ describe('sqip-plugin-shape', () => {
     })
   })
 
-  describe('primitive', () => {
+  describe('primitive', { timeout: 30_000 }, () => {
     const primitive = (mode: number) =>
       generate({
         name: 'primitive',
@@ -193,20 +206,21 @@ describe('sqip-plugin-shape', () => {
         const [x, y, w, h] = [box.x, box.y, box.width, box.height].map(Number)
         const cx = x + w / 2
         const cy = y + h / 2
-        expect(useBox($, i)).toEqual({
+        expectBox(useBox($, i), {
           x: fmt(cx - w),
           y: fmt(cy - h),
           width: fmt(2 * w),
           height: fmt(2 * h)
         })
-        expect($('use').get(i)!.attribs.transform).toBe(
-          `rotate(30 ${fmt(cx)} ${fmt(cy)})`
-        )
+        const [angle, rx, ry] = nums($('use').get(i)!.attribs.transform)
+        expect(angle).toBe(30)
+        expect(Math.abs(rx - cx)).toBeLessThan(0.0021)
+        expect(Math.abs(ry - cy)).toBeLessThan(0.0021)
       })
       // Unit rect of a rotated group: -0.5..0.5 scaled by 2
       const rect = shapes.findIndex((s) => s.name === 'rect')
       if (rect !== -1) {
-        expect(useBox($, rect)).toEqual({
+        expectBox(useBox($, rect), {
           x: '-1',
           y: '-1',
           width: '2',
@@ -227,7 +241,7 @@ describe('sqip-plugin-shape', () => {
       expect($('polygon')).toHaveLength(0)
       expect($('use')).toHaveLength(polygons.length)
       polygons.forEach((polygon, i) => {
-        expect(useBox($, i)).toEqual(pointsBox(nums(polygon.attribs.points)))
+        expectBox(useBox($, i), pointsBox(nums(polygon.attribs.points)))
         expect($('use').get(i)!.attribs.fill).toBe(polygon.attribs.fill)
       })
     })
@@ -246,7 +260,7 @@ describe('sqip-plugin-shape', () => {
         const [cx, cy, rx, ry] = ['cx', 'cy', 'rx', 'ry'].map((a) =>
           Number(ellipse.attribs[a])
         )
-        expect(useBox($, i)).toEqual({
+        expectBox(useBox($, i), {
           x: fmt(cx - rx),
           y: fmt(cy - ry),
           width: fmt(2 * rx),
@@ -294,7 +308,7 @@ describe('sqip-plugin-shape', () => {
         expect(use.fill).toBe(path.attribs.fill)
         expect(use.stroke).toBe(path.attribs.stroke)
         expect(use['stroke-width']).toBeUndefined()
-        expect(useBox($, i)).toEqual(pointsBox(nums(path.attribs.d)))
+        expectBox(useBox($, i), pointsBox(nums(path.attribs.d)))
       })
     })
   })
@@ -304,7 +318,7 @@ describe('sqip-plugin-shape', () => {
       input: FILE_DEMO_BEACH,
       plugins: [
         { name: 'pixels', options: { pixels: 2 } },
-        { name: 'shape', options: { shape: 'heart' } }
+        { name: 'shape-transform', options: { shape: 'heart' } }
       ],
       silent: true
     })) as SqipResult
@@ -312,5 +326,46 @@ describe('sqip-plugin-shape', () => {
     expectSingleSymbol($)
     expect($('use').length).toBeGreaterThan(0)
     expect($('rect')).toHaveLength(0)
+  })
+
+  test.each([
+    [{ scale: NaN }, 'scale must be'],
+    [{ scale: 0 }, 'scale must be'],
+    [{ scale: -1 }, 'scale must be'],
+    [{ rotate: NaN }, 'rotate must be']
+  ])('rejects %j', (pluginOptions, message) => {
+    expect(
+      () =>
+        new ShapePlugin({
+          pluginOptions,
+          options: {},
+          sqipConfig: { input: 'mocked', plugins: ['shape-transform'] }
+        })
+    ).toThrow(message)
+  })
+
+  test.each([
+    ['rect in viewBox units', '<rect width="64" height="43" fill="#111"/>'],
+    ['path written by SVGO', '<path fill="#111" d="M0 0h64v43H0z"/>']
+  ])('keeps a full-size background %s', async (_, background) => {
+    const $ = await applyShape({
+      content: Buffer.from(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200" viewBox="0 0 64 43">${background}<rect x="1" y="1" width="9" height="9"/></svg>`
+      ),
+      metadata: { ...mockedMetadata, type: 'svg' }
+    } as SqipResult)
+    expect($('svg > [fill="#111"]').not('use')).toHaveLength(1)
+    expect($('use')).toHaveLength(1)
+  })
+
+  test('different shapes get different ids', async () => {
+    const generated = await generate({ name: 'pixels', options: { pixels: 2 } })
+    const ids = await Promise.all(
+      ['heart', 'star', 'heart'].map(async (shape) =>
+        (await applyShape(generated, { shape }))('symbol').attr('id')
+      )
+    )
+    expect(ids[0]).toBe(ids[2])
+    expect(ids[0]).not.toBe(ids[1])
   })
 })

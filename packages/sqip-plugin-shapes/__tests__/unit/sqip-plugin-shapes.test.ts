@@ -2,10 +2,10 @@ import { resolve } from 'path'
 import { readFileSync } from 'fs'
 import sharp from 'sharp'
 import { load as cheerioLoad } from 'cheerio'
-import { SqipImageMetadata, mockedMetadata } from 'sqip'
+import { SqipImageMetadata, loadShape, mockedMetadata } from 'sqip'
 
 import ShapesPlugin from '../../src/sqip-plugin-shapes.js'
-import { parsePath } from '../../src/path.js'
+import { parsePath, shapeToRings } from '../../src/path.js'
 
 const FILE_BEACH = resolve(
   __dirname,
@@ -99,14 +99,28 @@ describe('sqip-plugin-shapes options', () => {
     [{ quality: 'ultra' }, 'Unknown quality "ultra"'],
     [{ seed: 0.5 }, 'seed must be an integer'],
     [{ shape: 'custom' }, 'needs a path option'],
-    [{ shape: 'custom', path: '  ' }, 'needs a path option'],
-    [{ shape: 'custom', path: 'M0 0A1 1 0 0 1 1 1z' }, 'Arc commands'],
-    [{ shape: 'custom', path: 'M0 0 L1 x' }, 'unexpected character "x"'],
-    [{ shape: 'custom', path: 'L1 1' }, 'must start with M'],
-    [{ shape: 'custom', path: 'M0 0 1 1z' }, 'encloses no area'],
-    [{ shape: 'custom', path: 'M0 0C1' }, 'missing numbers']
+    [{ shape: 'custom', path: '  ' }, 'needs a path option']
   ])('rejects %j', (options, message) => {
     expect(() => plugin(options)).toThrow(message)
+  })
+
+  it.each([
+    ['M0 0 L1 x', 'nor valid path data'],
+    ['L1 1', 'nor valid path data'],
+    ['M0 0 1 1z', 'encloses no area'],
+    ['M0 0C1', 'missing numbers'],
+    ['M0 0a1 1 0 2 1 1 1z', 'arc flags']
+  ])('rejects the custom path %s', async (path, message) => {
+    await expect(run({ shape: 'custom', path })).rejects.toThrow(message)
+  })
+
+  it('falls back to the detected background without a palette', async () => {
+    const buffer = await plugin({ background: 'Muted' }).apply(fileContent, {
+      ...metadata,
+      palette: {} as SqipImageMetadata['palette'],
+      backgroundColor: '#ffffffff'
+    })
+    expect(buffer.toString()).toContain('fill="#fff"')
   })
 
   it('rejects unknown background colours', async () => {
@@ -123,6 +137,38 @@ describe('custom path parsing', () => {
     const rings = parsePath('M0 0 L1 0 1 1z m.2 .2 l.1 0 0 .1z')
     expect(rings).toHaveLength(2)
     expect(rings[1].slice(0, 2)).toEqual([0.2, 0.2])
+  })
+
+  it('flattens arcs, also with glued flags', () => {
+    for (const d of [
+      'M-1 0A1 1 0 0 0 1 0A1 1 0 0 0-1 0z',
+      'M-1 0a1 1 0 102 0a1 1 0 10-2 0z'
+    ]) {
+      const [ring] = parsePath(d)
+      expect(ring.length / 2).toBeGreaterThan(40)
+      for (let k = 0; k < ring.length; k += 2) {
+        expect(Math.hypot(ring[k], ring[k + 1])).toBeCloseTo(1, 6)
+      }
+    }
+    // Quarter arc: radius 1 around 0/1, sweep decides the side
+    const [quarter] = parsePath('M0 0A1 1 0 0 1 1 1L0 1z')
+    expect(Math.max(...quarter.filter((_, k) => !(k % 2)))).toBeCloseTo(1, 6)
+    expect(quarter[24]).toBeCloseTo(Math.SQRT1_2, 6)
+    expect(quarter[25]).toBeCloseTo(1 - Math.SQRT1_2, 6)
+  })
+
+  it('maps files with transforms and basic shapes to the unit box', async () => {
+    const [rect, circle] = shapeToRings(
+      await loadShape(
+        '<svg><g transform="translate(100 50) scale(2)"><rect width="10" height="10"/><circle cx="15" cy="5" r="5"/></g></svg>'
+      )
+    )
+    rect.forEach((v, k) =>
+      expect(v).toBeCloseTo([0, 0, 0.5, 0, 0.5, 1, 0, 1][k], 6)
+    )
+    const xs = circle.filter((_, k) => !(k % 2))
+    expect(Math.min(...xs)).toBeCloseTo(0.5, 2)
+    expect(Math.max(...xs)).toBeCloseTo(1, 2)
   })
 
   it('flattens curves including smooth shorthands', () => {
@@ -148,7 +194,7 @@ describe('sqip-plugin-shapes output', () => {
     expect($('path, ellipse, rect').length - 1).toBeLessThanOrEqual(8)
     expect(buffer.toString()).not.toMatch(/\d\.\d{4}/)
     expect(meta.type).toBe('svg')
-    expect(meta.mimeType).toBe('image/svg')
+    expect(meta.mimeType).toBe('image/svg+xml')
   })
 
   it.each([
@@ -181,11 +227,13 @@ describe('sqip-plugin-shapes output', () => {
       path: HEART,
       numberOfShapes: 5
     })
-    expect($('defs > path#s').attr('d')).toBe(HEART)
+    expect($('defs > symbol > path').attr('d')).toBe(HEART)
     expect($('use').length).toBeGreaterThan(2)
     $('use').each((_, el) => {
-      expect($(el).attr('href')).toBe('#s')
-      expect($(el).attr('transform')).toMatch(/^matrix\(\S+( \S+){5}\)$/)
+      expect($(el).attr('href')).toBe(`#${$('symbol').attr('id')}`)
+      expect($(el).attr('transform') ?? '').toMatch(
+        /^(rotate\(-?\d+ -?\d+ -?\d+\))?$/
+      )
     })
     // renders
     const { width, height } = await sharp(buffer).metadata()

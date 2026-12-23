@@ -7,6 +7,7 @@
   "homepage": "https://github.com/axe312ger/sqip#readme",
   "license": "ISC",
   "main": "dist/sqip-plugin-shapes.js",
+  "types": "dist/sqip-plugin-shapes.d.ts",
   "engines": {
     "node": ">=22.22.0"
   },

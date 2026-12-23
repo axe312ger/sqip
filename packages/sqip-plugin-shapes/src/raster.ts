@@ -6,12 +6,7 @@
 import type { Ring } from './path.js'
 
 export type ShapeKind =
-  | 'triangle'
-  | 'rect'
-  | 'ellipse'
-  | 'rotatedellipse'
-  | 'polygon'
-  | 'custom'
+  'triangle' | 'rect' | 'ellipse' | 'rotatedellipse' | 'polygon' | 'custom'
 
 /**
  * Vertex kinds (triangle, polygon): p = [x0, y0, x1, y1, ...].
@@ -245,7 +240,11 @@ export function evaluate(
       let dd = 0
       let dc = 0
       let cc = 0
-      for (let i = (y * width + xa) * 3 + ch; i < (y * width + xb) * 3; i += 3) {
+      for (
+        let i = (y * width + xa) * 3 + ch;
+        i < (y * width + xb) * 3;
+        i += 3
+      ) {
         const c = canvas[i]
         const d = target[i] - c
         d1 += d

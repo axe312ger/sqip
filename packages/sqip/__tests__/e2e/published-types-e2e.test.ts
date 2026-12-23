@@ -24,6 +24,8 @@ const PACKAGES = [
   'packages/sqip-plugin-pixels',
   'packages/sqip-plugin-potrace',
   'packages/sqip-plugin-primitive',
+  'packages/sqip-plugin-shape-transform',
+  'packages/sqip-plugin-shapes',
   'packages/sqip-plugin-svgo',
   'packages/sqip-plugin-triangle',
   'integrations/sqip-webpack-loader',

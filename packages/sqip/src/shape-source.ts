@@ -1,17 +1,7 @@
+import { createHash } from 'crypto'
 import { existsSync, readFileSync } from 'fs'
-import { loadSVG } from 'sqip'
 
-export const SYMBOL_ID = 'sqip-shape'
-
-// Path data drawn in a 24x24 box, the symbol viewBox is fitted to the geometry
-export const presets: Record<string, string> = {
-  circle: 'M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20z',
-  square: 'M2 2h20v20H2z',
-  triangle: 'M12 2L22 21H2z',
-  heart:
-    'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z',
-  star: 'M12 2l2.94 6.26 6.86.83-5.05 4.72 1.3 6.79L12 17.27 5.95 20.6l1.3-6.79L2.2 9.09l6.86-.83z'
-}
+import { loadSVG } from './helpers.js'
 
 const GEOMETRY_TAGS = [
   'path',
@@ -21,6 +11,8 @@ const GEOMETRY_TAGS = [
   'circle',
   'ellipse'
 ]
+// Their children are never painted directly
+const UNPAINTED = 'defs, clipPath, mask, pattern, marker, symbol'
 const FORBIDDEN_TAGS = ['script', 'foreignobject', 'iframe', 'object', 'embed']
 
 const NUMBER = /^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i
@@ -51,7 +43,7 @@ export interface Box {
   height: number
 }
 
-export const round = (n: number): string => String(Number(n.toFixed(3)))
+const round = (n: number): string => String(Number(n.toFixed(3)))
 
 const num = (el: SvgElement, name: string): number =>
   parseFloat(String(el.attr(name) ?? 0)) || 0
@@ -113,42 +105,75 @@ function transformedBBox(el: SvgElement): Box {
   return { x, y, width: Math.max(...xs) - x, height: Math.max(...ys) - y }
 }
 
+// svgdom cannot parse what editors put in front of the <svg>
+const stripProlog = (markup: string) =>
+  markup.replace(
+    /^(?:\s|<\?[\s\S]*?\?>|<!--[\s\S]*?-->|<!DOCTYPE[^[>]*(?:\[[^\]]*\]\s*)?>)+/i,
+    ''
+  )
+
+// Nearest value of an inheritable paint property, styles win over attributes
+function inherited(node: Element, name: string): string | undefined {
+  for (let n: Element | null = node; n; n = n.parentNode as Element | null) {
+    const style = new RegExp(`(?:^|;)\\s*${name}\\s*:\\s*([^;!]+)`, 'i').exec(
+      n.getAttribute?.('style') ?? ''
+    )
+    const value = style?.[1] ?? n.getAttribute?.(name)
+    if (value && value.trim() !== 'inherit') return value.trim()
+  }
+}
+
 function sourceFor(shape: string): string {
   const input = shape.trim()
-  if (!input) throw new Error('sqip-plugin-shape: the shape option is empty')
-  if (presets[input]) return `<path d="${presets[input]}"/>`
-  if (input.startsWith('<')) return input
+  if (!input) throw new Error('the shape option is empty')
+  if (input.startsWith('<')) return stripProlog(input)
   if (/\.svg$/i.test(input)) {
     if (!existsSync(input)) {
-      throw new Error(`sqip-plugin-shape: shape file not found: ${input}`)
+      throw new Error(`shape file not found: ${input}`)
     }
-    return readFileSync(input, 'utf8')
+    return stripProlog(readFileSync(input, 'utf8'))
   }
   if (!PATH_DATA.test(input)) {
     throw new Error(
-      `sqip-plugin-shape: shape "${input.slice(0, 40)}" is neither a preset (${Object.keys(presets).join(', ')}), SVG markup, an existing .svg file nor valid path data starting with M`
+      `shape "${input.slice(0, 40)}" is neither SVG markup, an existing .svg file nor valid path data starting with M`
     )
   }
   return `<path d="${input}"/>`
 }
 
+export interface ShapeElement {
+  tag: string
+  /** Validated geometry attributes, transform includes all ancestors */
+  attributes: Record<string, string>
+  /** The transform attribute as [a b c d e f] */
+  matrix: number[]
+}
+
+export interface ShapeSource {
+  /** Unique per shape, so different shapes can share one HTML page */
+  id: string
+  /** <symbol> with the shape, fitted to its geometry */
+  symbol: string
+  elements: ShapeElement[]
+  box: Box
+}
+
 /**
- * Turns the untrusted shape option into one sanitized
- * <symbol id="sqip-shape"> holding only geometry elements and attributes.
+ * Turns untrusted shape input (SVG markup, a path to an .svg file or raw path
+ * data) into sanitized geometry. Paint, styles and all other elements are
+ * dropped, unpainted elements (fill="none", clip paths, ...) are skipped.
  */
-export async function createShapeSymbol(shape: string): Promise<string> {
+export async function loadShape(shape: string): Promise<ShapeSource> {
   const source = sourceFor(shape)
 
   let root: SvgElement
   try {
     root = (await loadSVG(source)).svg
   } catch (err) {
-    throw new Error(
-      `sqip-plugin-shape: unable to parse shape SVG: ${(err as Error).message}`
-    )
+    throw new Error(`unable to parse shape SVG: ${(err as Error).message}`)
   }
   if (!root?.node?.nodeName) {
-    throw new Error('sqip-plugin-shape: unable to parse shape SVG')
+    throw new Error('unable to parse shape SVG')
   }
 
   const nodes = [root.node, ...Array.from(root.node.querySelectorAll('*'))]
@@ -156,33 +181,42 @@ export async function createShapeSymbol(shape: string): Promise<string> {
   for (const node of nodes) {
     const tag = node.nodeName.toLowerCase()
     if (FORBIDDEN_TAGS.includes(tag)) {
-      throw new Error(`sqip-plugin-shape: shape must not contain <${tag}>`)
+      throw new Error(`shape must not contain <${tag}>`)
     }
     for (const { name, value } of Array.from(node.attributes)) {
       const attr = name.toLowerCase()
       if (attr.startsWith('on')) {
-        throw new Error(
-          `sqip-plugin-shape: shape must not contain event handlers (${name})`
-        )
+        throw new Error(`shape must not contain event handlers (${name})`)
       }
       if (
         (attr === 'href' || attr.endsWith(':href')) &&
         !value.trim().startsWith('#')
       ) {
-        throw new Error(
-          `sqip-plugin-shape: shape must not reference external resources (${name})`
-        )
+        throw new Error(`shape must not reference external resources (${name})`)
       }
     }
   }
 
   const { svg: scratch, SVG } = await loadSVG('<svg/>')
   const geometry: string[] = []
+  const elements: ShapeElement[] = []
+  const unpainted = new Set(
+    Array.from(root.node.querySelectorAll(UNPAINTED)).flatMap((node) =>
+      Array.from(node.querySelectorAll('*'))
+    )
+  )
+  let outlinesOnly = false
   let [x1, y1, x2, y2] = [Infinity, Infinity, -Infinity, -Infinity]
 
   for (const node of nodes) {
     const tag = node.nodeName.toLowerCase()
-    if (!GEOMETRY_TAGS.includes(tag)) continue
+    if (!GEOMETRY_TAGS.includes(tag) || unpainted.has(node)) continue
+    if (inherited(node, 'display') === 'none') continue
+    // E.g. the transparent 24x24 square of Material icons
+    if (inherited(node, 'fill') === 'none') {
+      outlinesOnly = true
+      continue
+    }
 
     // Fold transforms of dropped ancestor groups into the element
     const transforms: string[] = []
@@ -192,7 +226,7 @@ export async function createShapeSymbol(shape: string): Promise<string> {
       if (n === root.node) break
     }
 
-    const attrs: string[] = []
+    const attributes: Record<string, string> = {}
     for (const [name, pattern] of Object.entries(ATTRIBUTES)) {
       const value =
         name === 'transform'
@@ -200,13 +234,14 @@ export async function createShapeSymbol(shape: string): Promise<string> {
           : node.getAttribute(name)?.trim()
       if (!value) continue
       if (!pattern.test(value)) {
-        throw new Error(
-          `sqip-plugin-shape: invalid ${name} attribute on <${tag}>`
-        )
+        throw new Error(`invalid ${name} attribute on <${tag}>`)
       }
-      attrs.push(`${name}="${value}"`)
+      attributes[name] = value
     }
-    const markup = `<${tag} ${attrs.join(' ')} vector-effect="non-scaling-stroke"/>`
+    const attrs = Object.entries(attributes)
+      .map(([name, value]) => `${name}="${value}"`)
+      .join(' ')
+    const markup = `<${tag} ${attrs} vector-effect="non-scaling-stroke"/>`
 
     const el = SVG(markup).addTo(scratch)
     const box = transformedBBox(el)
@@ -216,11 +251,15 @@ export async function createShapeSymbol(shape: string): Promise<string> {
     x2 = Math.max(x2, box.x + box.width)
     y2 = Math.max(y2, box.y + box.height)
     geometry.push(markup)
+    const { a, b, c, d, e, f } = el.matrixify()
+    elements.push({ tag, attributes, matrix: [a, b, c, d, e, f] })
   }
 
   if (!geometry.length) {
     throw new Error(
-      'sqip-plugin-shape: shape contains no geometry (path, polygon, polyline, rect, circle or ellipse)'
+      outlinesOnly
+        ? 'shape only contains outlines (fill="none"), it needs filled geometry'
+        : 'shape contains no geometry (path, polygon, polyline, rect, circle or ellipse)'
     )
   }
 
@@ -228,6 +267,13 @@ export async function createShapeSymbol(shape: string): Promise<string> {
   const width = Math.max(x2 - x1, 1e-3)
   const height = Math.max(y2 - y1, 1e-3)
   const viewBox = [x1, y1, width, height].map(round).join(' ')
+  const content = `viewBox="${viewBox}" preserveAspectRatio="none">${geometry.join('')}</symbol>`
+  const id = `s${createHash('sha256').update(content).digest('hex').slice(0, 6)}`
 
-  return `<symbol id="${SYMBOL_ID}" viewBox="${viewBox}" preserveAspectRatio="none">${geometry.join('')}</symbol>`
+  return {
+    id,
+    symbol: `<symbol id="${id}" ${content}`,
+    elements,
+    box: { x: x1, y: y1, width, height }
+  }
 }

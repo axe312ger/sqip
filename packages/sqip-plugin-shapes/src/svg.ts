@@ -1,8 +1,9 @@
 /** Compact SVG serialisation of placed shapes. */
+import type { ShapeSource } from 'sqip'
+
 import {
   type PlacedShape,
   type RGB,
-  boxMatrix,
   isVertexKind,
   rectCorners
 } from './raster.js'
@@ -17,8 +18,8 @@ export interface SvgInput {
   /** null: no background rect */
   background: RGB | null
   shapes: PlacedShape[]
-  /** user path data for custom shapes, defined once and reused */
-  customPath: string | null
+  /** user shape, defined once and reused */
+  custom: Pick<ShapeSource, 'id' | 'symbol'> | null
 }
 
 const hex2 = (v: number) => v.toString(16).padStart(2, '0')
@@ -36,7 +37,7 @@ export function formatNumber(value: number): string {
   return String(Math.round(value * 1000) / 1000).replace(/^(-?)0\./, '$1.')
 }
 
-function element(shape: PlacedShape, fill: string): string {
+function element(shape: PlacedShape, fill: string, id?: string): string {
   const p = shape.p
   if (isVertexKind(shape.kind)) return `<path${fill} d="M${p.join(' ')}z"/>`
   const [cx, cy, a, b, rotation] = p
@@ -51,9 +52,9 @@ function element(shape: PlacedShape, fill: string): string {
         ? `<path${fill} d="M${rectCorners(p).join(' ')}z"/>`
         : `<rect${fill} x="${cx - a}" y="${cy - b}" width="${2 * a}" height="${2 * b}"/>`
     default:
-      return `<use${fill} href="#s" transform="matrix(${boxMatrix(p)
-        .map(formatNumber)
-        .join(' ')})"/>`
+      return `<use${fill} href="#${id}" x="${cx - a}" y="${cy - b}" width="${2 * a}" height="${2 * b}"${
+        rotation ? ` transform="rotate(${rotation} ${cx} ${cy})"` : ''
+      }/>`
   }
 }
 
@@ -68,8 +69,8 @@ export function toSvg(input: SvgInput): string {
   if (background) {
     svg += `<rect width="${viewWidth}" height="${viewHeight}" fill="${hexColor(background)}"/>`
   }
-  if (input.customPath && shapes.some((shape) => shape.kind === 'custom')) {
-    svg += `<defs><path id="s" d="${input.customPath}"/></defs>`
+  if (input.custom && shapes.length) {
+    svg += `<defs>${input.custom.symbol}</defs>`
   }
   const alphas = new Set(shapes.map((shape) => shape.alpha))
   const shared = alphas.size === 1 ? shapes[0].alpha : null
@@ -80,7 +81,8 @@ export function toSvg(input: SvgInput): string {
       grouped || shape.alpha === 1
         ? ''
         : ` fill-opacity="${formatNumber(shape.alpha)}"`
-    svg += element(shape, ` fill="${hexColor(shape.color)}"${opacity}`)
+    const fill = ` fill="${hexColor(shape.color)}"${opacity}`
+    svg += element(shape, fill, input.custom?.id)
   }
   if (grouped) svg += '</g>'
   return svg + '</svg>'

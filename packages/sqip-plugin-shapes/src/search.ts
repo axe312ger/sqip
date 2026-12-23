@@ -149,7 +149,13 @@ export class ShapeSearch {
       const [x, y] = this.sampleError(level, total)
       const kind = kinds[Math.floor(random() * kinds.length)]
       consider(
-        this.around(level, kind, x + random(), y + random(), logSize(level, random))
+        this.around(
+          level,
+          kind,
+          x + random(),
+          y + random(),
+          logSize(level, random)
+        )
       )
     }
     if (!best) return null
@@ -165,7 +171,7 @@ export class ShapeSearch {
   ): Candidate {
     let current = shape
     let best = evaluation
-    for (let fails = 0; fails < age; ) {
+    for (let fails = 0; fails < age;) {
       const candidate = this.mutate(level, current)
       const next = this.score(level, candidate)
       if (next && next.delta < best.delta) {
@@ -220,7 +226,8 @@ export class ShapeSearch {
     for (let y = Math.max(0, py - 1); y <= Math.min(height - 1, py + 1); y++) {
       for (let x = Math.max(0, px - 1); x <= Math.min(width - 1, px + 1); x++) {
         const i = (y * width + x) * 3
-        for (let ch = 0; ch < 3; ch++) residual[ch] += target[i + ch] - canvas[i + ch]
+        for (let ch = 0; ch < 3; ch++)
+          residual[ch] += target[i + ch] - canvas[i + ch]
         m++
       }
     }
@@ -289,7 +296,9 @@ export class ShapeSearch {
     vxy: number
   ): Shape[] {
     const trace = vxx + vyy
-    const disc = Math.sqrt(Math.max(0, (trace * trace) / 4 - (vxx * vyy - vxy * vxy)))
+    const disc = Math.sqrt(
+      Math.max(0, (trace * trace) / 4 - (vxx * vyy - vxy * vxy))
+    )
     const major = Math.sqrt(trace / 2 + disc)
     const minor = Math.sqrt(Math.max(0.1, trace / 2 - disc))
     const angle = 0.5 * Math.atan2(2 * vxy, vxx - vyy)

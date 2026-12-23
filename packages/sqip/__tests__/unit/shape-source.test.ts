@@ -2,23 +2,15 @@ import { mkdtempSync, writeFileSync } from 'fs'
 import { tmpdir } from 'os'
 import { join } from 'path'
 
-import { createShapeSymbol, presets } from '../../src/shape.js'
+import { loadShape } from '../../src/shape-source.js'
 
-describe('createShapeSymbol', () => {
-  test.each(Object.keys(presets))('preset %s', async (name) => {
-    const symbol = await createShapeSymbol(name)
-    expect(symbol).toMatch(
-      /^<symbol id="sqip-shape" viewBox="[\d. -]+" preserveAspectRatio="none"><path d="[^"]+" vector-effect="non-scaling-stroke"\/><\/symbol>$/
-    )
-  })
+const createShapeSymbol = async (shape: string) =>
+  (await loadShape(shape)).symbol.replace(/id="s[0-9a-f]{6}"/, 'id="ID"')
 
-  test('circle preset viewBox is fitted to the geometry', async () => {
-    expect(await createShapeSymbol('circle')).toContain('viewBox="2 2 20 20"')
-  })
-
+describe('loadShape', () => {
   test('raw path data', async () => {
     expect(await createShapeSymbol('M0 0L10 0L5 8z')).toBe(
-      '<symbol id="sqip-shape" viewBox="0 0 10 8" preserveAspectRatio="none"><path d="M0 0L10 0L5 8z" vector-effect="non-scaling-stroke"/></symbol>'
+      '<symbol id="ID" viewBox="0 0 10 8" preserveAspectRatio="none"><path d="M0 0L10 0L5 8z" vector-effect="non-scaling-stroke"/></symbol>'
     )
   })
 
@@ -34,7 +26,7 @@ describe('createShapeSymbol', () => {
       </svg>`
     )
     expect(symbol).toBe(
-      '<symbol id="sqip-shape" viewBox="8 -5 4 10" preserveAspectRatio="none"><ellipse cx="0" cy="0" rx="2" ry="5" transform="translate(10 0)" vector-effect="non-scaling-stroke"/></symbol>'
+      '<symbol id="ID" viewBox="8 -5 4 10" preserveAspectRatio="none"><ellipse cx="0" cy="0" rx="2" ry="5" transform="translate(10 0)" vector-effect="non-scaling-stroke"/></symbol>'
     )
   })
 
@@ -52,6 +44,40 @@ describe('createShapeSymbol', () => {
     expect(await createShapeSymbol(file)).toContain(
       '<polygon points="0,0 4,0 2,3" vector-effect="non-scaling-stroke"/>'
     )
+  })
+
+  test('skips unpainted elements', async () => {
+    const symbol = await createShapeSymbol(
+      `<svg viewBox="0 0 24 24">
+        <path d="M0 0h24v24H0z" fill="none"/>
+        <path d="M0 0h24v24H0z" style="fill:none"/>
+        <g fill="none"><path d="M0 0h24v24H0z"/><path fill="red" d="M12 2L22 21H2z"/></g>
+        <defs><clipPath id="a"><rect width="24" height="24"/></clipPath></defs>
+      </svg>`
+    )
+    expect(symbol).toBe(
+      '<symbol id="ID" viewBox="2 2 20 19" preserveAspectRatio="none"><path d="M12 2L22 21H2z" vector-effect="non-scaling-stroke"/></symbol>'
+    )
+  })
+
+  test('explains shapes that only have outlines', async () => {
+    await expect(
+      loadShape('<svg fill="none" stroke="red"><path d="M2 2L22 21"/></svg>')
+    ).rejects.toThrow('only contains outlines')
+  })
+
+  test.each([
+    ['xml declaration', '<?xml version="1.0" encoding="UTF-8"?>\n<!-- c -->\n'],
+    [
+      'doctype',
+      '<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">\n'
+    ],
+    ['doctype with entities', '<!DOCTYPE svg [ <!ENTITY a "b"> ]>'],
+    ['byte order mark', '\uFEFF']
+  ])('accepts a leading %s', async (_, prolog) => {
+    expect(
+      await createShapeSymbol(`${prolog}<svg><path d="M12 2L22 21H2z"/></svg>`)
+    ).toContain('d="M12 2L22 21H2z"')
   })
 
   test.each([
@@ -81,6 +107,6 @@ describe('createShapeSymbol', () => {
     ['unsafe transform', '<svg><path d="M0 0L1 1" transform="url(#x)"/></svg>'],
     ['missing svg file', '/does/not/exist.svg']
   ])('rejects %s', async (_, input) => {
-    await expect(createShapeSymbol(input)).rejects.toThrow(/sqip-plugin-shape/)
+    await expect(createShapeSymbol(input)).rejects.toThrow(/shape|transform/)
   })
 })

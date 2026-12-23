@@ -1,4 +1,4 @@
-# `sqip-plugin-shape`
+# `sqip-plugin-shape-transform`
 
 > SQIP plugin to replace generated shapes with a custom SVG shape
 
@@ -7,16 +7,16 @@ Runs after a shape generating plugin like [pixels](../sqip-plugin-pixels#readme)
 ## Installation
 
 ```bash
-npm install sqip sqip-plugin-shape
+npm install sqip sqip-plugin-shape-transform
 ```
 
 ## Options
 
-| Option   | Type   | Default    | CLI Flag         | Description                                                                                         |
-| -------- | ------ | ---------- | ---------------- | --------------------------------------------------------------------------------------------------- |
-| `shape`  | String | `'circle'` | `--shape-shape`  | A preset name, inline SVG markup, a path to an `.svg` file or raw SVG path data (starting with `M`) |
-| `rotate` | Number | `0`        | `--shape-rotate` | Rotates every replacement around its own center [degrees]                                           |
-| `scale`  | Number | `1`        | `--shape-scale`  | Scales every replacement around its own center                                                      |
+| Option   | Type   | Default    | CLI Flag                   | Description                                                                                         |
+| -------- | ------ | ---------- | -------------------------- | --------------------------------------------------------------------------------------------------- |
+| `shape`  | String | `'circle'` | `--shape-transform-shape`  | A preset name, inline SVG markup, a path to an `.svg` file or raw SVG path data (starting with `M`) |
+| `rotate` | Number | `0`        | `--shape-transform-rotate` | Rotates every replacement around its own center [degrees]                                           |
+| `scale`  | Number | `1`        | `--shape-transform-scale`  | Scales every replacement around its own center                                                      |
 
 ### Presets
 
@@ -34,7 +34,10 @@ const result = await sqip({
   input: 'photo.jpg',
   plugins: [
     { name: 'sqip-plugin-pixels', options: { pixels: 12 } },
-    { name: 'sqip-plugin-shape', options: { shape: 'heart', scale: 1.2 } },
+    {
+      name: 'sqip-plugin-shape-transform',
+      options: { shape: 'heart', scale: 1.2 }
+    },
     'sqip-plugin-svgo',
     'sqip-plugin-data-uri'
   ]
@@ -45,7 +48,10 @@ const logo = await sqip({
   input: 'photo.jpg',
   plugins: [
     { name: 'sqip-plugin-primitive', options: { mode: 3 } },
-    { name: 'sqip-plugin-shape', options: { shape: './logo.svg', rotate: 15 } },
+    {
+      name: 'sqip-plugin-shape-transform',
+      options: { shape: './logo.svg', rotate: 15 }
+    },
     'sqip-plugin-svgo'
   ]
 })
@@ -55,10 +61,10 @@ const logo = await sqip({
 
 ```bash
 # Stars instead of triangles
-sqip -i photo.jpg -p triangle -p shape -p svgo --shape-shape star
+sqip -i photo.jpg -p triangle -p shape-transform -p svgo --shape-transform-shape star
 
 # Raw path data, rotated and shrunk
-sqip -i photo.jpg -p pixels -p shape --shape-shape "M0 0L10 0L5 8z" --shape-rotate 45 --shape-scale 0.8
+sqip -i photo.jpg -p pixels -p shape-transform --shape-transform-shape "M0 0L10 0L5 8z" --shape-transform-rotate 45 --shape-transform-scale 0.8
 ```
 
 ## What gets replaced
@@ -68,7 +74,7 @@ sqip -i photo.jpg -p pixels -p shape --shape-shape "M0 0L10 0L5 8z" --shape-rota
 
 Left untouched:
 
-- Backgrounds with a `100%` width or height, like primitive's background `rect`.
+- Backgrounds: a `rect` with a `100%` width or height, or one in the root of the SVG that covers the whole image.
 - Stroke-only paths (`fill="none"`), like primitive's bezier mode 6.
 - Anything inside `<defs>`.
 
@@ -79,6 +85,7 @@ Strokes (triangle outlines its shapes with the fill color to hide seams) use `ve
 The `shape` option is treated as untrusted input. It is parsed and rebuilt from scratch:
 
 - Only `path`, `polygon`, `polyline`, `rect`, `circle` and `ellipse` are kept, with geometry attributes only (`d`, `points`, `x`, `y`, `width`, `height`, `cx`, `cy`, `r`, `rx`, `ry`, `transform`), each checked against a strict pattern.
+- Parts that are not painted are skipped: `fill="none"`, `display: none` and clip paths. A shape that only has outlines is rejected.
 - Fill, stroke, styles, classes, ids and all other elements are dropped. Transforms of dropped groups are folded into the kept geometry.
 - `<script>`, `<foreignObject>`, event handler attributes (`on*`) and external `href` references reject the shape with an error, as do empty input, unparsable markup and input without geometry.
 
