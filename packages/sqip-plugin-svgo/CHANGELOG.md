@@ -3,6 +3,24 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.0.0-beta.3](https://github.com/axe312ger/sqip/compare/sqip-plugin-svgo%401.0.0-beta.2...sqip-plugin-svgo%401.0.0-beta.3) (2026-12-23)
+
+* chore!: require Node.js 22.22, update semver and mime ([977e715](https://github.com/axe312ger/sqip/commit/977e715d2d28f67a6aed8e149b770f9cfe975fc2))
+
+### Bug Fixes
+
+* **deps:** update dependency svgo to v4.0.1 [security] ([3e04e27](https://github.com/axe312ger/sqip/commit/3e04e27d2afc373e098229e6428663b8e95617c0))
+* **svgo:** reduce transform precision to 2 decimals ([633c394](https://github.com/axe312ger/sqip/commit/633c3945c8ddc6790edc05e6f6edc2630e4be8f2)), closes [#89](https://github.com/axe312ger/sqip/issues/89)
+
+### Features
+
+* add shapes and shape-transform plugins ([#435](https://github.com/axe312ger/sqip/issues/435)) ([4ca64c1](https://github.com/axe312ger/sqip/commit/4ca64c1b0002289ed71b4537de9d43be3f17409e))
+
+### BREAKING CHANGES
+
+* Node.js >= 22.22 is required.
+
+
 # [1.0.0-beta.2](https://github.com/axe312ger/sqip/compare/sqip-plugin-svgo@1.0.0-alpha.54...sqip-plugin-svgo@1.0.0-beta.2) (2026-03-03)
 
 ### Features

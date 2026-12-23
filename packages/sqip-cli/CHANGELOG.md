@@ -3,6 +3,24 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.0.0-beta.3](https://github.com/axe312ger/sqip/compare/sqip-cli%401.0.0-beta.2...sqip-cli%401.0.0-beta.3) (2026-12-23)
+
+* chore!: require Node.js 22.22, update semver and mime ([977e715](https://github.com/axe312ger/sqip/commit/977e715d2d28f67a6aed8e149b770f9cfe975fc2))
+
+### Bug Fixes
+
+* **cli:** store results per file in the current folder and reject unknown options ([92f6603](https://github.com/axe312ger/sqip/commit/92f660357aab38831fbaa23f16fea6f06fc792c1))
+
+### Features
+
+* accept stdin as image input for CLI ([7e4d76b](https://github.com/axe312ger/sqip/commit/7e4d76b872fde38665ddb0424225af46e1e8449b)), closes [#334](https://github.com/axe312ger/sqip/issues/334)
+* **sqip-cli:** read redirected and spawned stdin, support "--input -" ([9664627](https://github.com/axe312ger/sqip/commit/9664627b526d24a95c4d8deeb500145941fa1f4d)), closes [#334](https://github.com/axe312ger/sqip/issues/334)
+
+### BREAKING CHANGES
+
+* Node.js >= 22.22 is required.
+
+
 # [1.0.0-beta.2](https://github.com/axe312ger/sqip/compare/sqip-cli@1.0.0-alpha.58...sqip-cli@1.0.0-beta.2) (2026-03-03)
 
 ### Bug Fixes

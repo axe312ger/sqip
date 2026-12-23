@@ -3,6 +3,30 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.0.0-beta.3](https://github.com/axe312ger/sqip/compare/sqip%401.0.0-beta.2...sqip%401.0.0-beta.3) (2026-12-23)
+
+* chore!: require Node.js 22.22, update semver and mime ([977e715](https://github.com/axe312ger/sqip/commit/977e715d2d28f67a6aed8e149b770f9cfe975fc2))
+
+### Bug Fixes
+
+* **core:** never overwrite any of the input images, also through hardlinks ([ce4db3f](https://github.com/axe312ger/sqip/commit/ce4db3f53814619fc1c8e02e3a77e1a2c51bb368))
+* **core:** never overwrite the input image and name directory outputs by MIME type ([d0c9758](https://github.com/axe312ger/sqip/commit/d0c9758701db46a128a8ae80c0257f60a544034e))
+* **core:** skip non-image files in folder inputs ([184eabb](https://github.com/axe312ger/sqip/commit/184eabb9ee5821dd67dbf64ab42136f9164fdaed))
+* **image-input:** fall back to detected background for missing palette keys ([010b241](https://github.com/axe312ger/sqip/commit/010b24188ab97dc837d534a9a0fee9407925a035))
+* return all results for multiple files and correct plugin metadata ([de919fe](https://github.com/axe312ger/sqip/commit/de919fecd40466da39a99638a273d229e695fafb))
+* **sqip:** normalize EXIF orientation before processing ([be525be](https://github.com/axe312ger/sqip/commit/be525bebee897cfdef3f6f3204b889d9b332a4e7))
+
+### Features
+
+* accept stdin as image input for CLI ([7e4d76b](https://github.com/axe312ger/sqip/commit/7e4d76b872fde38665ddb0424225af46e1e8449b)), closes [#334](https://github.com/axe312ger/sqip/issues/334)
+* add shapes and shape-transform plugins ([#435](https://github.com/axe312ger/sqip/issues/435)) ([4ca64c1](https://github.com/axe312ger/sqip/commit/4ca64c1b0002289ed71b4537de9d43be3f17409e))
+* **sqip-cli:** read redirected and spawned stdin, support "--input -" ([9664627](https://github.com/axe312ger/sqip/commit/9664627b526d24a95c4d8deeb500145941fa1f4d)), closes [#334](https://github.com/axe312ger/sqip/issues/334)
+
+### BREAKING CHANGES
+
+* Node.js >= 22.22 is required.
+
+
 # [1.0.0-beta.2](https://github.com/axe312ger/sqip/compare/sqip@1.0.0-alpha.51...sqip@1.0.0-beta.2) (2026-03-03)
 
 ### Bug Fixes

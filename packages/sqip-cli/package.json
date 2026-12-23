@@ -1,6 +1,6 @@
 {
   "name": "sqip-cli",
-  "version": "1.0.0-beta.2",
+  "version": "1.0.0-beta.3",
   "type": "module",
   "description": "CLI for SQIP - SVG-Based Image Placeholder",
   "author": "Benedikt Rötsch <benedikt@hashbite.net>",
@@ -37,11 +37,11 @@
     "command-line-usage": "^7.0.4",
     "debug": "^4.4.3",
     "fs-extra": "^11.3.4",
-    "sqip": "^1.0.0-beta.2",
-    "sqip-plugin-blur": "^1.0.0-beta.2",
-    "sqip-plugin-data-uri": "^1.0.0-beta.2",
-    "sqip-plugin-primitive": "^1.0.0-beta.2",
-    "sqip-plugin-svgo": "^1.0.0-beta.2"
+    "sqip": "^1.0.0-beta.3",
+    "sqip-plugin-blur": "^1.0.0-beta.3",
+    "sqip-plugin-data-uri": "^1.0.0-beta.3",
+    "sqip-plugin-primitive": "^1.0.0-beta.3",
+    "sqip-plugin-svgo": "^1.0.0-beta.3"
   },
   "devDependencies": {
     "@types/command-line-args": "5.2.3",
