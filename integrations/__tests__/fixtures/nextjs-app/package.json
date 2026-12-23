@@ -16,7 +16,7 @@
     "sqip-plugin-data-uri": "file:../../../../packages/sqip-plugin-data-uri"
   },
   "devDependencies": {
-    "@types/node": "^22.0.0",
+    "@types/node": "^26.0.0",
     "@types/react": "^19.0.0",
     "typescript": "^5.9.3"
   }
