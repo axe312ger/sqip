@@ -46,7 +46,15 @@ const packed = PACKAGES.map((dir) => {
   const [result]: PackResult[] = JSON.parse(
     execFileSync(
       'npm',
-      ['pack', '--json', '--ignore-scripts', '--pack-destination', tmp],
+      [
+        'pack',
+        '--json',
+        '--ignore-scripts',
+        // npm 10 runs prepare anyway, keep its output out of the JSON
+        '--foreground-scripts=false',
+        '--pack-destination',
+        tmp
+      ],
       { cwd, encoding: 'utf8' }
     )
   )
