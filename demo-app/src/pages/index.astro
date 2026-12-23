@@ -153,23 +153,17 @@ const imageThumbs = dashboardData.map((img: any) => {
         if (visibleResults.length === 0) {
           document.getElementById('stat-avg-gzip').textContent = '\u2014'
           document.getElementById('stat-avg-brotli').textContent = '\u2014'
-          document.getElementById('stat-avg-time').textContent = '\u2014'
           document.getElementById('stat-smallest').textContent = '\u2014'
-          document.getElementById('stat-fastest').textContent = '\u2014'
           return
         }
 
         var avgGzip = visibleResults.reduce(function(s, r) { return s + r.sizes.gzipBytes }, 0) / visibleResults.length
         var avgBrotli = visibleResults.reduce(function(s, r) { return s + r.sizes.brotliBytes }, 0) / visibleResults.length
-        var avgTime = visibleResults.reduce(function(s, r) { return s + r.processTimeMs }, 0) / visibleResults.length
         var smallest = visibleResults.reduce(function(min, r) { return r.sizes.gzipBytes < min.sizes.gzipBytes ? r : min })
-        var fastest = visibleResults.reduce(function(min, r) { return r.processTimeMs < min.processTimeMs ? r : min })
 
         document.getElementById('stat-avg-gzip').textContent = formatBytes(Math.round(avgGzip))
         document.getElementById('stat-avg-brotli').textContent = formatBytes(Math.round(avgBrotli))
-        document.getElementById('stat-avg-time').textContent = Math.round(avgTime) + 'ms'
         document.getElementById('stat-smallest').textContent = smallest.title + ' (' + formatBytes(smallest.sizes.gzipBytes) + ')'
-        document.getElementById('stat-fastest').textContent = fastest.title + ' (' + fastest.processTimeMs + 'ms)'
       }
 
       function updateImageSections() {

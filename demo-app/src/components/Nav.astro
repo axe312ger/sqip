@@ -5,6 +5,7 @@ const links = [
   { href: '/', label: 'Dashboard' },
   { href: '/blur-test', label: 'Blur Test' },
   { href: '/pixel-blur', label: 'Pixel Blur' },
+  { href: '/benchmark', label: 'Benchmark' },
 ]
 ---
 
@@ -12,6 +13,7 @@ const links = [
   {links.map((link) => (
     <a
       href={link.href}
+      aria-current={currentPath === link.href || currentPath === link.href + '/' ? 'page' : undefined}
       class:list={['nav-link', { active: currentPath === link.href || currentPath === link.href + '/' }]}
     >
       {link.label}
@@ -22,6 +24,7 @@ const links = [
 <style>
   .site-nav {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.25rem;
     margin-bottom: 1.5rem;
     border-bottom: 1px solid var(--border);

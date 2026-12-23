@@ -1,0 +1,199 @@
+---
+import Layout from '../layouts/Layout.astro'
+import { variants } from '../data/variants'
+import dataset from '../../generated/dataset.json'
+
+interface Measurement {
+  variant: string
+  medianMs: number
+  raw: number
+  gzip: number
+  brotli: number
+}
+interface Benchmark {
+  provenance: {
+    revision: string
+    startedAt: string
+    node: string
+    cpu: string
+    logicalCpus: number
+    platform: string
+    loadBefore: number[]
+    loadAfter: number[]
+    repetitions: number
+  }
+  rows: Measurement[]
+}
+const [benchmark] = Object.values(import.meta.glob<Benchmark>('../../generated/benchmark.json', {
+  eager: true,
+  import: 'default',
+}))
+const results = new Map(benchmark?.rows.map(row => [row.variant, row]))
+const example = dataset.find(image => image.originalPath === 'beach.jpg')!
+const assets = new Map(example.results.map(row => [row.variantName, row.fileName]))
+const groups = [
+  { id: 'full', title: 'Full-chain', derived: false },
+  { id: 'derived', title: 'Derived-only', derived: true },
+]
+const columns = ['Variant', 'Format', 'Median time (ms)', 'Raw (B)', 'Gzip (B)', 'Brotli (B)']
+const served = (file: string) => `/processed/${encodeURIComponent(file)}`
+const showTime = (ms: number) => ms.toFixed(2)
+const showBytes = (size: number) => size.toLocaleString('en-US')
+---
+
+<Layout title="Benchmark — SQIP Demo">
+  <main class="container benchmark">
+    <h1>Benchmark</h1>
+    <p class="subtitle">Compare processing time and served asset size for {variants.length} demo variants across {dataset.length} inputs.</p>
+    {!benchmark && <p class="pending">Measurements pending. Preview examples are available; dashes are not zeroes.</p>}
+    <p>Hover a row or open its variant name to compare the beach example with its reference. Select a column heading to sort.</p>
+    {groups.map(({ id, title, derived }) => (
+      <section aria-labelledby={`${id}-heading`}>
+        <h2 id={`${id}-heading`}>{title}</h2>
+        <p>{derived ? 'Applies postprocessing to a shared Primitive SVG. Base generation is excluded.' : 'Runs the complete configured pipeline from the source image.'}</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-labelledby={`${id}-heading`}>
+          <table aria-labelledby={`${id}-heading`} data-benchmark>
+            <thead>
+              <tr>
+                {columns.map(label => (
+                  <th scope="col">
+                    <span data-label>{label}</span>
+                    <button type="button" data-sort hidden>{label} <span aria-hidden="true">↕</span></button>
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {variants.filter(variant => Boolean(variant.deriveFrom) === derived).map(variant => {
+                const row = results.get(variant.name)
+                const asset = assets.get(variant.name)!
+                return (
+                  <tr data-variant={variant.name}>
+                    <th scope="row" data-value={variant.title}>
+                      <details>
+                        <summary>{variant.title}</summary>
+                        <div class="preview-pair">
+                          <figure>
+                            <a href={served(asset)}><img src={served(asset)} alt={`${variant.title} output for beach.jpg`} loading="lazy" /></a>
+                            <figcaption>Output</figcaption>
+                          </figure>
+                          <figure>
+                            <a href={served(example.referenceImage)}><img src={served(example.referenceImage)} alt="Beach source reference" loading="lazy" /></a>
+                            <figcaption>Source reference</figcaption>
+                          </figure>
+                        </div>
+                      </details>
+                    </th>
+                    <td data-value={variant.resultFileType}>{variant.resultFileType.toUpperCase()}</td>
+                    <td data-value={row?.medianMs}>{row ? showTime(row.medianMs) : '—'}</td>
+                    {[row?.raw, row?.gzip, row?.brotli].map(size => (
+                      <td data-value={size}>{size === undefined ? '—' : showBytes(size)}</td>
+                    ))}
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    ))}
+    <section aria-labelledby="method-heading" class="method">
+      <h2 id="method-heading">Method</h2>
+      <p>Sequential elapsed times: take the median of {benchmark?.provenance.repetitions ?? 3} samples per image, then the median across the {dataset.length} images. Full-chain time includes reading the input and running the configured pipeline. Derived-only time starts with the shared SVG in memory. Both exclude measurement of asset sizes and writes of the final assets.</p>
+      <p>Sizes are medians across the same inputs, measured from the exact published SVG/JPEG/WebP files, not encoded data URIs or new timing samples. Gzip and Brotli use Node zlib defaults; either can be larger than raw. The previews link to those published files. Output from nondeterministic generators can differ in new runs.</p>
+      {benchmark && <p>Run: {benchmark.provenance.startedAt}, {benchmark.provenance.cpu} ({benchmark.provenance.logicalCpus} logical CPUs), {benchmark.provenance.platform}, Node {benchmark.provenance.node}; load averages before/after: {benchmark.provenance.loadBefore.map(n => n.toFixed(2)).join(', ')} / {benchmark.provenance.loadAfter.map(n => n.toFixed(2)).join(', ')}. Revision: <code>{benchmark.provenance.revision}</code>.</p>}
+      <details>
+        <summary>Source inputs</summary>
+        <ul>{dataset.map(image => <li><a href={served(image.referenceImage)}>{image.originalPath}</a></li>)}</ul>
+      </details>
+    </section>
+  </main>
+</Layout>
+
+<script>
+  for (const table of document.querySelectorAll<HTMLTableElement>('table[data-benchmark]')) {
+    const body = table.tBodies[0]
+    const rows = [...body.rows]
+    const headers = [...(table.tHead?.rows[0].cells ?? [])]
+    let last = -1
+    let direction = 1
+    headers.forEach((header, index) => {
+      const button = header.querySelector('button')!
+      header.querySelector<HTMLElement>('[data-label]')!.hidden = true
+      button.hidden = false
+      button.addEventListener('click', () => {
+        direction = last === index ? -direction : 1
+        last = index
+        headers.forEach((cell, i) => {
+          if (i === index) cell.setAttribute('aria-sort', direction === 1 ? 'ascending' : 'descending')
+          else cell.removeAttribute('aria-sort')
+          cell.querySelector('button span')!.textContent = i !== index ? '↕' : direction === 1 ? '↑' : '↓'
+        })
+        rows.sort((a, b) => {
+          const left = a.cells[index].dataset.value ?? ''
+          const right = b.cells[index].dataset.value ?? ''
+          return direction * (index < 2 ? left.localeCompare(right) : Number(left) - Number(right))
+        })
+        body.append(...rows)
+      })
+    })
+    for (const row of rows) {
+      const details = row.querySelector('details')!
+      const summary = details.querySelector('summary')!
+      let transient = false
+      row.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'mouse' && !details.open) {
+          transient = true
+          details.open = true
+        }
+      })
+      row.addEventListener('pointerleave', () => {
+        if (!transient) return
+        if (!details.contains(document.activeElement)) details.open = false
+        transient = false
+      })
+      summary.addEventListener('click', event => {
+        // First activation pins a transient preview instead of closing it.
+        if (transient) event.preventDefault()
+        transient = false
+      })
+      row.addEventListener('keydown', event => {
+        if (event.key !== 'Escape' || !details.open) return
+        transient = false
+        summary.focus()
+        details.open = false
+      })
+    }
+  }
+</script>
+
+<style>
+  .benchmark section > p { margin: 0 0 0.75rem; }
+  .pending { font-weight: 600; }
+  .table-scroll {
+    overflow-x: auto;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 0.45rem 0.75rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  tbody tr:last-child > * { border-bottom: 0; }
+  tbody tr:hover { background: var(--bg-hover); }
+  th:first-child { width: 35%; }
+  td { font: 0.9rem/1.6 var(--font-mono); }
+  td:not(:nth-child(2)) { text-align: right; }
+  thead th { white-space: nowrap; }
+  button { border: 0; background: transparent; padding: 0; color: inherit; font: inherit; min-height: 24px; cursor: pointer; }
+  button span { color: var(--text-muted); }
+  summary { min-height: 24px; cursor: pointer; }
+  summary:focus-visible, button:focus-visible, a:focus-visible, .table-scroll:focus-visible { outline: 2px solid var(--accent-hover); outline-offset: 2px; }
+  .preview-pair { display: flex; gap: 0.65rem; margin-block: 0.5rem; }
+  figure { margin: 0; width: clamp(72px, 12vw, 150px); }
+  figure img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: var(--tag-bg); }
+  figcaption { color: var(--text-muted); font-weight: normal; font-size: 0.8rem; }
+  .method { max-width: 80ch; overflow-wrap: anywhere; }
+  ul { padding-inline-start: 1.25rem; }
+  @media (max-width: 600px) { .benchmark { padding-inline: 1rem; } }
+</style>

@@ -10,7 +10,6 @@ interface Props {
   resultFileType: string
   sizes: { originalBytes: number; gzipBytes: number; brotliBytes: number }
   dimensions: { width: number; height: number }
-  processTimeMs: number
   imageSrc: string
   thumbnailSrc?: string
   dependencies?: string[]
@@ -24,7 +23,7 @@ function fmtB(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
 }
 
-const { title, category, pluginChain, sizes, dimensions, processTimeMs, imageSrc, thumbnailSrc, variantName, dependencies = [], originalAspectRatio } = Astro.props
+const { title, category, pluginChain, sizes, dimensions, imageSrc, thumbnailSrc, variantName, dependencies = [], originalAspectRatio } = Astro.props
 ---
 
 <div class="card" data-variant={variantName} data-category={category}>
@@ -65,10 +64,6 @@ const { title, category, pluginChain, sizes, dimensions, processTimeMs, imageSrc
           <span class="stat-value">{dimensions.width}&times;{dimensions.height}</span>
         </div>
       )}
-      <div class="stat-row">
-        <span class="stat-label">Time</span>
-        <span class="stat-value">{processTimeMs}ms</span>
-      </div>
     </div>
   </div>
 </div>

@@ -34,7 +34,21 @@ By combining plugins you can use it for several purposes:
 
 ## Examples
 
-Check out the [interactive demo](https://sqip.vercel.app/) to compare all plugins and configurations side by side.
+Check out the [interactive demo](https://sqip.vercel.app/) to compare all plugins and configurations side by side. See the [interactive benchmark](https://sqip.vercel.app/benchmark) for generation timings and served SVG, WebP and JPEG sizes across eight inputs.
+
+To reproduce the timings on a quiet machine:
+
+```sh
+npm run build
+node --import tsx demo-app/scripts/benchmark.ts --smoke
+node --import tsx demo-app/scripts/benchmark.ts
+```
+
+The full run writes raw samples, per-image results and machine provenance to
+`demo-app/generated/benchmark.json`. Browser examples and size measurements use
+existing served assets; the benchmark does not regenerate them. Timings are local elapsed
+measurements, not browser-loading results. Derived-only rows exclude Primitive base generation.
+
 
 [![SQIP demo comparing placeholder variants](demo/example.jpg)](https://sqip.vercel.app/)
 
