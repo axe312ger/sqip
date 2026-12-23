@@ -859,6 +859,35 @@ describe('output handling', () => {
     expect(await fs.readFile(input)).toEqual(original)
   })
 
+  // Both names, as the processing order of the files is not guaranteed
+  test.each(['a.jpg', 'b.jpg'])(
+    'refuses to overwrite %s when it is one of several inputs',
+    async (name) => {
+      const original = await fs.readFile(FILE_DEMO_BEACH)
+      await fs.writeFile(resolve(dir, 'a.jpg'), original)
+      await fs.writeFile(resolve(dir, 'b.jpg'), original)
+
+      await expect(
+        sqip({ ...mockedConfig, input: dir, output: resolve(dir, name) })
+      ).rejects.toThrow('Refusing to overwrite the input image')
+      expect(await fs.readFile(resolve(dir, 'a.jpg'))).toEqual(original)
+      expect(await fs.readFile(resolve(dir, 'b.jpg'))).toEqual(original)
+    }
+  )
+
+  test('refuses to overwrite the input image through a hardlink', async () => {
+    const original = await fs.readFile(FILE_DEMO_BEACH)
+    const input = resolve(dir, 'source.jpg')
+    const output = resolve(dir, 'link.jpg')
+    await fs.writeFile(input, original)
+    await fs.link(input, output)
+
+    await expect(sqip({ ...mockedConfig, input, output })).rejects.toThrow(
+      'Refusing to overwrite the input image'
+    )
+    expect(await fs.readFile(input)).toEqual(original)
+  })
+
   test('replaces existing files', async () => {
     const output = resolve(dir, 'existing.svg')
     await fs.writeFile(output, 'old content')
