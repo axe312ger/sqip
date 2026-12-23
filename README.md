@@ -424,8 +424,10 @@ Here is a list of all current core plugins:
 - [sqip-plugin-svgo](https://github.com/axe312ger/sqip/tree/master/packages/sqip-plugin-svgo#readme) — Optimize SVG output with SVGO
 - [sqip-plugin-data-uri](https://github.com/axe312ger/sqip/tree/master/packages/sqip-plugin-data-uri#readme) — Convert SVG output into embeddable Data URI strings
 - [sqip-plugin-pixels](https://github.com/axe312ger/sqip/tree/master/packages/sqip-plugin-pixels#readme) — Create pixelated SVG placeholders
+- [sqip-plugin-shape-transform](https://github.com/axe312ger/sqip/tree/master/packages/sqip-plugin-shape-transform#readme) — Replace generated shapes with a custom SVG shape
 - [sqip-plugin-potrace](https://github.com/axe312ger/sqip/tree/master/packages/sqip-plugin-potrace#readme) — Trace raster images into SVG vector paths
 - [sqip-plugin-triangle](https://github.com/axe312ger/sqip/tree/master/packages/sqip-plugin-triangle#readme) — Generate triangulated SVG art
+- [sqip-plugin-shapes](https://github.com/axe312ger/sqip/tree/master/packages/sqip-plugin-shapes#readme) — Place fitted shapes (or your own SVG shape) in plain TypeScript, no binaries
 - [sqip-plugin-blurhash](https://github.com/axe312ger/sqip/tree/master/packages/sqip-plugin-blurhash#readme) — Generate BlurHash previews
 
 ### Plugin Configuration Reference
@@ -442,6 +444,36 @@ Here is a list of all current core plugins:
 | `background`              | String  | `'Muted'` |          | Background color: palette color name or hex value                                                                    |
 | `cores`                   | Number  | `0`       |          | Parallel workers (0 = all cores)                                                                                     |
 | `removeBackgroundElement` | Boolean | `false`   |          | Remove the background element created by primitive                                                                   |
+
+</details>
+
+<details>
+<summary><strong>sqip-plugin-shape-transform</strong> — Replace shapes with your own</summary>
+
+Runs after a plugin that generates shapes, like pixels, primitive, triangle or shapes.
+
+| Option   | Type   | Default    | CLI Flag | Description                                                                    |
+| -------- | ------ | ---------- | -------- | ------------------------------------------------------------------------------ |
+| `shape`  | String | `'circle'` |          | circle, square, triangle, heart, star, an `.svg` file, SVG markup or path data |
+| `rotate` | Number | `0`        |          | Rotate every shape around its center in degrees                                |
+| `scale`  | Number | `1`        |          | Scale every shape around its center                                            |
+
+</details>
+
+<details>
+<summary><strong>sqip-plugin-shapes</strong> — Fitted shapes without external binaries</summary>
+
+| Option           | Type   | Default      | CLI Flag | Description                                                         |
+| ---------------- | ------ | ------------ | -------- | ------------------------------------------------------------------- |
+| `numberOfShapes` | Number | `8`          |          | The number of shapes to use                                         |
+| `shape`          | String | `'combo'`    |          | combo, triangle, rect, ellipse, rotatedellipse, polygon or custom   |
+| `path`           | String | `''`         |          | `.svg` file, SVG markup or path data for `shape: 'custom'`          |
+| `alpha`          | Number | `0`          |          | Shape alpha 1–255, or 0 to pick it per shape                        |
+| `background`     | String | `'auto'`     |          | `auto` (mean color), palette color name or hex (`#rrggbb00` = none) |
+| `quality`        | String | `'balanced'` |          | fast, balanced or best                                              |
+| `seed`           | Number | `1`          |          | Seed for deterministic output                                       |
+
+See the [plugin README](https://github.com/axe312ger/sqip/tree/master/packages/sqip-plugin-shapes#readme) for benchmark results against the other generators.
 
 </details>
 

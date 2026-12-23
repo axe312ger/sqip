@@ -147,6 +147,23 @@ export const variants: VariantConfig[] = [
     },
   },
   {
+    name: 'sqip-shapes',
+    title: 'SQIP Shapes',
+    category: 'placeholder',
+    description: 'Fitted shapes via sqip-plugin-shapes, no external binary needed.',
+    pluginChain: ['shapes', 'svgo', 'data-uri'],
+    resultFileType: 'svg',
+    configSnippet: `import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    'shapes',\n    'svgo',\n    'data-uri',\n  ],\n})`,
+    dependencies: ['sharp'],
+    sqipConfig: {
+      plugins: [
+        'shapes',
+        'svgo',
+        'data-uri',
+      ],
+    },
+  },
+  {
     name: 'sqip-blurhash',
     title: 'SQIP Blurhash',
     category: 'placeholder',
@@ -185,6 +202,24 @@ export const variants: VariantConfig[] = [
     dependencies: ['Go', 'sharp'],
     sqipConfig: {
       plugins: ['primitive', 'blur', 'svgo', 'data-uri'],
+    },
+  },
+  {
+    name: 'sqip-shapes-blur',
+    title: 'SQIP Shapes + Blur',
+    category: 'placeholder-blur',
+    description: 'Fitted shapes smoothed with the default blur (12px).',
+    pluginChain: ['shapes', 'blur', 'svgo', 'data-uri'],
+    resultFileType: 'svg',
+    configSnippet: `import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    'shapes',\n    'blur',\n    'svgo',\n    'data-uri',\n  ],\n})`,
+    dependencies: ['sharp'],
+    sqipConfig: {
+      plugins: [
+        'shapes',
+        'blur',
+        'svgo',
+        'data-uri',
+      ],
     },
   },
   {
@@ -314,6 +349,58 @@ export const variants: VariantConfig[] = [
     dependencies: ['Go', 'sharp'],
     sqipConfig: {
       plugins: [{ name: 'triangle', options: { pts: 420 } }, 'svgo', 'data-uri'],
+    },
+  },
+  {
+    name: 'sqip-shapes-art',
+    title: 'Shapes Art',
+    category: 'artistic',
+    description: '40 fitted shapes with the best quality preset.',
+    pluginChain: ['shapes(40)', 'svgo', 'data-uri'],
+    resultFileType: 'svg',
+    configSnippet: `import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'shapes', options: { numberOfShapes: 40, quality: 'best' } },\n    'svgo',\n    'data-uri',\n  ],\n})`,
+    dependencies: ['sharp'],
+    sqipConfig: {
+      plugins: [
+        { name: 'shapes', options: { numberOfShapes: 40, quality: 'best' } },
+        'svgo',
+        'data-uri',
+      ],
+    },
+  },
+  {
+    name: 'sqip-pixels-circles',
+    title: 'Pixels as Circles',
+    category: 'artistic',
+    description: 'Every pixel becomes a circle via sqip-plugin-shape-transform.',
+    pluginChain: ['pixels(16)', 'shape-transform', 'svgo', 'data-uri'],
+    resultFileType: 'svg',
+    configSnippet: `import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'pixels', options: { pixels: 16 } },\n    { name: 'shape-transform', options: { shape: 'circle' } },\n    'svgo',\n    'data-uri',\n  ],\n})`,
+    dependencies: ['sharp'],
+    sqipConfig: {
+      plugins: [
+        { name: 'pixels', options: { pixels: 16 } },
+        { name: 'shape-transform', options: { shape: 'circle' } },
+        'svgo',
+        'data-uri',
+      ],
+    },
+  },
+  {
+    name: 'sqip-shapes-custom',
+    title: 'Your Own Shape',
+    category: 'artistic',
+    description: '40 copies of a custom SVG file, fitted by sqip-plugin-shapes.',
+    pluginChain: ['shapes(40)', 'svgo', 'data-uri'],
+    resultFileType: 'svg',
+    configSnippet: `import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'shapes', options: { numberOfShapes: 40, shape: 'custom', path: './shapes/osi-solid.svg' } },\n    'svgo',\n    'data-uri',\n  ],\n})`,
+    dependencies: ['sharp'],
+    sqipConfig: {
+      plugins: [
+        { name: 'shapes', options: { numberOfShapes: 40, shape: 'custom', path: './shapes/osi-solid.svg' } },
+        'svgo',
+        'data-uri',
+      ],
     },
   },
   {

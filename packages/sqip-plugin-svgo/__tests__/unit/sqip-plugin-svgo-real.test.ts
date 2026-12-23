@@ -49,6 +49,26 @@ describe('sqip-plugin-svgo with real svgo', () => {
     expect($('svg path')).toHaveLength(1)
   })
 
+  const shapeSvg = (d: string) =>
+    `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="188"><defs><symbol id="s" viewBox="600 600 100 90"><path d="${d}"/></symbol></defs><use href="#s" width="50" height="50"/><use href="#s" x="60" width="50" height="50"/></svg>`
+
+  test('keeps reused shapes with coordinates outside of the canvas', () => {
+    const $ = cheerioLoad(run({}, shapeSvg('M600 600L700 600L650 690z')), {
+      xml: true
+    })
+    expect($('symbol path')).toHaveLength(1)
+    expect($('use')).toHaveLength(2)
+    expect($('use').attr('href')).toBe(`#${$('symbol').attr('id')}`)
+  })
+
+  test('ids of different svgs do not clash', () => {
+    const [a, b] = ['M600 600L700 600L650 690z', 'M600 600L700 690L650 600z']
+      .map((d) => cheerioLoad(run({}, shapeSvg(d)), { xml: true }))
+      .map(($) => $('symbol').attr('id'))
+    expect(a).toBeTruthy()
+    expect(a).not.toBe(b)
+  })
+
   test('keeps dimensions and viewBox', () => {
     const $ = cheerioLoad(run(), { xml: true })
 

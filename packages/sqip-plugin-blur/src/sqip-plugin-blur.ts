@@ -80,13 +80,28 @@ export default class SVGPlugin extends SqipPlugin {
 
     const group = SVG(`<g/>`)
 
+    // SVG filters count in viewBox units, scale the pixels of the option to them
+    const viewBox = canvas.node
+      .getAttribute('viewBox')
+      ?.trim()
+      .split(/[\s,]+/)
+    // NaN for relative widths like 100%
+    const width = Number(
+      canvas.node.getAttribute('width')?.trim().replace(/px$/, '')
+    )
+    const scale = viewBox && width ? Number(viewBox[2]) / width : 1
+    const blur =
+      typeof this.options.blur === 'string' && isNaN(Number(this.options.blur))
+        ? this.options.blur
+        : Math.round(Number(this.options.blur) * scale * 1000) / 1000
+
     if (this.options.legacyBlur) {
       const blurFilterId = 'b'
       group.attr('filter', `url(#${blurFilterId})`)
 
       SVG(
         `<filter id="${blurFilterId}">
-        <feGaussianBlur in="SourceGraphic" stdDeviation="${this.options.blur}" />
+        <feGaussianBlur in="SourceGraphic" stdDeviation="${blur}" />
         <feComponentTransfer>
             <feFuncA type="discrete" tableValues="1 1"/>
         </feComponentTransfer>
@@ -95,15 +110,11 @@ export default class SVGPlugin extends SqipPlugin {
         .addTo(canvas)
         .front()
     } else {
-      const cssBlur =
-        typeof this.options.blur === 'string'
-          ? this.options.blur
-          : `${this.options.blur}px`
+      const cssBlur = typeof blur === 'string' ? blur : `${blur}px`
 
       if (this.options.styleBlur)
         group.attr('style', `filter: blur(${cssBlur});`)
-      else
-        group.attr('filter', `blur(${cssBlur})`)
+      else group.attr('filter', `blur(${cssBlur})`)
 
       const bg = parseColor({
         color: this.options.backgroundColor || 'Muted',

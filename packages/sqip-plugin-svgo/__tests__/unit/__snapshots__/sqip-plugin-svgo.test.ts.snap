@@ -6,6 +6,7 @@ exports[`runSVGO 1`] = `
   {
     "floatPrecision": 1,
     "multipass": true,
+    "path": "sf68e72",
     "plugins": [
       {
         "name": "preset-default",
@@ -40,7 +41,6 @@ exports[`runSVGO 1`] = `
       "removeEmptyContainers",
       "removeEmptyText",
       "removeHiddenElems",
-      "removeOffCanvasPaths",
       "removeRasterImages",
       "removeScripts",
       "removeStyleElement",

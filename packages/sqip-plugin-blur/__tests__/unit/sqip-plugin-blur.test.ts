@@ -110,13 +110,16 @@ describe('applies blur filter', () => {
 })
 
 describe('blur options', () => {
-  const applyBlur = async (pluginOptions: Record<string, unknown>) => {
+  const applyBlur = async (
+    pluginOptions: Record<string, unknown>,
+    svg = sampleWithoutGroup
+  ) => {
     const svgPlugin = new SvgPlugin({
       options: {},
       sqipConfig: mockedConfig,
       pluginOptions
     })
-    const result = await svgPlugin.apply(sampleWithoutGroup, mockedMetadata)
+    const result = await svgPlugin.apply(svg, mockedMetadata)
     return result.toString()
   }
 
@@ -124,6 +127,18 @@ describe('blur options', () => {
     const result = await applyBlur({})
     expect(result).toContain('<g filter="blur(12px)">')
     expect(result).not.toContain('style=')
+  })
+
+  test('scales the blur to the viewBox', async () => {
+    const svg = Buffer.from(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200" viewBox="0 0 75 50"><rect width="9" height="9"/></svg>'
+    )
+    expect(await applyBlur({ blur: 12 }, svg)).toContain('filter="blur(3px)"')
+    expect(await applyBlur({ blur: 12, legacyBlur: true }, svg)).toContain(
+      'stdDeviation="3"'
+    )
+    // CSS lengths are used as they are
+    expect(await applyBlur({ blur: '1rem' }, svg)).toContain('blur(1rem)')
   })
 
   test('styleBlur uses style attribute instead of filter attribute', async () => {
