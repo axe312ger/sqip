@@ -20,6 +20,9 @@ const repetitions = smoke ? 1 : 3
 const inputs = smoke ? dataset.filter(i => i.originalPath === 'beach.jpg') : dataset
 assert.equal(inputs.length, smoke ? 1 : 8)
 assert.equal(variants.length, 30)
+const selected = smoke
+  ? variants.filter(v => ['thumbnail', 'sqip-default', 'sqip-pixels', 'sqip-triangle', 'lqip-modern-webp'].includes(v.name) || v.deriveFrom)
+  : variants
 
 const provenance = {
   revision: git('rev-parse', 'HEAD'),
@@ -61,7 +64,7 @@ for (const image of inputs) {
   const input = resolve(root, 'demo/public/original', image.originalPath)
   await readAsset(image.referenceImage)
   const results: Result[] = []
-  for (const variant of variants) {
+  for (const variant of selected) {
     const asset = image.results.find(result => result.variantName === variant.name)
     assert(asset && asset.resultFileType === variant.resultFileType, `${image.originalPath}: ${variant.name}`)
     const bytes = await readAsset(asset.fileName)
@@ -77,10 +80,11 @@ for (const image of inputs) {
   }
   for (let rep = 0; rep < repetitions; rep++) {
     // Rotate order; build a shared base outside the derived-only timing window.
+    console.log(`${image.originalPath}: repetition ${rep + 1}/${repetitions}`)
     const base = await runBlurTestBase(input)
-    for (let offset = 0; offset < variants.length; offset++) {
-      const index = (offset + Math.floor(rep * variants.length / repetitions)) % variants.length
-      const variant = variants[index]
+    for (let offset = 0; offset < selected.length; offset++) {
+      const index = (offset + Math.floor(rep * selected.length / repetitions)) % selected.length
+      const variant = selected[index]
       assert(!variant.deriveFrom || variant.deriveFrom === 'blur-test-base')
       const start = performance.now()
       const output = variant.deriveFrom
@@ -89,6 +93,7 @@ for (const image of inputs) {
       const elapsed = performance.now() - start
       assert(output.length > 0, `${image.originalPath}: ${variant.name} returned empty output`)
       results[index].samplesMs.push(elapsed)
+      if (smoke) console.log(`  ${variant.name}: ${elapsed.toFixed(2)} ms`)
     }
   }
   for (const result of results) result.medianMs = median(result.samplesMs)
@@ -96,7 +101,7 @@ for (const image of inputs) {
   console.log(`${image.originalPath}: ${results.length} variants × ${repetitions}`)
 }
 provenance.loadAfter = loadavg()
-const rows = variants.map((variant, index) => {
+const rows = selected.map((variant, index) => {
   const results = images.map(image => image.results[index])
   return {
     variant: variant.name,
