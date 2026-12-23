@@ -12,15 +12,15 @@ npm install sqip sqip-plugin-shapes
 
 ## Options
 
-| Option           | Default    | Description                                                                                                                             |
-| ---------------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `numberOfShapes` | `8`        | Number of shapes, plus the background rect. Fewer may be drawn if a shape would not improve the result.                                 |
-| `shape`          | `combo`    | `combo` (triangles, rects and rotated ellipses), `triangle`, `rect`, `ellipse`, `rotatedellipse`, `polygon` (4 vertices) or `custom`    |
-| `path`           | `''`       | Your shape for `shape: 'custom'`: a path to an `.svg` file, SVG markup or raw SVG path data. It is stretched to fit, so any size works. |
-| `alpha`          | `0`        | `0` picks the opacity per shape, `1`–`255` uses one fixed opacity for all shapes                                                        |
-| `background`     | `auto`     | `auto` (mean image colour), a palette colour name (e.g. `Muted`) or hex; `#rrggbb00` draws no background rect                           |
-| `quality`        | `balanced` | `fast`, `balanced` or `best` (slower, closer to the source)                                                                             |
-| `seed`           | `1`        | Seed of the search; change it for a different result                                                                                    |
+| Option           | Default    | Description                                                                                                                                                                                                            |
+| ---------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `numberOfShapes` | `8`        | Number of shapes, plus the background rect. Fewer may be drawn if a shape would not improve the result.                                                                                                                |
+| `shape`          | `combo`    | `combo` (triangles, rects and rotated ellipses), `triangle`, `rect`, `ellipse`, `rotatedellipse`, `polygon` (4 vertices) or `custom`                                                                                   |
+| `path`           | `''`       | Your shape for `shape: 'custom'`: a path to an `.svg` file, SVG markup or raw SVG path data. It is stretched to fit, so any size works.                                                                                |
+| `alpha`          | `0`        | `0` picks the opacity per shape, `1`–`255` uses one fixed opacity for all shapes                                                                                                                                       |
+| `background`     | `auto`     | `auto` (mean image colour), a palette colour name (e.g. `Muted`) or hex; `#rrggbb00` draws no background rect. A transparent color still counts as the color behind the image, so pick one the image does not contain. |
+| `quality`        | `balanced` | `fast`, `balanced` or `best` (slower, closer to the source)                                                                                                                                                            |
+| `seed`           | `1`        | Seed of the search; change it for a different result                                                                                                                                                                   |
 
 Transparent input is flattened onto the background colour.
 

@@ -3,7 +3,9 @@
  * centres. Shapes use integer parameters at working resolution, so the SVG
  * output describes exactly what was optimised.
  */
-import type { Ring } from './path.js'
+import type { ShapeElement } from 'sqip'
+
+type Ring = number[] // x0, y0, x1, y1, ...
 
 export type ShapeKind =
   'triangle' | 'rect' | 'ellipse' | 'rotatedellipse' | 'polygon' | 'custom'
@@ -71,20 +73,28 @@ export function rectCorners(p: number[]): number[] {
   return out
 }
 
-/** Polygon rings of a shape in working coordinates (not for ellipses). */
-export function shapeRings(shape: Shape, custom: Ring[] | null): Ring[] {
-  if (isVertexKind(shape.kind)) return [shape.p]
-  if (shape.kind === 'rect') return [rectCorners(shape.p)]
+/** Polygons of a shape in working coordinates (not for ellipses). */
+function shapeElements(
+  shape: Shape,
+  custom: ShapeElement[] | null
+): ShapeElement[] {
+  if (isVertexKind(shape.kind)) return [{ rings: [shape.p], evenodd: false }]
+  if (shape.kind === 'rect') {
+    return [{ rings: [rectCorners(shape.p)], evenodd: false }]
+  }
   if (!custom) throw new Error('Missing custom shape geometry')
   const m = boxMatrix(shape.p)
-  return custom.map((ring) => {
-    const out = new Array<number>(ring.length)
-    for (let k = 0; k < ring.length; k += 2) {
-      out[k] = m[0] * ring[k] + m[2] * ring[k + 1] + m[4]
-      out[k + 1] = m[1] * ring[k] + m[3] * ring[k + 1] + m[5]
-    }
-    return out
-  })
+  return custom.map(({ rings, evenodd }) => ({
+    evenodd,
+    rings: rings.map((ring) => {
+      const out = new Array<number>(ring.length)
+      for (let k = 0; k < ring.length; k += 2) {
+        out[k] = m[0] * ring[k] + m[2] * ring[k + 1] + m[4]
+        out[k + 1] = m[1] * ring[k] + m[3] * ring[k + 1] + m[5]
+      }
+      return out
+    })
+  }))
 }
 
 /** Scanline spans: triples of (y, xStart, xEnd exclusive). */
@@ -108,54 +118,68 @@ export class Spans {
 // Scratch crossings for polygon scanlines
 let crossX = new Float64Array(64)
 let crossDir = new Int8Array(64)
+let crossElement = new Int32Array(64)
 
-function polygonSpans(level: Level, rings: Ring[], spans: Spans) {
+function polygonSpans(level: Level, elements: ShapeElement[], spans: Spans) {
+  const windings = new Int32Array(elements.length)
   let ymin = Infinity
   let ymax = -Infinity
   let edges = 0
-  for (const ring of rings) {
-    edges += ring.length / 2
-    for (let k = 1; k < ring.length; k += 2) {
-      if (ring[k] < ymin) ymin = ring[k]
-      if (ring[k] > ymax) ymax = ring[k]
+  for (const { rings } of elements) {
+    for (const ring of rings) {
+      edges += ring.length / 2
+      for (let k = 1; k < ring.length; k += 2) {
+        if (ring[k] < ymin) ymin = ring[k]
+        if (ring[k] > ymax) ymax = ring[k]
+      }
     }
   }
   if (crossX.length < edges) {
     crossX = new Float64Array(edges * 2)
     crossDir = new Int8Array(edges * 2)
+    crossElement = new Int32Array(edges * 2)
   }
   const y0 = Math.max(0, Math.ceil(ymin - 0.5))
   const y1 = Math.min(level.height - 1, Math.ceil(ymax - 0.5) - 1)
   for (let y = y0; y <= y1; y++) {
     const yc = y + 0.5
     let count = 0
-    for (const ring of rings) {
-      const n = ring.length
-      for (let k = 0; k < n; k += 2) {
-        const next = k + 2 === n ? 0 : k + 2
-        const ay = ring[k + 1]
-        const by = ring[next + 1]
-        if (ay <= yc === by <= yc) continue
-        // Insertion sort by x while collecting
-        const x = ring[k] + ((yc - ay) * (ring[next] - ring[k])) / (by - ay)
-        let j = count++
-        while (j > 0 && crossX[j - 1] > x) {
-          crossX[j] = crossX[j - 1]
-          crossDir[j] = crossDir[j - 1]
-          j--
+    for (let e = 0; e < elements.length; e++) {
+      for (const ring of elements[e].rings) {
+        const n = ring.length
+        for (let k = 0; k < n; k += 2) {
+          const next = k + 2 === n ? 0 : k + 2
+          const ay = ring[k + 1]
+          const by = ring[next + 1]
+          if (ay <= yc === by <= yc) continue
+          // Insertion sort by x while collecting
+          const x = ring[k] + ((yc - ay) * (ring[next] - ring[k])) / (by - ay)
+          let j = count++
+          while (j > 0 && crossX[j - 1] > x) {
+            crossX[j] = crossX[j - 1]
+            crossDir[j] = crossDir[j - 1]
+            crossElement[j] = crossElement[j - 1]
+            j--
+          }
+          crossX[j] = x
+          crossDir[j] = by > ay ? 1 : -1
+          crossElement[j] = e
         }
-        crossX[j] = x
-        crossDir[j] = by > ay ? 1 : -1
       }
     }
-    // Nonzero fill rule, like SVG's default
-    let winding = 0
+    // Every element has its own fill rule, the span covers their union
+    let filled = 0
     let start = 0
     for (let j = 0; j < count; j++) {
-      const before = winding
-      winding += crossDir[j]
-      if (before === 0) start = crossX[j]
-      else if (winding === 0) {
+      const e = crossElement[j]
+      const mask = elements[e].evenodd ? 1 : -1
+      const was = (windings[e] & mask) !== 0
+      windings[e] += crossDir[j]
+      const is = (windings[e] & mask) !== 0
+      if (was === is) continue
+      if (is) {
+        if (filled++ === 0) start = crossX[j]
+      } else if (--filled === 0) {
         const xa = Math.max(0, Math.ceil(start - 0.5))
         const xb = Math.min(level.width, Math.ceil(crossX[j] - 0.5))
         if (xb > xa) spans.push(y, xa, xb)
@@ -192,14 +216,14 @@ function ellipseSpans(level: Level, p: number[], spans: Spans) {
 export function rasterize(
   level: Level,
   shape: Shape,
-  custom: Ring[] | null,
+  custom: ShapeElement[] | null,
   spans: Spans
 ) {
   spans.count = 0
   if (shape.kind === 'ellipse' || shape.kind === 'rotatedellipse') {
     ellipseSpans(level, shape.p, spans)
   } else {
-    polygonSpans(level, shapeRings(shape, custom), spans)
+    polygonSpans(level, shapeElements(shape, custom), spans)
   }
 }
 

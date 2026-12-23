@@ -1,10 +1,6 @@
 /** Parses SVG path data and flattens it into closed polygon rings. */
-import type { ShapeElement, ShapeSource } from 'sqip'
-
 export type Ring = number[] // x0, y0, x1, y1, ...
 
-const CURVE_SEGMENTS = 12
-const ARC_SEGMENTS = 24
 const TOKEN =
   /[MmLlHhVvCcSsQqTtZzAa]|[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?/g
 function tokenize(d: string): string[] {
@@ -12,7 +8,7 @@ function tokenize(d: string): string[] {
   const rest = d.replace(TOKEN, '')
   if (/[^\s,]/.test(rest)) {
     const bad = rest.replace(/[\s,]/g, '')[0]
-    throw new Error(`Invalid custom shape path: unexpected character "${bad}"`)
+    throw new Error(`Invalid shape path: unexpected character "${bad}"`)
   }
   return tokens
 }
@@ -21,9 +17,10 @@ function tokenize(d: string): string[] {
  * Parses absolute and relative path commands. Curves and arcs are flattened
  * into line segments.
  */
-export function parsePath(d: string): Ring[] {
+export function parsePath(d: string, curveSegments = 12): Ring[] {
+  const arcSegments = curveSegments * 2
   const tokens = tokenize(d)
-  if (!tokens.length) throw new Error('Custom shape path is empty')
+  if (!tokens.length) throw new Error('Shape path is empty')
   const rings: Ring[] = []
   let ring: Ring = []
   let x = 0
@@ -39,9 +36,9 @@ export function parsePath(d: string): Ring[] {
 
   const number = () => {
     const token = tokens[i++]
-    if (token === undefined || /[a-z]/i.test(token)) {
+    if (token === undefined || /^[a-z]/i.test(token)) {
       throw new Error(
-        `Invalid custom shape path: command ${command} is missing numbers`
+        `Invalid shape path: command ${command} is missing numbers`
       )
     }
     return Number(token)
@@ -50,7 +47,7 @@ export function parsePath(d: string): Ring[] {
   const flag = () => {
     const token = tokens[i]
     if (!/^[01]/.test(token ?? '')) {
-      throw new Error('Invalid custom shape path: arc flags must be 0 or 1')
+      throw new Error('Invalid shape path: arc flags must be 0 or 1')
     }
     if (token.length === 1) i++
     else tokens[i] = token.slice(1)
@@ -76,8 +73,8 @@ export function parsePath(d: string): Ring[] {
   ) => {
     const x0 = x
     const y0 = y
-    for (let s = 1; s <= CURVE_SEGMENTS; s++) {
-      const t = s / CURVE_SEGMENTS
+    for (let s = 1; s <= curveSegments; s++) {
+      const t = s / curveSegments
       const u = 1 - t
       lineTo(
         u * u * u * x0 +
@@ -95,8 +92,8 @@ export function parsePath(d: string): Ring[] {
   const quadTo = (x1: number, y1: number, nx: number, ny: number) => {
     const x0 = x
     const y0 = y
-    for (let s = 1; s <= CURVE_SEGMENTS; s++) {
-      const t = s / CURVE_SEGMENTS
+    for (let s = 1; s <= curveSegments; s++) {
+      const t = s / curveSegments
       const u = 1 - t
       lineTo(
         u * u * x0 + 2 * u * t * x1 + t * t * nx,
@@ -146,8 +143,8 @@ export function parsePath(d: string): Ring[] {
     let delta = Math.atan2(-uy - cv, -ux - cu) - start
     if (sweep && delta < 0) delta += 2 * Math.PI
     if (!sweep && delta > 0) delta -= 2 * Math.PI
-    for (let s = 1; s < ARC_SEGMENTS; s++) {
-      const angle = start + (delta * s) / ARC_SEGMENTS
+    for (let s = 1; s < arcSegments; s++) {
+      const angle = start + (delta * s) / arcSegments
       const px = rx * Math.cos(angle)
       const py = ry * Math.sin(angle)
       lineTo(cx + cos * px - sin * py, cy + sin * px + cos * py)
@@ -157,14 +154,14 @@ export function parsePath(d: string): Ring[] {
 
   while (i < tokens.length) {
     const token = tokens[i]
-    if (/[a-z]/i.test(token)) {
+    if (/^[a-z]/i.test(token)) {
       command = token
       i++
     } else if (command === 'Z' || command === 'z') {
-      throw new Error('Invalid custom shape path: numbers after Z')
+      throw new Error('Invalid shape path: numbers after Z')
     }
     if (!started && command !== 'M' && command !== 'm') {
-      throw new Error('Invalid custom shape path: must start with M')
+      throw new Error('Invalid shape path: must start with M')
     }
     started = true
     const upper = command.toUpperCase()
@@ -247,58 +244,12 @@ export function parsePath(d: string): Ring[] {
         y = startY
         break
       default:
-        throw new Error(`Invalid custom shape path: unknown command ${command}`)
+        throw new Error(`Invalid shape path: unknown command ${command}`)
     }
   }
   closeRing()
   if (rings.some((r) => r.some((v) => !Number.isFinite(v)))) {
-    throw new Error('Invalid custom shape path: non-finite coordinates')
+    throw new Error('Invalid shape path: non-finite coordinates')
   }
   return rings
-}
-
-function toPathData({ tag, attributes }: ShapeElement): string {
-  const n = (name: string) => Number(attributes[name] ?? 0)
-  switch (tag) {
-    case 'path':
-      return attributes.d
-    case 'polygon':
-    case 'polyline':
-      return `M${attributes.points}z`
-    // Rounded corners do not matter for the placement
-    case 'rect':
-      return `M${n('x')} ${n('y')}h${n('width')}v${n('height')}h${-n('width')}z`
-    default: {
-      const rx = n(tag === 'circle' ? 'r' : 'rx')
-      const ry = n(tag === 'circle' ? 'r' : 'ry')
-      return `M${n('cx') - rx} ${n('cy')}a${rx} ${ry} 0 1 0 ${2 * rx} 0a${rx} ${ry} 0 1 0 ${-2 * rx} 0z`
-    }
-  }
-}
-
-/** Rings of a custom shape, with its bounding box mapped to the unit box. */
-export function shapeToRings({ elements, box }: ShapeSource): Ring[] {
-  const rings = elements.flatMap((element) => {
-    const [a, b, c, d, e, f] = element.matrix
-    return parsePath(toPathData(element)).map((ring) =>
-      ring.map((_, k) =>
-        k % 2
-          ? (b * ring[k - 1] + d * ring[k] + f - box.y) / box.height
-          : (a * ring[k] + c * ring[k + 1] + e - box.x) / box.width
-      )
-    )
-  })
-  let area = 0
-  for (const ring of rings) area += Math.abs(ringArea(ring))
-  if (area < 1e-6) throw new Error('Custom shape encloses no area')
-  return rings
-}
-
-function ringArea(ring: Ring): number {
-  let sum = 0
-  for (let k = 0; k < ring.length; k += 2) {
-    const next = (k + 2) % ring.length
-    sum += ring[k] * ring[next + 1] - ring[next] * ring[k + 1]
-  }
-  return sum / 2
 }

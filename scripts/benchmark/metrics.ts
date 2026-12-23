@@ -8,6 +8,7 @@ export function rasterize(
   height: number
 ): Promise<Buffer> {
   return sharp(input)
+    .autoOrient()
     .toColourspace('srgb')
     .flatten({ background: '#fff' })
     .resize(width, height, { fit: 'fill' })

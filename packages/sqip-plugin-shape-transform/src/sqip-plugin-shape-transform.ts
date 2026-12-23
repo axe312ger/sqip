@@ -144,12 +144,18 @@ export default class ShapePlugin extends SqipPlugin {
 
     const inDefs = new Set(canvas.find('defs *').map((el) => el.node))
     const shapes = canvas
-      .find('rect, ellipse, circle, polygon, path')
+      .find('rect, ellipse, circle, polygon, path, use')
       .filter((el) => {
         if (inDefs.has(el.node)) return false
         if (isBackground(el)) return false
+        // Shapes placed by a previous run or by the shapes plugin
+        if (el.type === 'use') return el.node.hasAttribute('width')
         return el.type !== 'path' || el.node.getAttribute('fill') !== 'none'
       })
+
+    const replacedSymbols = new Set(
+      shapes.map((el) => el.type === 'use' && el.node.getAttribute('href'))
+    )
 
     for (const el of shapes) {
       const box = localBBox(el)
@@ -180,6 +186,9 @@ export default class ShapePlugin extends SqipPlugin {
       el.replace(use)
     }
 
+    canvas.find('defs > symbol').forEach((el) => {
+      if (replacedSymbols.has(`#${el.node.getAttribute('id')}`)) el.remove()
+    })
     SVG(symbol).addTo(canvas.defs())
 
     return Buffer.from(canvas.svg())

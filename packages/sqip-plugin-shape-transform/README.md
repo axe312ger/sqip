@@ -10,6 +10,12 @@ Runs after a shape generating plugin like [pixels](../sqip-plugin-pixels#readme)
 npm install sqip sqip-plugin-shape-transform
 ```
 
+The examples below also use a generator and the CLI:
+
+```bash
+npm install sqip-cli sqip-plugin-pixels sqip-plugin-triangle
+```
+
 ## Options
 
 | Option   | Type   | Default    | CLI Flag                   | Description                                                                                         |
@@ -86,8 +92,9 @@ Strokes (triangle outlines its shapes with the fill color to hide seams) use `ve
 
 The `shape` option is treated as untrusted input. It is parsed and rebuilt from scratch:
 
-- Only `path`, `polygon`, `polyline`, `rect`, `circle` and `ellipse` are kept, with geometry attributes only (`d`, `points`, `x`, `y`, `width`, `height`, `cx`, `cy`, `r`, `rx`, `ry`, `transform`), each checked against a strict pattern.
+- Only `path`, `polygon`, `polyline`, `rect`, `circle` and `ellipse` are kept, with geometry attributes only (`d`, `points`, `x`, `y`, `width`, `height`, `cx`, `cy`, `r`, `rx`, `ry`, `transform`, `fill-rule`), each checked against a strict pattern.
 - Parts that are not painted are skipped: `fill="none"`, `display: none` and clip paths. A shape that only has outlines is rejected.
+- Hidden or unfilled geometry (`display`, `visibility`, `opacity`, `fill`; also through `<style>` rules) is skipped. Later `<style>` rules win over earlier ones, regardless of specificity.
 - Fill, stroke, styles, classes, ids and all other elements are dropped. Transforms of dropped groups are folded into the kept geometry.
 - `<script>`, `<foreignObject>`, event handler attributes (`on*`) and external `href` references reject the shape with an error, as do empty input, unparsable markup and input without geometry.
 

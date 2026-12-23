@@ -161,7 +161,7 @@ async function main() {
   const results = []
   for (const image of images) {
     const input = await readFile(join(root, image))
-    const { width, height } = await sharp(input).metadata()
+    const { width, height } = (await sharp(input).metadata()).autoOrient
     const [targetWidth, targetHeight] = dimensions(width, height, 128)
     const [inputWidth] = dimensions(width, height, 300)
     const inputHeight = Math.max(1, Math.round((inputWidth * height) / width))

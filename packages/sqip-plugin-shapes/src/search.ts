@@ -5,7 +5,7 @@
  * climbing, optionally searched coarse-to-fine, then polished by
  * re-optimising every shape against all others.
  */
-import type { Ring } from './path.js'
+import type { ShapeElement } from 'sqip'
 import { gaussian, type Random } from './prng.js'
 import {
   type Evaluation,
@@ -38,7 +38,7 @@ export interface Preset {
 export interface SearchOptions {
   kinds: ShapeKind[]
   alphas: number[]
-  custom: Ring[] | null
+  custom: ShapeElement[] | null
   random: Random
 }
 

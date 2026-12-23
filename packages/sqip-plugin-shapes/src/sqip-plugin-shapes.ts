@@ -9,7 +9,6 @@ import {
   parseColor
 } from 'sqip'
 
-import { shapeToRings } from './path.js'
 import { mulberry32 } from './prng.js'
 import type { Level, RGB, ShapeKind } from './raster.js'
 import { type Preset, ShapeSearch } from './search.js'
@@ -236,7 +235,7 @@ export default class ShapesPlugin extends SqipPlugin {
     const search = new ShapeSearch({
       kinds: shape === 'combo' ? COMBO : [shape],
       alphas: alpha ? [Math.round((alpha / 255) * 1000) / 1000] : AUTO_ALPHAS,
-      custom: custom && shapeToRings(custom),
+      custom: custom && custom.elements,
       random: mulberry32(seed)
     })
     const shapes = search.place(levels, numberOfShapes, backgroundRgb, preset)

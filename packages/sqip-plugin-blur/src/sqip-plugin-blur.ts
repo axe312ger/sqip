@@ -85,7 +85,10 @@ export default class SVGPlugin extends SqipPlugin {
       .getAttribute('viewBox')
       ?.trim()
       .split(/[\s,]+/)
-    const width = parseFloat(canvas.node.getAttribute('width') ?? '')
+    // NaN for relative widths like 100%
+    const width = Number(
+      canvas.node.getAttribute('width')?.trim().replace(/px$/, '')
+    )
     const scale = viewBox && width ? Number(viewBox[2]) / width : 1
     const blur =
       typeof this.options.blur === 'string' && isNaN(Number(this.options.blur))

@@ -74,13 +74,15 @@ export function toSvg(input: SvgInput): string {
   }
   const alphas = new Set(shapes.map((shape) => shape.alpha))
   const shared = alphas.size === 1 ? shapes[0].alpha : null
-  const grouped = shared !== null && shared < 1
+  // Parts of a custom shape may overlap, fill-opacity would add up there
+  const attribute = input.custom ? 'opacity' : 'fill-opacity'
+  const grouped = shared !== null && shared < 1 && !input.custom
   if (grouped) svg += `<g fill-opacity="${formatNumber(shared)}">`
   for (const shape of shapes) {
     const opacity =
       grouped || shape.alpha === 1
         ? ''
-        : ` fill-opacity="${formatNumber(shape.alpha)}"`
+        : ` ${attribute}="${formatNumber(shape.alpha)}"`
     const fill = ` fill="${hexColor(shape.color)}"${opacity}`
     svg += element(shape, fill, input.custom?.id)
   }

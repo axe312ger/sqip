@@ -898,9 +898,12 @@ describe('output handling', () => {
   })
 
   test('does not write a file when no output is given', async () => {
-    const cwdFiles = await fs.readdir(process.cwd())
-    await sqip({ ...mockedConfig, input: FILE_DEMO_BEACH })
-    expect(await fs.readdir(process.cwd())).toEqual(cwdFiles)
+    // Unique name: e2e tests write into the same directory in parallel
+    const input = resolve(dir, 'unwritten.jpg')
+    await fs.copyFile(FILE_DEMO_BEACH, input)
+    await sqip({ ...mockedConfig, input })
+    expect(await fs.readdir(dir)).toEqual(['unwritten.jpg'])
+    expect(await fs.readdir(process.cwd())).not.toContain('unwritten.svg')
   })
 
   test('reports location of stored file when not silent', async () => {

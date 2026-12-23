@@ -2,6 +2,8 @@ import { mkdtempSync, writeFileSync } from 'fs'
 import { tmpdir } from 'os'
 import { join } from 'path'
 
+import sharp from 'sharp'
+
 import { loadShape } from '../../src/shape-source.js'
 
 const createShapeSymbol = async (shape: string) =>
@@ -9,8 +11,8 @@ const createShapeSymbol = async (shape: string) =>
 
 describe('loadShape', () => {
   test('raw path data', async () => {
-    expect(await createShapeSymbol('M0 0L10 0L5 8z')).toBe(
-      '<symbol id="ID" viewBox="0 0 10 8" preserveAspectRatio="none"><path d="M0 0L10 0L5 8z" vector-effect="non-scaling-stroke"/></symbol>'
+    expect(await createShapeSymbol('M0 0L30 0L15 24z')).toBe(
+      '<symbol id="ID" viewBox="0 0 30 24" preserveAspectRatio="none"><path d="M0 0L30 0L15 24z" vector-effect="non-scaling-stroke"/></symbol>'
     )
   })
 
@@ -20,13 +22,13 @@ describe('loadShape', () => {
         <style>path { fill: red }</style>
         <title>shape</title>
         <g transform="translate(10 0)" class="x">
-          <ellipse cx="0" cy="0" rx="2" ry="5" fill="red" stroke="blue" style="opacity:.5" id="e"/>
+          <ellipse cx="0" cy="0" rx="20" ry="50" fill="red" stroke="blue" style="opacity:.5" id="e"/>
         </g>
         <text>ignored</text>
       </svg>`
     )
     expect(symbol).toBe(
-      '<symbol id="ID" viewBox="8 -5 4 10" preserveAspectRatio="none"><ellipse cx="0" cy="0" rx="2" ry="5" transform="translate(10 0)" vector-effect="non-scaling-stroke"/></symbol>'
+      '<symbol id="ID" viewBox="-10 -50 40 100" preserveAspectRatio="none"><ellipse cx="0" cy="0" rx="20" ry="50" transform="translate(10 0)" vector-effect="non-scaling-stroke"/></symbol>'
     )
   })
 
@@ -40,9 +42,9 @@ describe('loadShape', () => {
 
   test('svg file', async () => {
     const file = join(mkdtempSync(join(tmpdir(), 'sqip-shape-')), 'shape.svg')
-    writeFileSync(file, '<svg><polygon points="0,0 4,0 2,3"/></svg>')
+    writeFileSync(file, '<svg><polygon points="0,0 40,0 20,30"/></svg>')
     expect(await createShapeSymbol(file)).toContain(
-      '<polygon points="0,0 4,0 2,3" vector-effect="non-scaling-stroke"/>'
+      '<polygon points="0,0 40,0 20,30" vector-effect="non-scaling-stroke"/>'
     )
   })
 
@@ -108,5 +110,84 @@ describe('loadShape', () => {
     ['missing svg file', '/does/not/exist.svg']
   ])('rejects %s', async (_, input) => {
     await expect(createShapeSymbol(input)).rejects.toThrow(/shape|transform/)
+  })
+
+  // Dark share of a shape, rendered over the same box as the original
+  const ink = async (svg: string) => {
+    const { data } = await sharp(Buffer.from(svg))
+      .resize(100, 100, { fit: 'fill' })
+      .flatten({ background: '#fff' })
+      .greyscale()
+      .raw()
+      .toBuffer({ resolveWithObject: true })
+    return data.reduce((sum, v) => sum + (v < 128 ? 1 : 0), 0) / data.length
+  }
+  const asImage = (symbol: string) =>
+    symbol
+      .replace(
+        '<symbol',
+        '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"'
+      )
+      .replace('</symbol>', '</svg>')
+
+  test.each([
+    [
+      'glued arc flags',
+      '<path d="M12 2a10 10 0 110 20 10 10 0 010-20z"/>',
+      0.785
+    ],
+    [
+      'evenodd holes',
+      '<g fill-rule="evenodd"><path d="M0 0h24v24H0zM6 6h12v12H6z"/></g>',
+      0.75
+    ],
+    ['rotated circles', '<circle r="10" transform="rotate(45)"/>', 0.785],
+    ['tiny shapes', '<path d="M0 0h1v1H0zM.25 .25v.5h.5v-.5z"/>', 0.75],
+    ['tiny circles', '<circle r=".04"/>', 0.785],
+    ['bow ties', '<path d="M0 0L30 30 0 30 30 0z"/>', 0.5]
+  ])('draws %s', async (_, markup, expected) => {
+    const symbol = await createShapeSymbol(`<svg>${markup}</svg>`)
+    expect(await ink(asImage(symbol))).toBeCloseTo(expected, 1)
+  })
+
+  const HIDDEN = 'd="M0 0h99v99H0z"'
+  test.each([
+    `<style>.a{fill:none}</style><path class="a" ${HIDDEN}/>`,
+    `<style><![CDATA[/* x */ .b,.a{fill:none}]]></style><path class="a" ${HIDDEN}/>`,
+    `<g style="display:none"><path style="display:inline" ${HIDDEN}/></g>`,
+    `<g visibility="hidden"><path ${HIDDEN}/></g>`,
+    `<path fill="transparent" ${HIDDEN}/>`,
+    `<path fill-opacity="0" ${HIDDEN}/>`,
+    `<g opacity="0"><path ${HIDDEN}/></g>`
+  ])('skips hidden geometry: %s', async (markup) => {
+    expect(
+      await createShapeSymbol(`<svg>${markup}<path d="M8 8h40v40H8z"/></svg>`)
+    ).toContain('viewBox="8 8 40 40"')
+  })
+
+  test('resolves entities of Illustrator files', async () => {
+    expect(
+      await createShapeSymbol(
+        '<!DOCTYPE svg PUBLIC "x" "y" [<!ENTITY ns_svg "http://www.w3.org/2000/svg">]><svg xmlns="&ns_svg;"><path d="M0 0h40v40H0z"/></svg>'
+      )
+    ).toContain('viewBox="0 0 40 40"')
+  })
+
+  test('markup from entities is still rejected', async () => {
+    await expect(
+      loadShape(
+        `<!DOCTYPE svg [<!ENTITY a "javascript:x">]><svg><a href="&a;"><path d="M0 0h40v40H0z"/></a></svg>`
+      )
+    ).rejects.toThrow('external')
+  })
+
+  test('rejects malformed transforms quickly', async () => {
+    const start = performance.now()
+    await expect(
+      loadShape(
+        `<svg><path transform="${'scale(1)  '.repeat(200)}x" d="M0 0h9v9z"/></svg>`
+      )
+    ).rejects.toThrow('invalid transform')
+    expect(performance.now() - start).toBeLessThan(2000)
   })
 })
