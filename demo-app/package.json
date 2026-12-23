@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "astro": "^7.0.0",
-    "lqip-modern": "^2.2.1",
+    "lqip-modern": "^3.0.0",
     "sqip": "^1.0.0-beta.1",
 
     "sqip-plugin-blur": "^1.0.0-beta.1",
