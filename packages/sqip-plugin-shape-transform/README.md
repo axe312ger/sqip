@@ -50,12 +50,14 @@ const logo = await sqip({
     { name: 'sqip-plugin-primitive', options: { mode: 3 } },
     {
       name: 'sqip-plugin-shape-transform',
-      options: { shape: './logo.svg', rotate: 15 }
+      options: { shape: './osi-solid.svg', rotate: 15 }
     },
     'sqip-plugin-svgo'
   ]
 })
 ```
+
+The example shape is [`osi-solid.svg`](https://github.com/axe312ger/sqip/blob/master/demo-app/shapes/osi-solid.svg) from the demo.
 
 ### CLI
 

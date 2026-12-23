@@ -35,7 +35,7 @@ const { content } = await sqip({
       options: {
         numberOfShapes: 12,
         shape: 'custom',
-        path: 'M.5 0 1 1 0 1z'
+        path: './osi-solid.svg'
       }
     },
     'svgo',
