@@ -74,6 +74,7 @@ interface SqipConfig {
 }
 
 interface ProcessFileOptions {
+  sourceIds?: Set<string>
   filePath: string
   buffer: Buffer
   outputFileName: string
@@ -160,7 +161,14 @@ export async function resolvePlugins(
   )
 }
 
+// Same id for every path to a file, also through symlinks and hardlinks
+async function getFileId(file: string): Promise<string> {
+  const { dev, ino } = await fs.stat(file, { bigint: true })
+  return `${dev}:${ino}`
+}
+
 async function processFile({
+  sourceIds,
   filePath,
   buffer,
   outputFileName,
@@ -184,14 +192,11 @@ async function processFile({
       outputPath = path.resolve(output, `${outputFileName}.${extension}`)
     }
 
-    // Replacing older results is fine, replacing the source image is not
-    if (
-      filePath !== '-' &&
-      (await fs.realpath(outputPath).catch(() => null)) ===
-        (await fs.realpath(filePath))
-    ) {
+    // Replacing older results is fine, replacing any source image is not
+    const outputId = await getFileId(outputPath).catch(() => null)
+    if (outputId && sourceIds?.has(outputId)) {
       throw new Error(
-        `Refusing to overwrite the input image ${filePath}. Choose another output path.`
+        `Refusing to overwrite the input image ${outputPath}. Choose another output path.`
       )
     }
 
@@ -476,6 +481,8 @@ export async function sqip(
     }
   }
 
+  const sourceIds = new Set(await Promise.all(files.map(getFileId)))
+
   // Iterate over all files
   const results = []
   for (const filePath of files) {
@@ -487,6 +494,7 @@ export async function sqip(
     }
     const buffer = await fs.readFile(filePath)
     const result = await processFile({
+      sourceIds,
       filePath,
       buffer,
       outputFileName: outputFileName || path.parse(filePath).name,
