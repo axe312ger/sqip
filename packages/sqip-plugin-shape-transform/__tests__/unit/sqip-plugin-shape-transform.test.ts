@@ -372,17 +372,16 @@ describe('sqip-plugin-shape-transform', () => {
     expect($('svg > use').attr('href')).not.toBe('#a')
   })
 
-  test('replaces shapes that are already custom', async () => {
+  test.each(['star', 'heart'])('replaces hearts with a %s', async (shape) => {
     const generated = await generate({ name: 'pixels', options: { pixels: 2 } })
     const first = await applyShape(generated, { shape: 'heart' })
     const count = first('use').length
     const $ = await applyShape(
       { ...generated, content: Buffer.from(first.xml()) } as SqipResult,
-      { shape: 'star' }
+      { shape }
     )
     expect($('symbol')).toHaveLength(1)
     expect($('use')).toHaveLength(count)
     expect($('use').attr('href')).toBe(`#${$('symbol').attr('id')}`)
-    expect($('use').attr('href')).not.toBe(`#${first('symbol').attr('id')}`)
   })
 })

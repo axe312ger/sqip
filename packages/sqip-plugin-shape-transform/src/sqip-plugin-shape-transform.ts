@@ -19,6 +19,9 @@ export const presets: Record<string, string> = {
   star: 'M12 2l2.94 6.26 6.86.83-5.05 4.72 1.3 6.79L12 17.27 5.95 20.6l1.3-6.79L2.2 9.09l6.86-.83z'
 }
 
+const hrefOf = (node: Element) =>
+  node.getAttribute('href') ?? node.getAttribute('xlink:href')
+
 const round = (n: number): string => String(Number(n.toFixed(3)))
 
 // A full-size rect the way SVGO writes it: M0 0h300v187H0z
@@ -154,7 +157,7 @@ export default class ShapePlugin extends SqipPlugin {
       })
 
     const replacedSymbols = new Set(
-      shapes.map((el) => el.type === 'use' && el.node.getAttribute('href'))
+      shapes.map((el) => el.type === 'use' && hrefOf(el.node))
     )
 
     for (const el of shapes) {
@@ -187,12 +190,13 @@ export default class ShapePlugin extends SqipPlugin {
     }
 
     for (const el of canvas.find('use')) {
-      replacedSymbols.delete(el.node.getAttribute('href'))
+      replacedSymbols.delete(hrefOf(el.node))
     }
     canvas.find('defs > symbol').forEach((el) => {
       if (replacedSymbols.has(`#${el.node.getAttribute('id')}`)) el.remove()
     })
-    SVG(symbol).addTo(canvas.defs())
+    // Already there when the same shape is applied twice
+    if (!canvas.findOne(`#${id}`)) SVG(symbol).addTo(canvas.defs())
 
     return Buffer.from(canvas.svg())
   }

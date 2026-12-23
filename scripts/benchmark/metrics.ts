@@ -11,7 +11,7 @@ export async function rasterize(
   const upright =
     typeof input === 'string'
       ? input
-      : (await sharp(input).metadata()).orientation
+      : ((await sharp(input).metadata()).orientation ?? 1) > 1
         ? await sharp(input).autoOrient().toBuffer()
         : input
   return sharp(upright)

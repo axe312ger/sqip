@@ -16,7 +16,7 @@ const GEOMETRY_TAGS = [
 const UNPAINTED = 'defs, clipPath, mask, pattern, marker, symbol'
 const FORBIDDEN_TAGS = ['script', 'foreignobject', 'iframe', 'object', 'embed']
 
-const NUMBER = /^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i
+const NUMBER = /^[+-]?(\d+(\.\d*)?|\.\d+)(e[+-]?\d+)?$/i
 const PATH_DATA = /^[Mm][MmLlHhVvCcSsQqTtAaZz\d\s,.+\-eE]*$/
 const POINTS = /^[\d\s,.+\-eE]+$/
 const TRANSFORM =

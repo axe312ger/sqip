@@ -188,13 +188,14 @@ describe('loadShape', () => {
     ).rejects.toThrow('too thin')
   })
 
-  test('rejects malformed transforms quickly', async () => {
+  test.each([
+    ['transform', `transform="${'scale(1)  '.repeat(200)}x" width="9"`],
+    ['width', `width="${'1'.repeat(1e5)}x"`]
+  ])('rejects a malformed %s quickly', async (name, attributes) => {
     const start = performance.now()
     await expect(
-      loadShape(
-        `<svg><path transform="${'scale(1)  '.repeat(200)}x" d="M0 0h9v9z"/></svg>`
-      )
-    ).rejects.toThrow('invalid transform')
+      loadShape(`<svg><rect ${attributes} height="9"/></svg>`)
+    ).rejects.toThrow(`invalid ${name}`)
     expect(performance.now() - start).toBeLessThan(2000)
   })
 })
