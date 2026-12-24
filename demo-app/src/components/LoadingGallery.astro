@@ -1,0 +1,176 @@
+---
+import { brotliCompressSync, constants, gzipSync } from 'node:zlib'
+import Layout from '../layouts/Layout.astro'
+import data from '../../generated/loading.json'
+
+interface Props {
+  variant: 'default' | 'shapes'
+  crops: boolean
+}
+
+const { variant, crops } = Astro.props
+const shaped = variant === 'shapes'
+const base = shaped ? '/loading/shapes/' : '/loading/'
+const entries = crops ? data.crops : data.photos
+// Vite copies the existing source photos into the static build, not into Git.
+const originals = import.meta.glob('../../../demo/public/original/*.jpg', {
+  eager: true, import: 'default', query: '?url&no-inline',
+}) as Record<string, string>
+const escapeAttr = (text: string) => text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
+const cards = entries.map((entry, index) => {
+  const original = 'original' in entry ? entry.original : entry.name
+  const source = original.replace(/(?:-\d+-unsplash)?\.jpg$/, '').replaceAll('-', ' ')
+  const label = (crops ? `Crop ${index + 1} · ` : '') + source[0].toUpperCase() + source.slice(1)
+  return {
+    ...entry, label,
+    chain: !shaped ? 'Default' : index % 2 ? 'Shapes + horse transform' : 'Shapes',
+    url: crops ? `/loading-crops/${entry.name}` : originals[`../../../demo/public/original/${entry.name}`],
+    preview: `<img class="loading-preview" alt="" aria-hidden="true" src="${escapeAttr(entry.previews[shaped ? 1 : 0])}">`,
+  }
+})
+
+// Render and measure the same strings, so neither the SVG URIs nor their markup
+// are counted in a different representation than the browser actually receives.
+const previewStyles = `<style data-loading-preview-style>
+.loading-preview{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+.loading-photo[data-state]{opacity:0}
+.loading-photo[data-state="ready"]{opacity:1;transition:opacity .32s ease-out}
+@media(prefers-reduced-motion:reduce){.loading-photo[data-state="ready"]{transition:none}}
+</style>`
+const cardMarkup = cards.map(({ name, label, chain, url, width, height, preview }) => {
+  const photoAttrs = `width="${width}" height="${height}" alt="${escapeAttr(label)}"`
+  const caption = `${escapeAttr(label)} <small>${chain}</small>`
+  return [
+    `<figure class="loading-card" data-item="${escapeAttr(name)}"><div class="loading-frame" style="aspect-ratio:${width}/${height}">`,
+    preview,
+    `<img class="loading-photo" ${photoAttrs} data-src="${escapeAttr(url)}" hidden><noscript><img class="loading-photo" ${photoAttrs} src="${escapeAttr(url)}" loading="lazy"></noscript></div><figcaption>${caption}<span class="loading-error" hidden>Photo unavailable</span></figcaption></figure>`,
+  ]
+})
+const gallery = (previews: boolean) => `${previews ? previewStyles : ''}<div class="loading-grid" data-loading-fragment>${cardMarkup.map(([start, preview, end]) => start + (previews ? preview : '') + end).join('')}</div>`
+const baseline = gallery(false)
+const markup = gallery(true)
+const gzip = (value: string) => gzipSync(value, { level: 9 }).length
+const brotli = (value: string) => brotliCompressSync(value, { params: { [constants.BROTLI_PARAM_QUALITY]: 11 } }).length
+const payload = { gzip: gzip(markup) - gzip(baseline), brotli: brotli(markup) - brotli(baseline) }
+const snippet = shaped ? `import { sqip } from 'sqip'
+
+const result = await sqip({
+  input: 'photo.jpg',
+  plugins: [
+    'shapes',
+    { name: 'shape-transform', options: { shape: './osi-solid.svg' } },
+    'svgo',
+    'data-uri',
+  ],
+})
+const preview = result.metadata.dataURI` : `import { sqip } from 'sqip'
+
+const result = await sqip({ input: 'photo.jpg' })
+const preview = result.metadata.dataURI`
+const title = shaped ? 'Loading with shapes' : 'Loading with SQIP'
+---
+<Layout title={`${title} · SQIP Demo`}>
+  <main class="container loading-page">
+    <h1>{title}</h1>
+    <p class="subtitle">{shaped ? 'Compare shapes with and without the custom horse from osi-solid.svg. Each card names its chain.' : 'Watch the default sqip() preview give way to the matching photo.'}</p>
+    <loading-gallery>
+      <nav class="loading-controls" aria-label="Loading examples">
+        <a href={`/loading/${crops ? 'crops/' : ''}`} aria-current={!shaped ? 'page' : undefined}>Default previews</a>
+        <a href={`/loading/shapes/${crops ? 'crops/' : ''}`} aria-current={shaped ? 'page' : undefined}>Shapes and horse</a>
+      </nav>
+      <div class="loading-controls">
+        <a class="loading-button" href={crops ? base : `${base}crops/`}>{crops ? 'Show 11 originals' : 'Show 100 crops'}</a>
+        <button type="button" class="loading-button" data-replay hidden>Replay</button>
+        <label data-delay-control hidden><input type="checkbox" data-delay /> Slow connection</label>
+      </div>
+      <p class="loading-meta"><strong>{cards.length} {crops ? 'crops' : 'original photos'}</strong> · Extra preview bytes: <strong data-gzip={payload.gzip}>{payload.gzip.toLocaleString('en-US')} B gzip</strong> · <strong data-brotli={payload.brotli}>{payload.brotli.toLocaleString('en-US')} B Brotli</strong></p>
+      <p class="loading-meta">Difference in compressed UTF-8 gallery HTML with and without the inline preview images and their CSS (gzip level 9, Brotli quality 11). Photo files are not included. Slow connection waits 2 seconds before requesting photos.</p>
+      <Fragment set:html={markup} />
+      <h2>Generate a preview</h2>
+      <p>Use the resulting data URI as the placeholder behind the photo. Give the photo its width and height so the space is reserved before it loads.</p>
+      <button class="loading-button" type="button" data-copy hidden>Copy code</button>
+      <span role="status" data-copy-status></span>
+      <pre><code data-snippet>{snippet}</code></pre>
+    </loading-gallery>
+  </main>
+</Layout>
+
+<script>
+  class LoadingGallery extends HTMLElement {
+    connectedCallback() {
+      const replay = this.querySelector<HTMLButtonElement>('[data-replay]')!
+      const delay = this.querySelector<HTMLInputElement>('[data-delay]')!
+      const copy = this.querySelector<HTMLButtonElement>('[data-copy]')!
+      let timer: ReturnType<typeof setTimeout>
+      const run = (isReplay = false) => {
+        clearTimeout(timer)
+        const photos = Array.from(this.querySelectorAll<HTMLImageElement>('img[data-src]'), (previous) => {
+          // Replace the element so in-flight events from an old run cannot reveal a new run.
+          const photo = previous.cloneNode(false) as HTMLImageElement
+          const error = previous.closest('figure')!.querySelector<HTMLElement>('.loading-error')!
+          photo.removeAttribute('src')
+          photo.hidden = false
+          photo.dataset.state = 'loading'
+          error.hidden = true
+          previous.replaceWith(photo)
+          const fail = () => {
+            if (!photo.isConnected) return
+            photo.dataset.state = 'error'
+            error.hidden = false
+          }
+          photo.addEventListener('error', fail, { once: true })
+          photo.addEventListener('load', async () => {
+            try {
+              await photo.decode()
+              if (photo.isConnected) photo.dataset.state = 'ready'
+            } catch {
+              fail()
+            }
+          }, { once: true })
+          return photo
+        })
+        timer = setTimeout(() => {
+          for (const photo of photos) photo.src = photo.dataset.src!
+        }, delay.checked ? 2000 : isReplay ? 300 : 0)
+      }
+      replay.hidden = false
+      this.querySelector<HTMLElement>('[data-delay-control]')!.hidden = false
+      replay.addEventListener('click', () => run(true))
+      delay.addEventListener('change', () => run(true))
+      if (navigator.clipboard) {
+        copy.hidden = false
+        copy.addEventListener('click', async () => {
+          const status = this.querySelector<HTMLElement>('[data-copy-status]')!
+          try {
+            await navigator.clipboard.writeText(this.querySelector('[data-snippet]')!.textContent!)
+            status.textContent = 'Copied.'
+          } catch {
+            status.textContent = 'Could not copy. Select the code to copy it manually.'
+          }
+        })
+      }
+      run()
+    }
+  }
+  customElements.define('loading-gallery', LoadingGallery)
+</script>
+
+<style is:global>
+  .loading-page loading-gallery { display: block; }
+  .loading-page .subtitle { margin-bottom: 1rem; }
+  .loading-controls { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; margin-bottom: .75rem; }
+  .loading-controls a[aria-current] { color: var(--text); font-weight: 600; text-decoration: underline; }
+  .loading-button { display: inline-block; padding: .35rem .7rem; font: inherit; color: var(--text); background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); cursor: pointer; }
+  .loading-button:hover { background: var(--bg-hover); }
+  .loading-button[hidden] { display: none; }
+  .loading-meta { margin: 0 0 .6rem; color: var(--text-muted); }
+  .loading-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; align-items: start; margin-top: 1rem; }
+  .loading-card { min-width: 0; margin: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--bg-card); }
+  .loading-frame { position: relative; background: var(--bg-hover); }
+  .loading-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; }
+  .loading-card figcaption { position: relative; padding: .35rem .65rem; overflow-wrap: anywhere; }
+  .loading-card small { display: block; color: var(--text-muted); }
+  .loading-error { position: absolute; inset: auto .35rem calc(100% + .35rem) auto; padding: .15rem .4rem; border-radius: var(--radius); background: var(--bg-card); }
+  .loading-page pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 1rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-card); }
+  @media (max-width: 600px) { .loading-page { padding: 1rem; } }
+</style>
