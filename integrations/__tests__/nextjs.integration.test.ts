@@ -21,7 +21,7 @@ describe('sqip-webpack-loader Next.js integration', () => {
     })
 
     // Run the build once for all tests
-    execSync('npx next build', {
+    execSync('npm run build', {
       cwd: fixtureDir,
       stdio: 'pipe',
       timeout: 120_000,
@@ -34,26 +34,12 @@ describe('sqip-webpack-loader Next.js integration', () => {
   })
 
   test('build output contains sqip placeholder data', () => {
-    const serverDir = path.join(buildDir, 'server')
-    expect(fs.existsSync(serverDir)).toBe(true)
-
-    // Find any JS/HTML files in the build that contain our sqip output
-    const findSqipData = (dir: string): boolean => {
-      const entries = fs.readdirSync(dir, { withFileTypes: true })
-      for (const entry of entries) {
-        const fullPath = path.join(dir, entry.name)
-        if (entry.isDirectory()) {
-          if (findSqipData(fullPath)) return true
-        } else if (entry.name.endsWith('.js') || entry.name.endsWith('.html')) {
-          const content = fs.readFileSync(fullPath, 'utf-8')
-          if (content.includes('dataURI') && content.includes('svg')) {
-            return true
-          }
-        }
-      }
-      return false
-    }
-
-    expect(findSqipData(buildDir)).toBe(true)
+    const html = fs.readFileSync(
+      path.join(buildDir, 'server/app/index.html'),
+      'utf8'
+    )
+    // Benchmark routes generate previews outside the loader; only check the smoke page.
+    const pre = html.match(/<pre id="sqip-data">([^<]*)<\/pre>/)?.[1]
+    expect(pre).toContain('&quot;dataURI&quot;:&quot;data:image/svg+xml')
   })
 })

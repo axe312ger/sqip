@@ -2,10 +2,12 @@
   "name": "nextjs-sqip-test",
   "private": true,
   "scripts": {
-    "build": "next build"
+    "benchmark:prepare": "node benchmark/prepare.mjs",
+    "prebuild": "npm run benchmark:prepare",
+    "build": "next build --webpack"
   },
   "dependencies": {
-    "next": "^15.0.0",
+    "next": "16.5.3",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "sqip-webpack-loader": "file:../../../sqip-webpack-loader",
