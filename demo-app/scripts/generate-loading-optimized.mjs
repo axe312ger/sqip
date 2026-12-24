@@ -1,11 +1,15 @@
 // Run from the repo with `node demo-app/scripts/generate-loading-optimized.mjs`
 // after generate-loading.mjs. Stored, so that building the demo needs no built packages.
+import { createHash } from 'node:crypto'
 import { readFile, writeFile } from 'node:fs/promises'
 import { groupPreviews } from 'sqip'
 import SvgoPlugin from 'sqip-plugin-svgo'
 
 const generated = new URL('../generated/', import.meta.url)
-const data = JSON.parse(await readFile(new URL('loading.json', generated), 'utf8'))
+const source = await readFile(new URL('loading.json', generated), 'utf8')
+const data = JSON.parse(source)
+// Lets the tests notice when loading.json changed and this file did not.
+const sourceSha256 = createHash('sha256').update(source).digest('hex')
 const svgo = new SvgoPlugin({
   pluginOptions: { colorLevels: 16 },
   options: {},
@@ -21,5 +25,5 @@ const optimize = (entries) => {
 }
 await writeFile(
   new URL('loading-optimized.json', generated),
-  JSON.stringify({ photos: optimize(data.photos), crops: optimize(data.crops) }) + '\n'
+  JSON.stringify({ sourceSha256, photos: optimize(data.photos), crops: optimize(data.crops) }) + '\n'
 )

@@ -83,6 +83,9 @@ test('loading routes render original and crop galleries with matching previews a
 })
 
 test('optimized gallery shows the default previews in fewer bytes', async () => {
+  const generated = (name) => readFile(new URL(`../generated/${name}`, import.meta.url), 'utf8')
+  const { sourceSha256 } = JSON.parse(await generated('loading-optimized.json'))
+  assert.equal(sourceSha256, createHash('sha256').update(await generated('loading.json')).digest('hex'), 'run generate-loading-optimized.mjs')
   const bytes = (html) => ['gzip', 'brotli'].map((name) => Number(html.match(new RegExp(`data-${name}="(\\d+)"`))[1]))
   for (const [size, count] of [['', 11], ['crops/', 100]]) {
     const html = await readPage(`loading/optimized/${size}`)
