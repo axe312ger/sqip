@@ -34,7 +34,11 @@ By combining plugins you can use it for several purposes:
 
 ## Examples
 
-Check out the [interactive demo](https://sqip.vercel.app/) to compare all plugins and configurations side by side.
+Check out the [interactive demo](https://sqip.vercel.app/):
+
+- [Dashboard](https://sqip.vercel.app/): all plugins and configurations side by side
+- [Benchmark](https://sqip.vercel.app/benchmark): speed and size of every variant, sortable
+- [Loading](https://sqip.vercel.app/loading): previews in action while the photos load
 
 [![SQIP demo comparing placeholder variants](demo/example.jpg)](https://sqip.vercel.app/)
 

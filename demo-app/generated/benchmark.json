@@ -1,0 +1,3886 @@
+{
+  "provenance": {
+    "revision": "99455e196c16ab0bad55aefeae1b6de9e83855ea",
+    "startedAt": "2026-12-24T15:31:25.753Z",
+    "node": "v24.18.0",
+    "platform": "darwin 25.6.0 arm64",
+    "cpu": "Apple M1 Max",
+    "logicalCpus": 10,
+    "sharp": "0.35.6",
+    "libvips": "8.18.8",
+    "loadBefore": [
+      24.4384765625,
+      34.37109375,
+      34.43994140625
+    ],
+    "loadAfter": [
+      14.46142578125,
+      19.68359375,
+      25.5068359375
+    ],
+    "repetitions": 3,
+    "compression": "Node zlib gzip and Brotli defaults"
+  },
+  "rows": [
+    {
+      "variant": "thumbnail",
+      "medianMs": 18.0339995000395,
+      "raw": 14891,
+      "gzip": 14878,
+      "brotli": 14801
+    },
+    {
+      "variant": "lqip-modern-webp",
+      "medianMs": 18.520417000021553,
+      "raw": 80,
+      "gzip": 103,
+      "brotli": 84
+    },
+    {
+      "variant": "lqip-modern-webp-hd",
+      "medianMs": 17.12572949999594,
+      "raw": 172,
+      "gzip": 195,
+      "brotli": 176
+    },
+    {
+      "variant": "lqip-modern-jpeg",
+      "medianMs": 17.023562499991385,
+      "raw": 302,
+      "gzip": 231.5,
+      "brotli": 244.5
+    },
+    {
+      "variant": "sqip-default",
+      "medianMs": 1201.2283539999917,
+      "raw": 721,
+      "gzip": 388,
+      "brotli": 345.5
+    },
+    {
+      "variant": "sqip-pixels",
+      "medianMs": 133.46416699995098,
+      "raw": 2339,
+      "gzip": 576.5,
+      "brotli": 447
+    },
+    {
+      "variant": "sqip-potrace",
+      "medianMs": 191.85258350000367,
+      "raw": 8632.5,
+      "gzip": 3646.5,
+      "brotli": 3189.5
+    },
+    {
+      "variant": "sqip-triangle",
+      "medianMs": 160.8173749999878,
+      "raw": 1429.5,
+      "gzip": 499,
+      "brotli": 448.5
+    },
+    {
+      "variant": "sqip-shapes",
+      "medianMs": 264.59460450001643,
+      "raw": 686,
+      "gzip": 360,
+      "brotli": 315
+    },
+    {
+      "variant": "sqip-blurhash",
+      "medianMs": 109.52849999999671,
+      "raw": 340.5,
+      "gzip": 268.5,
+      "brotli": 277
+    },
+    {
+      "variant": "sqip-blurhash-hd",
+      "medianMs": 143.68279149997215,
+      "raw": 505,
+      "gzip": 445,
+      "brotli": 441.5
+    },
+    {
+      "variant": "sqip-default-blur",
+      "medianMs": 1049.047270499992,
+      "raw": 806.5,
+      "gzip": 419,
+      "brotli": 373
+    },
+    {
+      "variant": "sqip-shapes-blur",
+      "medianMs": 272.336604000011,
+      "raw": 782,
+      "gzip": 409,
+      "brotli": 360.5
+    },
+    {
+      "variant": "sqip-pixels-blur",
+      "medianMs": 145.9631455000217,
+      "raw": 2433,
+      "gzip": 632.5,
+      "brotli": 496.5
+    },
+    {
+      "variant": "sqip-potrace-blur",
+      "medianMs": 193.90150049999647,
+      "raw": 8725.5,
+      "gzip": 3710,
+      "brotli": 3217.5
+    },
+    {
+      "variant": "sqip-triangle-blur",
+      "medianMs": 151.7078749999837,
+      "raw": 1523.5,
+      "gzip": 549,
+      "brotli": 488.5
+    },
+    {
+      "variant": "sqip-primitive-circles-blur",
+      "medianMs": 2815.3612710000016,
+      "raw": 1700.5,
+      "gzip": 578.5,
+      "brotli": 484
+    },
+    {
+      "variant": "sqip-potrace-posterize",
+      "medianMs": 1276.729083000013,
+      "raw": 42518.5,
+      "gzip": 16370.5,
+      "brotli": 14544.5
+    },
+    {
+      "variant": "sqip-primitive-art",
+      "medianMs": 3273.726624999981,
+      "raw": 2970,
+      "gzip": 1163.5,
+      "brotli": 1072.5
+    },
+    {
+      "variant": "sqip-primitive-circles",
+      "medianMs": 3277.7753334999506,
+      "raw": 1595,
+      "gzip": 542,
+      "brotli": 451.5
+    },
+    {
+      "variant": "sqip-triangle-art",
+      "medianMs": 406.72404149999784,
+      "raw": 75682,
+      "gzip": 16713,
+      "brotli": 13697
+    },
+    {
+      "variant": "sqip-shapes-art",
+      "medianMs": 2019.2344999999914,
+      "raw": 2886,
+      "gzip": 952,
+      "brotli": 836.5
+    },
+    {
+      "variant": "sqip-pixels-circles",
+      "medianMs": 168.29716650003684,
+      "raw": 15359,
+      "gzip": 2001.5,
+      "brotli": 1256
+    },
+    {
+      "variant": "sqip-shapes-custom",
+      "medianMs": 2640.514583499971,
+      "raw": 6370.5,
+      "gzip": 1844,
+      "brotli": 1573.5
+    },
+    {
+      "variant": "sqip-pixels-mosaic",
+      "medianMs": 146.97341650000453,
+      "raw": 9071,
+      "gzip": 1679,
+      "brotli": 1142
+    },
+    {
+      "variant": "blur-none",
+      "medianMs": 2.87168749999546,
+      "raw": 742,
+      "gzip": 382.5,
+      "brotli": 341
+    },
+    {
+      "variant": "blur-legacy",
+      "medianMs": 4.118292000002839,
+      "raw": 949,
+      "gzip": 512.5,
+      "brotli": 451
+    },
+    {
+      "variant": "blur-css",
+      "medianMs": 3.469458499999746,
+      "raw": 836,
+      "gzip": 413,
+      "brotli": 365.5
+    },
+    {
+      "variant": "blur-browser",
+      "medianMs": 2.320624999985739,
+      "raw": 742,
+      "gzip": 382.5,
+      "brotli": 341
+    },
+    {
+      "variant": "blur-lqip-24",
+      "medianMs": 18.862728999971296,
+      "raw": 152,
+      "gzip": 175,
+      "brotli": 156
+    }
+  ],
+  "images": [
+    {
+      "input": "aaron-burden-151465-unsplash.jpg",
+      "reference": "aaron-burden-151465-unsplash-reference.jpg",
+      "results": [
+        {
+          "variant": "thumbnail",
+          "file": "aaron-burden-151465-unsplash-thumbnail.jpg",
+          "sizes": {
+            "raw": 25733,
+            "gzip": 25721,
+            "brotli": 25590
+          },
+          "samplesMs": [
+            20.454999999999927,
+            19.626500000005763,
+            19.736291999994137
+          ],
+          "medianMs": 19.736291999994137
+        },
+        {
+          "variant": "lqip-modern-webp",
+          "file": "aaron-burden-151465-unsplash-lqip-modern-webp.webp",
+          "sizes": {
+            "raw": 80,
+            "gzip": 101,
+            "brotli": 84
+          },
+          "samplesMs": [
+            20.640541000000212,
+            18.3492499999993,
+            19.110791999999492
+          ],
+          "medianMs": 19.110791999999492
+        },
+        {
+          "variant": "lqip-modern-webp-hd",
+          "file": "aaron-burden-151465-unsplash-lqip-modern-webp-hd.webp",
+          "sizes": {
+            "raw": 292,
+            "gzip": 315,
+            "brotli": 296
+          },
+          "samplesMs": [
+            21.16412500000024,
+            18.414833000002545,
+            18.875249999997322
+          ],
+          "medianMs": 18.875249999997322
+        },
+        {
+          "variant": "lqip-modern-jpeg",
+          "file": "aaron-burden-151465-unsplash-lqip-modern-jpeg.jpg",
+          "sizes": {
+            "raw": 293,
+            "gzip": 217,
+            "brotli": 215
+          },
+          "samplesMs": [
+            20.47854200000029,
+            18.62316699999792,
+            19.12199999999575
+          ],
+          "medianMs": 19.12199999999575
+        },
+        {
+          "variant": "sqip-default",
+          "file": "aaron-burden-151465-unsplash-sqip-default.svg",
+          "sizes": {
+            "raw": 744,
+            "gzip": 409,
+            "brotli": 367
+          },
+          "samplesMs": [
+            1636.2563750000004,
+            784.4933329999985,
+            731.4322919999977
+          ],
+          "medianMs": 784.4933329999985
+        },
+        {
+          "variant": "sqip-pixels",
+          "file": "aaron-burden-151465-unsplash-sqip-pixels.svg",
+          "sizes": {
+            "raw": 2327,
+            "gzip": 536,
+            "brotli": 425
+          },
+          "samplesMs": [
+            170.23466700000063,
+            122.48004100000253,
+            126.43062500000087
+          ],
+          "medianMs": 126.43062500000087
+        },
+        {
+          "variant": "sqip-potrace",
+          "file": "aaron-burden-151465-unsplash-sqip-potrace.svg",
+          "sizes": {
+            "raw": 49590,
+            "gzip": 18703,
+            "brotli": 16834
+          },
+          "samplesMs": [
+            503.5288330000003,
+            253.18058400000155,
+            287.88041599999997
+          ],
+          "medianMs": 287.88041599999997
+        },
+        {
+          "variant": "sqip-triangle",
+          "file": "aaron-burden-151465-unsplash-sqip-triangle.svg",
+          "sizes": {
+            "raw": 1417,
+            "gzip": 501,
+            "brotli": 463
+          },
+          "samplesMs": [
+            449.0970419999994,
+            137.26250000000437,
+            145.60862500000076
+          ],
+          "medianMs": 145.60862500000076
+        },
+        {
+          "variant": "sqip-shapes",
+          "file": "aaron-burden-151465-unsplash-sqip-shapes.svg",
+          "sizes": {
+            "raw": 685,
+            "gzip": 353,
+            "brotli": 312
+          },
+          "samplesMs": [
+            310.0039999999999,
+            228.68470800000068,
+            242.96345900000597
+          ],
+          "medianMs": 242.96345900000597
+        },
+        {
+          "variant": "sqip-blurhash",
+          "file": "aaron-burden-151465-unsplash-sqip-blurhash.jpg",
+          "sizes": {
+            "raw": 301,
+            "gzip": 220,
+            "brotli": 225
+          },
+          "samplesMs": [
+            130.2632079999994,
+            102.23233299999993,
+            109.0210420000003
+          ],
+          "medianMs": 109.0210420000003
+        },
+        {
+          "variant": "sqip-blurhash-hd",
+          "file": "aaron-burden-151465-unsplash-sqip-blurhash-hd.jpg",
+          "sizes": {
+            "raw": 446,
+            "gzip": 375,
+            "brotli": 361
+          },
+          "samplesMs": [
+            136.6443330000002,
+            130.75329200000124,
+            146.4709159999984
+          ],
+          "medianMs": 136.6443330000002
+        },
+        {
+          "variant": "sqip-default-blur",
+          "file": "aaron-burden-151465-unsplash-sqip-default-blur.svg",
+          "sizes": {
+            "raw": 803,
+            "gzip": 423,
+            "brotli": 371
+          },
+          "samplesMs": [
+            1560.3221249999997,
+            1028.3210419999996,
+            1029.6362079999963
+          ],
+          "medianMs": 1029.6362079999963
+        },
+        {
+          "variant": "sqip-shapes-blur",
+          "file": "aaron-burden-151465-unsplash-sqip-shapes-blur.svg",
+          "sizes": {
+            "raw": 781,
+            "gzip": 399,
+            "brotli": 352
+          },
+          "samplesMs": [
+            352.2409170000001,
+            314.9146669999973,
+            257.8312919999953
+          ],
+          "medianMs": 314.9146669999973
+        },
+        {
+          "variant": "sqip-pixels-blur",
+          "file": "aaron-burden-151465-unsplash-sqip-pixels-blur.svg",
+          "sizes": {
+            "raw": 2421,
+            "gzip": 591,
+            "brotli": 469
+          },
+          "samplesMs": [
+            184.48499999999967,
+            131.93454099999872,
+            128.07495900000504
+          ],
+          "medianMs": 131.93454099999872
+        },
+        {
+          "variant": "sqip-potrace-blur",
+          "file": "aaron-burden-151465-unsplash-sqip-potrace-blur.svg",
+          "sizes": {
+            "raw": 49683,
+            "gzip": 18775,
+            "brotli": 16867
+          },
+          "samplesMs": [
+            403.59612500000003,
+            285.5928329999988,
+            294.7295830000003
+          ],
+          "medianMs": 294.7295830000003
+        },
+        {
+          "variant": "sqip-triangle-blur",
+          "file": "aaron-burden-151465-unsplash-sqip-triangle-blur.svg",
+          "sizes": {
+            "raw": 1498,
+            "gzip": 538,
+            "brotli": 487
+          },
+          "samplesMs": [
+            228.2603340000005,
+            149.91525000000183,
+            142.8188749999972
+          ],
+          "medianMs": 149.91525000000183
+        },
+        {
+          "variant": "sqip-primitive-circles-blur",
+          "file": "aaron-burden-151465-unsplash-sqip-primitive-circles-blur.svg",
+          "sizes": {
+            "raw": 1717,
+            "gzip": 591,
+            "brotli": 504
+          },
+          "samplesMs": [
+            4090.1702079999995,
+            2161.773541999999,
+            1992.6574170000022
+          ],
+          "medianMs": 2161.773541999999
+        },
+        {
+          "variant": "sqip-potrace-posterize",
+          "file": "aaron-burden-151465-unsplash-sqip-potrace-posterize.svg",
+          "sizes": {
+            "raw": 173454,
+            "gzip": 62788,
+            "brotli": 55717
+          },
+          "samplesMs": [
+            1574.4541669999999,
+            1423.9919169999994,
+            1489.9654999999984
+          ],
+          "medianMs": 1489.9654999999984
+        },
+        {
+          "variant": "sqip-primitive-art",
+          "file": "aaron-burden-151465-unsplash-sqip-primitive-art.svg",
+          "sizes": {
+            "raw": 2915,
+            "gzip": 1163,
+            "brotli": 1051
+          },
+          "samplesMs": [
+            2230.152500000002,
+            2481.0309589999997,
+            2993.951083
+          ],
+          "medianMs": 2481.0309589999997
+        },
+        {
+          "variant": "sqip-primitive-circles",
+          "file": "aaron-burden-151465-unsplash-sqip-primitive-circles.svg",
+          "sizes": {
+            "raw": 1622,
+            "gzip": 553,
+            "brotli": 460
+          },
+          "samplesMs": [
+            3217.0077920000003,
+            3198.3600000000006,
+            2588.521625000001
+          ],
+          "medianMs": 3198.3600000000006
+        },
+        {
+          "variant": "sqip-triangle-art",
+          "file": "aaron-burden-151465-unsplash-sqip-triangle-art.svg",
+          "sizes": {
+            "raw": 75936,
+            "gzip": 16800,
+            "brotli": 14031
+          },
+          "samplesMs": [
+            429.02320899999904,
+            393.1339169999992,
+            340.658500000005
+          ],
+          "medianMs": 393.1339169999992
+        },
+        {
+          "variant": "sqip-shapes-art",
+          "file": "aaron-burden-151465-unsplash-sqip-shapes-art.svg",
+          "sizes": {
+            "raw": 2826,
+            "gzip": 933,
+            "brotli": 821
+          },
+          "samplesMs": [
+            2996.148874999999,
+            1959.0127090000024,
+            1842.8977920000034
+          ],
+          "medianMs": 1959.0127090000024
+        },
+        {
+          "variant": "sqip-pixels-circles",
+          "file": "aaron-burden-151465-unsplash-sqip-pixels-circles.svg",
+          "sizes": {
+            "raw": 15359,
+            "gzip": 1979,
+            "brotli": 1253
+          },
+          "samplesMs": [
+            176.41224999999758,
+            151.19116600000416,
+            166.1840830000001
+          ],
+          "medianMs": 166.1840830000001
+        },
+        {
+          "variant": "sqip-shapes-custom",
+          "file": "aaron-burden-151465-unsplash-sqip-shapes-custom.svg",
+          "sizes": {
+            "raw": 6325,
+            "gzip": 1846,
+            "brotli": 1568
+          },
+          "samplesMs": [
+            2131.5362090000017,
+            2182.262041999995,
+            2021.7241670000003
+          ],
+          "medianMs": 2131.5362090000017
+        },
+        {
+          "variant": "sqip-pixels-mosaic",
+          "file": "aaron-burden-151465-unsplash-sqip-pixels-mosaic.svg",
+          "sizes": {
+            "raw": 9071,
+            "gzip": 1693,
+            "brotli": 1131
+          },
+          "samplesMs": [
+            141.2151249999988,
+            127.4776669999992,
+            140.58974999999919
+          ],
+          "medianMs": 140.58974999999919
+        },
+        {
+          "variant": "blur-none",
+          "file": "aaron-burden-151465-unsplash-blur-none.svg",
+          "sizes": {
+            "raw": 905,
+            "gzip": 377,
+            "brotli": 335
+          },
+          "samplesMs": [
+            2.9409580000028654,
+            2.6737080000020796,
+            3.053165999997873
+          ],
+          "medianMs": 2.9409580000028654
+        },
+        {
+          "variant": "blur-legacy",
+          "file": "aaron-burden-151465-unsplash-blur-legacy.svg",
+          "sizes": {
+            "raw": 1112,
+            "gzip": 514,
+            "brotli": 450
+          },
+          "samplesMs": [
+            5.9134999999987485,
+            3.866708000001381,
+            4.251374999999825
+          ],
+          "medianMs": 4.251374999999825
+        },
+        {
+          "variant": "blur-css",
+          "file": "aaron-burden-151465-unsplash-blur-css.svg",
+          "sizes": {
+            "raw": 999,
+            "gzip": 413,
+            "brotli": 359
+          },
+          "samplesMs": [
+            3.9147909999992407,
+            3.225250000003143,
+            3.4772920000032173
+          ],
+          "medianMs": 3.4772920000032173
+        },
+        {
+          "variant": "blur-browser",
+          "file": "aaron-burden-151465-unsplash-blur-browser.svg",
+          "sizes": {
+            "raw": 905,
+            "gzip": 377,
+            "brotli": 335
+          },
+          "samplesMs": [
+            2.4200830000008864,
+            2.1207910000011907,
+            2.32195800000045
+          ],
+          "medianMs": 2.32195800000045
+        },
+        {
+          "variant": "blur-lqip-24",
+          "file": "aaron-burden-151465-unsplash-blur-lqip-24.webp",
+          "sizes": {
+            "raw": 202,
+            "gzip": 225,
+            "brotli": 206
+          },
+          "samplesMs": [
+            20.09633400000166,
+            19.186625000002095,
+            19.73174999999901
+          ],
+          "medianMs": 19.73174999999901
+        }
+      ]
+    },
+    {
+      "input": "anthony-esau-173126-unsplash.jpg",
+      "reference": "anthony-esau-173126-unsplash-reference.jpg",
+      "results": [
+        {
+          "variant": "thumbnail",
+          "file": "anthony-esau-173126-unsplash-thumbnail.jpg",
+          "sizes": {
+            "raw": 15602,
+            "gzip": 15582,
+            "brotli": 15503
+          },
+          "samplesMs": [
+            14.925042000002577,
+            13.405584000007366,
+            13.571666999996523
+          ],
+          "medianMs": 13.571666999996523
+        },
+        {
+          "variant": "lqip-modern-webp",
+          "file": "anthony-esau-173126-unsplash-lqip-modern-webp.webp",
+          "sizes": {
+            "raw": 100,
+            "gzip": 123,
+            "brotli": 104
+          },
+          "samplesMs": [
+            15.357499999998254,
+            13.368124999993597,
+            14.068583000000217
+          ],
+          "medianMs": 14.068583000000217
+        },
+        {
+          "variant": "lqip-modern-webp-hd",
+          "file": "anthony-esau-173126-unsplash-lqip-modern-webp-hd.webp",
+          "sizes": {
+            "raw": 244,
+            "gzip": 267,
+            "brotli": 248
+          },
+          "samplesMs": [
+            13.336749999994936,
+            12.739541999995708,
+            12.941124999997555
+          ],
+          "medianMs": 12.941124999997555
+        },
+        {
+          "variant": "lqip-modern-jpeg",
+          "file": "anthony-esau-173126-unsplash-lqip-modern-jpeg.jpg",
+          "sizes": {
+            "raw": 313,
+            "gzip": 242,
+            "brotli": 260
+          },
+          "samplesMs": [
+            12.209332999998878,
+            12.530958000003011,
+            12.717250000001513
+          ],
+          "medianMs": 12.530958000003011
+        },
+        {
+          "variant": "sqip-default",
+          "file": "anthony-esau-173126-unsplash-sqip-default.svg",
+          "sizes": {
+            "raw": 724,
+            "gzip": 388,
+            "brotli": 345
+          },
+          "samplesMs": [
+            1178.6651249999995,
+            672.1579590000038,
+            848.3731669999979
+          ],
+          "medianMs": 848.3731669999979
+        },
+        {
+          "variant": "sqip-pixels",
+          "file": "anthony-esau-173126-unsplash-sqip-pixels.svg",
+          "sizes": {
+            "raw": 2327,
+            "gzip": 533,
+            "brotli": 434
+          },
+          "samplesMs": [
+            111.29158299999835,
+            105.6214159999945,
+            107.24283299999661
+          ],
+          "medianMs": 107.24283299999661
+        },
+        {
+          "variant": "sqip-potrace",
+          "file": "anthony-esau-173126-unsplash-sqip-potrace.svg",
+          "sizes": {
+            "raw": 8505,
+            "gzip": 3670,
+            "brotli": 3220
+          },
+          "samplesMs": [
+            156.69254200000432,
+            165.5822909999988,
+            161.92683299999044
+          ],
+          "medianMs": 161.92683299999044
+        },
+        {
+          "variant": "sqip-triangle",
+          "file": "anthony-esau-173126-unsplash-sqip-triangle.svg",
+          "sizes": {
+            "raw": 1473,
+            "gzip": 501,
+            "brotli": 449
+          },
+          "samplesMs": [
+            137.13679100000445,
+            123.2424580000079,
+            132.8272500000021
+          ],
+          "medianMs": 132.8272500000021
+        },
+        {
+          "variant": "sqip-shapes",
+          "file": "anthony-esau-173126-unsplash-sqip-shapes.svg",
+          "sizes": {
+            "raw": 678,
+            "gzip": 349,
+            "brotli": 312
+          },
+          "samplesMs": [
+            224.96116599999368,
+            202.71108400000958,
+            209.38345899998967
+          ],
+          "medianMs": 209.38345899998967
+        },
+        {
+          "variant": "sqip-blurhash",
+          "file": "anthony-esau-173126-unsplash-sqip-blurhash.jpg",
+          "sizes": {
+            "raw": 325,
+            "gzip": 252,
+            "brotli": 244
+          },
+          "samplesMs": [
+            97.59291700000176,
+            90.34783300000709,
+            94.28754200000549
+          ],
+          "medianMs": 94.28754200000549
+        },
+        {
+          "variant": "sqip-blurhash-hd",
+          "file": "anthony-esau-173126-unsplash-sqip-blurhash-hd.jpg",
+          "sizes": {
+            "raw": 470,
+            "gzip": 403,
+            "brotli": 394
+          },
+          "samplesMs": [
+            105.91062500000407,
+            103.63395899999887,
+            110.97566699999152
+          ],
+          "medianMs": 105.91062500000407
+        },
+        {
+          "variant": "sqip-default-blur",
+          "file": "anthony-esau-173126-unsplash-sqip-default-blur.svg",
+          "sizes": {
+            "raw": 878,
+            "gzip": 410,
+            "brotli": 375
+          },
+          "samplesMs": [
+            986.3061670000025,
+            714.2412499999919,
+            757.2962499999994
+          ],
+          "medianMs": 757.2962499999994
+        },
+        {
+          "variant": "sqip-shapes-blur",
+          "file": "anthony-esau-173126-unsplash-sqip-shapes-blur.svg",
+          "sizes": {
+            "raw": 774,
+            "gzip": 400,
+            "brotli": 355
+          },
+          "samplesMs": [
+            246.83304200001294,
+            205.82154100001208,
+            225.21279200000572
+          ],
+          "medianMs": 225.21279200000572
+        },
+        {
+          "variant": "sqip-pixels-blur",
+          "file": "anthony-esau-173126-unsplash-sqip-pixels-blur.svg",
+          "sizes": {
+            "raw": 2421,
+            "gzip": 589,
+            "brotli": 482
+          },
+          "samplesMs": [
+            113.25595799999428,
+            109.90837499999907,
+            111.88795899999968
+          ],
+          "medianMs": 111.88795899999968
+        },
+        {
+          "variant": "sqip-potrace-blur",
+          "file": "anthony-esau-173126-unsplash-sqip-potrace-blur.svg",
+          "sizes": {
+            "raw": 8598,
+            "gzip": 3732,
+            "brotli": 3274
+          },
+          "samplesMs": [
+            182.49291600000288,
+            159.94000000000233,
+            192.34433300000092
+          ],
+          "medianMs": 182.49291600000288
+        },
+        {
+          "variant": "sqip-triangle-blur",
+          "file": "anthony-esau-173126-unsplash-sqip-triangle-blur.svg",
+          "sizes": {
+            "raw": 1527,
+            "gzip": 542,
+            "brotli": 488
+          },
+          "samplesMs": [
+            141.1325829999987,
+            124.1094160000066,
+            126.60470799999894
+          ],
+          "medianMs": 126.60470799999894
+        },
+        {
+          "variant": "sqip-primitive-circles-blur",
+          "file": "anthony-esau-173126-unsplash-sqip-primitive-circles-blur.svg",
+          "sizes": {
+            "raw": 1702,
+            "gzip": 563,
+            "brotli": 469
+          },
+          "samplesMs": [
+            2401.083541999993,
+            2301.774417000008,
+            1982.403375000009
+          ],
+          "medianMs": 2301.774417000008
+        },
+        {
+          "variant": "sqip-potrace-posterize",
+          "file": "anthony-esau-173126-unsplash-sqip-potrace-posterize.svg",
+          "sizes": {
+            "raw": 29029,
+            "gzip": 11925,
+            "brotli": 10529
+          },
+          "samplesMs": [
+            1199.039540999991,
+            1214.1386670000065,
+            1237.8266659999936
+          ],
+          "medianMs": 1214.1386670000065
+        },
+        {
+          "variant": "sqip-primitive-art",
+          "file": "anthony-esau-173126-unsplash-sqip-primitive-art.svg",
+          "sizes": {
+            "raw": 2955,
+            "gzip": 1166,
+            "brotli": 1068
+          },
+          "samplesMs": [
+            3117.759874999989,
+            2149.209750000009,
+            2475.923125000001
+          ],
+          "medianMs": 2475.923125000001
+        },
+        {
+          "variant": "sqip-primitive-circles",
+          "file": "anthony-esau-173126-unsplash-sqip-primitive-circles.svg",
+          "sizes": {
+            "raw": 1601,
+            "gzip": 516,
+            "brotli": 442
+          },
+          "samplesMs": [
+            4422.541750000004,
+            2639.6555829999998,
+            2609.921250000014
+          ],
+          "medianMs": 2639.6555829999998
+        },
+        {
+          "variant": "sqip-triangle-art",
+          "file": "anthony-esau-173126-unsplash-sqip-triangle-art.svg",
+          "sizes": {
+            "raw": 77789,
+            "gzip": 16846,
+            "brotli": 13882
+          },
+          "samplesMs": [
+            540.3056670000078,
+            343.8685000000114,
+            357.0982090000034
+          ],
+          "medianMs": 357.0982090000034
+        },
+        {
+          "variant": "sqip-shapes-art",
+          "file": "anthony-esau-173126-unsplash-sqip-shapes-art.svg",
+          "sizes": {
+            "raw": 2900,
+            "gzip": 944,
+            "brotli": 839
+          },
+          "samplesMs": [
+            1962.3211250000022,
+            1832.7154579999915,
+            1785.6858749999956
+          ],
+          "medianMs": 1832.7154579999915
+        },
+        {
+          "variant": "sqip-pixels-circles",
+          "file": "anthony-esau-173126-unsplash-sqip-pixels-circles.svg",
+          "sizes": {
+            "raw": 15359,
+            "gzip": 2024,
+            "brotli": 1259
+          },
+          "samplesMs": [
+            252.56149999999616,
+            163.78341699999874,
+            140.64537499999278
+          ],
+          "medianMs": 163.78341699999874
+        },
+        {
+          "variant": "sqip-shapes-custom",
+          "file": "anthony-esau-173126-unsplash-sqip-shapes-custom.svg",
+          "sizes": {
+            "raw": 6317,
+            "gzip": 1860,
+            "brotli": 1594
+          },
+          "samplesMs": [
+            2792.638875000004,
+            2325.8264999999956,
+            2372.258792000008
+          ],
+          "medianMs": 2372.258792000008
+        },
+        {
+          "variant": "sqip-pixels-mosaic",
+          "file": "anthony-esau-173126-unsplash-sqip-pixels-mosaic.svg",
+          "sizes": {
+            "raw": 9071,
+            "gzip": 1665,
+            "brotli": 1153
+          },
+          "samplesMs": [
+            115.52891699998872,
+            113.5655839999963,
+            128.73070800000278
+          ],
+          "medianMs": 115.52891699998872
+        },
+        {
+          "variant": "blur-none",
+          "file": "anthony-esau-173126-unsplash-blur-none.svg",
+          "sizes": {
+            "raw": 808,
+            "gzip": 382,
+            "brotli": 340
+          },
+          "samplesMs": [
+            2.374207999993814,
+            2.916583999991417,
+            3.126040999995894
+          ],
+          "medianMs": 2.916583999991417
+        },
+        {
+          "variant": "blur-legacy",
+          "file": "anthony-esau-173126-unsplash-blur-legacy.svg",
+          "sizes": {
+            "raw": 1015,
+            "gzip": 509,
+            "brotli": 446
+          },
+          "samplesMs": [
+            3.6867910000000848,
+            3.9852090000058524,
+            5.310375000000931
+          ],
+          "medianMs": 3.9852090000058524
+        },
+        {
+          "variant": "blur-css",
+          "file": "anthony-esau-173126-unsplash-blur-css.svg",
+          "sizes": {
+            "raw": 902,
+            "gzip": 411,
+            "brotli": 366
+          },
+          "samplesMs": [
+            2.959625000003143,
+            4.040666999993846,
+            3.2912910000013653
+          ],
+          "medianMs": 3.2912910000013653
+        },
+        {
+          "variant": "blur-browser",
+          "file": "anthony-esau-173126-unsplash-blur-browser.svg",
+          "sizes": {
+            "raw": 808,
+            "gzip": 382,
+            "brotli": 340
+          },
+          "samplesMs": [
+            1.7827090000064345,
+            2.4037089999910677,
+            1.9308749999909196
+          ],
+          "medianMs": 1.9308749999909196
+        },
+        {
+          "variant": "blur-lqip-24",
+          "file": "anthony-esau-173126-unsplash-blur-lqip-24.webp",
+          "sizes": {
+            "raw": 178,
+            "gzip": 201,
+            "brotli": 182
+          },
+          "samplesMs": [
+            14.639083000001847,
+            12.846959000002244,
+            13.816124999997555
+          ],
+          "medianMs": 13.816124999997555
+        }
+      ]
+    },
+    {
+      "input": "aron-visuals-974734-unsplash.jpg",
+      "reference": "aron-visuals-974734-unsplash-reference.jpg",
+      "results": [
+        {
+          "variant": "thumbnail",
+          "file": "aron-visuals-974734-unsplash-thumbnail.jpg",
+          "sizes": {
+            "raw": 14180,
+            "gzip": 14174,
+            "brotli": 14099
+          },
+          "samplesMs": [
+            22.50166700000409,
+            21.399333000008482,
+            21.39833299999009
+          ],
+          "medianMs": 21.399333000008482
+        },
+        {
+          "variant": "lqip-modern-webp",
+          "file": "aron-visuals-974734-unsplash-lqip-modern-webp.webp",
+          "sizes": {
+            "raw": 80,
+            "gzip": 103,
+            "brotli": 84
+          },
+          "samplesMs": [
+            27.388707999998587,
+            20.104332999995677,
+            20.13529199999175
+          ],
+          "medianMs": 20.13529199999175
+        },
+        {
+          "variant": "lqip-modern-webp-hd",
+          "file": "aron-visuals-974734-unsplash-lqip-modern-webp-hd.webp",
+          "sizes": {
+            "raw": 158,
+            "gzip": 181,
+            "brotli": 162
+          },
+          "samplesMs": [
+            22.746249999996508,
+            20.289667000004556,
+            19.31995800000732
+          ],
+          "medianMs": 20.289667000004556
+        },
+        {
+          "variant": "lqip-modern-jpeg",
+          "file": "aron-visuals-974734-unsplash-lqip-modern-jpeg.jpg",
+          "sizes": {
+            "raw": 298,
+            "gzip": 228,
+            "brotli": 257
+          },
+          "samplesMs": [
+            23.14824999999837,
+            19.360625000001164,
+            19.27479199998197
+          ],
+          "medianMs": 19.360625000001164
+        },
+        {
+          "variant": "sqip-default",
+          "file": "aron-visuals-974734-unsplash-sqip-default.svg",
+          "sizes": {
+            "raw": 760,
+            "gzip": 395,
+            "brotli": 354
+          },
+          "samplesMs": [
+            3860.323749999996,
+            938.4066250000033,
+            1060.170832999982
+          ],
+          "medianMs": 1060.170832999982
+        },
+        {
+          "variant": "sqip-pixels",
+          "file": "aron-visuals-974734-unsplash-sqip-pixels.svg",
+          "sizes": {
+            "raw": 2834,
+            "gzip": 572,
+            "brotli": 449
+          },
+          "samplesMs": [
+            631.380582999991,
+            161.800499999983,
+            162.86562500000582
+          ],
+          "medianMs": 162.86562500000582
+        },
+        {
+          "variant": "sqip-potrace",
+          "file": "aron-visuals-974734-unsplash-sqip-potrace.svg",
+          "sizes": {
+            "raw": 6632,
+            "gzip": 2886,
+            "brotli": 2518
+          },
+          "samplesMs": [
+            691.4762919999921,
+            197.0763750000042,
+            196.2769580000022
+          ],
+          "medianMs": 197.0763750000042
+        },
+        {
+          "variant": "sqip-triangle",
+          "file": "aron-visuals-974734-unsplash-sqip-triangle.svg",
+          "sizes": {
+            "raw": 1388,
+            "gzip": 480,
+            "brotli": 440
+          },
+          "samplesMs": [
+            538.0892079999903,
+            185.11029199999757,
+            176.56862500001444
+          ],
+          "medianMs": 185.11029199999757
+        },
+        {
+          "variant": "sqip-shapes",
+          "file": "aron-visuals-974734-unsplash-sqip-shapes.svg",
+          "sizes": {
+            "raw": 687,
+            "gzip": 363,
+            "brotli": 312
+          },
+          "samplesMs": [
+            319.94208300000173,
+            251.55891700001666,
+            242.3575000000128
+          ],
+          "medianMs": 251.55891700001666
+        },
+        {
+          "variant": "sqip-blurhash",
+          "file": "aron-visuals-974734-unsplash-sqip-blurhash.jpg",
+          "sizes": {
+            "raw": 403,
+            "gzip": 339,
+            "brotli": 367
+          },
+          "samplesMs": [
+            164.5678340000013,
+            149.56995800000732,
+            142.2066670000204
+          ],
+          "medianMs": 149.56995800000732
+        },
+        {
+          "variant": "sqip-blurhash-hd",
+          "file": "aron-visuals-974734-unsplash-sqip-blurhash-hd.jpg",
+          "sizes": {
+            "raw": 613,
+            "gzip": 560,
+            "brotli": 543
+          },
+          "samplesMs": [
+            207.14175000000978,
+            173.75354199999128,
+            165.09733400002006
+          ],
+          "medianMs": 173.75354199999128
+        },
+        {
+          "variant": "sqip-default-blur",
+          "file": "aron-visuals-974734-unsplash-sqip-default-blur.svg",
+          "sizes": {
+            "raw": 905,
+            "gzip": 424,
+            "brotli": 386
+          },
+          "samplesMs": [
+            1384.2464579999942,
+            1068.4583329999878,
+            895.5612090000068
+          ],
+          "medianMs": 1068.4583329999878
+        },
+        {
+          "variant": "sqip-shapes-blur",
+          "file": "aron-visuals-974734-unsplash-sqip-shapes-blur.svg",
+          "sizes": {
+            "raw": 783,
+            "gzip": 410,
+            "brotli": 356
+          },
+          "samplesMs": [
+            312.25637500001176,
+            282.93445800000336,
+            255.01291700001457
+          ],
+          "medianMs": 282.93445800000336
+        },
+        {
+          "variant": "sqip-pixels-blur",
+          "file": "aron-visuals-974734-unsplash-sqip-pixels-blur.svg",
+          "sizes": {
+            "raw": 2928,
+            "gzip": 627,
+            "brotli": 497
+          },
+          "samplesMs": [
+            188.46966599998996,
+            178.08287499999278,
+            163.56595800002106
+          ],
+          "medianMs": 178.08287499999278
+        },
+        {
+          "variant": "sqip-potrace-blur",
+          "file": "aron-visuals-974734-unsplash-sqip-potrace-blur.svg",
+          "sizes": {
+            "raw": 6725,
+            "gzip": 2948,
+            "brotli": 2560
+          },
+          "samplesMs": [
+            222.0690420000028,
+            189.877542000002,
+            182.95729199997731
+          ],
+          "medianMs": 189.877542000002
+        },
+        {
+          "variant": "sqip-triangle-blur",
+          "file": "aron-visuals-974734-unsplash-sqip-triangle-blur.svg",
+          "sizes": {
+            "raw": 1482,
+            "gzip": 545,
+            "brotli": 489
+          },
+          "samplesMs": [
+            199.40558299999975,
+            183.44325000001118,
+            177.64262500000768
+          ],
+          "medianMs": 183.44325000001118
+        },
+        {
+          "variant": "sqip-primitive-circles-blur",
+          "file": "aron-visuals-974734-unsplash-sqip-primitive-circles-blur.svg",
+          "sizes": {
+            "raw": 1681,
+            "gzip": 581,
+            "brotli": 483
+          },
+          "samplesMs": [
+            2909.2175840000127,
+            2131.973708000005,
+            2016.375
+          ],
+          "medianMs": 2131.973708000005
+        },
+        {
+          "variant": "sqip-potrace-posterize",
+          "file": "aron-visuals-974734-unsplash-sqip-potrace-posterize.svg",
+          "sizes": {
+            "raw": 56008,
+            "gzip": 20816,
+            "brotli": 18560
+          },
+          "samplesMs": [
+            1408.4063750000205,
+            1208.5209589999868,
+            1228.3996669999906
+          ],
+          "medianMs": 1228.3996669999906
+        },
+        {
+          "variant": "sqip-primitive-art",
+          "file": "aron-visuals-974734-unsplash-sqip-primitive-art.svg",
+          "sizes": {
+            "raw": 2997,
+            "gzip": 1170,
+            "brotli": 1089
+          },
+          "samplesMs": [
+            3684.7147919999843,
+            3509.7631249999977,
+            2632.6126670000085
+          ],
+          "medianMs": 3509.7631249999977
+        },
+        {
+          "variant": "sqip-primitive-circles",
+          "file": "aron-visuals-974734-unsplash-sqip-primitive-circles.svg",
+          "sizes": {
+            "raw": 1577,
+            "gzip": 542,
+            "brotli": 444
+          },
+          "samplesMs": [
+            3711.3741670000018,
+            3107.8967499999853,
+            2861.9106249999895
+          ],
+          "medianMs": 3107.8967499999853
+        },
+        {
+          "variant": "sqip-triangle-art",
+          "file": "aron-visuals-974734-unsplash-sqip-triangle-art.svg",
+          "sizes": {
+            "raw": 75073,
+            "gzip": 16626,
+            "brotli": 13677
+          },
+          "samplesMs": [
+            484.85845800000243,
+            420.3141659999965,
+            398.6884999999893
+          ],
+          "medianMs": 420.3141659999965
+        },
+        {
+          "variant": "sqip-shapes-art",
+          "file": "aron-visuals-974734-unsplash-sqip-shapes-art.svg",
+          "sizes": {
+            "raw": 3400,
+            "gzip": 1035,
+            "brotli": 881
+          },
+          "samplesMs": [
+            2644.1085420000018,
+            1972.8640829999931,
+            1789.3807919999817
+          ],
+          "medianMs": 1972.8640829999931
+        },
+        {
+          "variant": "sqip-pixels-circles",
+          "file": "aron-visuals-974734-unsplash-sqip-pixels-circles.svg",
+          "sizes": {
+            "raw": 16647,
+            "gzip": 2032,
+            "brotli": 1268
+          },
+          "samplesMs": [
+            241.6054169999843,
+            206.00833299997612,
+            215.69324999998207
+          ],
+          "medianMs": 215.69324999998207
+        },
+        {
+          "variant": "sqip-shapes-custom",
+          "file": "aron-visuals-974734-unsplash-sqip-shapes-custom.svg",
+          "sizes": {
+            "raw": 6427,
+            "gzip": 1835,
+            "brotli": 1560
+          },
+          "samplesMs": [
+            2722.266208999994,
+            2445.714834000013,
+            2989.78354199999
+          ],
+          "medianMs": 2722.266208999994
+        },
+        {
+          "variant": "sqip-pixels-mosaic",
+          "file": "aron-visuals-974734-unsplash-sqip-pixels-mosaic.svg",
+          "sizes": {
+            "raw": 9830,
+            "gzip": 1735,
+            "brotli": 1210
+          },
+          "samplesMs": [
+            189.1790420000034,
+            175.17775000000256,
+            178.11441700000432
+          ],
+          "medianMs": 178.11441700000432
+        },
+        {
+          "variant": "blur-none",
+          "file": "aron-visuals-974734-unsplash-blur-none.svg",
+          "sizes": {
+            "raw": 746,
+            "gzip": 391,
+            "brotli": 355
+          },
+          "samplesMs": [
+            3.761832999996841,
+            2.804959000000963,
+            2.8267909999995027
+          ],
+          "medianMs": 2.8267909999995027
+        },
+        {
+          "variant": "blur-legacy",
+          "file": "aron-visuals-974734-unsplash-blur-legacy.svg",
+          "sizes": {
+            "raw": 953,
+            "gzip": 519,
+            "brotli": 463
+          },
+          "samplesMs": [
+            4.510083000001032,
+            3.642541999986861,
+            3.657707999984268
+          ],
+          "medianMs": 3.657707999984268
+        },
+        {
+          "variant": "blur-css",
+          "file": "aron-visuals-974734-unsplash-blur-css.svg",
+          "sizes": {
+            "raw": 840,
+            "gzip": 420,
+            "brotli": 383
+          },
+          "samplesMs": [
+            4.1322090000030585,
+            3.0949170000094455,
+            3.00099999998929
+          ],
+          "medianMs": 3.0949170000094455
+        },
+        {
+          "variant": "blur-browser",
+          "file": "aron-visuals-974734-unsplash-blur-browser.svg",
+          "sizes": {
+            "raw": 746,
+            "gzip": 391,
+            "brotli": 355
+          },
+          "samplesMs": [
+            2.560624999983702,
+            2.9858750000130385,
+            2.825249999994412
+          ],
+          "medianMs": 2.825249999994412
+        },
+        {
+          "variant": "blur-lqip-24",
+          "file": "aron-visuals-974734-unsplash-blur-lqip-24.webp",
+          "sizes": {
+            "raw": 130,
+            "gzip": 153,
+            "brotli": 134
+          },
+          "samplesMs": [
+            21.72116700001061,
+            19.91670800000429,
+            20.445166999998037
+          ],
+          "medianMs": 20.445166999998037
+        }
+      ]
+    },
+    {
+      "input": "beach.jpg",
+      "reference": "beach-reference.jpg",
+      "results": [
+        {
+          "variant": "thumbnail",
+          "file": "beach-thumbnail.jpg",
+          "sizes": {
+            "raw": 8755,
+            "gzip": 8729,
+            "brotli": 8675
+          },
+          "samplesMs": [
+            3.974500000011176,
+            3.9290840000030585,
+            3.546208999992814
+          ],
+          "medianMs": 3.9290840000030585
+        },
+        {
+          "variant": "lqip-modern-webp",
+          "file": "beach-lqip-modern-webp.webp",
+          "sizes": {
+            "raw": 80,
+            "gzip": 103,
+            "brotli": 84
+          },
+          "samplesMs": [
+            3.6917909999901894,
+            3.1936669999849983,
+            2.7206660000083502
+          ],
+          "medianMs": 3.1936669999849983
+        },
+        {
+          "variant": "lqip-modern-webp-hd",
+          "file": "beach-lqip-modern-webp-hd.webp",
+          "sizes": {
+            "raw": 166,
+            "gzip": 189,
+            "brotli": 170
+          },
+          "samplesMs": [
+            3.648458000010578,
+            2.7850000000034925,
+            2.697457999980543
+          ],
+          "medianMs": 2.7850000000034925
+        },
+        {
+          "variant": "lqip-modern-jpeg",
+          "file": "beach-lqip-modern-jpeg.jpg",
+          "sizes": {
+            "raw": 309,
+            "gzip": 242,
+            "brotli": 262
+          },
+          "samplesMs": [
+            3.0769169999985024,
+            2.9603749999951106,
+            2.700249999994412
+          ],
+          "medianMs": 2.9603749999951106
+        },
+        {
+          "variant": "sqip-default",
+          "file": "beach-sqip-default.svg",
+          "sizes": {
+            "raw": 718,
+            "gzip": 390,
+            "brotli": 346
+          },
+          "samplesMs": [
+            573.3861250000191,
+            441.73058299999684,
+            442.30179200001294
+          ],
+          "medianMs": 442.30179200001294
+        },
+        {
+          "variant": "sqip-pixels",
+          "file": "beach-sqip-pixels.svg",
+          "sizes": {
+            "raw": 1867,
+            "gzip": 470,
+            "brotli": 379
+          },
+          "samplesMs": [
+            49.98300000000745,
+            31.85962499998277,
+            32.47545899997931
+          ],
+          "medianMs": 32.47545899997931
+        },
+        {
+          "variant": "sqip-potrace",
+          "file": "beach-sqip-potrace.svg",
+          "sizes": {
+            "raw": 8760,
+            "gzip": 3623,
+            "brotli": 3159
+          },
+          "samplesMs": [
+            88.11275000000023,
+            48.37920799999847,
+            77.10854200000176
+          ],
+          "medianMs": 77.10854200000176
+        },
+        {
+          "variant": "sqip-triangle",
+          "file": "beach-sqip-triangle.svg",
+          "sizes": {
+            "raw": 1445,
+            "gzip": 488,
+            "brotli": 445
+          },
+          "samplesMs": [
+            54.538208999991184,
+            52.57020800001919,
+            53.00470800002222
+          ],
+          "medianMs": 53.00470800002222
+        },
+        {
+          "variant": "sqip-shapes",
+          "file": "beach-sqip-shapes.svg",
+          "sizes": {
+            "raw": 693,
+            "gzip": 370,
+            "brotli": 325
+          },
+          "samplesMs": [
+            128.6188329999859,
+            109.14087499998277,
+            110.21354200001224
+          ],
+          "medianMs": 110.21354200001224
+        },
+        {
+          "variant": "sqip-blurhash",
+          "file": "beach-sqip-blurhash.jpg",
+          "sizes": {
+            "raw": 322,
+            "gzip": 244,
+            "brotli": 263
+          },
+          "samplesMs": [
+            23.824374999996508,
+            27.10325000001467,
+            22.58133300000918
+          ],
+          "medianMs": 23.824374999996508
+        },
+        {
+          "variant": "sqip-blurhash-hd",
+          "file": "beach-sqip-blurhash-hd.jpg",
+          "sizes": {
+            "raw": 458,
+            "gzip": 395,
+            "brotli": 384
+          },
+          "samplesMs": [
+            32.311249999998836,
+            38.66099999999278,
+            32.045833000011044
+          ],
+          "medianMs": 32.311249999998836
+        },
+        {
+          "variant": "sqip-default-blur",
+          "file": "beach-sqip-default-blur.svg",
+          "sizes": {
+            "raw": 810,
+            "gzip": 429,
+            "brotli": 388
+          },
+          "samplesMs": [
+            613.1483329999901,
+            641.3728750000009,
+            429.01987499999814
+          ],
+          "medianMs": 613.1483329999901
+        },
+        {
+          "variant": "sqip-shapes-blur",
+          "file": "beach-sqip-shapes-blur.svg",
+          "sizes": {
+            "raw": 789,
+            "gzip": 416,
+            "brotli": 365
+          },
+          "samplesMs": [
+            118.28904100001091,
+            586.4088749999937,
+            128.42204200002016
+          ],
+          "medianMs": 128.42204200002016
+        },
+        {
+          "variant": "sqip-pixels-blur",
+          "file": "beach-sqip-pixels-blur.svg",
+          "sizes": {
+            "raw": 1961,
+            "gzip": 521,
+            "brotli": 429
+          },
+          "samplesMs": [
+            40.66537500001141,
+            39.526166000025114,
+            36.5103329999838
+          ],
+          "medianMs": 39.526166000025114
+        },
+        {
+          "variant": "sqip-potrace-blur",
+          "file": "beach-sqip-potrace-blur.svg",
+          "sizes": {
+            "raw": 8853,
+            "gzip": 3688,
+            "brotli": 3161
+          },
+          "samplesMs": [
+            97.48599999997532,
+            79.98783299999195,
+            67.65016600000672
+          ],
+          "medianMs": 79.98783299999195
+        },
+        {
+          "variant": "sqip-triangle-blur",
+          "file": "beach-sqip-triangle-blur.svg",
+          "sizes": {
+            "raw": 1542,
+            "gzip": 554,
+            "brotli": 496
+          },
+          "samplesMs": [
+            53.881082999985665,
+            58.340583999990486,
+            49.361040999996476
+          ],
+          "medianMs": 53.881082999985665
+        },
+        {
+          "variant": "sqip-primitive-circles-blur",
+          "file": "beach-sqip-primitive-circles-blur.svg",
+          "sizes": {
+            "raw": 1703,
+            "gzip": 576,
+            "brotli": 465
+          },
+          "samplesMs": [
+            1999.4951249999867,
+            1718.1007090000203,
+            1291.6315420000174
+          ],
+          "medianMs": 1718.1007090000203
+        },
+        {
+          "variant": "sqip-potrace-posterize",
+          "file": "beach-sqip-potrace-posterize.svg",
+          "sizes": {
+            "raw": 28315,
+            "gzip": 11000,
+            "brotli": 9662
+          },
+          "samplesMs": [
+            997.9081250000163,
+            1044.7140000000072,
+            969.5771670000104
+          ],
+          "medianMs": 997.9081250000163
+        },
+        {
+          "variant": "sqip-primitive-art",
+          "file": "beach-sqip-primitive-art.svg",
+          "sizes": {
+            "raw": 2956,
+            "gzip": 1146,
+            "brotli": 1044
+          },
+          "samplesMs": [
+            1691.3209999999963,
+            1684.0679999999993,
+            1527.7744999999995
+          ],
+          "medianMs": 1684.0679999999993
+        },
+        {
+          "variant": "sqip-primitive-circles",
+          "file": "beach-sqip-primitive-circles.svg",
+          "sizes": {
+            "raw": 1602,
+            "gzip": 533,
+            "brotli": 445
+          },
+          "samplesMs": [
+            2112.869667000021,
+            1963.8897920000018,
+            1710.5816249999916
+          ],
+          "medianMs": 1963.8897920000018
+        },
+        {
+          "variant": "sqip-triangle-art",
+          "file": "beach-sqip-triangle-art.svg",
+          "sizes": {
+            "raw": 76708,
+            "gzip": 16307,
+            "brotli": 13286
+          },
+          "samplesMs": [
+            235.27558300000965,
+            308.0553329999966,
+            260.5187079999887
+          ],
+          "medianMs": 260.5187079999887
+        },
+        {
+          "variant": "sqip-shapes-art",
+          "file": "beach-sqip-shapes-art.svg",
+          "sizes": {
+            "raw": 2830,
+            "gzip": 938,
+            "brotli": 822
+          },
+          "samplesMs": [
+            1420.3914579999982,
+            1405.1332920000132,
+            1294.2145420000015
+          ],
+          "medianMs": 1405.1332920000132
+        },
+        {
+          "variant": "sqip-pixels-circles",
+          "file": "beach-sqip-pixels-circles.svg",
+          "sizes": {
+            "raw": 12851,
+            "gzip": 1689,
+            "brotli": 1109
+          },
+          "samplesMs": [
+            65.44854199999827,
+            55.91779200002202,
+            52.644166000012774
+          ],
+          "medianMs": 55.91779200002202
+        },
+        {
+          "variant": "sqip-shapes-custom",
+          "file": "beach-sqip-shapes-custom.svg",
+          "sizes": {
+            "raw": 6349,
+            "gzip": 1842,
+            "brotli": 1579
+          },
+          "samplesMs": [
+            1799.4436250000144,
+            1801.1607080000103,
+            1756.472374999983
+          ],
+          "medianMs": 1799.4436250000144
+        },
+        {
+          "variant": "sqip-pixels-mosaic",
+          "file": "beach-sqip-pixels-mosaic.svg",
+          "sizes": {
+            "raw": 7217,
+            "gzip": 1418,
+            "brotli": 1025
+          },
+          "samplesMs": [
+            50.9905420000141,
+            44.14654200000223,
+            45.12979199999245
+          ],
+          "medianMs": 45.12979199999245
+        },
+        {
+          "variant": "blur-none",
+          "file": "beach-blur-none.svg",
+          "sizes": {
+            "raw": 806,
+            "gzip": 391,
+            "brotli": 354
+          },
+          "samplesMs": [
+            2.618791000015335,
+            2.255249999987427,
+            2.3322499999776483
+          ],
+          "medianMs": 2.3322499999776483
+        },
+        {
+          "variant": "blur-legacy",
+          "file": "beach-blur-legacy.svg",
+          "sizes": {
+            "raw": 1013,
+            "gzip": 521,
+            "brotli": 458
+          },
+          "samplesMs": [
+            3.6327499999897555,
+            3.204750000004424,
+            3.6414999999979045
+          ],
+          "medianMs": 3.6327499999897555
+        },
+        {
+          "variant": "blur-css",
+          "file": "beach-blur-css.svg",
+          "sizes": {
+            "raw": 900,
+            "gzip": 422,
+            "brotli": 383
+          },
+          "samplesMs": [
+            2.9336659999971744,
+            2.626749999995809,
+            2.7717500000144355
+          ],
+          "medianMs": 2.7717500000144355
+        },
+        {
+          "variant": "blur-browser",
+          "file": "beach-blur-browser.svg",
+          "sizes": {
+            "raw": 806,
+            "gzip": 391,
+            "brotli": 354
+          },
+          "samplesMs": [
+            1.8922079999756534,
+            1.784083999984432,
+            1.8277499999967404
+          ],
+          "medianMs": 1.8277499999967404
+        },
+        {
+          "variant": "blur-lqip-24",
+          "file": "beach-blur-lqip-24.webp",
+          "sizes": {
+            "raw": 114,
+            "gzip": 137,
+            "brotli": 118
+          },
+          "samplesMs": [
+            3.327292000001762,
+            3.565082999994047,
+            3.399291000008816
+          ],
+          "medianMs": 3.399291000008816
+        }
+      ]
+    },
+    {
+      "input": "eric-marty-780304-unsplash.jpg",
+      "reference": "eric-marty-780304-unsplash-reference.jpg",
+      "results": [
+        {
+          "variant": "thumbnail",
+          "file": "eric-marty-780304-unsplash-thumbnail.jpg",
+          "sizes": {
+            "raw": 18628,
+            "gzip": 18628,
+            "brotli": 18508
+          },
+          "samplesMs": [
+            19.6461249999993,
+            18.805625000037253,
+            19.1234580000164
+          ],
+          "medianMs": 19.1234580000164
+        },
+        {
+          "variant": "lqip-modern-webp",
+          "file": "eric-marty-780304-unsplash-lqip-modern-webp.webp",
+          "sizes": {
+            "raw": 76,
+            "gzip": 99,
+            "brotli": 80
+          },
+          "samplesMs": [
+            16.81845899997279,
+            18.02975000004517,
+            19.77520800003549
+          ],
+          "medianMs": 18.02975000004517
+        },
+        {
+          "variant": "lqip-modern-webp-hd",
+          "file": "eric-marty-780304-unsplash-lqip-modern-webp-hd.webp",
+          "sizes": {
+            "raw": 170,
+            "gzip": 193,
+            "brotli": 174
+          },
+          "samplesMs": [
+            27.036499999987427,
+            16.31341699999757,
+            16.390333999996074
+          ],
+          "medianMs": 16.390333999996074
+        },
+        {
+          "variant": "lqip-modern-jpeg",
+          "file": "eric-marty-780304-unsplash-lqip-modern-jpeg.jpg",
+          "sizes": {
+            "raw": 299,
+            "gzip": 227,
+            "brotli": 229
+          },
+          "samplesMs": [
+            17.146082999999635,
+            19.536207999975886,
+            18.27062499994645
+          ],
+          "medianMs": 18.27062499994645
+        },
+        {
+          "variant": "sqip-default",
+          "file": "eric-marty-780304-unsplash-sqip-default.svg",
+          "sizes": {
+            "raw": 713,
+            "gzip": 385,
+            "brotli": 340
+          },
+          "samplesMs": [
+            1342.2858750000014,
+            1242.8372499999823,
+            1520.4000840000226
+          ],
+          "medianMs": 1342.2858750000014
+        },
+        {
+          "variant": "sqip-pixels",
+          "file": "eric-marty-780304-unsplash-sqip-pixels.svg",
+          "sizes": {
+            "raw": 2959,
+            "gzip": 651,
+            "brotli": 515
+          },
+          "samplesMs": [
+            147.44670900001074,
+            151.09224999998696,
+            169.40387500001816
+          ],
+          "medianMs": 151.09224999998696
+        },
+        {
+          "variant": "sqip-potrace",
+          "file": "eric-marty-780304-unsplash-sqip-potrace.svg",
+          "sizes": {
+            "raw": 16348,
+            "gzip": 6447,
+            "brotli": 5720
+          },
+          "samplesMs": [
+            186.5851669999829,
+            194.4570839999942,
+            186.62879200000316
+          ],
+          "medianMs": 186.62879200000316
+        },
+        {
+          "variant": "sqip-triangle",
+          "file": "eric-marty-780304-unsplash-sqip-triangle.svg",
+          "sizes": {
+            "raw": 1435,
+            "gzip": 500,
+            "brotli": 450
+          },
+          "samplesMs": [
+            154.67995800002245,
+            213.52799999999115,
+            193.8040420000325
+          ],
+          "medianMs": 193.8040420000325
+        },
+        {
+          "variant": "sqip-shapes",
+          "file": "eric-marty-780304-unsplash-sqip-shapes.svg",
+          "sizes": {
+            "raw": 688,
+            "gzip": 359,
+            "brotli": 323
+          },
+          "samplesMs": [
+            298.89379200001713,
+            276.36954099999275,
+            297.37166699999943
+          ],
+          "medianMs": 297.37166699999943
+        },
+        {
+          "variant": "sqip-blurhash",
+          "file": "eric-marty-780304-unsplash-sqip-blurhash.jpg",
+          "sizes": {
+            "raw": 348,
+            "gzip": 278,
+            "brotli": 291
+          },
+          "samplesMs": [
+            116.80070900000283,
+            135.1280829999596,
+            140.75116599997273
+          ],
+          "medianMs": 135.1280829999596
+        },
+        {
+          "variant": "sqip-blurhash-hd",
+          "file": "eric-marty-780304-unsplash-sqip-blurhash-hd.jpg",
+          "sizes": {
+            "raw": 521,
+            "gzip": 465,
+            "brotli": 469
+          },
+          "samplesMs": [
+            157.14566700000432,
+            158.53716700000223,
+            165.85324999998556
+          ],
+          "medianMs": 158.53716700000223
+        },
+        {
+          "variant": "sqip-default-blur",
+          "file": "eric-marty-780304-unsplash-sqip-default-blur.svg",
+          "sizes": {
+            "raw": 751,
+            "gzip": 415,
+            "brotli": 368
+          },
+          "samplesMs": [
+            1392.0084170000046,
+            1578.2147499999846,
+            1395.464083000028
+          ],
+          "medianMs": 1395.464083000028
+        },
+        {
+          "variant": "sqip-shapes-blur",
+          "file": "eric-marty-780304-unsplash-sqip-shapes-blur.svg",
+          "sizes": {
+            "raw": 784,
+            "gzip": 408,
+            "brotli": 367
+          },
+          "samplesMs": [
+            322.78404200001387,
+            287.4507080000185,
+            274.77579099999275
+          ],
+          "medianMs": 287.4507080000185
+        },
+        {
+          "variant": "sqip-pixels-blur",
+          "file": "eric-marty-780304-unsplash-sqip-pixels-blur.svg",
+          "sizes": {
+            "raw": 3053,
+            "gzip": 707,
+            "brotli": 563
+          },
+          "samplesMs": [
+            166.2902920000197,
+            135.6522919999843,
+            177.91533300001174
+          ],
+          "medianMs": 166.2902920000197
+        },
+        {
+          "variant": "sqip-potrace-blur",
+          "file": "eric-marty-780304-unsplash-sqip-potrace-blur.svg",
+          "sizes": {
+            "raw": 16441,
+            "gzip": 6514,
+            "brotli": 5756
+          },
+          "samplesMs": [
+            203.71208399999887,
+            176.6198330000043,
+            197.92545899999095
+          ],
+          "medianMs": 197.92545899999095
+        },
+        {
+          "variant": "sqip-triangle-blur",
+          "file": "eric-marty-780304-unsplash-sqip-triangle-blur.svg",
+          "sizes": {
+            "raw": 1538,
+            "gzip": 553,
+            "brotli": 500
+          },
+          "samplesMs": [
+            175.40587499999674,
+            166.16470900000422,
+            194.41112499998417
+          ],
+          "medianMs": 175.40587499999674
+        },
+        {
+          "variant": "sqip-primitive-circles-blur",
+          "file": "eric-marty-780304-unsplash-sqip-primitive-circles-blur.svg",
+          "sizes": {
+            "raw": 1711,
+            "gzip": 600,
+            "brotli": 495
+          },
+          "samplesMs": [
+            3636.8318340000114,
+            3816.78787499998,
+            3677.9595839999965
+          ],
+          "medianMs": 3677.9595839999965
+        },
+        {
+          "variant": "sqip-potrace-posterize",
+          "file": "eric-marty-780304-unsplash-sqip-potrace-posterize.svg",
+          "sizes": {
+            "raw": 85900,
+            "gzip": 30803,
+            "brotli": 27372
+          },
+          "samplesMs": [
+            2025.1419159999932,
+            1461.0650840000017,
+            1421.6717920000083
+          ],
+          "medianMs": 1461.0650840000017
+        },
+        {
+          "variant": "sqip-primitive-art",
+          "file": "eric-marty-780304-unsplash-sqip-primitive-art.svg",
+          "sizes": {
+            "raw": 2992,
+            "gzip": 1163,
+            "brotli": 1077
+          },
+          "samplesMs": [
+            5529.92416699999,
+            4826.988042000012,
+            3656.5095000000438
+          ],
+          "medianMs": 4826.988042000012
+        },
+        {
+          "variant": "sqip-primitive-circles",
+          "file": "eric-marty-780304-unsplash-sqip-primitive-circles.svg",
+          "sizes": {
+            "raw": 1589,
+            "gzip": 557,
+            "brotli": 472
+          },
+          "samplesMs": [
+            3828.4601249999832,
+            3831.7365419999696,
+            3723.0649169999524
+          ],
+          "medianMs": 3828.4601249999832
+        },
+        {
+          "variant": "sqip-triangle-art",
+          "file": "eric-marty-780304-unsplash-sqip-triangle-art.svg",
+          "sizes": {
+            "raw": 76371,
+            "gzip": 16910,
+            "brotli": 13873
+          },
+          "samplesMs": [
+            411.1308330000029,
+            457.14695800002664,
+            441.87274999998044
+          ],
+          "medianMs": 441.87274999998044
+        },
+        {
+          "variant": "sqip-shapes-art",
+          "file": "eric-marty-780304-unsplash-sqip-shapes-art.svg",
+          "sizes": {
+            "raw": 2897,
+            "gzip": 960,
+            "brotli": 861
+          },
+          "samplesMs": [
+            2145.2629169999855,
+            2356.448541999969,
+            2407.442166999972
+          ],
+          "medianMs": 2356.448541999969
+        },
+        {
+          "variant": "sqip-pixels-circles",
+          "file": "eric-marty-780304-unsplash-sqip-pixels-circles.svg",
+          "sizes": {
+            "raw": 20393,
+            "gzip": 2417,
+            "brotli": 1517
+          },
+          "samplesMs": [
+            188.1519590000098,
+            194.65266600000905,
+            198.59179099998437
+          ],
+          "medianMs": 194.65266600000905
+        },
+        {
+          "variant": "sqip-shapes-custom",
+          "file": "eric-marty-780304-unsplash-sqip-shapes-custom.svg",
+          "sizes": {
+            "raw": 6394,
+            "gzip": 1886,
+            "brotli": 1597
+          },
+          "samplesMs": [
+            2862.447750000021,
+            3014.882250000024,
+            3535.2045829999843
+          ],
+          "medianMs": 3014.882250000024
+        },
+        {
+          "variant": "sqip-pixels-mosaic",
+          "file": "eric-marty-780304-unsplash-sqip-pixels-mosaic.svg",
+          "sizes": {
+            "raw": 11534,
+            "gzip": 2120,
+            "brotli": 1447
+          },
+          "samplesMs": [
+            154.26604200000293,
+            162.9725000000326,
+            161.1156670000055
+          ],
+          "medianMs": 161.1156670000055
+        },
+        {
+          "variant": "blur-none",
+          "file": "eric-marty-780304-unsplash-blur-none.svg",
+          "sizes": {
+            "raw": 708,
+            "gzip": 385,
+            "brotli": 345
+          },
+          "samplesMs": [
+            2.5374169999849983,
+            2.5625,
+            2.7704999999841675
+          ],
+          "medianMs": 2.5625
+        },
+        {
+          "variant": "blur-legacy",
+          "file": "eric-marty-780304-unsplash-blur-legacy.svg",
+          "sizes": {
+            "raw": 915,
+            "gzip": 516,
+            "brotli": 452
+          },
+          "samplesMs": [
+            3.511000000027707,
+            3.552040999988094,
+            5.227750000020023
+          ],
+          "medianMs": 3.552040999988094
+        },
+        {
+          "variant": "blur-css",
+          "file": "eric-marty-780304-unsplash-blur-css.svg",
+          "sizes": {
+            "raw": 802,
+            "gzip": 418,
+            "brotli": 369
+          },
+          "samplesMs": [
+            2.835332999995444,
+            4.761957999959122,
+            3.4616249999962747
+          ],
+          "medianMs": 3.4616249999962747
+        },
+        {
+          "variant": "blur-browser",
+          "file": "eric-marty-780304-unsplash-blur-browser.svg",
+          "sizes": {
+            "raw": 708,
+            "gzip": 385,
+            "brotli": 345
+          },
+          "samplesMs": [
+            1.856792000005953,
+            2.780957999988459,
+            2.3192919999710284
+          ],
+          "medianMs": 2.3192919999710284
+        },
+        {
+          "variant": "blur-lqip-24",
+          "file": "eric-marty-780304-unsplash-blur-lqip-24.webp",
+          "sizes": {
+            "raw": 162,
+            "gzip": 185,
+            "brotli": 166
+          },
+          "samplesMs": [
+            18.223874999996042,
+            18.322249999968335,
+            17.946916999993846
+          ],
+          "medianMs": 18.223874999996042
+        }
+      ]
+    },
+    {
+      "input": "hashbite-consent-manager-logo.png",
+      "reference": "hashbite-consent-manager-logo-reference.jpg",
+      "results": [
+        {
+          "variant": "thumbnail",
+          "file": "hashbite-consent-manager-logo-thumbnail.jpg",
+          "sizes": {
+            "raw": 11499,
+            "gzip": 11293,
+            "brotli": 11233
+          },
+          "samplesMs": [
+            4.7599580000387505,
+            5.620333999977447,
+            28.931166999973357
+          ],
+          "medianMs": 5.620333999977447
+        },
+        {
+          "variant": "lqip-modern-webp",
+          "file": "hashbite-consent-manager-logo-lqip-modern-webp.webp",
+          "sizes": {
+            "raw": 268,
+            "gzip": 291,
+            "brotli": 272
+          },
+          "samplesMs": [
+            3.856249999953434,
+            7.04116600000998,
+            11.47104199999012
+          ],
+          "medianMs": 7.04116600000998
+        },
+        {
+          "variant": "lqip-modern-webp-hd",
+          "file": "hashbite-consent-manager-logo-lqip-modern-webp-hd.webp",
+          "sizes": {
+            "raw": 506,
+            "gzip": 529,
+            "brotli": 510
+          },
+          "samplesMs": [
+            6.130208999966271,
+            6.855166000023019,
+            15.954833999974653
+          ],
+          "medianMs": 6.855166000023019
+        },
+        {
+          "variant": "lqip-modern-jpeg",
+          "file": "hashbite-consent-manager-logo-lqip-modern-jpeg.jpg",
+          "sizes": {
+            "raw": 321,
+            "gzip": 252,
+            "brotli": 278
+          },
+          "samplesMs": [
+            2.5462919999845326,
+            5.334625000017695,
+            7.061999999976251
+          ],
+          "medianMs": 5.334625000017695
+        },
+        {
+          "variant": "sqip-default",
+          "file": "hashbite-consent-manager-logo-sqip-default.svg",
+          "sizes": {
+            "raw": 705,
+            "gzip": 367,
+            "brotli": 332
+          },
+          "samplesMs": [
+            2654.513541000022,
+            5788.361499999999,
+            8027.547332999995
+          ],
+          "medianMs": 5788.361499999999
+        },
+        {
+          "variant": "sqip-pixels",
+          "file": "hashbite-consent-manager-logo-sqip-pixels.svg",
+          "sizes": {
+            "raw": 2812,
+            "gzip": 689,
+            "brotli": 580
+          },
+          "samplesMs": [
+            39.137541999982204,
+            43.15474999998696,
+            51.89033399999607
+          ],
+          "medianMs": 43.15474999998696
+        },
+        {
+          "variant": "sqip-potrace",
+          "file": "hashbite-consent-manager-logo-sqip-potrace.svg",
+          "sizes": {
+            "raw": 2562,
+            "gzip": 1260,
+            "brotli": 1141
+          },
+          "samplesMs": [
+            61.419083999993745,
+            116.27424999995856,
+            124.35125000000698
+          ],
+          "medianMs": 116.27424999995856
+        },
+        {
+          "variant": "sqip-triangle",
+          "file": "hashbite-consent-manager-logo-sqip-triangle.svg",
+          "sizes": {
+            "raw": 1240,
+            "gzip": 419,
+            "brotli": 376
+          },
+          "samplesMs": [
+            58.91454099997645,
+            194.80020900000818,
+            112.40225000004284
+          ],
+          "medianMs": 112.40225000004284
+        },
+        {
+          "variant": "sqip-shapes",
+          "file": "hashbite-consent-manager-logo-sqip-shapes.svg",
+          "sizes": {
+            "raw": 678,
+            "gzip": 344,
+            "brotli": 304
+          },
+          "samplesMs": [
+            189.9665410000016,
+            297.62274999998044,
+            277.6302920000162
+          ],
+          "medianMs": 277.6302920000162
+        },
+        {
+          "variant": "sqip-blurhash",
+          "file": "hashbite-consent-manager-logo-sqip-blurhash.jpg",
+          "sizes": {
+            "raw": 355,
+            "gzip": 286,
+            "brotli": 295
+          },
+          "samplesMs": [
+            29.082165999978315,
+            47.56129099999089,
+            21.046583999996074
+          ],
+          "medianMs": 29.082165999978315
+        },
+        {
+          "variant": "sqip-blurhash-hd",
+          "file": "hashbite-consent-manager-logo-sqip-blurhash-hd.jpg",
+          "sizes": {
+            "raw": 624,
+            "gzip": 574,
+            "brotli": 548
+          },
+          "samplesMs": [
+            44.18670800002292,
+            45.03849999996601,
+            88.8485830000136
+          ],
+          "medianMs": 45.03849999996601
+        },
+        {
+          "variant": "sqip-default-blur",
+          "file": "hashbite-consent-manager-logo-sqip-default-blur.svg",
+          "sizes": {
+            "raw": 795,
+            "gzip": 382,
+            "brotli": 340
+          },
+          "samplesMs": [
+            2625.3273749999935,
+            3170.8479580000276,
+            6315.575000000012
+          ],
+          "medianMs": 3170.8479580000276
+        },
+        {
+          "variant": "sqip-shapes-blur",
+          "file": "hashbite-consent-manager-logo-sqip-shapes-blur.svg",
+          "sizes": {
+            "raw": 774,
+            "gzip": 393,
+            "brotli": 347
+          },
+          "samplesMs": [
+            173.3756660000072,
+            174.52754099998856,
+            310.8807500000112
+          ],
+          "medianMs": 174.52754099998856
+        },
+        {
+          "variant": "sqip-pixels-blur",
+          "file": "hashbite-consent-manager-logo-sqip-pixels-blur.svg",
+          "sizes": {
+            "raw": 2906,
+            "gzip": 744,
+            "brotli": 629
+          },
+          "samplesMs": [
+            34.34999999997672,
+            65.24520800000755,
+            51.131792000029236
+          ],
+          "medianMs": 51.131792000029236
+        },
+        {
+          "variant": "sqip-potrace-blur",
+          "file": "hashbite-consent-manager-logo-sqip-potrace-blur.svg",
+          "sizes": {
+            "raw": 2655,
+            "gzip": 1319,
+            "brotli": 1183
+          },
+          "samplesMs": [
+            49.97579200001201,
+            68.86979099997552,
+            34.867374999972526
+          ],
+          "medianMs": 49.97579200001201
+        },
+        {
+          "variant": "sqip-triangle-blur",
+          "file": "hashbite-consent-manager-logo-sqip-triangle-blur.svg",
+          "sizes": {
+            "raw": 1471,
+            "gzip": 450,
+            "brotli": 411
+          },
+          "samplesMs": [
+            64.5447920000297,
+            66.54525000002468,
+            141.88400000002002
+          ],
+          "medianMs": 66.54525000002468
+        },
+        {
+          "variant": "sqip-primitive-circles-blur",
+          "file": "hashbite-consent-manager-logo-sqip-primitive-circles-blur.svg",
+          "sizes": {
+            "raw": 1513,
+            "gzip": 523,
+            "brotli": 443
+          },
+          "samplesMs": [
+            4288.543999999994,
+            5583.649124999996,
+            11498.892167000042
+          ],
+          "medianMs": 5583.649124999996
+        },
+        {
+          "variant": "sqip-potrace-posterize",
+          "file": "hashbite-consent-manager-logo-sqip-potrace-posterize.svg",
+          "sizes": {
+            "raw": 7679,
+            "gzip": 3429,
+            "brotli": 3020
+          },
+          "samplesMs": [
+            1026.2124170000316,
+            1232.5839160000323,
+            2451.3225410000305
+          ],
+          "medianMs": 1232.5839160000323
+        },
+        {
+          "variant": "sqip-primitive-art",
+          "file": "hashbite-consent-manager-logo-sqip-primitive-art.svg",
+          "sizes": {
+            "raw": 2690,
+            "gzip": 1088,
+            "brotli": 1017
+          },
+          "samplesMs": [
+            6546.470874999999,
+            7316.335416999995,
+            11493.853000000003
+          ],
+          "medianMs": 7316.335416999995
+        },
+        {
+          "variant": "sqip-primitive-circles",
+          "file": "hashbite-consent-manager-logo-sqip-primitive-circles.svg",
+          "sizes": {
+            "raw": 1433,
+            "gzip": 498,
+            "brotli": 424
+          },
+          "samplesMs": [
+            4740.666666999983,
+            6229.637209000008,
+            10388.829291000031
+          ],
+          "medianMs": 6229.637209000008
+        },
+        {
+          "variant": "sqip-triangle-art",
+          "file": "hashbite-consent-manager-logo-sqip-triangle-art.svg",
+          "sizes": {
+            "raw": 67098,
+            "gzip": 12349,
+            "brotli": 10162
+          },
+          "samplesMs": [
+            304.2485830000369,
+            239.40241699997569,
+            632.6379580000066
+          ],
+          "medianMs": 304.2485830000369
+        },
+        {
+          "variant": "sqip-shapes-art",
+          "file": "hashbite-consent-manager-logo-sqip-shapes-art.svg",
+          "sizes": {
+            "raw": 2875,
+            "gzip": 936,
+            "brotli": 823
+          },
+          "samplesMs": [
+            2065.6049169999897,
+            1886.1925410000258,
+            3773.268457999977
+          ],
+          "medianMs": 2065.6049169999897
+        },
+        {
+          "variant": "sqip-pixels-circles",
+          "file": "hashbite-consent-manager-logo-sqip-pixels-circles.svg",
+          "sizes": {
+            "raw": 16653,
+            "gzip": 2182,
+            "brotli": 1653
+          },
+          "samplesMs": [
+            78.81554199999664,
+            61.038624999986496,
+            99.51650000002701
+          ],
+          "medianMs": 78.81554199999664
+        },
+        {
+          "variant": "sqip-shapes-custom",
+          "file": "hashbite-consent-manager-logo-sqip-shapes-custom.svg",
+          "sizes": {
+            "raw": 6216,
+            "gzip": 1813,
+            "brotli": 1543
+          },
+          "samplesMs": [
+            2343.367666999984,
+            3478.0524589999695,
+            4737.4864580000285
+          ],
+          "medianMs": 3478.0524589999695
+        },
+        {
+          "variant": "sqip-pixels-mosaic",
+          "file": "hashbite-consent-manager-logo-sqip-pixels-mosaic.svg",
+          "sizes": {
+            "raw": 9954,
+            "gzip": 1939,
+            "brotli": 1552
+          },
+          "samplesMs": [
+            55.47783300001174,
+            96.09066599997459,
+            100.44770799996331
+          ],
+          "medianMs": 96.09066599997459
+        },
+        {
+          "variant": "blur-none",
+          "file": "hashbite-consent-manager-logo-blur-none.svg",
+          "sizes": {
+            "raw": 707,
+            "gzip": 357,
+            "brotli": 319
+          },
+          "samplesMs": [
+            2.6043749999953434,
+            2.452208000002429,
+            3.8317079999833368
+          ],
+          "medianMs": 2.6043749999953434
+        },
+        {
+          "variant": "blur-legacy",
+          "file": "hashbite-consent-manager-logo-blur-legacy.svg",
+          "sizes": {
+            "raw": 914,
+            "gzip": 482,
+            "brotli": 419
+          },
+          "samplesMs": [
+            5.606374999973923,
+            4.572708000021521,
+            4.767167000041809
+          ],
+          "medianMs": 4.767167000041809
+        },
+        {
+          "variant": "blur-css",
+          "file": "hashbite-consent-manager-logo-blur-css.svg",
+          "sizes": {
+            "raw": 801,
+            "gzip": 386,
+            "brotli": 339
+          },
+          "samplesMs": [
+            3.5182499999646097,
+            3.0887499999953434,
+            4.416540999955032
+          ],
+          "medianMs": 3.5182499999646097
+        },
+        {
+          "variant": "blur-browser",
+          "file": "hashbite-consent-manager-logo-blur-browser.svg",
+          "sizes": {
+            "raw": 707,
+            "gzip": 357,
+            "brotli": 319
+          },
+          "samplesMs": [
+            3.144417000003159,
+            1.952415999956429,
+            3.008458999975119
+          ],
+          "medianMs": 3.008458999975119
+        },
+        {
+          "variant": "blur-lqip-24",
+          "file": "hashbite-consent-manager-logo-blur-lqip-24.webp",
+          "sizes": {
+            "raw": 460,
+            "gzip": 483,
+            "brotli": 464
+          },
+          "samplesMs": [
+            4.565540999989025,
+            5.766790999972727,
+            6.503833000024315
+          ],
+          "medianMs": 5.766790999972727
+        }
+      ]
+    },
+    {
+      "input": "ian-dooley-298769-unsplash.jpg",
+      "reference": "ian-dooley-298769-unsplash-reference.jpg",
+      "results": [
+        {
+          "variant": "thumbnail",
+          "file": "ian-dooley-298769-unsplash-thumbnail.jpg",
+          "sizes": {
+            "raw": 6061,
+            "gzip": 5874,
+            "brotli": 5708
+          },
+          "samplesMs": [
+            34.57620800001314,
+            13.320540999993682,
+            16.9445410000626
+          ],
+          "medianMs": 16.9445410000626
+        },
+        {
+          "variant": "lqip-modern-webp",
+          "file": "ian-dooley-298769-unsplash-lqip-modern-webp.webp",
+          "sizes": {
+            "raw": 64,
+            "gzip": 85,
+            "brotli": 68
+          },
+          "samplesMs": [
+            80.95274999999674,
+            11.851666999980807,
+            19.011083999997936
+          ],
+          "medianMs": 19.011083999997936
+        },
+        {
+          "variant": "lqip-modern-webp-hd",
+          "file": "ian-dooley-298769-unsplash-lqip-modern-webp-hd.webp",
+          "sizes": {
+            "raw": 98,
+            "gzip": 121,
+            "brotli": 102
+          },
+          "samplesMs": [
+            17.86112499999581,
+            11.957167000044137,
+            20.888249999959953
+          ],
+          "medianMs": 17.86112499999581
+        },
+        {
+          "variant": "lqip-modern-jpeg",
+          "file": "ian-dooley-298769-unsplash-lqip-modern-jpeg.jpg",
+          "sizes": {
+            "raw": 284,
+            "gzip": 212,
+            "brotli": 202
+          },
+          "samplesMs": [
+            15.776500000036322,
+            12.303249999997206,
+            22.20679199998267
+          ],
+          "medianMs": 15.776500000036322
+        },
+        {
+          "variant": "sqip-default",
+          "file": "ian-dooley-298769-unsplash-sqip-default.svg",
+          "sizes": {
+            "raw": 619,
+            "gzip": 367,
+            "brotli": 330
+          },
+          "samplesMs": [
+            4048.508166000014,
+            1898.9709579999326,
+            1655.5064169999678
+          ],
+          "medianMs": 1898.9709579999326
+        },
+        {
+          "variant": "sqip-pixels",
+          "file": "ian-dooley-298769-unsplash-sqip-pixels.svg",
+          "sizes": {
+            "raw": 2264,
+            "gzip": 590,
+            "brotli": 467
+          },
+          "samplesMs": [
+            354.6742919999524,
+            210.03174999996554,
+            151.62025000003632
+          ],
+          "medianMs": 210.03174999996554
+        },
+        {
+          "variant": "sqip-potrace",
+          "file": "ian-dooley-298769-unsplash-sqip-potrace.svg",
+          "sizes": {
+            "raw": 4590,
+            "gzip": 2060,
+            "brotli": 1761
+          },
+          "samplesMs": [
+            468.0822920000064,
+            204.97870799992234,
+            282.2437500000233
+          ],
+          "medianMs": 282.2437500000233
+        },
+        {
+          "variant": "sqip-triangle",
+          "file": "ian-dooley-298769-unsplash-sqip-triangle.svg",
+          "sizes": {
+            "raw": 1487,
+            "gzip": 498,
+            "brotli": 448
+          },
+          "samplesMs": [
+            657.1937499999767,
+            241.25774999998976,
+            208.3180829999037
+          ],
+          "medianMs": 241.25774999998976
+        },
+        {
+          "variant": "sqip-shapes",
+          "file": "ian-dooley-298769-unsplash-sqip-shapes.svg",
+          "sizes": {
+            "raw": 677,
+            "gzip": 361,
+            "brotli": 318
+          },
+          "samplesMs": [
+            705.1954589999514,
+            283.3325419999892,
+            220.86670899996534
+          ],
+          "medianMs": 283.3325419999892
+        },
+        {
+          "variant": "sqip-blurhash",
+          "file": "ian-dooley-298769-unsplash-sqip-blurhash.jpg",
+          "sizes": {
+            "raw": 333,
+            "gzip": 259,
+            "brotli": 254
+          },
+          "samplesMs": [
+            248.47824999998556,
+            144.86695900000632,
+            153.86020899994764
+          ],
+          "medianMs": 153.86020899994764
+        },
+        {
+          "variant": "sqip-blurhash-hd",
+          "file": "ian-dooley-298769-unsplash-sqip-blurhash-hd.jpg",
+          "sizes": {
+            "raw": 489,
+            "gzip": 425,
+            "brotli": 414
+          },
+          "samplesMs": [
+            328.7472499999567,
+            295.6078330000164,
+            175.98237500002142
+          ],
+          "medianMs": 295.6078330000164
+        },
+        {
+          "variant": "sqip-default-blur",
+          "file": "ian-dooley-298769-unsplash-sqip-default-blur.svg",
+          "sizes": {
+            "raw": 723,
+            "gzip": 387,
+            "brotli": 356
+          },
+          "samplesMs": [
+            3510.4087500000023,
+            3578.8893339999486,
+            1604.8861249999609
+          ],
+          "medianMs": 3510.4087500000023
+        },
+        {
+          "variant": "sqip-shapes-blur",
+          "file": "ian-dooley-298769-unsplash-sqip-shapes-blur.svg",
+          "sizes": {
+            "raw": 773,
+            "gzip": 410,
+            "brotli": 365
+          },
+          "samplesMs": [
+            602.7535420000204,
+            367.3167910000193,
+            315.8485840000212
+          ],
+          "medianMs": 367.3167910000193
+        },
+        {
+          "variant": "sqip-pixels-blur",
+          "file": "ian-dooley-298769-unsplash-sqip-pixels-blur.svg",
+          "sizes": {
+            "raw": 2358,
+            "gzip": 641,
+            "brotli": 520
+          },
+          "samplesMs": [
+            355.6345829999773,
+            328.6276669999934,
+            167.78954100003466
+          ],
+          "medianMs": 328.6276669999934
+        },
+        {
+          "variant": "sqip-potrace-blur",
+          "file": "ian-dooley-298769-unsplash-sqip-potrace-blur.svg",
+          "sizes": {
+            "raw": 4683,
+            "gzip": 2121,
+            "brotli": 1795
+          },
+          "samplesMs": [
+            299.32420899998397,
+            263.5697919999948,
+            275.24983300000895
+          ],
+          "medianMs": 275.24983300000895
+        },
+        {
+          "variant": "sqip-triangle-blur",
+          "file": "ian-dooley-298769-unsplash-sqip-triangle-blur.svg",
+          "sizes": {
+            "raw": 1579,
+            "gzip": 556,
+            "brotli": 484
+          },
+          "samplesMs": [
+            270.39762500004144,
+            411.5774579999852,
+            182.5587499999674
+          ],
+          "medianMs": 270.39762500004144
+        },
+        {
+          "variant": "sqip-primitive-circles-blur",
+          "file": "ian-dooley-298769-unsplash-sqip-primitive-circles-blur.svg",
+          "sizes": {
+            "raw": 1699,
+            "gzip": 577,
+            "brotli": 489
+          },
+          "samplesMs": [
+            7893.3970839999965,
+            8911.325000000012,
+            3669.2188340000575
+          ],
+          "medianMs": 7893.3970839999965
+        },
+        {
+          "variant": "sqip-potrace-posterize",
+          "file": "ian-dooley-298769-unsplash-sqip-potrace-posterize.svg",
+          "sizes": {
+            "raw": 13314,
+            "gzip": 5550,
+            "brotli": 4914
+          },
+          "samplesMs": [
+            2433.425209000008,
+            1993.1968750000233,
+            1334.1342910000822
+          ],
+          "medianMs": 1993.1968750000233
+        },
+        {
+          "variant": "sqip-primitive-art",
+          "file": "ian-dooley-298769-unsplash-sqip-primitive-art.svg",
+          "sizes": {
+            "raw": 2998,
+            "gzip": 1164,
+            "brotli": 1080
+          },
+          "samplesMs": [
+            10112.912584000034,
+            7833.573165999958,
+            4114.297917000018
+          ],
+          "medianMs": 7833.573165999958
+        },
+        {
+          "variant": "sqip-primitive-circles",
+          "file": "ian-dooley-298769-unsplash-sqip-primitive-circles.svg",
+          "sizes": {
+            "raw": 1601,
+            "gzip": 542,
+            "brotli": 459
+          },
+          "samplesMs": [
+            8445.970249999955,
+            5213.231625000015,
+            4617.022750000004
+          ],
+          "medianMs": 5213.231625000015
+        },
+        {
+          "variant": "sqip-triangle-art",
+          "file": "ian-dooley-298769-unsplash-sqip-triangle-art.svg",
+          "sizes": {
+            "raw": 75153,
+            "gzip": 14914,
+            "brotli": 12032
+          },
+          "samplesMs": [
+            937.7987090000533,
+            599.8181249999907,
+            567.0595409999369
+          ],
+          "medianMs": 599.8181249999907
+        },
+        {
+          "variant": "sqip-shapes-art",
+          "file": "ian-dooley-298769-unsplash-sqip-shapes-art.svg",
+          "sizes": {
+            "raw": 2973,
+            "gzip": 975,
+            "brotli": 861
+          },
+          "samplesMs": [
+            3438.5129169999855,
+            2407.089583000052,
+            1806.2119999999413
+          ],
+          "medianMs": 2407.089583000052
+        },
+        {
+          "variant": "sqip-pixels-circles",
+          "file": "ian-dooley-298769-unsplash-sqip-pixels-circles.svg",
+          "sizes": {
+            "raw": 14304,
+            "gzip": 1563,
+            "brotli": 1076
+          },
+          "samplesMs": [
+            393.31495799997356,
+            331.295334000024,
+            191.94104199996218
+          ],
+          "medianMs": 331.295334000024
+        },
+        {
+          "variant": "sqip-shapes-custom",
+          "file": "ian-dooley-298769-unsplash-sqip-shapes-custom.svg",
+          "sizes": {
+            "raw": 6407,
+            "gzip": 1796,
+            "brotli": 1536
+          },
+          "samplesMs": [
+            4377.920792000019,
+            3172.757166000083,
+            2632.7419170000358
+          ],
+          "medianMs": 3172.757166000083
+        },
+        {
+          "variant": "sqip-pixels-mosaic",
+          "file": "ian-dooley-298769-unsplash-sqip-pixels-mosaic.svg",
+          "sizes": {
+            "raw": 7836,
+            "gzip": 1281,
+            "brotli": 982
+          },
+          "samplesMs": [
+            320.4177919999929,
+            182.55758299992885,
+            187.0166250000475
+          ],
+          "medianMs": 187.0166250000475
+        },
+        {
+          "variant": "blur-none",
+          "file": "ian-dooley-298769-unsplash-blur-none.svg",
+          "sizes": {
+            "raw": 630,
+            "gzip": 380,
+            "brotli": 337
+          },
+          "samplesMs": [
+            3.4769589999923483,
+            2.361750000040047,
+            6.06920899997931
+          ],
+          "medianMs": 3.4769589999923483
+        },
+        {
+          "variant": "blur-legacy",
+          "file": "ian-dooley-298769-unsplash-blur-legacy.svg",
+          "sizes": {
+            "raw": 837,
+            "gzip": 506,
+            "brotli": 443
+          },
+          "samplesMs": [
+            5.261916999996174,
+            3.9403340000426397,
+            7.836957999970764
+          ],
+          "medianMs": 5.261916999996174
+        },
+        {
+          "variant": "blur-css",
+          "file": "ian-dooley-298769-unsplash-blur-css.svg",
+          "sizes": {
+            "raw": 724,
+            "gzip": 408,
+            "brotli": 360
+          },
+          "samplesMs": [
+            3.6753329999628477,
+            3.910416000057012,
+            3.792291000019759
+          ],
+          "medianMs": 3.792291000019759
+        },
+        {
+          "variant": "blur-browser",
+          "file": "ian-dooley-298769-unsplash-blur-browser.svg",
+          "sizes": {
+            "raw": 630,
+            "gzip": 380,
+            "brotli": 337
+          },
+          "samplesMs": [
+            2.741208000050392,
+            1.9317919999593869,
+            2.0978330000070855
+          ],
+          "medianMs": 2.0978330000070855
+        },
+        {
+          "variant": "blur-lqip-24",
+          "file": "ian-dooley-298769-unsplash-blur-lqip-24.webp",
+          "sizes": {
+            "raw": 78,
+            "gzip": 101,
+            "brotli": 82
+          },
+          "samplesMs": [
+            69.68804199999431,
+            13.09229200007394,
+            19.50158299994655
+          ],
+          "medianMs": 19.50158299994655
+        }
+      ]
+    },
+    {
+      "input": "mona-lisa.jpg",
+      "reference": "mona-lisa-reference.jpg",
+      "results": [
+        {
+          "variant": "thumbnail",
+          "file": "mona-lisa-thumbnail.jpg",
+          "sizes": {
+            "raw": 23012,
+            "gzip": 22987,
+            "brotli": 22888
+          },
+          "samplesMs": [
+            29.517250000033528,
+            21.84941699996125,
+            22.411083000013605
+          ],
+          "medianMs": 22.411083000013605
+        },
+        {
+          "variant": "lqip-modern-webp",
+          "file": "mona-lisa-lqip-modern-webp.webp",
+          "sizes": {
+            "raw": 96,
+            "gzip": 119,
+            "brotli": 100
+          },
+          "samplesMs": [
+            28.506082999985665,
+            21.777499999967404,
+            19.227542000007816
+          ],
+          "medianMs": 21.777499999967404
+        },
+        {
+          "variant": "lqip-modern-webp-hd",
+          "file": "mona-lisa-lqip-modern-webp-hd.webp",
+          "sizes": {
+            "raw": 174,
+            "gzip": 197,
+            "brotli": 178
+          },
+          "samplesMs": [
+            29.306707999901846,
+            20.53254200005904,
+            23.264083999907598
+          ],
+          "medianMs": 23.264083999907598
+        },
+        {
+          "variant": "lqip-modern-jpeg",
+          "file": "mona-lisa-lqip-modern-jpeg.jpg",
+          "sizes": {
+            "raw": 305,
+            "gzip": 235,
+            "brotli": 232
+          },
+          "samplesMs": [
+            30.024290999979712,
+            19.93645799998194,
+            22.484416999970563
+          ],
+          "medianMs": 22.484416999970563
+        },
+        {
+          "variant": "sqip-default",
+          "file": "mona-lisa-sqip-default.svg",
+          "sizes": {
+            "raw": 788,
+            "gzip": 388,
+            "brotli": 347
+          },
+          "samplesMs": [
+            1414.4031670000404,
+            1452.0797500000335,
+            865.22441600007
+          ],
+          "medianMs": 1414.4031670000404
+        },
+        {
+          "variant": "sqip-pixels",
+          "file": "mona-lisa-sqip-pixels.svg",
+          "sizes": {
+            "raw": 2351,
+            "gzip": 581,
+            "brotli": 445
+          },
+          "samplesMs": [
+            140.49770899990108,
+            144.39695900003426,
+            129.94666700006928
+          ],
+          "medianMs": 140.49770899990108
+        },
+        {
+          "variant": "sqip-potrace",
+          "file": "mona-lisa-sqip-potrace.svg",
+          "sizes": {
+            "raw": 24971,
+            "gzip": 9667,
+            "brotli": 8550
+          },
+          "samplesMs": [
+            206.65579200000502,
+            277.91641700000037,
+            245.56583300000057
+          ],
+          "medianMs": 245.56583300000057
+        },
+        {
+          "variant": "sqip-triangle",
+          "file": "mona-lisa-sqip-triangle.svg",
+          "sizes": {
+            "raw": 1424,
+            "gzip": 504,
+            "brotli": 464
+          },
+          "samplesMs": [
+            199.14675000007264,
+            176.02612499997485,
+            155.20633299998008
+          ],
+          "medianMs": 176.02612499997485
+        },
+        {
+          "variant": "sqip-shapes",
+          "file": "mona-lisa-sqip-shapes.svg",
+          "sizes": {
+            "raw": 708,
+            "gzip": 372,
+            "brotli": 327
+          },
+          "samplesMs": [
+            335.9547500000335,
+            291.2282909998903,
+            238.00512500002515
+          ],
+          "medianMs": 291.2282909998903
+        },
+        {
+          "variant": "sqip-blurhash",
+          "file": "mona-lisa-sqip-blurhash.jpg",
+          "sizes": {
+            "raw": 396,
+            "gzip": 331,
+            "brotli": 322
+          },
+          "samplesMs": [
+            110.03595799999312,
+            143.67387499997858,
+            103.96116599999368
+          ],
+          "medianMs": 110.03595799999312
+        },
+        {
+          "variant": "sqip-blurhash-hd",
+          "file": "mona-lisa-sqip-blurhash-hd.jpg",
+          "sizes": {
+            "raw": 732,
+            "gzip": 691,
+            "brotli": 664
+          },
+          "samplesMs": [
+            150.72124999994412,
+            138.51795799995307,
+            157.9510419999715
+          ],
+          "medianMs": 150.72124999994412
+        },
+        {
+          "variant": "sqip-default-blur",
+          "file": "mona-lisa-sqip-default-blur.svg",
+          "sizes": {
+            "raw": 835,
+            "gzip": 425,
+            "brotli": 387
+          },
+          "samplesMs": [
+            1668.2018339999486,
+            807.3440420000115,
+            973.8576660000253
+          ],
+          "medianMs": 973.8576660000253
+        },
+        {
+          "variant": "sqip-shapes-blur",
+          "file": "mona-lisa-sqip-shapes-blur.svg",
+          "sizes": {
+            "raw": 804,
+            "gzip": 422,
+            "brotli": 374
+          },
+          "samplesMs": [
+            261.7387500000186,
+            222.17970799992327,
+            270.9252919999417
+          ],
+          "medianMs": 261.7387500000186
+        },
+        {
+          "variant": "sqip-pixels-blur",
+          "file": "mona-lisa-sqip-pixels-blur.svg",
+          "sizes": {
+            "raw": 2445,
+            "gzip": 638,
+            "brotli": 496
+          },
+          "samplesMs": [
+            158.0043749999022,
+            159.9917500000447,
+            470.53758400003426
+          ],
+          "medianMs": 159.9917500000447
+        },
+        {
+          "variant": "sqip-potrace-blur",
+          "file": "mona-lisa-sqip-potrace-blur.svg",
+          "sizes": {
+            "raw": 25064,
+            "gzip": 9737,
+            "brotli": 8581
+          },
+          "samplesMs": [
+            273.3340829999652,
+            226.1440420000581,
+            549.3506250000792
+          ],
+          "medianMs": 273.3340829999652
+        },
+        {
+          "variant": "sqip-triangle-blur",
+          "file": "mona-lisa-sqip-triangle-blur.svg",
+          "sizes": {
+            "raw": 1520,
+            "gzip": 562,
+            "brotli": 515
+          },
+          "samplesMs": [
+            150.266500000027,
+            153.50049999996554,
+            176.63662500004284
+          ],
+          "medianMs": 153.50049999996554
+        },
+        {
+          "variant": "sqip-primitive-circles-blur",
+          "file": "mona-lisa-sqip-primitive-circles-blur.svg",
+          "sizes": {
+            "raw": 1685,
+            "gzip": 580,
+            "brotli": 485
+          },
+          "samplesMs": [
+            3328.9481249999953,
+            2292.8944999999367,
+            4345.943666999927
+          ],
+          "medianMs": 3328.9481249999953
+        },
+        {
+          "variant": "sqip-potrace-posterize",
+          "file": "mona-lisa-sqip-potrace-posterize.svg",
+          "sizes": {
+            "raw": 72181,
+            "gzip": 26399,
+            "brotli": 23651
+          },
+          "samplesMs": [
+            1320.8742499999935,
+            1250.8520830000052,
+            1416.185458999942
+          ],
+          "medianMs": 1320.8742499999935
+        },
+        {
+          "variant": "sqip-primitive-art",
+          "file": "mona-lisa-sqip-primitive-art.svg",
+          "sizes": {
+            "raw": 2984,
+            "gzip": 1183,
+            "brotli": 1088
+          },
+          "samplesMs": [
+            3037.6901249999646,
+            2416.0288329999894,
+            3076.982333000051
+          ],
+          "medianMs": 3037.6901249999646
+        },
+        {
+          "variant": "sqip-primitive-circles",
+          "file": "mona-lisa-sqip-primitive-circles.svg",
+          "sizes": {
+            "raw": 1585,
+            "gzip": 545,
+            "brotli": 458
+          },
+          "samplesMs": [
+            3184.901124999975,
+            3408.486499999999,
+            3357.1906669999007
+          ],
+          "medianMs": 3357.1906669999007
+        },
+        {
+          "variant": "sqip-triangle-art",
+          "file": "mona-lisa-sqip-triangle-art.svg",
+          "sizes": {
+            "raw": 75428,
+            "gzip": 16940,
+            "brotli": 13717
+          },
+          "samplesMs": [
+            410.67920900008176,
+            486.3652920000022,
+            420.62945799995214
+          ],
+          "medianMs": 420.62945799995214
+        },
+        {
+          "variant": "sqip-shapes-art",
+          "file": "mona-lisa-sqip-shapes-art.svg",
+          "sizes": {
+            "raw": 2865,
+            "gzip": 962,
+            "brotli": 834
+          },
+          "samplesMs": [
+            1901.2316669999855,
+            2214.0689579999307,
+            2164.887958999956
+          ],
+          "medianMs": 2164.887958999956
+        },
+        {
+          "variant": "sqip-pixels-circles",
+          "file": "mona-lisa-sqip-pixels-circles.svg",
+          "sizes": {
+            "raw": 14153,
+            "gzip": 1806,
+            "brotli": 1166
+          },
+          "samplesMs": [
+            156.03458300000057,
+            175.85537499992643,
+            170.41025000007357
+          ],
+          "medianMs": 170.41025000007357
+        },
+        {
+          "variant": "sqip-shapes-custom",
+          "file": "mona-lisa-sqip-shapes-custom.svg",
+          "sizes": {
+            "raw": 6392,
+            "gzip": 1856,
+            "brotli": 1579
+          },
+          "samplesMs": [
+            2357.683624999947,
+            2711.263957999996,
+            2558.7629579999484
+          ],
+          "medianMs": 2558.7629579999484
+        },
+        {
+          "variant": "sqip-pixels-mosaic",
+          "file": "mona-lisa-sqip-pixels-mosaic.svg",
+          "sizes": {
+            "raw": 8379,
+            "gzip": 1552,
+            "brotli": 1071
+          },
+          "samplesMs": [
+            129.65291699999943,
+            153.35708300000988,
+            156.6244589999551
+          ],
+          "medianMs": 153.35708300000988
+        },
+        {
+          "variant": "blur-none",
+          "file": "mona-lisa-blur-none.svg",
+          "sizes": {
+            "raw": 738,
+            "gzip": 383,
+            "brotli": 342
+          },
+          "samplesMs": [
+            3.2417500000447035,
+            2.7947500000009313,
+            4.964125000056811
+          ],
+          "medianMs": 3.2417500000447035
+        },
+        {
+          "variant": "blur-legacy",
+          "file": "mona-lisa-blur-legacy.svg",
+          "sizes": {
+            "raw": 945,
+            "gzip": 511,
+            "brotli": 456
+          },
+          "samplesMs": [
+            4.519083000021055,
+            6.448084000032395,
+            6.524459000094794
+          ],
+          "medianMs": 6.448084000032395
+        },
+        {
+          "variant": "blur-css",
+          "file": "mona-lisa-blur-css.svg",
+          "sizes": {
+            "raw": 832,
+            "gzip": 413,
+            "brotli": 365
+          },
+          "samplesMs": [
+            3.6230840000789613,
+            5.390917000011541,
+            5.578833999927156
+          ],
+          "medianMs": 5.390917000011541
+        },
+        {
+          "variant": "blur-browser",
+          "file": "mona-lisa-blur-browser.svg",
+          "sizes": {
+            "raw": 738,
+            "gzip": 383,
+            "brotli": 342
+          },
+          "samplesMs": [
+            2.4824159999843687,
+            3.935416999971494,
+            3.884459000080824
+          ],
+          "medianMs": 3.884459000080824
+        },
+        {
+          "variant": "blur-lqip-24",
+          "file": "mona-lisa-blur-lqip-24.webp",
+          "sizes": {
+            "raw": 142,
+            "gzip": 165,
+            "brotli": 146
+          },
+          "samplesMs": [
+            21.224667000002228,
+            24.96033300005365,
+            25.39566699997522
+          ],
+          "medianMs": 24.96033300005365
+        }
+      ]
+    }
+  ]
+}

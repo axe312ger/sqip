@@ -1,0 +1,8 @@
+---
+import LoadingGallery from '../../../components/LoadingGallery.astro'
+
+export function getStaticPaths() {
+  return [{ params: { size: undefined } }, { params: { size: 'crops' } }]
+}
+---
+<LoadingGallery variant="shapes" crops={Astro.params.size === 'crops'} />

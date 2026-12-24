@@ -70,6 +70,18 @@ You can watch for changes as well:
 npm run build:watch
 ```
 
+### Updating the demo benchmark
+
+The numbers on the [benchmark page](https://sqip.vercel.app/benchmark) come from `demo-app/generated/benchmark.json`. To measure again, build first and use a quiet machine:
+
+```sh
+npm run build
+node --import tsx demo-app/scripts/benchmark.ts --smoke # quick check
+node --import tsx demo-app/scripts/benchmark.ts # about 10 minutes
+```
+
+The full run needs `demo/public/original/hashbite-consent-manager-logo.png`, which is not in Git. It times new previews, but takes the sizes from the previews already in the demo.
+
 ### Create a new plugin
 
 To build a new SQIP plugin is pretty simple:

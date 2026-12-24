@@ -1,0 +1,83 @@
+import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { readdir, readFile } from 'node:fs/promises'
+import test from 'node:test'
+import { brotliCompressSync, constants, gzipSync } from 'node:zlib'
+import sharp from 'sharp'
+
+const readPage = (route) => readFile(new URL(`../dist/${route}index.html`, import.meta.url), 'utf8')
+
+test('benchmark is linked and renders both tables before JavaScript', async () => {
+  const html = await readPage('benchmark/')
+  assert.match(await readPage(''), /href="\/benchmark"/)
+  assert.match(html, /<h1[^>]*>[^<]*Benchmark/)
+  assert.match(html, /Complete previews/)
+  assert.match(html, /Blur step only/)
+  assert.equal((html.match(/<tr[^>]*data-variant=/g) ?? []).length, 30)
+  assert.match(html, /hashbite-consent-manager-logo/)
+})
+
+const original = new URL('../../demo/public/original/', import.meta.url)
+const readAsset = (path) => readFile(new URL(`../dist${path}`, import.meta.url))
+const previewTag = /<img class="loading-preview"[^>]*>/g
+const attrEscape = (value) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
+
+function checkGallery(html, entries, variant) {
+  const fragment = html.match(/<style data-loading-preview-style>[\s\S]*?<\/style><div class="loading-grid" data-loading-fragment>[\s\S]*?<\/figure><\/div>/)?.[0]
+  assert.ok(fragment, 'the measured HTML fragment must be present in built output')
+  const withoutPreviews = fragment.replace(/^<style[\s\S]*?<\/style>/, '').replace(previewTag, '')
+  const gzip = (value) => gzipSync(value, { level: 9 }).length
+  const brotli = (value) => brotliCompressSync(value, { params: { [constants.BROTLI_PARAM_QUALITY]: 11 } }).length
+  for (const [encoding, compress] of [['gzip', gzip], ['brotli', brotli]]) {
+    const delta = compress(fragment) - compress(withoutPreviews)
+    assert.ok(delta > 0)
+    assert.match(html, new RegExp(`data-${encoding}="${delta}">${delta.toLocaleString('en-US')} B`))
+  }
+  const cards = [...fragment.matchAll(/<figure[^>]*data-item="([^"]+)"[\s\S]*?<\/figure>/g)]
+  assert.deepEqual(cards.map(([, name]) => name), entries.map(({ name }) => name))
+  return cards.map(([card], index) => {
+    const { width, height, previews } = entries[index]
+    const [, url] = card.match(/data-src="([^"]+)"/) ?? []
+    assert.ok(url?.startsWith('/'))
+    assert.ok(card.includes(`style="aspect-ratio:${width}/${height}"`))
+    assert.ok(card.includes(`src="${attrEscape(previews[variant])}">`))
+    assert.match(card, /src="data:image\/svg\+xml,/)
+    assert.ok(card.includes(`<noscript><img class="loading-photo" width="${width}" height="${height}"`))
+    assert.ok(card.includes(`src="${url}" loading="lazy"></noscript>`))
+    if (variant === 1) assert.ok(card.includes(index % 2 ? '<small>Shapes + horse transform</small>' : '<small>Shapes</small>'))
+    return url
+  })
+}
+
+test('loading routes render original and crop galleries with matching previews and actual compressed deltas', async () => {
+  const defaultHtml = await readPage('loading/')
+  const { photos, crops } = JSON.parse(await readFile(new URL('../generated/loading.json', import.meta.url), 'utf8'))
+  assert.match(await readPage(''), /href="\/loading"/)
+  assert.match(defaultHtml, /href="\/loading\/shapes\/"/)
+  assert.match(defaultHtml, /href="\/loading\/crops\/"/)
+  assert.match(defaultHtml, /await sqip\(\{ input: &#39;photo.jpg&#39; \}\)/)
+  assert.match(await readPage('loading/shapes/'), /shape: &#39;.\/osi-solid.svg&#39;/)
+  const names = (await readdir(original)).filter((name) => name.endsWith('.jpg')).sort()
+  assert.equal(photos.length, 11)
+  assert.deepEqual(photos.map(({ name }) => name), names)
+  const fullUrls = checkGallery(defaultHtml, photos, 0)
+  assert.deepEqual(checkGallery(await readPage('loading/shapes/'), photos, 1), fullUrls)
+  for (const [index, url] of fullUrls.entries()) {
+    assert.deepEqual(await readAsset(url), await readFile(new URL(names[index], original)))
+  }
+  assert.equal(crops.length, 100)
+  const cropUrls = checkGallery(await readPage('loading/crops/'), crops, 0)
+  assert.deepEqual(checkGallery(await readPage('loading/shapes/crops/'), crops, 1), cropUrls)
+  const hashes = new Set()
+  for (const [index, url] of cropUrls.entries()) {
+    const bytes = await readAsset(url)
+    const hash = createHash('sha256').update(bytes).digest('hex')
+    assert.equal(hash, crops[index].sha256)
+    assert.ok(names.includes(crops[index].original))
+    const { width, height } = await sharp(bytes).metadata()
+    assert.deepEqual([width, height], [480, 320])
+    hashes.add(hash)
+  }
+  assert.equal(new Set(cropUrls).size, 100)
+  assert.equal(hashes.size, 100)
+})
