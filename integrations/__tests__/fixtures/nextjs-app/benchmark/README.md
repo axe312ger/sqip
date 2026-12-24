@@ -1,6 +1,6 @@
 # Next production placeholder payloads
 
-**Alpha recommendation: keep the thin `withSqip` / `?sqip` wrapper with native
+**Recommendation: keep the thin `withSqip` / `?sqip` wrapper with native
 `placeholder={metadata.dataURI}`.** For ten copies, linked CSS saved 13,920
 raw bytes, but only 171 gzip bytes or 70 Brotli bytes on a cold document, with
 an additional stylesheet request. At one copy the cold compressed difference
@@ -61,7 +61,7 @@ runs local `sqip` on that JPEG at width 128 with four seeded shapes (`seed: 1`),
 - **Inline:** direct `placeholder={metadata.dataURI}` (mini SVG encoding).
 - **Blur:** `placeholder="blur"` and `blurDataURL` with the same SVG in base64.
   Next adds an SVG filter wrapper; this is a secondary comparison, not the
-  baseline for the alpha recommendation.
+  baseline for the recommendation.
 - **Linked:** the same SVG through the local workspace `groupPreviews`, passed
   ten copies; the linked route imports the resulting CSS and uses its classes.
   The measurement asserts one preview background rule, decodes its URL to the

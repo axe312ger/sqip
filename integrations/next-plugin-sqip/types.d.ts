@@ -3,7 +3,7 @@ declare module '*?sqip' {
 
   const preview: {
     metadata: SqipImageMetadata & {
-      dataURI: `data:image/svg+xml,${string}`
+      dataURI: `data:image/${string}`
     }
     svg: string
   }

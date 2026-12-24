@@ -430,8 +430,15 @@ A preview is shown in the box of the real image until the real image has loaded.
 
   ```html
   <div class="media" style="aspect-ratio: 1024 / 640">
-    <img class="preview" src="data:image/svg+xml,…" alt="" aria-hidden="true">
-    <img class="image" src="photo.jpg" loading="lazy" alt="Beach at sunset" width="1024" height="640">
+    <img class="preview" src="data:image/svg+xml,…" alt="" aria-hidden="true" />
+    <img
+      class="image"
+      src="photo.jpg"
+      loading="lazy"
+      alt="Beach at sunset"
+      width="1024"
+      height="640"
+    />
   </div>
   ```
 
@@ -535,9 +542,9 @@ See the [plugin README](https://github.com/axe312ger/sqip/tree/master/packages/s
 
 Passes all options through to [SVGO](https://github.com/svg/svgo). See SVGO documentation for available options.
 
-| Option        | Type   | Default | CLI Flag              | Description                                                                                       |
-| ------------- | ------ | ------- | --------------------- | ------------------------------------------------------------------------------------------------- |
-| `colorLevels` | Number | *(off)* | `--svgo-colorLevels`  | Snap colours to this many levels per channel (16 = nearest `#rgb`). Smaller output, slight colour shift. Not passed to SVGO. |
+| Option        | Type   | Default | CLI Flag             | Description                                                                                                                  |
+| ------------- | ------ | ------- | -------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `colorLevels` | Number | _(off)_ | `--svgo-colorLevels` | Snap colours to this many levels per channel (16 = nearest `#rgb`). Smaller output, slight colour shift. Not passed to SVGO. |
 
 For pages with many previews, see also [`groupPreviews`](https://github.com/axe312ger/sqip/tree/master/packages/sqip#many-previews-on-one-page-grouppreviews) in `sqip`.
 
@@ -628,10 +635,11 @@ DEBUG=sqip* sqip --input...
 
 ## Bundler Integrations
 
-SQIP integrates with most common JavaScript frameworks and bundlers via two official packages. Together they cover **Webpack, Turbopack, Vite, Rollup** and any framework built on top of them — including **Next.js, Nuxt, SvelteKit, Astro, Remix**, and more.
+SQIP integrates with **Webpack, Turbopack, Vite, and Rollup** and frameworks built on them, including **Next.js, Nuxt, SvelteKit, Astro, and Remix**.
 
 | Package                                                     | Bundlers             | Frameworks                                                                  |
 | ----------------------------------------------------------- | -------------------- | --------------------------------------------------------------------------- |
+| [`next-plugin-sqip`](./integrations/next-plugin-sqip)       | Turbopack, webpack 5 | Next.js App Router with `next/image`                                        |
 | [`sqip-webpack-loader`](./integrations/sqip-webpack-loader) | Webpack 5, Turbopack | Next.js, Nuxt (Webpack mode), any Webpack-based setup                       |
 | [`vite-plugin-sqip`](./integrations/vite-plugin-sqip)       | Vite, Rollup         | Astro, SvelteKit, Nuxt (Vite mode), Remix (Vite mode), any Vite-based setup |
 
@@ -681,7 +689,7 @@ import placeholder from './photo.jpg'
 // placeholder.svg → "<svg ...>...</svg>"
 ```
 
-For a full **Next.js** reference implementation using `sqip-webpack-loader` in `next.config.mjs`, see [`integrations/__tests__/fixtures/nextjs-app/`](./integrations/__tests__/fixtures/nextjs-app/).
+For **Next.js**, use [`next-plugin-sqip`](./integrations/next-plugin-sqip) to configure this loader and use its output with `next/image`. The [Next.js fixture](./integrations/__tests__/fixtures/nextjs-app/) exercises both bundlers.
 
 For a standalone **Webpack** reference, see [`integrations/__tests__/fixtures/webpack-app/`](./integrations/__tests__/fixtures/webpack-app/).
 

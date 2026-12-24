@@ -53,6 +53,21 @@ describe('withSqip', () => {
     ])
   })
 
+  it('runs the given SQIP plugins in both bundlers', () => {
+    const plugins = ['shapes', 'svgo', 'data-uri']
+    const wrapped = withSqip({}, { plugins })
+    const [rule] = wrapped.turbopack!.rules![imageGlob] as [
+      { loaders: [{ options: unknown }] }
+    ]
+    expect(rule.loaders[0].options).toEqual({ width: 128, plugins })
+    const config = { module: { rules: [] as { use: unknown[] }[] } }
+    wrapped.webpack!(config, {} as never)
+    expect(config.module.rules[0].use).toEqual(rule.loaders)
+    expect(() => withSqip({}, { plugins: 'shapes' as never })).toThrow(
+      'plugins must be an array'
+    )
+  })
+
   it('preserves webpack hook context and returned config, nesting and query exclusions', () => {
     const exclusions = { not: [/metadata/] }
     const images = { loader: 'next-image-loader', resourceQuery: exclusions }
@@ -110,8 +125,8 @@ describe('withSqip', () => {
         /width.*positive integer/
       )
     }
-    expect(() => withSqip({}, { plugins: [] } as never)).toThrow(
-      /unknown option.*plugins/i
+    expect(() => withSqip({}, { quality: 1 } as never)).toThrow(
+      /unknown option quality/
     )
     expect(() => withSqip(null as never)).toThrow(/NextConfig object/)
     expect(() => withSqip({ webpack: true } as never)).toThrow(

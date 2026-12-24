@@ -1,14 +1,27 @@
 import { createRequire } from 'node:module'
 import type { NextConfig } from 'next'
+import type { SqipOptions as SqipRunOptions } from 'sqip'
 
 export interface SqipOptions {
   /** Width used to generate the preview. Defaults to 128. */
   width?: number
+  /**
+   * SQIP plugins to run, ending with `data-uri`. Defaults to `primitive`,
+   * `blur`, `svgo` and `data-uri`.
+   */
+  plugins?: SqipRunOptions['plugins']
 }
 
 const imageGlob = '*.{jpg,jpeg,png,gif,webp}'
 const imageExtension = /\.(?:jpg|jpeg|png|gif|webp)$/
 const sqipQuery = /(?:^\?|&)sqip(?:&|$)/
+
+const defaultPlugins: SqipRunOptions['plugins'] = [
+  { name: 'primitive', options: { numberOfPrimitives: 4, mode: 0 } },
+  'blur',
+  'svgo',
+  'data-uri'
+]
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return value !== null && typeof value === 'object' && !Array.isArray(value)
@@ -52,23 +65,23 @@ export function withSqip(
     throw new TypeError('withSqip: options must be an object')
   }
   for (const key of Object.keys(options)) {
-    if (key !== 'width') throw new TypeError(`withSqip: unknown option ${key}`)
+    if (key !== 'width' && key !== 'plugins') {
+      throw new TypeError(`withSqip: unknown option ${key}`)
+    }
   }
-  const { width = 128 } = options
+  const { width = 128, plugins = defaultPlugins } = options
   if (typeof width !== 'number' || !Number.isSafeInteger(width) || width <= 0) {
     throw new TypeError('withSqip: width must be a positive integer')
+  }
+  if (!Array.isArray(plugins)) {
+    throw new TypeError('withSqip: plugins must be an array')
   }
 
   const loader = {
     loader: createRequire(import.meta.url).resolve('sqip-webpack-loader'),
     options: {
       width,
-      plugins: [
-        { name: 'primitive', options: { numberOfPrimitives: 4, mode: 0 } },
-        'blur',
-        'svgo',
-        'data-uri'
-      ]
+      plugins
     }
   }
   const existing = [turbopack?.rules?.[imageGlob] ?? []].flat()
