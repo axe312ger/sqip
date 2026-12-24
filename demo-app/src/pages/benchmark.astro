@@ -12,7 +12,6 @@ interface Measurement {
 }
 interface Benchmark {
   provenance: {
-    revision: string
     startedAt: string
     node: string
     cpu: string
@@ -88,7 +87,7 @@ const showBytes = (size: number) => Math.round(size).toLocaleString('en-US')
                             const output = served(outputs.get(variant.name)!)
                             return (
                               <figure>
-                                <a href={output}><img src={output} alt={`${variant.title} output, ${label}`} loading="lazy" /></a>
+                                <a href={output}><img src={output} class:list={{ 'browser-blur': variant.name === 'blur-browser' }} alt={`${variant.title} output, ${label}`} loading="lazy" /></a>
                                 <a href={served(reference)}><img src={served(reference)} alt={`Original, ${label}`} loading="lazy" /></a>
                               </figure>
                             )
@@ -115,7 +114,7 @@ const showBytes = (size: number) => Math.round(size).toLocaleString('en-US')
       <p>Sequential elapsed times: take the median of {benchmark?.provenance.repetitions ?? 3} samples per image, then the median across the {dataset.length} images. Times for complete previews include reading the input and running all plugins. Times for the blur step start with the shared SVG in memory. Both exclude measurement of asset sizes and writes of the final assets.</p>
       <p><strong>Times are approximate.</strong> The computer was in normal use during the run. Large differences are meaningful, small ones are not.</p>
       <p>Sizes are medians across the same inputs, measured from the exact published SVG/JPEG/WebP files, not encoded data URIs or new timing samples. Gzip and Brotli use Node zlib defaults; either can be larger than raw. The previews link to those published files. Output from nondeterministic generators can differ in new runs.</p>
-      {benchmark && <p>Run: {benchmark.provenance.startedAt}, {benchmark.provenance.cpu} ({benchmark.provenance.logicalCpus} logical CPUs), {benchmark.provenance.platform}, Node {benchmark.provenance.node}; load averages before/after: {benchmark.provenance.loadBefore.map(n => n.toFixed(2)).join(', ')} / {benchmark.provenance.loadAfter.map(n => n.toFixed(2)).join(', ')}. Revision: <code>{benchmark.provenance.revision}</code>.</p>}
+      {benchmark && <p>Run: {benchmark.provenance.startedAt}, {benchmark.provenance.cpu} ({benchmark.provenance.logicalCpus} logical CPUs), {benchmark.provenance.platform}, Node {benchmark.provenance.node}; load averages before/after: {benchmark.provenance.loadBefore.map(n => n.toFixed(2)).join(', ')} / {benchmark.provenance.loadAfter.map(n => n.toFixed(2)).join(', ')}.</p>}
       <details>
         <summary>Source inputs</summary>
         <ul>{dataset.map(image => <li><a href={served(image.referenceImage)}>{image.originalPath}</a></li>)}</ul>
@@ -214,6 +213,9 @@ const showBytes = (size: number) => Math.round(size).toLocaleString('en-US')
   .examples p { width: 0; min-width: 100%; margin: 0; color: var(--text-muted); font-size: 0.8rem; }
   figure { display: grid; gap: 0.5rem; margin: 0; width: clamp(68px, 12vw, 150px); }
   figure img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: var(--tag-bg); }
+  /* This variant is a plain SVG; the page adds the blur. Scaled from 12px at full size. */
+  figure a { overflow: hidden; }
+  .browser-blur { filter: blur(3px); }
   .floating-examples { position: fixed; inset: auto; margin: 0; padding: 0.25rem 0.75rem; border: 1px solid var(--border); border-radius: var(--radius); color: var(--text); background: var(--bg-card); box-shadow: var(--shadow-lg); pointer-events: none; }
   .method { max-width: 80ch; overflow-wrap: anywhere; }
   ul { padding-inline-start: 1.25rem; }

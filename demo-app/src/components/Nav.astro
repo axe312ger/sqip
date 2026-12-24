@@ -14,6 +14,7 @@ const links = [
   {links.map((link) => (
     <a
       href={link.href}
+      aria-current={currentPath.replace(/(.)\/$/, '$1') === link.href ? 'page' : link.href !== '/' && currentPath.startsWith(link.href) ? 'true' : undefined}
       aria-current={currentPath === link.href || currentPath === link.href + '/' ? 'page' : undefined}
       class:list={['nav-link', { active: link.href === '/' ? currentPath === '/' : currentPath.startsWith(link.href) }]}
     >
