@@ -1,6 +1,6 @@
 {
   "name": "sqip-plugin-shape-transform",
-  "version": "1.0.0-beta.3",
+  "version": "1.0.0-beta.4",
   "type": "module",
   "description": "SQIP plugin to replace generated shapes with a custom SVG shape",
   "author": "Benedikt Rötsch <benedikt@hashbite.net>",
@@ -31,6 +31,6 @@
     "url": "https://github.com/axe312ger/sqip/issues"
   },
   "dependencies": {
-    "sqip": "^1.0.0-beta.3"
+    "sqip": "^1.0.0-beta.4"
   }
 }

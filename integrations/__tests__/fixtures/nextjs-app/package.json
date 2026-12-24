@@ -2,10 +2,13 @@
   "name": "nextjs-sqip-test",
   "private": true,
   "scripts": {
-    "build": "next build"
+    "benchmark:prepare": "node benchmark/prepare.mjs",
+    "prebuild": "npm run benchmark:prepare",
+    "build": "next build --webpack",
+    "test:browser": "node browser-check.mjs"
   },
   "dependencies": {
-    "next": "^15.0.0",
+    "next": "16.5.3",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "sqip-webpack-loader": "file:../../../sqip-webpack-loader",
@@ -13,7 +16,8 @@
     "sqip-plugin-primitive": "file:../../../../packages/sqip-plugin-primitive",
     "sqip-plugin-blur": "file:../../../../packages/sqip-plugin-blur",
     "sqip-plugin-svgo": "file:../../../../packages/sqip-plugin-svgo",
-    "sqip-plugin-data-uri": "file:../../../../packages/sqip-plugin-data-uri"
+    "sqip-plugin-data-uri": "file:../../../../packages/sqip-plugin-data-uri",
+    "next-plugin-sqip": "file:../../../next-plugin-sqip"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

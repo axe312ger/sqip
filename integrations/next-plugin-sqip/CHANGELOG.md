@@ -1,0 +1,11 @@
+# Change Log
+
+All notable changes to this project will be documented in this file.
+See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
+
+# 1.0.0-beta.4 (2026-12-24)
+
+### Features
+
+* **next:** add SQIP placeholder integration for Next.js ([0676f6d](https://github.com/axe312ger/sqip/commit/0676f6db4fdf36bbefceb8f1b1ff6d25b878369f))
+* **next:** choose SQIP plugins, add readme ([b84138d](https://github.com/axe312ger/sqip/commit/b84138db527205d2e52e899eda6a22ee1e114952))

@@ -1,11 +1,30 @@
-// @ts-expect-error -- sqip-webpack-loader produces a virtual module
-import placeholder from '../public/test.jpg?sqip'
+import Image from 'next/image'
+import image from '../public/test.jpg'
+import preview from '../public/test.jpg?sqip'
 
 export default function Home() {
   return (
-    <div>
+    <main>
       <h1>SQIP Next.js Test</h1>
-      <pre id="sqip-data">{JSON.stringify(placeholder)}</pre>
-    </div>
+      <div id="static">
+        <Image
+          src={image}
+          alt="Static image"
+          width={320}
+          height={200}
+          placeholder={preview.metadata.dataURI}
+        />
+      </div>
+      <div id="public">
+        <Image
+          src="/test.jpg"
+          alt="Public image"
+          width={320}
+          height={200}
+          placeholder={preview.metadata.dataURI}
+        />
+      </div>
+      <p id="neighbor">Neighbor</p>
+    </main>
   )
 }

@@ -1,6 +1,6 @@
 {
   "name": "sqip-plugin-pixels",
-  "version": "1.0.0-beta.3",
+  "version": "1.0.0-beta.4",
   "type": "module",
   "description": "SQIP plugin to create pixelated SVG placeholders",
   "author": "Benedikt Rötsch <benedikt@hashbite.net>",
@@ -33,7 +33,7 @@
   "dependencies": {
     "@svgdotjs/svg.js": "^3.2.0",
     "sharp": "^0.35.0",
-    "sqip": "^1.0.0-beta.3",
+    "sqip": "^1.0.0-beta.4",
     "svgdom": "^0.1.19"
   },
   "devDependencies": {
