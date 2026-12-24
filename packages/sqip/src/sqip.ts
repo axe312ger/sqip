@@ -19,6 +19,13 @@ import { findBackgroundColor, locateFiles, PALETTE_KEYS } from './helpers.js'
 export { loadSVG, parseColor } from './helpers.js'
 export { loadShape, localBBox } from './shape-source.js'
 export type { Box, ShapeElement, ShapeSource } from './shape-source.js'
+export {
+  groupPreviews,
+  svgToCssDataURI,
+  type GroupablePreview,
+  type GroupedPreviews,
+  type GroupPreviewsOptions
+} from './group-previews.js'
 
 const debug = Debug('sqip')
 

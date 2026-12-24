@@ -79,6 +79,10 @@ Options
  transparent image borders and
  corners. Only takes effect when
  using css blur.
+ --svgo-colorLevels number Snap colours to this many levels
+ per channel (16 = nearest #rgb).
+ Smaller output, slight colour
+ shift. Off by default.
 
 Examples
 

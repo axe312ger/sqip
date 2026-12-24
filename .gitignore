@@ -71,3 +71,6 @@ node_modules/
 .env
 # JetBrains Editors Config
 .idea
+
+# Multi-preview benchmark preview cache
+.cache/
