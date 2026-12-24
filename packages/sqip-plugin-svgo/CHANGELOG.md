@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.0.0-beta.4](https://github.com/axe312ger/sqip/compare/sqip-plugin-svgo%401.0.0-beta.3...sqip-plugin-svgo%401.0.0-beta.4) (2026-12-24)
+
+### Features
+
+* smaller pages with many previews (colorLevels, groupPreviews) ([#436](https://github.com/axe312ger/sqip/issues/436)) ([acc5b7d](https://github.com/axe312ger/sqip/commit/acc5b7d5951d58f0413302b17173f5d95dba8603))
+
+
 # [1.0.0-beta.3](https://github.com/axe312ger/sqip/compare/sqip-plugin-svgo%401.0.0-beta.2...sqip-plugin-svgo%401.0.0-beta.3) (2026-12-23)
 
 * chore!: require Node.js 22.22, update semver and mime ([977e715](https://github.com/axe312ger/sqip/commit/977e715d2d28f67a6aed8e149b770f9cfe975fc2))

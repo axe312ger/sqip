@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.0.0-beta.4](https://github.com/axe312ger/sqip/compare/sqip-plugin-triangle%401.0.0-beta.3...sqip-plugin-triangle%401.0.0-beta.4) (2026-12-24)
+
+**Note:** Version bump only for package sqip-plugin-triangle
+
+
+
+
+
 # [1.0.0-beta.3](https://github.com/axe312ger/sqip/compare/sqip-plugin-triangle%401.0.0-beta.2...sqip-plugin-triangle%401.0.0-beta.3) (2026-12-23)
 
 * chore!: require Node.js 22.22, update semver and mime ([977e715](https://github.com/axe312ger/sqip/commit/977e715d2d28f67a6aed8e149b770f9cfe975fc2))

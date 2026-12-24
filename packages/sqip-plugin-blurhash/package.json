@@ -1,6 +1,6 @@
 {
   "name": "sqip-plugin-blurhash",
-  "version": "1.0.0-beta.3",
+  "version": "1.0.0-beta.4",
   "type": "module",
   "description": "SQIP plugin to generate BlurHash previews",
   "author": "Benedikt Rötsch <benedikt@hashbite.net>",
@@ -33,6 +33,6 @@
   "dependencies": {
     "blurhash": "^2.0.5",
     "sharp": "^0.35.0",
-    "sqip": "^1.0.0-beta.3"
+    "sqip": "^1.0.0-beta.4"
   }
 }

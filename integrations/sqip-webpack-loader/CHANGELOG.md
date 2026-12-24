@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.0.0-beta.4](https://github.com/axe312ger/sqip/compare/sqip-webpack-loader%401.0.0-beta.3...sqip-webpack-loader%401.0.0-beta.4) (2026-12-24)
+
+**Note:** Version bump only for package sqip-webpack-loader
+
+
+
+
+
 # 1.0.0-beta.3 (2026-12-23)
 
 **Note:** Version bump only for package sqip-webpack-loader
