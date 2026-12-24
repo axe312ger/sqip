@@ -50,7 +50,7 @@ All percentages are the change of the **preview overhead Δ** against the best b
   - primitive spread N=100 −14 % br11 / −30 % gz9 (whole page −2.0 % / −5.1 %);
   - primitive far N=50 −14 % / −58 % (whole page −0.4 % / −2.7 %);
   - pixels spread N=100 −38 % / −55 % (whole page −7.2 % / −16.8 %).
-  - Break-even estimate (first measured win), br11 / gz9, **vs the original baselines**: adjacent 9 (10) / 17 (50), spread 5 (10) / 6 (10), far 6 (10) / 2 (10). **Vs the quantised baselines** (`inline-svg` on primitive-q16, i.e. what grouping adds on top of `colorLevels`): adjacent 32 (50) / never, spread 21 (50) / 12 (50), far 18 (50) / 2 (10). Full table: section 9.
+  - Break-even estimate (first measured win), br11 / gz9, **vs the original baselines**: adjacent 9 (10) / 17 (50), spread 5 (10) / 6 (10), far 6 (10) / 2 (10). **Vs the quantised baselines** (`inline-svg` on primitive-q16, i.e. what grouping adds on top of `colorLevels`): adjacent no measured win / no measured win, spread 21 (50) / 12 (50), far 18 (50) / 2 (10). Full table: section 9.
 - **A shared shape** (one `<symbol>` per page or per site) helps only the shape generator.
   - Shape adjacent N=10: −20 % / −21 % with a cached external sprite (whole page −14.8 % / −15.4 %), −4 % / −8 % on first visit with one extra request (whole page −3.0 % / −6.0 %).
   - Far N=50, gz9: −48 % (whole page −6.9 %), external sprite and inline sprite alike.
@@ -344,7 +344,7 @@ Chromium 154, Firefox 156 and WebKit 26.6 (Playwright builds). Command: `PLAYWRI
      - Value depends on gzip vs brotli hosting.
    - **Effort:** core helper done; integrations and SSR wiring per framework still open.
 3. **Unique ids per preview plus an optional shared-shape sprite, for the shape generator.**
-   - **Must-have (small, per image):** prefix ids per image when previews are meant to be inlined. sqip-plugin-svgo's default `prefixIds` uses the same `prefix__` for every image and does not prevent the collision.
+   - **Must-have (small, per image):** prefix ids per image when previews are meant to be inlined. At the time of this benchmark, sqip-plugin-svgo's default `prefixIds` used the same `prefix__` for every image; since `1.0.0-beta.3` it derives the prefix from the SVG content.
    - **Optional (page-level):** a `hoistDefs(svgs) → { sprite, previews }` helper (inline `<symbol>` once per page), plus an integration option that writes a same-origin `/sqip-shapes.svg`.
    - **Expected saving, shape generator only:**
      - cached sprite −20 % / −21 % at N=10, −5 % / −9 % at N=100, −17 % / −48 % far N=50;
@@ -387,7 +387,7 @@ The first measured win depends on the compression level (`results.json` has gzip
 
 - Plain `groupPreviews` on primitive, spread: from N=10 with brotli 5, from N=50 with gzip 6 and gzip 9, from N=50 with brotli 11 (first win at 50, interpolated 20).
 - Plain `groupPreviews` on primitive, far: from N=10 with brotli 5, gzip 6 and gzip 9, from N=50 with brotli 11.
-- The combination vs the original baselines, adjacent: from N=50 with brotli 5 and brotli 11, from N=50 with gzip 9, at no measured N with gzip 6.
+- The combination vs the original baselines, adjacent: from N=10 with brotli 11, from N=50 with brotli 5, gzip 6 and gzip 9.
 
 - **Caution for the shape fixtures:** sqip-plugin-svgo itself, without `colorLevels`, already breaks the `shape` fixtures. Their path is drawn in 0–1 unit coordinates and the plugin's `floatPrecision: 1` rounds it.
 

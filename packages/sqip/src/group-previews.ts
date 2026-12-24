@@ -16,7 +16,11 @@ export interface GroupablePreview {
 }
 
 export interface GroupPreviewsOptions {
-  /** CSS class prefix (a valid CSS identifier). Default `sqip`. */
+  /**
+   * CSS class prefix (a valid CSS identifier). Default `sqip`. Do not combine a
+   * prefix with the same prefix plus a number (`card` and `card-0`) on one page:
+   * their class names overlap.
+   */
   prefix?: string
   /**
    * Name each preview's class after a hash of its content (`sqip-1a2b3c4d`)
@@ -48,10 +52,14 @@ export interface GroupedPreviews {
  * a CSS string or a `<style>` element.
  */
 export function svgToCssDataURI(svg: string): string {
+  let start = 0
+  let end = svg.length
+  while (svg[start] === ' ') start++
+  while (end > start && svg[end - 1] === ' ') end--
   const body = svg
+    .slice(start, end)
     .replace(/[%#<>{}|\\^`[\]"\u0000-\u001f\u007f]/g, encodeURIComponent)
-    .replace(/^ +| +$/g, (spaces) => '%20'.repeat(spaces.length))
-  return `data:image/svg+xml,${body}`
+  return `data:image/svg+xml,${'%20'.repeat(start)}${body}${'%20'.repeat(svg.length - end)}`
 }
 
 const UTF8 = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true })

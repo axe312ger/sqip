@@ -252,6 +252,13 @@ describe('groupPreviews', () => {
     expect(g.classFor(2)).toBe('sqip sqip-2')
   })
 
+  test('long runs of inner spaces stay fast', () => {
+    const svg = `<svg>${' '.repeat(200_000)}<rect/></svg>`
+    const start = performance.now()
+    groupPreviews([svg])
+    expect(performance.now() - start).toBeLessThan(1000)
+  })
+
   test('custom prefix, validated', () => {
     expect(groupPreviews([A], { prefix: 'ph' }).classFor(0)).toBe('ph ph-0')
     expect(() => groupPreviews([A], { prefix: '1bad' })).toThrow(/prefix/)

@@ -135,7 +135,7 @@ ${results
 
 Returns `{ css, classFor(i), classNames }`. `css` starts with a shared `.sqip{background-size:cover;…}` rule followed by one `.sqip-0{background-image:url("data:…")}` rule per distinct preview (`sqip-0`, `sqip-1`, … in order of first appearance).
 
-**One call per page or several?** Use one call with all previews of the page whenever you can; the default index names are the shortest. Index names restart at `sqip-0` in every call, so if several calls end up on one page (a `<style>` per card, streaming), the second call's `.sqip-0` rule comes later in the document and overrides the first card's: both cards show the second preview. Use a unique `prefix` per call to guarantee separation:
+**One call per page or several?** Use one call with all previews of the page whenever you can; the default index names are the shortest. Index names restart at `sqip-0` in every call, so if several calls end up on one page (a `<style>` per card, streaming), the second call's `.sqip-0` rule comes later in the document and overrides the first card's: both cards show the second preview. Use a unique `prefix` per call to guarantee separation: Do not mix a prefix with the same prefix plus a number (`card` and `card-0`): their class names overlap.
 
 ```js
 // one <style> per card, e.g. while streaming; pass a distinct index per page

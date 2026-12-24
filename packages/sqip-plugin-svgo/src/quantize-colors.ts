@@ -119,6 +119,31 @@ export function assertColorLevels(levels: unknown): number {
   return levels
 }
 
+// shortcut: styles with strings, escapes, comments or `;` in parentheses stay
+// unchanged, use a CSS parser if such styles should be quantised too
+const COMPLEX_STYLE = /["'\\]|\/\*|\([^();]*;/
+
+function quantizeStyle(style: string, levels: number): string {
+  if (COMPLEX_STYLE.test(style)) return style
+  return style
+    .split(';')
+    .map((declaration) => {
+      const colon = declaration.indexOf(':')
+      const prop = declaration.slice(0, colon).trim().toLowerCase()
+      if (colon < 0 || !COLOR_PROPS.includes(prop)) return declaration
+      const [value, ...flags] = declaration.slice(colon + 1).split('!')
+      const color = value.trim()
+      return (
+        declaration.slice(0, colon + 1) +
+        [
+          value.replace(color, () => quantizeColor(color, levels)),
+          ...flags
+        ].join('!')
+      )
+    })
+    .join(';')
+}
+
 /** svgo plugin: quantize colour attributes and style declarations. */
 export function quantizeColorsPlugin(levels: number): CustomPlugin {
   return {
@@ -133,11 +158,7 @@ export function quantizeColorsPlugin(levels: number): CustomPlugin {
           }
           const style = node.attributes.style
           if (style !== undefined) {
-            node.attributes.style = style.replace(
-              /(^|;)(\s*)(fill|stroke|stop-color|flood-color)(\s*:\s*)([^;!]+?)(\s*(?:!important)?\s*)(?=;|$)/gi,
-              (_, sep, ws, prop, colon, value, rest) =>
-                `${sep}${ws}${prop}${colon}${quantizeColor(value, levels)}${rest}`
-            )
+            node.attributes.style = quantizeStyle(style, levels)
           }
         }
       }

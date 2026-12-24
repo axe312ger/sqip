@@ -1,6 +1,5 @@
 // Preview generation: sqip families (only for --regenerate) and fixture generators.
 import { availableParallelism } from 'node:os'
-import path from 'node:path'
 
 import { sqip } from 'sqip'
 import SvgoPlugin from 'sqip-plugin-svgo'
@@ -16,7 +15,7 @@ import {
 } from './snapshot.ts'
 import type { Generator, Preview, SqipFamily, Stage } from './types.ts'
 
-const CAPTURE = path.resolve(import.meta.dirname, 'sqip-plugin-capture.ts')
+const CAPTURE = new URL('./sqip-plugin-capture.ts', import.meta.url).href
 
 const svgo = (options: Record<string, unknown>) =>
   new SvgoPlugin({

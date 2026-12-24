@@ -63,6 +63,27 @@ describe('sqip-plugin-svgo colorLevels', () => {
     )
   })
 
+  test('styles: keeps strings and urls, handles !important, stays fast', () => {
+    const style = (value: string) =>
+      run(
+        { colorLevels: 16, plugins: [] },
+        `<svg xmlns="http://www.w3.org/2000/svg"><path style="${value}"/></svg>`
+      )
+    for (const kept of [
+      `fill:url('paint.svg?x=1;fill:red;v=1#gradient')`,
+      `fill:url(paint.svg?x=1;fill:red;v=1#gradient)`,
+      `--text:';fill:red;'`
+    ]) {
+      expect(style(kept)).toContain(kept)
+    }
+    expect(style('fill:#7a1e09 !important;stroke:#7a1e09')).toContain(
+      'fill:#721 !important;stroke:#721'
+    )
+    const start = performance.now()
+    style(`fill:${' '.repeat(5000)}!invalid`)
+    expect(performance.now() - start).toBeLessThan(1000)
+  })
+
   test('colorLevels never reaches the svgo config', () => {
     const plugin = new SvgoPlugin({
       pluginOptions: { colorLevels: 16 },
