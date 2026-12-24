@@ -7,10 +7,8 @@ an additional stylesheet request. At one copy the cold compressed difference
 was 6 gzip bytes or 21 Brotli bytes. Standalone RSC was smaller with linked CSS
 when that stylesheet was already cached; charging for a cold stylesheet made
 navigation larger at both counts (e.g. 1,732 vs. 1,608 Brotli bytes at ten).
-This fixture doesn't justify a second API by default. `groupPreviews` is on the
-pinned local base, not on the published `sqip` release; shipping a CSS mode that
-uses it would first require a published `sqip` version exposing the helper.
-The wrapper recommendation needs no such export.
+This fixture doesn't justify a second API by default. To build a shared
+stylesheet yourself, use `groupPreviews` from `sqip` 1.0.0-beta.4 or newer.
 
 ## Reproduce
 

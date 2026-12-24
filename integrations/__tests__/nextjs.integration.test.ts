@@ -27,7 +27,9 @@ async function ready(server: ReturnType<typeof spawn>): Promise<string> {
     const url = output.match(/Local:\s+(http:\/\/[^\s]+)/)?.[1]
     if (url) {
       try {
-        const response = await fetch(url)
+        const response = await fetch(url, {
+          signal: AbortSignal.timeout(Math.max(1, deadline - Date.now()))
+        })
         if (response.ok) return url
       } catch {
         /* server starting */
