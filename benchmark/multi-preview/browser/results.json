@@ -1,0 +1,1195 @@
+{
+  "summary": {
+    "chromium": {
+      "failedExpectations": [],
+      "notes": []
+    },
+    "firefox": {
+      "failedExpectations": [],
+      "notes": []
+    },
+    "webkit": {
+      "failedExpectations": [
+        "filter/img-datauri-css-blur-class",
+        "csp-default-self/inline-css-blur-class"
+      ],
+      "notes": [
+        "filter=\"blur(12px)\" (sqip default chain) is not applied by this browser at all; blur cases cannot differ"
+      ]
+    }
+  },
+  "results": {
+    "chromium": {
+      "version": "154.0.8037.0",
+      "referenceChecks": {
+        "primitiveBlurDiffVsNoBlur": 9.9
+      },
+      "pages": {
+        "sprite": {
+          "csp": null,
+          "javaScript": true,
+          "svgElements": 2,
+          "violations": [],
+          "cases": {
+            "inline-use-page-sprite": {
+              "note": "(b) inline <svg>, <use href=\"#sq0\"> to hidden page sprite",
+              "expected": "match",
+              "observed": "match",
+              "pass": true,
+              "nonBlankPct": 99.5,
+              "diffVsRef": 0.11
+            },
+            "inline-use-external-file": {
+              "note": "(c) inline <svg>, <use href=\"/shapes.svg#sq0\">",
+              "expected": "match",
+              "observed": "match",
+              "pass": true,
+              "nonBlankPct": 99.5,
+              "diffVsRef": 0.77
+            },
+            "img-datauri-page-sprite": {
+              "note": "data URI <img> cannot see page defs → only the background rect paints, shapes missing",
+              "expected": "differs",
+              "observed": "differs",
+              "pass": true,
+              "nonBlankPct": 99.5,
+              "diffVsRef": 27.49
+            },
+            "img-datauri-external-file": {
+              "note": "data URI <img> cannot load /shapes.svg → only the background rect paints, shapes missing",
+              "expected": "differs",
+              "observed": "differs",
+              "pass": true,
+              "nonBlankPct": 99.5,
+              "diffVsRef": 27.52
+            },
+            "img-file-page-sprite": {
+              "note": "same-origin file <img> referencing page defs → only the background rect paints, shapes missing",
+              "expected": "differs",
+              "observed": "differs",
+              "pass": true,
+              "nonBlankPct": 100,
+              "diffVsRef": 27.61
+            },
+            "img-file-external-file": {
+              "note": "SVG-as-image may not load external resources → only the background rect paints, shapes missing",
+              "expected": "differs",
+              "observed": "differs",
+              "pass": true,
+              "nonBlankPct": 100,
+              "diffVsRef": 27.78
+            },
+            "css-bg-page-sprite": {
+              "note": "CSS background data URI referencing page defs → only the background rect paints, shapes missing",
+              "expected": "differs",
+              "observed": "differs",
+              "pass": true,
+              "nonBlankPct": 100,
+              "diffVsRef": 27.76
+            },
+            "css-bg-external-file": {
+              "note": "CSS background file referencing /shapes.svg → only the background rect paints, shapes missing",
+              "expected": "differs",
+              "observed": "differs",
+              "pass": true,
+              "nonBlankPct": 100,
+              "diffVsRef": 27.78
+            }
+          }
+        },
+        "filter": {
+          "csp": null,
+          "javaScript": true,
+          "svgElements": 2,
+          "violations": [],
+          "cases": {
+            "inline-hoisted-filter": {
+              "note": "inline <svg>, filter=\"url(#sq0)\" to page <filter>",
+              "expected": "match",
+              "observed": "match",
+              "pass": true,
+              "nonBlankPct": 99.5,
+              "diffVsRef": 0.66
+            },
+            "img-datauri-hoisted-filter": {
+              "note": "data URI cannot reference the page filter",
+              "expected": "differs",
+              "observed": "differs",
+              "pass": true,
+              "nonBlankPct": 99.5,
+              "diffVsRef": 12.23
+            },
+            "inline-css-blur-class": {
+              "note": "inline <svg>, class=\"sq-f0\" with page CSS blur",
+              "expected": "match",
+              "observed": "match",
+              "pass": true,
+              "nonBlankPct": 99.5,
+              "diffVsRef": 0.38
+            },
+            "img-datauri-css-blur-class": {
+              "note": "page CSS does not reach into an <img>",
+              "expected": "differs",
+              "observed": "differs",
+              "pass": true,
+              "nonBlankPct": 99.5,
+              "diffVsRef": 9.9
+            }
+          }
+        },
+        "collision": {
+          "csp": null,
+          "javaScript": true,
+          "svgElements": 2,
+          "violations": [],
+          "cases": {
+            "fixed-id-first": {
+              "note": "inline as-is, <path id=\"s\">",
+              "expected": "match",
+              "observed": "match",
+              "pass": true,
+              "nonBlankPct": 99.5,
+              "diffVsRef": 0
+            },
+            "fixed-id-second": {
+              "note": "second preview, different shape, same id=\"s\": uses the FIRST shape",
+              "expected": "differs",
+              "observed": "differs",
+              "pass": true,
+              "nonBlankPct": 99.5,
+              "diffVsRef": 12.26,
+              "diffVsSecondRenderedWithFirstShape": 0.27
+            }
+          }
+        },
+        "decoder": {
+          "csp": null,
+          "javaScript": true,
+          "svgElements": 2,
+          "violations": [],
+          "cases": {
+            "decoder-shape": {
+              "note": "data-q + decoder script",
+              "expected": "match",
+              "observed": "match",
+              "pass": true,
+              "nonBlankPct": 99.5,
+              "diffVsRef": 0.11
+            },
+            "decoder-primitive": {
+              "note": "data-q + decoder script",
+              "expected": "match",
+              "observed": "match",
+              "pass": true,
+              "nonBlankPct": 99.5,
+              "diffVsRef": 0.97
+            }
+          }
+        },
+        "decoder-nojs": {
+          "csp": null,
+          "javaScript": false,
+          "svgElements": 0,
+          "violations": "n/a (JS disabled)",
+          "cases": {
+            "decoder-shape": {
+              "note": "data-q + decoder script",
+              "expected": "blank",
+              "observed": "blank",
+              "pass": true,
+              "nonBlankPct": 0,
+              "diffVsRef": 118.44
+            },
+            "decoder-primitive": {
+              "note": "data-q + decoder script",
+              "expected": "blank",
+              "observed": "blank",
+              "pass": true,
+              "nonBlankPct": 0.3,
+              "diffVsRef": 116.43
+            }
+          }
+        },
+        "csp-default-self": {
+          "csp": "default-src 'self'",
+          "javaScript": true,
+          "svgElements": 2,
+          "violations": [
+            "style-src-elem inline",
+            "style-src-elem inline",
+            "img-src data",
+            "script-src-elem inline"
+          ],
+          "cases": {
+            "img-datauri": {
+              "note": "data URI <img>",
+              "expected": "blank",
+              "observed": "blank",
+              "pass": true,
+              "nonBlankPct": 2.1,
+              "diffVsRef": 117.17
+            },
+            "img-file": {
+              "note": "same-origin file <img>",
+              "expected": "match",
+              "observed": "match",
+              "pass": true,
+              "nonBlankPct": 99.5,
+              "diffVsRef": 0.74
+            },
+            "inline-svg": {
+              "note": "inline <svg> markup is not an image fetch",
+              "expected": "match",
+              "observed": "match",
+              "pass": true,
+              "nonBlankPct": 99.5,
+              "diffVsRef": 0.53
+            },
+            "css-class-datauri": {
+              "note": "<style> block in <head> with data URI class",
+              "expected": "blank",
+              "observed": "blank",
+              "pass": true,
+              "nonBlankPct": 0.3,
+              "diffVsRef": 118.27
+            },
+            "inline-css-blur-class": {
+              "note": "inline <style> blocked → no blur",
+              "expected": "differs",
+              "observed": "differs",
+              "pass": true,
+              "nonBlankPct": 100,
+              "diffVsRef": 9.99
+            },
+            "decoder-shape": {
+              "note": "data-q + decoder script",
+              "expected": "blank",
+              "observed": "blank",
+              "pass": true,
+              "nonBlankPct": 0.9,
+              "diffVsRef": 118.54
+            },
+            "decoder-primitive": {
+              "note": "data-q + decoder script",
+              "expected": "blank",
+              "observed": "blank",
+              "pass": true,
+              "nonBlankPct": 0.9,
+              "diffVsRef": 116.7
+            }
+          }
+        },
+        "csp-img-self": {
+          "csp": "img-src 'self'",
+          "javaScript": true,
+          "svgElements": 1,
+          "violations": [
+            "img-src data",
+            "img-src data",
+            "img-src data"
+          ],
+          "cases": {
+            "img-datauri": {
+              "note": "data URI <img>",
+              "expected": "blank",
+              "observed": "blank",
+              "pass": true,
+              "nonBlankPct": 2.1,
+              "diffVsRef": 117.17
+            },
+            "img-file": {
+              "note": "same-origin file <img>",
+              "expected": "match",
+              "observed": "match",
+              "pass": true,
+              "nonBlankPct": 99.5,
+              "diffVsRef": 0.74
+            },
+            "inline-svg": {
+              "note": "inline <svg> markup is not an image fetch",
+              "expected": "match",
+              "observed": "match",
+              "pass": true,
+              "nonBlankPct": 99.5,
+              "diffVsRef": 0.53
+            },
+            "css-class-datauri": {
+              "note": "<style> block in <head> with data URI class",
+              "expected": "blank",
+              "observed": "blank",
+              "pass": true,
+              "nonBlankPct": 0.3,
+              "diffVsRef": 118.27
+            },
+            "css-bg-datauri": {
+              "note": "CSS images follow img-src",
+              "expected": "blank",
+              "observed": "blank",
+              "pass": true,
+              "nonBlankPct": 0.5,
+              "diffVsRef": 118.71
+            }
+          }
+        },
+        "csp-script-self-inline": {
+          "csp": "script-src 'self'",
+          "javaScript": true,
+          "svgElements": 0,
+          "violations": [
+            "script-src-elem inline"
+          ],
+          "cases": {
+            "decoder-shape": {
+              "note": "data-q + decoder script",
+              "expected": "blank",
+              "observed": "blank",
+              "pass": true,
+              "nonBlankPct": 0,
+              "diffVsRef": 118.44
+            },
+            "decoder-primitive": {
+              "note": "data-q + decoder script",
+              "expected": "blank",
+              "observed": "blank",
+              "pass": true,
+              "nonBlankPct": 0.3,
+              "diffVsRef": 116.43
+            }
+          }
+        },
+        "csp-script-self-external": {
+          "csp": "script-src 'self'",
+          "javaScript": true,
+          "svgElements": 2,
+          "violations": [],
+          "cases": {
+            "decoder-shape": {
+              "note": "data-q + decoder script",
+              "expected": "match",
+              "observed": "match",
+              "pass": true,
+              "nonBlankPct": 99.5,
+              "diffVsRef": 0.11
+            },
+            "decoder-primitive": {
+              "note": "data-q + decoder script",
+              "expected": "match",
+              "observed": "match",
+              "pass": true,
+              "nonBlankPct": 99.5,
+              "diffVsRef": 0.97
+            }
+          }
+        },
+        "csp-script-nonce": {
+          "csp": "script-src 'nonce-r4nd0m'",
+          "javaScript": true,
+          "svgElements": 2,
+          "violations": [],
+          "cases": {
+            "decoder-shape": {
+              "note": "data-q + decoder script",
+              "expected": "match",
+              "observed": "match",
+              "pass": true,
+              "nonBlankPct": 99.5,
+              "diffVsRef": 0.11
+            },
+            "decoder-primitive": {
+              "note": "data-q + decoder script",
+              "expected": "match",
+              "observed": "match",
+              "pass": true,
+              "nonBlankPct": 99.5,
+              "diffVsRef": 0.97
+            }
+          }
+        }
+      }
+    },
+    "firefox": {
+      "version": "156.0",
+      "referenceChecks": {
+        "primitiveBlurDiffVsNoBlur": 9.7
+      },
+      "pages": {
+        "sprite": {
+          "csp": null,
+          "javaScript": true,
+          "svgElements": 2,
+          "violations": [],
+          "cases": {
+            "inline-use-page-sprite": {
+              "note": "(b) inline <svg>, <use href=\"#sq0\"> to hidden page sprite",
+              "expected": "match",
+              "observed": "match",
+              "pass": true,
+              "nonBlankPct": 100,
+              "diffVsRef": 0.1
+            },
+            "inline-use-external-file": {
+              "note": "(c) inline <svg>, <use href=\"/shapes.svg#sq0\">",
+              "expected": "match",
+              "observed": "match",
+              "pass": true,
+              "nonBlankPct": 100,
+              "diffVsRef": 0.75
+            },
+            "img-datauri-page-sprite": {
+              "note": "data URI <img> cannot see page defs → only the background rect paints, shapes missing",
+              "expected": "differs",
+              "observed": "differs",
+              "pass": true,
+              "nonBlankPct": 100,
+              "diffVsRef": 27.49
+            },
+            "img-datauri-external-file": {
+              "note": "data URI <img> cannot load /shapes.svg → only the background rect paints, shapes missing",
+              "expected": "differs",
+              "observed": "differs",
+              "pass": true,
+              "nonBlankPct": 100,
+              "diffVsRef": 27.35
+            },
+            "img-file-page-sprite": {
+              "note": "same-origin file <img> referencing page defs → only the background rect paints, shapes missing",
+              "expected": "differs",
+              "observed": "differs",
+              "pass": true,
+              "nonBlankPct": 100,
+              "diffVsRef": 27.35
+            },
+            "img-file-external-file": {
+              "note": "SVG-as-image may not load external resources → only the background rect paints, shapes missing",
+              "expected": "differs",
+              "observed": "differs",
+              "pass": true,
+              "nonBlankPct": 100,
+              "diffVsRef": 27.52
+            },
+            "css-bg-page-sprite": {
+              "note": "CSS background data URI referencing page defs → only the background rect paints, shapes missing",
+              "expected": "differs",
+              "observed": "differs",
+              "pass": true,
+              "nonBlankPct": 100,
+              "diffVsRef": 27.49
+            },
+            "css-bg-external-file": {
+              "note": "CSS background file referencing /shapes.svg → only the background rect paints, shapes missing",
+              "expected": "differs",
+              "observed": "differs",
+              "pass": true,
+              "nonBlankPct": 100,
+              "diffVsRef": 27.35
+            }
+          }
+        },
+        "filter": {
+          "csp": null,
+          "javaScript": true,
+          "svgElements": 2,
+          "violations": [],
+          "cases": {
+            "inline-hoisted-filter": {
+              "note": "inline <svg>, filter=\"url(#sq0)\" to page <filter>",
+              "expected": "match",
+              "observed": "match",
+              "pass": true,
+              "nonBlankPct": 100,
+              "diffVsRef": 0.5
+            },
+            "img-datauri-hoisted-filter": {
+              "note": "data URI cannot reference the page filter",
+              "expected": "differs",
+              "observed": "differs",
+              "pass": true,
+              "nonBlankPct": 100,
+              "diffVsRef": 12.35
+            },
+            "inline-css-blur-class": {
+              "note": "inline <svg>, class=\"sq-f0\" with page CSS blur",
+              "expected": "match",
+              "observed": "match",
+              "pass": true,
+              "nonBlankPct": 100,
+              "diffVsRef": 0.39
+            },
+            "img-datauri-css-blur-class": {
+              "note": "page CSS does not reach into an <img>",
+              "expected": "differs",
+              "observed": "differs",
+              "pass": true,
+              "nonBlankPct": 100,
+              "diffVsRef": 9.7
+            }
+          }
+        },
+        "collision": {
+          "csp": null,
+          "javaScript": true,
+          "svgElements": 2,
+          "violations": [],
+          "cases": {
+            "fixed-id-first": {
+              "note": "inline as-is, <path id=\"s\">",
+              "expected": "match",
+              "observed": "match",
+              "pass": true,
+              "nonBlankPct": 100,
+              "diffVsRef": 0
+            },
+            "fixed-id-second": {
+              "note": "second preview, different shape, same id=\"s\": uses the FIRST shape",
+              "expected": "differs",
+              "observed": "differs",
+              "pass": true,
+              "nonBlankPct": 100,
+              "diffVsRef": 12.01,
+              "diffVsSecondRenderedWithFirstShape": 0
+            }
+          }
+        },
+        "decoder": {
+          "csp": null,
+          "javaScript": true,
+          "svgElements": 2,
+          "violations": [],
+          "cases": {
+            "decoder-shape": {
+              "note": "data-q + decoder script",
+              "expected": "match",
+              "observed": "match",
+              "pass": true,
+              "nonBlankPct": 100,
+              "diffVsRef": 0.1
+            },
+            "decoder-primitive": {
+              "note": "data-q + decoder script",
+              "expected": "match",
+              "observed": "match",
+              "pass": true,
+              "nonBlankPct": 100,
+              "diffVsRef": 0.95
+            }
+          }
+        },
+        "decoder-nojs": {
+          "csp": null,
+          "javaScript": false,
+          "svgElements": 0,
+          "violations": "n/a (JS disabled)",
+          "cases": {
+            "decoder-shape": {
+              "note": "data-q + decoder script",
+              "expected": "blank",
+              "observed": "blank",
+              "pass": true,
+              "nonBlankPct": 0.5,
+              "diffVsRef": 118.44
+            },
+            "decoder-primitive": {
+              "note": "data-q + decoder script",
+              "expected": "blank",
+              "observed": "blank",
+              "pass": true,
+              "nonBlankPct": 0.9,
+              "diffVsRef": 116.43
+            }
+          }
+        },
+        "csp-default-self": {
+          "csp": "default-src 'self'",
+          "javaScript": true,
+          "svgElements": 2,
+          "violations": [
+            "style-src-elem inline",
+            "style-src-elem inline",
+            "img-src data",
+            "script-src-elem inline"
+          ],
+          "cases": {
+            "img-datauri": {
+              "note": "data URI <img>",
+              "expected": "blank",
+              "observed": "blank",
+              "pass": true,
+              "nonBlankPct": 2.3,
+              "diffVsRef": 117.33
+            },
+            "img-file": {
+              "note": "same-origin file <img>",
+              "expected": "match",
+              "observed": "match",
+              "pass": true,
+              "nonBlankPct": 100,
+              "diffVsRef": 0.72
+            },
+            "inline-svg": {
+              "note": "inline <svg> markup is not an image fetch",
+              "expected": "match",
+              "observed": "match",
+              "pass": true,
+              "nonBlankPct": 100,
+              "diffVsRef": 0.51
+            },
+            "css-class-datauri": {
+              "note": "<style> block in <head> with data URI class",
+              "expected": "blank",
+              "observed": "blank",
+              "pass": true,
+              "nonBlankPct": 0.5,
+              "diffVsRef": 118.44
+            },
+            "inline-css-blur-class": {
+              "note": "inline <style> blocked → no blur",
+              "expected": "differs",
+              "observed": "differs",
+              "pass": true,
+              "nonBlankPct": 100,
+              "diffVsRef": 9.72
+            },
+            "decoder-shape": {
+              "note": "data-q + decoder script",
+              "expected": "blank",
+              "observed": "blank",
+              "pass": true,
+              "nonBlankPct": 0.9,
+              "diffVsRef": 118.27
+            },
+            "decoder-primitive": {
+              "note": "data-q + decoder script",
+              "expected": "blank",
+              "observed": "blank",
+              "pass": true,
+              "nonBlankPct": 0.9,
+              "diffVsRef": 116.43
+            }
+          }
+        },
+        "csp-img-self": {
+          "csp": "img-src 'self'",
+          "javaScript": true,
+          "svgElements": 1,
+          "violations": [
+            "img-src data",
+            "img-src data",
+            "img-src data"
+          ],
+          "cases": {
+            "img-datauri": {
+              "note": "data URI <img>",
+              "expected": "blank",
+              "observed": "blank",
+              "pass": true,
+              "nonBlankPct": 2.3,
+              "diffVsRef": 117.33
+            },
+            "img-file": {
+              "note": "same-origin file <img>",
+              "expected": "match",
+              "observed": "match",
+              "pass": true,
+              "nonBlankPct": 100,
+              "diffVsRef": 0.72
+            },
+            "inline-svg": {
+              "note": "inline <svg> markup is not an image fetch",
+              "expected": "match",
+              "observed": "match",
+              "pass": true,
+              "nonBlankPct": 100,
+              "diffVsRef": 0.51
+            },
+            "css-class-datauri": {
+              "note": "<style> block in <head> with data URI class",
+              "expected": "blank",
+              "observed": "blank",
+              "pass": true,
+              "nonBlankPct": 0.5,
+              "diffVsRef": 118.44
+            },
+            "css-bg-datauri": {
+              "note": "CSS images follow img-src",
+              "expected": "blank",
+              "observed": "blank",
+              "pass": true,
+              "nonBlankPct": 0.5,
+              "diffVsRef": 118.44
+            }
+          }
+        },
+        "csp-script-self-inline": {
+          "csp": "script-src 'self'",
+          "javaScript": true,
+          "svgElements": 0,
+          "violations": [
+            "script-src-elem inline"
+          ],
+          "cases": {
+            "decoder-shape": {
+              "note": "data-q + decoder script",
+              "expected": "blank",
+              "observed": "blank",
+              "pass": true,
+              "nonBlankPct": 0.5,
+              "diffVsRef": 118.44
+            },
+            "decoder-primitive": {
+              "note": "data-q + decoder script",
+              "expected": "blank",
+              "observed": "blank",
+              "pass": true,
+              "nonBlankPct": 0.9,
+              "diffVsRef": 116.43
+            }
+          }
+        },
+        "csp-script-self-external": {
+          "csp": "script-src 'self'",
+          "javaScript": true,
+          "svgElements": 2,
+          "violations": [],
+          "cases": {
+            "decoder-shape": {
+              "note": "data-q + decoder script",
+              "expected": "match",
+              "observed": "match",
+              "pass": true,
+              "nonBlankPct": 100,
+              "diffVsRef": 0.1
+            },
+            "decoder-primitive": {
+              "note": "data-q + decoder script",
+              "expected": "match",
+              "observed": "match",
+              "pass": true,
+              "nonBlankPct": 100,
+              "diffVsRef": 0.95
+            }
+          }
+        },
+        "csp-script-nonce": {
+          "csp": "script-src 'nonce-r4nd0m'",
+          "javaScript": true,
+          "svgElements": 2,
+          "violations": [],
+          "cases": {
+            "decoder-shape": {
+              "note": "data-q + decoder script",
+              "expected": "match",
+              "observed": "match",
+              "pass": true,
+              "nonBlankPct": 100,
+              "diffVsRef": 0.1
+            },
+            "decoder-primitive": {
+              "note": "data-q + decoder script",
+              "expected": "match",
+              "observed": "match",
+              "pass": true,
+              "nonBlankPct": 100,
+              "diffVsRef": 0.95
+            }
+          }
+        }
+      }
+    },
+    "webkit": {
+      "version": "26.6",
+      "referenceChecks": {
+        "primitiveBlurDiffVsNoBlur": 0.34
+      },
+      "pages": {
+        "sprite": {
+          "csp": null,
+          "javaScript": true,
+          "svgElements": 2,
+          "violations": [],
+          "cases": {
+            "inline-use-page-sprite": {
+              "note": "(b) inline <svg>, <use href=\"#sq0\"> to hidden page sprite",
+              "expected": "match",
+              "observed": "match",
+              "pass": true,
+              "nonBlankPct": 100,
+              "diffVsRef": 0.05
+            },
+            "inline-use-external-file": {
+              "note": "(c) inline <svg>, <use href=\"/shapes.svg#sq0\">",
+              "expected": "match",
+              "observed": "match",
+              "pass": true,
+              "nonBlankPct": 100,
+              "diffVsRef": 0.72
+            },
+            "img-datauri-page-sprite": {
+              "note": "data URI <img> cannot see page defs → only the background rect paints, shapes missing",
+              "expected": "differs",
+              "observed": "differs",
+              "pass": true,
+              "nonBlankPct": 100,
+              "diffVsRef": 27.46
+            },
+            "img-datauri-external-file": {
+              "note": "data URI <img> cannot load /shapes.svg → only the background rect paints, shapes missing",
+              "expected": "differs",
+              "observed": "differs",
+              "pass": true,
+              "nonBlankPct": 100,
+              "diffVsRef": 27.32
+            },
+            "img-file-page-sprite": {
+              "note": "same-origin file <img> referencing page defs → only the background rect paints, shapes missing",
+              "expected": "differs",
+              "observed": "differs",
+              "pass": true,
+              "nonBlankPct": 100,
+              "diffVsRef": 27.32
+            },
+            "img-file-external-file": {
+              "note": "SVG-as-image may not load external resources → only the background rect paints, shapes missing",
+              "expected": "differs",
+              "observed": "differs",
+              "pass": true,
+              "nonBlankPct": 100,
+              "diffVsRef": 27.49
+            },
+            "css-bg-page-sprite": {
+              "note": "CSS background data URI referencing page defs → only the background rect paints, shapes missing",
+              "expected": "differs",
+              "observed": "differs",
+              "pass": true,
+              "nonBlankPct": 100,
+              "diffVsRef": 27.46
+            },
+            "css-bg-external-file": {
+              "note": "CSS background file referencing /shapes.svg → only the background rect paints, shapes missing",
+              "expected": "differs",
+              "observed": "differs",
+              "pass": true,
+              "nonBlankPct": 100,
+              "diffVsRef": 27.32
+            }
+          }
+        },
+        "filter": {
+          "csp": null,
+          "javaScript": true,
+          "svgElements": 2,
+          "violations": [],
+          "cases": {
+            "inline-hoisted-filter": {
+              "note": "inline <svg>, filter=\"url(#sq0)\" to page <filter>",
+              "expected": "match",
+              "observed": "match",
+              "pass": true,
+              "nonBlankPct": 100,
+              "diffVsRef": 0.47
+            },
+            "img-datauri-hoisted-filter": {
+              "note": "data URI cannot reference the page filter",
+              "expected": "differs",
+              "observed": "differs",
+              "pass": true,
+              "nonBlankPct": 100,
+              "diffVsRef": 12.55
+            },
+            "inline-css-blur-class": {
+              "note": "inline <svg>, class=\"sq-f0\" with page CSS blur",
+              "expected": "match",
+              "observed": "match",
+              "pass": true,
+              "nonBlankPct": 100,
+              "diffVsRef": 0.72
+            },
+            "img-datauri-css-blur-class": {
+              "note": "page CSS does not reach into an <img>",
+              "expected": "differs",
+              "observed": "match",
+              "pass": false,
+              "nonBlankPct": 100,
+              "diffVsRef": 0.34
+            }
+          }
+        },
+        "collision": {
+          "csp": null,
+          "javaScript": true,
+          "svgElements": 2,
+          "violations": [],
+          "cases": {
+            "fixed-id-first": {
+              "note": "inline as-is, <path id=\"s\">",
+              "expected": "match",
+              "observed": "match",
+              "pass": true,
+              "nonBlankPct": 100,
+              "diffVsRef": 0
+            },
+            "fixed-id-second": {
+              "note": "second preview, different shape, same id=\"s\": uses the FIRST shape",
+              "expected": "differs",
+              "observed": "differs",
+              "pass": true,
+              "nonBlankPct": 100,
+              "diffVsRef": 12,
+              "diffVsSecondRenderedWithFirstShape": 0
+            }
+          }
+        },
+        "decoder": {
+          "csp": null,
+          "javaScript": true,
+          "svgElements": 2,
+          "violations": [],
+          "cases": {
+            "decoder-shape": {
+              "note": "data-q + decoder script",
+              "expected": "match",
+              "observed": "match",
+              "pass": true,
+              "nonBlankPct": 100,
+              "diffVsRef": 0.05
+            },
+            "decoder-primitive": {
+              "note": "data-q + decoder script",
+              "expected": "match",
+              "observed": "match",
+              "pass": true,
+              "nonBlankPct": 100,
+              "diffVsRef": 1.33
+            }
+          }
+        },
+        "decoder-nojs": {
+          "csp": null,
+          "javaScript": false,
+          "svgElements": 0,
+          "violations": "n/a (JS disabled)",
+          "cases": {
+            "decoder-shape": {
+              "note": "data-q + decoder script",
+              "expected": "blank",
+              "observed": "blank",
+              "pass": true,
+              "nonBlankPct": 0.5,
+              "diffVsRef": 118.39
+            },
+            "decoder-primitive": {
+              "note": "data-q + decoder script",
+              "expected": "blank",
+              "observed": "blank",
+              "pass": true,
+              "nonBlankPct": 0.9,
+              "diffVsRef": 116.42
+            }
+          }
+        },
+        "csp-default-self": {
+          "csp": "default-src 'self'",
+          "javaScript": true,
+          "svgElements": 2,
+          "violations": [
+            "style-src-elem inline",
+            "style-src-elem inline",
+            "img-src data",
+            "script-src-elem inline",
+            "style-src-elem inline",
+            "style-src-elem inline",
+            "style-src-elem inline",
+            "style-src-elem inline",
+            "style-src-elem inline",
+            "style-src-elem inline",
+            "style-src-elem inline",
+            "style-src-elem inline"
+          ],
+          "cases": {
+            "img-datauri": {
+              "note": "data URI <img>",
+              "expected": "blank",
+              "observed": "blank",
+              "pass": true,
+              "nonBlankPct": 2.3,
+              "diffVsRef": 117.34
+            },
+            "img-file": {
+              "note": "same-origin file <img>",
+              "expected": "match",
+              "observed": "match",
+              "pass": true,
+              "nonBlankPct": 100,
+              "diffVsRef": 0.71
+            },
+            "inline-svg": {
+              "note": "inline <svg> markup is not an image fetch",
+              "expected": "match",
+              "observed": "match",
+              "pass": true,
+              "nonBlankPct": 100,
+              "diffVsRef": 0.47
+            },
+            "css-class-datauri": {
+              "note": "<style> block in <head> with data URI class",
+              "expected": "blank",
+              "observed": "blank",
+              "pass": true,
+              "nonBlankPct": 0.5,
+              "diffVsRef": 118.39
+            },
+            "inline-css-blur-class": {
+              "note": "inline <style> blocked → no blur",
+              "expected": "differs",
+              "observed": "match",
+              "pass": false,
+              "nonBlankPct": 100,
+              "diffVsRef": 0.97
+            },
+            "decoder-shape": {
+              "note": "data-q + decoder script",
+              "expected": "blank",
+              "observed": "blank",
+              "pass": true,
+              "nonBlankPct": 0.9,
+              "diffVsRef": 118.22
+            },
+            "decoder-primitive": {
+              "note": "data-q + decoder script",
+              "expected": "blank",
+              "observed": "blank",
+              "pass": true,
+              "nonBlankPct": 0.9,
+              "diffVsRef": 116.42
+            }
+          }
+        },
+        "csp-img-self": {
+          "csp": "img-src 'self'",
+          "javaScript": true,
+          "svgElements": 1,
+          "violations": [
+            "img-src data",
+            "img-src data",
+            "img-src data"
+          ],
+          "cases": {
+            "img-datauri": {
+              "note": "data URI <img>",
+              "expected": "blank",
+              "observed": "blank",
+              "pass": true,
+              "nonBlankPct": 2.3,
+              "diffVsRef": 117.34
+            },
+            "img-file": {
+              "note": "same-origin file <img>",
+              "expected": "match",
+              "observed": "match",
+              "pass": true,
+              "nonBlankPct": 100,
+              "diffVsRef": 0.71
+            },
+            "inline-svg": {
+              "note": "inline <svg> markup is not an image fetch",
+              "expected": "match",
+              "observed": "match",
+              "pass": true,
+              "nonBlankPct": 100,
+              "diffVsRef": 0.47
+            },
+            "css-class-datauri": {
+              "note": "<style> block in <head> with data URI class",
+              "expected": "blank",
+              "observed": "blank",
+              "pass": true,
+              "nonBlankPct": 0.5,
+              "diffVsRef": 118.39
+            },
+            "css-bg-datauri": {
+              "note": "CSS images follow img-src",
+              "expected": "blank",
+              "observed": "blank",
+              "pass": true,
+              "nonBlankPct": 0.5,
+              "diffVsRef": 118.39
+            }
+          }
+        },
+        "csp-script-self-inline": {
+          "csp": "script-src 'self'",
+          "javaScript": true,
+          "svgElements": 0,
+          "violations": [
+            "script-src-elem inline"
+          ],
+          "cases": {
+            "decoder-shape": {
+              "note": "data-q + decoder script",
+              "expected": "blank",
+              "observed": "blank",
+              "pass": true,
+              "nonBlankPct": 0.5,
+              "diffVsRef": 118.39
+            },
+            "decoder-primitive": {
+              "note": "data-q + decoder script",
+              "expected": "blank",
+              "observed": "blank",
+              "pass": true,
+              "nonBlankPct": 0.9,
+              "diffVsRef": 116.42
+            }
+          }
+        },
+        "csp-script-self-external": {
+          "csp": "script-src 'self'",
+          "javaScript": true,
+          "svgElements": 2,
+          "violations": [],
+          "cases": {
+            "decoder-shape": {
+              "note": "data-q + decoder script",
+              "expected": "match",
+              "observed": "match",
+              "pass": true,
+              "nonBlankPct": 100,
+              "diffVsRef": 0.05
+            },
+            "decoder-primitive": {
+              "note": "data-q + decoder script",
+              "expected": "match",
+              "observed": "match",
+              "pass": true,
+              "nonBlankPct": 100,
+              "diffVsRef": 1.33
+            }
+          }
+        },
+        "csp-script-nonce": {
+          "csp": "script-src 'nonce-r4nd0m'",
+          "javaScript": true,
+          "svgElements": 2,
+          "violations": [],
+          "cases": {
+            "decoder-shape": {
+              "note": "data-q + decoder script",
+              "expected": "match",
+              "observed": "match",
+              "pass": true,
+              "nonBlankPct": 100,
+              "diffVsRef": 0.05
+            },
+            "decoder-primitive": {
+              "note": "data-q + decoder script",
+              "expected": "match",
+              "observed": "match",
+              "pass": true,
+              "nonBlankPct": 100,
+              "diffVsRef": 1.33
+            }
+          }
+        }
+      }
+    }
+  }
+}

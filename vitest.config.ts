@@ -5,7 +5,8 @@ export default defineConfig({
     globals: true,
     include: [
       'packages/**/__tests__/**/*.test.ts',
-      'integrations/**/__tests__/**/*.test.ts'
+      'integrations/**/__tests__/**/*.test.ts',
+      'benchmark/**/__tests__/**/*.test.ts'
     ],
     // node_modules of the integration fixtures link back to our packages
     exclude: ['**/node_modules/**', '**/*.integration.test.ts'],

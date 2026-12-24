@@ -1,8 +1,17 @@
 import { createHash } from 'crypto'
 
-import { SqipPlugin, SqipPluginOptions, PluginOptions } from 'sqip'
+import {
+  SqipPlugin,
+  SqipPluginOptions,
+  PluginOptions,
+  SqipCliOptionDefinition
+} from 'sqip'
 
-import { optimize } from 'svgo'
+import { optimize, type Config } from 'svgo'
+
+import { assertColorLevels, quantizeColorsPlugin } from './quantize-colors.js'
+
+export { quantizeColor } from './quantize-colors.js'
 
 interface SvgoPluginOptions extends SqipPluginOptions {
   pluginOptions: Partial<PluginOptions>
@@ -10,10 +19,27 @@ interface SvgoPluginOptions extends SqipPluginOptions {
 
 // SVGO with settings for maximum compression to optimize the Primitive-generated SVG
 export default class SVGOPlugin extends SqipPlugin {
+  static get cliOptions(): SqipCliOptionDefinition[] {
+    return [
+      {
+        name: 'colorLevels',
+        type: Number,
+        description:
+          'Snap colours to this many levels per channel (16 = nearest #rgb). Smaller output, slight colour shift. Off by default.'
+      }
+    ]
+  }
+
+  private colorLevels?: number
+
   constructor(options: SvgoPluginOptions) {
     super(options)
 
-    const { pluginOptions } = options
+    // colorLevels is ours, everything else is svgo config
+    const { colorLevels, ...pluginOptions } = options.pluginOptions || {}
+    if (colorLevels !== undefined) {
+      this.colorLevels = assertColorLevels(colorLevels)
+    }
 
     this.options = {
       multipass: true,
@@ -68,11 +94,21 @@ export default class SVGOPlugin extends SqipPlugin {
     }
   }
   apply(svg: Buffer): Buffer {
+    let config = this.options as Config
+    if (this.colorLevels !== undefined) {
+      config = {
+        ...config,
+        plugins: [
+          ...(config.plugins ?? ['preset-default']),
+          quantizeColorsPlugin(this.colorLevels)
+        ]
+      }
+    }
     const source = svg.toString()
     const hash = createHash('sha256').update(source).digest('hex').slice(0, 6)
     // prefixIds derives its prefix from the path. Without one, all SVGs get the
     // same ids and mix up their shapes when inlined on one page.
-    const result = optimize(source, { path: `s${hash}`, ...this.options })
+    const result = optimize(source, { path: `s${hash}`, ...config })
 
     if ('data' in result) {
       return Buffer.from(result.data)

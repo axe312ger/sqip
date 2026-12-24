@@ -24,6 +24,7 @@ By combining plugins you can use it for several purposes:
 - [Node](#node)
 - [CLI](#cli)
 - [Config](#config)
+- [Embedding previews in a website](#embedding-previews-in-a-website)
 - [Plugins](#plugins)
 - [Bundler Integrations](#bundler-integrations)
 - [Background & research](#background--research-about-image-placeholder--previews)
@@ -411,6 +412,43 @@ No output at all on STDOUT. The process will still return an error code & messag
 
 Outputs resulting SVG to STDOUT. Ignores `--silent` and works with `--parseable-output`. Enabled by default when the image is read from stdin and no `--output` is given.
 
+## Embedding previews in a website
+
+A preview is shown in the box of the real image until the real image has loaded. sqip gives you the preview as SVG (`result.content`) and, with `sqip-plugin-data-uri` (on by default), as `result.metadata.dataURI` (URL-encoded) and `result.metadata.dataURIBase64`.
+
+### The basics
+
+**1. Reserve the box.** Give the preview and the image the same size, so nothing jumps when the image arrives: `width`/`height` attributes or CSS `aspect-ratio` from `result.metadata.originalWidth`/`originalHeight`.
+
+**2. Pick how to embed the preview:**
+
+- **`<img src>` with a data URI.** Simplest. Use `metadata.dataURI` (URL-encoded): it is about 25 % smaller after gzip/brotli than `dataURIBase64`. Base64 is only needed where a URL-encoded URI is not accepted.
+
+  ```html
+  <div class="media" style="aspect-ratio: 1024 / 640">
+    <img class="preview" src="data:image/svg+xml,…" alt="" aria-hidden="true">
+    <img class="image" src="photo.jpg" loading="lazy" alt="Beach at sunset" width="1024" height="640">
+  </div>
+  ```
+
+- **CSS background.** `style="background-image:url(&quot;data:image/svg+xml,…&quot;)"` or a class in a stylesheet, on the wrapper of the real image. No extra element; the box must reserve its size (no intrinsic size).
+- **Inline SVG.** Paste `result.content` into the HTML. It is the smallest option after compression and needs no `data:` URIs. It adds DOM nodes: every shape is an element. Every `id` inside must be unique on the page (see below).
+
+**3. Swap to the real image.** Stack the real `<img>` on top of the preview (e.g. both `position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover`). The real image covers the preview once it has loaded; optionally fade it in on its `load` event.
+
+**4. Alt text.** The real image carries the `alt` text. The preview is decoration: `alt=""` and `aria-hidden="true"` on a preview `<img>`, `aria-hidden="true"` on inline SVG. CSS backgrounds are invisible to assistive technology anyway.
+
+### Optional optimisations for pages with many previews
+
+Numbers: [`benchmark/multi-preview/REPORT.md`](benchmark/multi-preview/REPORT.md) (100 previews per page, gzip 9 and brotli 11).
+
+- **Fewer colours: `colorLevels`.** `{ name: 'svgo', options: { colorLevels: 16 } }` (CLI `--svgo-colorLevels 16`) snaps fill, stroke, stop and flood colours to the nearest `#rgb` (alpha kept; see the plugin README for the accepted colour forms). The preview bytes after compression shrink by about 5–10 % for default previews and 19–33 % for triangle/pixels previews, at any page size; the whole HTML page shrinks less (default previews: −4 % to −7 % on a page that is mostly previews, −0.2 % to −1.4 % on long text pages). The colour shift is small: on average 2.4–4.2 of 255 per channel, no pixel off by more than 16 in almost all cases. Works with every embedding.
+- **Group the previews: `groupPreviews`.** [`groupPreviews(results)`](packages/sqip#many-previews-on-one-page-grouppreviews) from `sqip` puts all previews of a page into one stylesheet with one class each. This helps when the previews are far apart in the HTML (long pages) and the page is served with **gzip**, whose 32 KiB window otherwise compresses distant previews alone. Preview bytes with gzip: −24 % (−30 % with `colorLevels: 16`) for 100 default previews 3.6–4.4 KB apart, −54 % for 50 previews more than 32 KiB apart; the whole page shrinks by 4.1 % (5.1 %) and 2.6 % (513,581 → 500,409 bytes). With **brotli 11** it is close to neutral (−5 % and −7 % of the preview bytes, at most 0.7 % of the page), and with few or adjacent previews it costs a little. These are `groupPreviews`' own numbers; it encodes `"` as `%22` to keep the markup byte for byte, which costs 0.5–4.3 % of the preview bytes against a `'`-swapping prototype. All previews must be known before `<head>` is sent; if they are not, put a small `<style>` before each card and give each `groupPreviews` call a unique `prefix` to guarantee separation. The default index class names (`sqip-0`, `sqip-1`, …) restart in every call. The optional `hashClassNames: true` uses abbreviated hashes that can collide across calls (about 12 B per preview, 1–6 % of the preview bytes).
+- **Unique ids for inline SVG.** Previews that use `id`s (filters, gradients, shared shapes) collide when inlined: every preview then uses the first preview's definition. sqip-plugin-svgo's default `prefixIds` uses the same prefix (`prefix__`) for every image, so it does not prevent this. Give each inlined preview its own prefix, e.g. `{ name: 'svgo', options: { plugins: [..., { name: 'prefixIds', params: { prefix: 'p' + index } }] } }` or by post-processing the markup.
+- **Shared shapes only work inline.** Previews whose shapes reference one shared shape (`<use href="#shape">`) can put that shape once into the page or into a same-origin sprite file. That only works for **inline** SVG. A data URI, an SVG file used as `<img src>` or a CSS background cannot see the page's definitions or load other files.
+- **gzip vs brotli.** Brotli 11 compresses many previews much better than gzip when they are spread over a long page. If you can, serve HTML with brotli.
+- **Content Security Policy.** Data URIs need `img-src data:` (CSS backgrounds too). An inline `<style>` (`groupPreviews`) needs `style-src 'unsafe-inline'` or a nonce/hash; serve the CSS as a file to avoid it. Inline SVG needs no extra CSP rules. `default-src 'self'` alone blocks both data URIs and inline styles.
+
 ## Plugins
 
 SQIP comes with some core plugins, the community is very welcome to [contribute their own plugins](#contributing) to SQIP. The effort to implement a tool or script doing something with images into SQIP is very minimal.
@@ -492,6 +530,12 @@ See the [plugin README](https://github.com/axe312ger/sqip/tree/master/packages/s
 <summary><strong>sqip-plugin-svgo</strong> — Optimize SVG output</summary>
 
 Passes all options through to [SVGO](https://github.com/svg/svgo). See SVGO documentation for available options.
+
+| Option        | Type   | Default | CLI Flag              | Description                                                                                       |
+| ------------- | ------ | ------- | --------------------- | ------------------------------------------------------------------------------------------------- |
+| `colorLevels` | Number | *(off)* | `--svgo-colorLevels`  | Snap colours to this many levels per channel (16 = nearest `#rgb`). Smaller output, slight colour shift. Not passed to SVGO. |
+
+For pages with many previews, see also [`groupPreviews`](https://github.com/axe312ger/sqip/tree/master/packages/sqip#many-previews-on-one-page-grouppreviews) in `sqip`.
 
 </details>
 

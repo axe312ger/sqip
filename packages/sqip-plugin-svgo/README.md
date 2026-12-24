@@ -17,8 +17,15 @@ npm install sqip sqip-plugin-svgo
 | `multipass`      | Boolean | `true`             | Run multiple optimization passes for better compression              |
 | `floatPrecision` | Number  | `1`                | Decimal precision for floating-point values (lower = smaller SVG)    |
 | `plugins`        | Array   | *(built-in preset)* | Array of SVGO plugin configurations (see [SVGO docs](https://github.com/svg/svgo#built-in-plugins)) |
+| `colorLevels`    | Number  | *(off)*            | Snap every colour to this many levels per channel (2–256). `16` gives the nearest `#rgb`. Not passed to SVGO. |
 
 The built-in plugin preset is tuned for maximum compression of SQIP-generated SVGs. You can override it by passing your own `plugins` array.
+
+### `colorLevels`: colour quantisation (opt-in)
+
+With `colorLevels: 16`, every `fill`, `stroke`, `stop-color` and `flood-color` (as attributes and as declarations in `style` attributes; CSS in `<style>` elements is not touched) is snapped to the nearest of 16 levels per channel, so `#4c83ac` becomes `#48a`. Supported forms: `#rgb`, `#rgba`, `#rrggbb`, `#rrggbbaa`, `rgb()`/`rgba()` and CSS colour names. `rgb()` and `rgba()` are the same function and accept the comma syntax `rgb(R, G, B)` / `rgb(R, G, B, A)` (R, G and B all numbers or all percentages) and the space syntax `rgb(R G B)` / `rgb(R G B / A)` (numbers and percentages may mix); each value is a CSS number (sign, decimals, leading dot and exponent allowed, e.g. `+76`, `.5`, `7.6e1`) or a percentage. Channels are clamped to 0–255 and alpha to 0–1. Only red, green and blue are snapped; alpha keeps its value: hex alpha digits stay as written (`#4c83ac80` becomes `#4488aa80`), an `rgb()` alpha below 1 is written as a 0–1 number (`rgb(76 131 172 / 50%)` becomes `rgba(68,136,170,0.5)`), alpha 1 is dropped. Anything else (`none`, `url(…)`, `currentColor`, `transparent`, `hsl()`, …) stays unchanged. Without the option the output is unchanged.
+
+Fewer distinct colours make previews smaller and more alike, which compresses better across many previews on one page. In `benchmark/multi-preview` it saved 5–10 % of the compressed preview bytes (whole page: −4 % to −7 % on a page that is mostly previews, −0.2 % to −1.4 % on long text pages) for the default primitive previews and 19–33 % for triangle and pixels previews (measured with the option in the chain), at a mean colour difference of 2.4–4.2 of 255 per channel. Do not use sqip-plugin-svgo's default precision on previews drawn in 0–1 unit coordinates (some custom-shape output): `floatPrecision: 1` breaks them, with or without this option. Blurhash output is a JPEG and is not affected.
 
 ## Usage
 
@@ -57,6 +64,9 @@ const custom = await sqip({
 
 ```bash
 sqip -i photo.jpg -p primitive -p blur -p svgo
+
+# with colour quantisation
+sqip -i photo.jpg -p primitive -p blur -p svgo --svgo-colorLevels 16
 ```
 
 ## Part of SQIP
