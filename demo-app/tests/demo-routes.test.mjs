@@ -81,3 +81,15 @@ test('loading routes render original and crop galleries with matching previews a
   assert.equal(new Set(cropUrls).size, 100)
   assert.equal(hashes.size, 100)
 })
+
+test('optimized gallery shows the default previews in fewer bytes', async () => {
+  const bytes = (html) => ['gzip', 'brotli'].map((name) => Number(html.match(new RegExp(`data-${name}="(\\d+)"`))[1]))
+  for (const [size, count] of [['', 11], ['crops/', 100]]) {
+    const html = await readPage(`loading/optimized/${size}`)
+    assert.equal((html.match(/<div class="loading-preview sqip sqip-\d+" aria-hidden="true">/g) ?? []).length, count)
+    assert.equal((html.match(/\.sqip-\d+\{background-image:url\("data:image\/svg/g) ?? []).length, count)
+    const defaults = bytes(await readPage(`loading/${size}`))
+    bytes(html).forEach((value, index) => assert.ok(value < defaults[index], `${value} < ${defaults[index]}`))
+    for (const value of defaults) assert.ok(html.includes(value.toLocaleString('en-US')))
+  }
+})
