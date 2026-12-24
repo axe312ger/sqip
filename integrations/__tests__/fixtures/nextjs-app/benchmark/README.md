@@ -34,9 +34,20 @@ node benchmark/measure.mjs http://127.0.0.1:3100
 
 The fixture build runs `npm run benchmark:prepare` before `next build --webpack`.
 If invoking `next build` directly, run that preparation command first. The
-benchmark routes use no `?sqip` imports; fixture `/` remains a separate loader
-smoke test, runnable from the root with
+benchmark routes use no `?sqip` imports; fixture `/` exercises `withSqip`, static and public `next/image` sources,
+and the direct SVG placeholder, runnable from the root with
 `NEXT_TELEMETRY_DISABLED=1 npm run test:integration -- integrations/__tests__/nextjs.integration.test.ts`.
+
+The integration test runs dev and build/start serially with both Turbopack and
+webpack. HTTP assertions run by default; opt into the browser hold/decode and
+layout checks using an existing Playwright installation, for example:
+
+```sh
+PLAYWRIGHT_MODULE=/absolute/path/to/playwright NEXT_TELEMETRY_DISABLED=1 npm run test:integration -- integrations/__tests__/nextjs.integration.test.ts
+```
+
+Browser screenshots are written under the system temporary directory in
+`sqip-next-browser`. Browser binaries are not installed by this fixture.
 
 ## What was measured
 
