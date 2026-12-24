@@ -36,13 +36,18 @@ By combining plugins you can use it for several purposes:
 
 Check out the [interactive demo](https://sqip.vercel.app/) to compare all plugins and configurations side by side. See the [interactive benchmark](https://sqip.vercel.app/benchmark) for generation timings and served SVG, WebP and JPEG sizes across eight inputs.
 
-To reproduce the timings on a quiet machine:
+To reproduce the timings on a quiet machine, run from the repository root:
 
 ```sh
-npm run build
+npm run build --workspace=packages
 node --import tsx demo-app/scripts/benchmark.ts --smoke
 node --import tsx demo-app/scripts/benchmark.ts
 ```
+
+The full run requires the original `demo/public/original/hashbite-consent-manager-logo.png`.
+Place a local copy at that path before running; the original is git-ignored and the
+processed reference is not a substitute. The script checks required originals and custom
+shape files before sampling. The beach-only smoke does not require the logo.
 
 The full run writes raw samples, per-image results and machine provenance to
 `demo-app/generated/benchmark.json`. Browser examples and size measurements use

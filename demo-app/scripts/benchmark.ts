@@ -10,6 +10,7 @@ import sharp from 'sharp'
 import { variants } from '../src/data/variants.js'
 import dataset from '../generated/dataset.json' with { type: 'json' }
 import { runBlurTestBase, runDerivedVariant, runVariant } from './run-variant.js'
+import { preflightBenchmarkSources } from './variant-inputs.js'
 
 const app = fileURLToPath(new URL('../', import.meta.url))
 const root = resolve(app, '..')
@@ -23,6 +24,11 @@ assert.equal(variants.length, 30)
 const selected = smoke
   ? variants.filter(v => ['thumbnail', 'sqip-default', 'sqip-pixels', 'sqip-triangle', 'lqip-modern-webp'].includes(v.name) || v.deriveFrom)
   : variants
+
+await preflightBenchmarkSources(inputs.map(image => image.originalPath), selected).catch((error: Error) => {
+  console.error(error.message)
+  process.exit(1)
+})
 
 const provenance = {
   revision: git('rev-parse', 'HEAD'),

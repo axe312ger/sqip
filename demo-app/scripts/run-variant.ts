@@ -3,6 +3,7 @@ import lqipModern from 'lqip-modern'
 import { sqip, resolvePlugins } from 'sqip'
 import type { SqipImageMetadata } from 'sqip'
 import type { VariantConfig } from '../src/data/variants.js'
+import { resolveVariantPlugins } from './variant-inputs.js'
 
 function dataURItoBuffer(dataURI: string): Buffer {
   const base64Match = dataURI.match(/^data:[^;]+;base64,(.+)$/)
@@ -31,7 +32,7 @@ export async function runVariant(
   }
 
   // sqip variant
-  const plugins = variant.sqipConfig!.plugins
+  const plugins = resolveVariantPlugins(variant.sqipConfig!)
   const result = await sqip({ input: imagePath, plugins, silent: true })
   const { content, metadata } = Array.isArray(result) ? result[0] : result
 
@@ -60,7 +61,7 @@ export async function runDerivedVariant(
   // don't leak between variants
   const metadata: SqipImageMetadata = { ...baseMetadata }
 
-  const plugins = await resolvePlugins(variant.sqipConfig!.plugins)
+  const plugins = await resolvePlugins(resolveVariantPlugins(variant.sqipConfig!))
 
   for (const { options: pluginOptions, Plugin } of plugins) {
     const plugin = new Plugin({
