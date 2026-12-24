@@ -1,9 +1,8 @@
 ---
 import { brotliCompressSync, constants, gzipSync } from 'node:zlib'
-import { groupPreviews } from 'sqip'
-import SvgoPlugin from 'sqip-plugin-svgo'
 import Layout from '../layouts/Layout.astro'
 import data from '../../generated/loading.json'
+import optimizedData from '../../generated/loading-optimized.json'
 
 interface Props {
   variant: 'default' | 'shapes' | 'optimized'
@@ -25,15 +24,7 @@ const originals = import.meta.glob('../../../demo/public/original/*.jpg', {
   eager: true, import: 'default', query: '?url&no-inline',
 }) as Record<string, string>
 const escapeAttr = (text: string) => text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
-// The same previews as on the default page, so the byte counts compare like with like.
-const svgo = new SvgoPlugin({
-  pluginOptions: { colorLevels: 16 },
-  options: {},
-  sqipConfig: { input: '-', plugins: [] },
-})
-const grouped = optimized && groupPreviews(entries.map(({ previews: [uri] }) =>
-  svgo.apply(Buffer.from(decodeURIComponent(uri.slice(uri.indexOf(',') + 1))))
-))
+const grouped = optimized && (crops ? optimizedData.crops : optimizedData.photos)
 const cards = entries.map((entry, index) => {
   const original = 'original' in entry ? entry.original : entry.name
   const source = original.replace(/(?:-\d+-unsplash)?\.jpg$/, '').replaceAll('-', ' ')

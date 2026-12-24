@@ -6,7 +6,6 @@
   "scripts": {
     "generate": "node --import tsx scripts/generate-data.ts",
     "dev": "astro dev",
-    "prebuild": "cd .. && npm run build -w sqip && npm run build -w sqip-plugin-svgo",
     "build": "astro build",
     "preview": "astro preview"
   },
