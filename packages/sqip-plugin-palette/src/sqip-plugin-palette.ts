@@ -11,6 +11,7 @@ import {
 import { _collections } from 'svgo'
 
 import { mapStyle } from './map-style.js'
+import { mergePaintedCells } from './merge-cells.js'
 
 const OPAQUE_HEX = /^#(?:[\da-f]{3}|[\da-f]{6})$/i
 
@@ -84,6 +85,7 @@ export default class PalettePlugin extends SqipPlugin {
       const style = node.getAttribute('style')
       if (style !== null) node.setAttribute('style', mapStyle(style, recolour))
     }
+    mergePaintedCells(svg.node)
     return Buffer.from(svg.svg())
   }
 }
