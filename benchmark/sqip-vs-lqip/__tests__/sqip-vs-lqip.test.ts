@@ -70,7 +70,10 @@ describe('measurement', () => {
     ['blurhash', 'canvas-js', 'spread', 10],
     ['sqip-default', 'inline-svg', 'spread', 25],
     ['sqip-default-q16', 'group-previews', 'spread', 25],
-    ['logo-grid', 'hoisted', 'adjacent', 5]
+    ['logo-grid', 'hoisted', 'adjacent', 5],
+    ['shapes3-q16', 'group-previews', 'spread', 25],
+    ['primitive4-blur', 'mini-uri-img', 'adjacent', 10],
+    ['lqip-12-webp', 'native-img', 'spread', 25]
   ] as const)('%s / %s / %s / N=%i is recomputed from the snapshot', async (name, strategy, layout, n) => {
     const m = await loadMethod(name)
     const s = STRATEGIES[m.kind].find((x) => x.name === strategy)

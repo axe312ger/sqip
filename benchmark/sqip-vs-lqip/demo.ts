@@ -6,7 +6,7 @@ import path from 'node:path'
 import sharp from 'sharp'
 
 import { measure } from '../multi-preview/sizing.ts'
-import { miniUriImg, nativeImg } from '../multi-preview/strategies/baselines.ts'
+import { inlineSvg, miniUriImg, nativeImg } from '../multi-preview/strategies/baselines.ts'
 import { groupPreviewsStrategy } from '../multi-preview/strategies/built.ts'
 import { hoistedInline } from '../multi-preview/strategies/hoisted.ts'
 import type { Strategy } from '../multi-preview/types.ts'
@@ -36,7 +36,10 @@ export const CURATED: Curated[] = [
   { slug: 'sqip-default', title: 'SQIP default (blurred)', method: 'sqip-default', strategy: miniUriImg, summary: 'The sqip default chain (primitive, blur, svgo) as an SVG data URI. Variant A.', snippet: "const result = await sqip({ input: 'photo.jpg' })\nresult.metadata.dataURI" },
   { slug: 'sqip-grouped', title: 'SQIP default, colorLevels 16 + groupPreviews', method: 'sqip-default-q16', strategy: groupPreviewsStrategy, summary: 'The default chain with 16 colour levels, all previews in one shared stylesheet. The optimised variant A.', snippet: "plugins: ['primitive', 'blur', { name: 'svgo', options: { colorLevels: 16 } }]\nconst { css, classFor } = groupPreviews(results)" },
   { slug: 'triangle', title: 'SQIP triangle (no blur)', method: 'triangle', strategy: miniUriImg, summary: 'Unblurred triangles as an SVG data URI. Variant B, an abstract style.', snippet: "plugins: ['triangle', 'svgo', 'data-uri']" },
-  { slug: 'logo-grid', title: 'SQIP logo grid (shared symbol)', method: 'logo-grid', strategy: hoistedInline, viewBox: true, summary: 'A pixels grid where every cell is the same logo shape, inline SVG with the shape sent once per page as a shared symbol. Variant B, a brand style.', snippet: "plugins: [{ name: 'pixels', options: { pixels: 8 } }, { name: 'shape-transform', options: { shape: './osi-solid.svg' } }, 'svgo']" }
+  { slug: 'logo-grid', title: 'SQIP logo grid (shared symbol)', method: 'logo-grid', strategy: hoistedInline, viewBox: true, summary: 'A pixels grid where every cell is the same logo shape, inline SVG with the shape sent once per page as a shared symbol. Variant B, a brand style.', snippet: "plugins: [{ name: 'pixels', options: { pixels: 8 } }, { name: 'shape-transform', options: { shape: './osi-solid.svg' } }, 'svgo']" },
+  { slug: 'shapes-2', title: 'SQIP 2 shapes, colorLevels 16', method: 'shapes2-q16', strategy: inlineSvg, summary: 'Two fitted shapes plus the background, 16 colour levels, inline SVG. The smallest SQIP in the benchmark, about as many bytes as an 8 px LQIP on a 25-photo page. Variant B, a flat style.', snippet: "plugins: [{ name: 'shapes', options: { numberOfShapes: 2 } }, { name: 'svgo', options: { colorLevels: 16 } }]" },
+  { slug: 'shapes-4', title: 'SQIP 4 shapes, colorLevels 16', method: 'shapes4-q16', strategy: inlineSvg, summary: 'Four fitted shapes, 16 colour levels, inline SVG: below the 16 px LQIP in bytes, less similar to the photo. Variant B.', snippet: "plugins: [{ name: 'shapes', options: { numberOfShapes: 4 } }, { name: 'svgo', options: { colorLevels: 16 } }]" },
+  { slug: 'primitive-3-blur', title: 'SQIP 3 primitives + blur, colorLevels 16', method: 'primitive3-blur-q16', strategy: inlineSvg, viewBox: true, summary: 'The default blurred look with 3 instead of 8 primitives, inline SVG: less than half the bytes of the default. Variant A, reduced.', snippet: "plugins: [{ name: 'primitive', options: { numberOfPrimitives: 3 } }, 'blur', { name: 'svgo', options: { colorLevels: 16 } }]" }
 ]
 
 const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')

@@ -3,7 +3,9 @@
 //   node benchmark/sqip-vs-lqip/run.ts --check         recompute and compare with results/results.json (exit 1 on drift)
 //   node benchmark/sqip-vs-lqip/run.ts --md            rewrite results.md and the demo data from results.json and browser.json
 //   node benchmark/sqip-vs-lqip/run.ts --regenerate [generator …]   rebuild corpus/ from the photos, then exit
+import { availableParallelism } from 'node:os'
 import { isDeepStrictEqual } from 'node:util'
+import { Worker } from 'node:worker_threads'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 
@@ -14,11 +16,10 @@ import {
   ORDER_SEEDS,
   PREVIEW_WIDTH
 } from './config.ts'
-import { loadMethods } from './corpus.ts'
+import { loadMethods, METHOD_NAMES } from './corpus.ts'
 import { DEMO_DATA, demoData, writeDemoData } from './demo.ts'
-import { measureAll } from './measure.ts'
-import { type Results, resultsMd } from './report.ts'
-import { contactSheet, similarity } from './similarity.ts'
+import { curve, curveSvg, type Results, resultsMd } from './report.ts'
+import { contactSheet } from './similarity.ts'
 
 const args = process.argv.slice(2)
 const OUT = path.join(import.meta.dirname, 'results')
@@ -41,15 +42,44 @@ if (args[0] === '--md') {
   const res = JSON.parse(await readFile(JSON_PATH, 'utf8')) as Results
   const methods = await loadMethods()
   await writeFile(path.join(OUT, 'results.md'), resultsMd(res, methods, await readBrowser()))
+  await writeFile(path.join(OUT, 'curve.svg'), curveSvg(curve(res, await readBrowser())))
   await writeDemoData(methods, await readBrowser())
   process.exit(0)
 }
 
-const round = (v: number) => Math.round(v * 1e4) / 1e4
-const roundSim = <T>(v: T): T =>
-  JSON.parse(JSON.stringify(v), (_, x) => (typeof x === 'number' ? round(x) : x))
+/** Methods are measured in parallel workers (brotli 11 dominates), each pulling the next method; rows keep METHOD_NAMES order. */
+async function measureParallel(names: string[]) {
+  type Done = { rows: Results['rows']; sim: Results['similarity'][0] }
+  const done = new Map<string, Done>()
+  const queue = [...names]
+  await Promise.all(
+    Array.from({ length: Math.min(names.length, availableParallelism()) }, () =>
+      new Promise<void>((resolve, reject) => {
+        const w = new Worker(new URL('./worker.ts', import.meta.url))
+        const next = () => {
+          const name = queue.shift()
+          if (name) w.postMessage(name)
+          else w.terminate().then(() => resolve(), reject)
+        }
+        w.on('message', (m) => {
+          if (!m.ready) {
+            done.set(m.name, m)
+            log(`measured ${m.name} (${done.size}/${names.length})`)
+          }
+          next()
+        })
+        w.on('error', reject)
+      })
+    )
+  )
+  return {
+    rows: names.flatMap((n) => (done.get(n) as Done).rows),
+    similarity: names.map((n) => (done.get(n) as Done).sim)
+  }
+}
 
 const methods = await loadMethods()
+const measured = await measureParallel(METHOD_NAMES)
 const results: Results = {
   meta: {
     photos: methods[0].previews.length,
@@ -59,12 +89,8 @@ const results: Results = {
     previewWidth: PREVIEW_WIDTH,
     displayWidth: DISPLAY_WIDTH
   },
-  rows: measureAll(methods, log),
-  similarity: []
-}
-for (const m of methods) {
-  log(`similarity ${m.name}`)
-  results.similarity.push(roundSim(await similarity(m)))
+  rows: measured.rows,
+  similarity: measured.similarity
 }
 
 if (args[0] === '--check') {
@@ -91,6 +117,7 @@ if (args[0] === '--check') {
 await mkdir(OUT, { recursive: true })
 await writeFile(JSON_PATH, JSON.stringify(results) + '\n')
 await writeFile(path.join(OUT, 'results.md'), resultsMd(results, methods, await readBrowser()))
+await writeFile(path.join(OUT, 'curve.svg'), curveSvg(curve(results, await readBrowser())))
 const SHEET = [
   'lqip-8-webp',
   'lqip-16-webp',
@@ -102,6 +129,9 @@ const SHEET = [
   'primitive-noblur',
   'triangle',
   'shapes',
+  'shapes4-q16',
+  'shapes2-q16',
+  'primitive3-blur-q16',
   'pixels',
   'pixels-palette',
   'logo-grid',

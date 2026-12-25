@@ -102,7 +102,7 @@ test('placeholder comparison pages: index, nav link and 25 photos with one place
   assert.match(await readPage(''), /href="\/placeholders"/)
   assert.match(index, /pagespeed\.web\.dev/)
   const slugs = [...index.matchAll(/<tr data-page="([a-z0-9-]+)"/g)].map((m) => m[1])
-  assert.deepEqual(slugs, ['none', 'lqip-16-webp', 'lqip-32-webp', 'blurhash', 'sqip-default', 'sqip-grouped', 'triangle', 'logo-grid'])
+  assert.deepEqual(slugs, ['none', 'lqip-16-webp', 'lqip-32-webp', 'blurhash', 'sqip-default', 'sqip-grouped', 'triangle', 'logo-grid', 'shapes-2', 'shapes-4', 'primitive-3-blur'])
   const photos = await readdir(new URL('../dist/compare-photos/', import.meta.url))
   for (const slug of slugs) {
     const html = await readPage(`placeholders/${slug}/`)
@@ -116,4 +116,7 @@ test('placeholder comparison pages: index, nav link and 25 photos with one place
   assert.equal((blurhash.match(/<canvas [^>]*data-bh="/g) ?? []).length, 25)
   assert.match(blurhash, /<script>\(\(\)=>/)
   assert.equal((await readPage('placeholders/logo-grid/')).match(/<symbol/g)?.length, 1)
+  // reduced variants are inline SVG that scales to the card: every one has a viewBox
+  for (const slug of ['shapes-2', 'shapes-4', 'primitive-3-blur'])
+    assert.equal((await readPage(`placeholders/${slug}/`)).match(/<svg class="pc-ph"[^>]*viewBox=/g)?.length, 25, slug)
 })

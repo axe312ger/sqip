@@ -12,7 +12,7 @@ export const NS = [1, 5, 10, 25]
 export const ORDER_SEEDS = [1, 2, 3, 4, 5, 6]
 export const LAYOUTS = ['adjacent', 'spread'] as const
 
-export const LQIP_WIDTHS = [8, 16, 32]
+export const LQIP_WIDTHS = [8, 12, 16, 32]
 export const LQIP_FORMATS = ['webp', 'jpeg', 'avif', 'png'] as const
 export type LqipFormat = (typeof LQIP_FORMATS)[number]
 /** Encoder settings: what a typical LQIP build step uses (sharp). */
@@ -41,6 +41,37 @@ export interface Family {
   /** Generators taken from one sqip run: svgo applied to the final or the raw (first plugin) output, optionally with colorLevels 16. */
   stages: { generator: string; from: 'final' | 'raw'; q16: boolean; variant: 'A' | 'B'; label: string }[]
 }
+
+/** Detail sweep: fewer shapes, primitives and pixels than the defaults, with and without blur. */
+const SWEEP_FAMILIES: Family[] = [
+  ...[2, 3, 4, 6].map((n) => ({
+    name: `shapes${n}`,
+    plugins: [{ name: 'shapes', options: { numberOfShapes: n } }],
+    stages: [
+      { generator: `shapes${n}`, from: 'final' as const, q16: false, variant: 'B' as const, label: `shapes ${n} (no blur)` },
+      { generator: `shapes${n}-q16`, from: 'final' as const, q16: true, variant: 'B' as const, label: `shapes ${n}, colorLevels 16` }
+    ]
+  })),
+  ...[3, 4, 6].map((n) => ({
+    name: `primitive${n}`,
+    plugins: [{ name: 'primitive', options: { numberOfPrimitives: n, mode: 0 } }, blur],
+    stages: [
+      { generator: `primitive${n}-blur`, from: 'final' as const, q16: false, variant: 'A' as const, label: `primitive ${n} + blur` },
+      { generator: `primitive${n}-blur-q16`, from: 'final' as const, q16: true, variant: 'A' as const, label: `primitive ${n} + blur, colorLevels 16` },
+      { generator: `primitive${n}`, from: 'raw' as const, q16: false, variant: 'B' as const, label: `primitive ${n}, no blur` },
+      { generator: `primitive${n}-q16`, from: 'raw' as const, q16: true, variant: 'B' as const, label: `primitive ${n}, no blur, colorLevels 16` }
+    ]
+  })),
+  ...[3, 4, 5].map((n) => ({
+    name: `pixels${n}`,
+    plugins: [{ name: 'pixels', options: { pixels: n } }, blur],
+    stages: [
+      { generator: `pixels${n}-blur`, from: 'final' as const, q16: false, variant: 'A' as const, label: `pixels ${n} + blur` },
+      { generator: `pixels${n}`, from: 'raw' as const, q16: false, variant: 'B' as const, label: `pixels ${n}, no blur` },
+      { generator: `pixels${n}-q16`, from: 'raw' as const, q16: true, variant: 'B' as const, label: `pixels ${n}, no blur, colorLevels 16` }
+    ]
+  }))
+]
 
 export const FAMILIES: Family[] = [
   {
@@ -119,7 +150,8 @@ export const FAMILIES: Family[] = [
       { generator: 'logo-shapes', from: 'final', q16: false, variant: 'B', label: 'shapes fitted with the osi-solid shape' },
       { generator: 'logo-shapes-q16', from: 'final', q16: true, variant: 'B', label: 'logo shapes, colorLevels 16' }
     ]
-  }
+  },
+  ...SWEEP_FAMILIES
 ]
 
 export const lqipName = (w: number, f: LqipFormat) => `lqip-${w}-${f}`
