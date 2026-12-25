@@ -29,7 +29,6 @@ const fmt = (v: number | null | undefined, digits = 0) => (v == null ? '–' : v
     <p class="note">Bytes: what the placeholders add to the compressed gallery HTML of that page, per photo (Brotli quality 11, gzip level 9), including the shared CSS or script a method needs. The photo files are the same on every page and not counted. SSIM: similarity to the photo at 400 px in Chromium (1 = identical). It undervalues deliberate styles like the logo grid.</p>
     <h2>Measure with PageSpeed Insights</h2>
     <ol>
-      <li>Deploy the demo app.</li>
       <li>Open <a href="https://pagespeed.web.dev/">pagespeed.web.dev</a> and test each page above with its full URL, starting with <a href="/placeholders/none/">No placeholder</a> as the reference.</li>
       <li>Compare the transfer size of the HTML document and LCP. The photos are identical and lazy-loaded on every page, so differences come from the placeholders.</li>
     </ol>

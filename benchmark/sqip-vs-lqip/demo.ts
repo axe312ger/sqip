@@ -30,6 +30,7 @@ interface Curated {
 
 export const CURATED: Curated[] = [
   { slug: 'none', title: 'No placeholder', summary: 'Only the photos. The reference page: every other page adds its placeholders to this one.', snippet: '<img src="photo.webp" width="1200" height="800" loading="lazy" alt="…">' },
+  { slug: 'lqip-8-webp', title: 'LQIP 8 px WebP', method: 'lqip-8-webp', strategy: nativeImg, summary: 'An 8 px wide WebP as a base64 data URI: the smallest LQIP in the benchmark.', snippet: "await sharp('photo.jpg').resize(8).webp({ quality: 50 }).toBuffer()" },
   { slug: 'lqip-16-webp', title: 'LQIP 16 px WebP', method: 'lqip-16-webp', strategy: nativeImg, summary: 'A 16 px wide WebP as a base64 data URI, scaled up by the browser. The benchmark\'s recommended default.', snippet: "await sharp('photo.jpg').resize(16).webp({ quality: 50 }).toBuffer()\n// <img src=\"data:image/webp;base64,…\" alt=\"\"> behind the photo" },
   { slug: 'lqip-32-webp', title: 'LQIP 32 px WebP', method: 'lqip-32-webp', strategy: nativeImg, summary: 'A 32 px wide WebP data URI: closer to the photo, about twice the bytes of 16 px.', snippet: "await sharp('photo.jpg').resize(32).webp({ quality: 50 }).toBuffer()" },
   { slug: 'blurhash', title: 'blurhash', method: 'blurhash', strategy: blurhashCanvas, summary: 'A 28 character blurhash per photo, decoded into a 32 px canvas by one inline script. Needs JavaScript.', snippet: "import { encode } from 'blurhash'\n// page: <canvas data-bh=\"…\" width=\"32\" height=\"24\"> + decode() from 'blurhash'" },
