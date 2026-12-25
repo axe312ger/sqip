@@ -50,13 +50,15 @@ const COLOR_FUNCTIONS = [
   String.raw`rgba?\(\s*(?:${N}\s*,\s*${N}\s*,\s*${N}|${P}\s*,\s*${P}\s*,\s*${P})${LEGACY_ALPHA}\s*\)`,
   String.raw`rgba?\(\s*(?:${N}%?|none)\s+(?:${N}%?|none)\s+(?:${N}%?|none)${MODERN_ALPHA}\s*\)`,
   String.raw`hsla?\(\s*${HUE}\s*,\s*${P}\s*,\s*${P}${LEGACY_ALPHA}\s*\)`,
-  String.raw`hsla?\(\s*(?:${HUE}|none)\s+(?:${N}%?|none)\s+(?:${N}%?|none)${MODERN_ALPHA}\s*\)`
+  String.raw`(?:hsla?|hwb)\(\s*(?:${HUE}|none)\s+(?:${N}%?|none)\s+(?:${N}%?|none)${MODERN_ALPHA}\s*\)`,
+  String.raw`(?:ok)?lab\(\s*(?:${N}%?|none)\s+(?:${N}%?|none)\s+(?:${N}%?|none)${MODERN_ALPHA}\s*\)`,
+  String.raw`(?:ok)?lch\(\s*(?:${N}%?|none)\s+(?:${N}%?|none)\s+(?:${HUE}|none)${MODERN_ALPHA}\s*\)`
 ].map((source) => new RegExp(`^${source}$`))
 const isColorFunction = (value: string) =>
   COLOR_FUNCTIONS.some((grammar) => grammar.test(value))
 // A valid `fill` value; invalid ones are ignored as CSS and SVG do.
-// shortcut: hwb(), lab(), lch(), oklab(), oklch(), color(), color-mix() and relative colors
-// count as invalid (so a fill="none" attribute stays in charge), add them when a generator emits them
+// shortcut: color(), color-mix() and relative colors count as invalid (so a fill="none"
+// attribute stays in charge), add them when a generator emits them
 function isPaint(value: string): boolean {
   const url = /^url\((?:"[^"]*"|'[^']*'|[^)\s]*)\)(?:\s+(.+))?$/.exec(value)
   if (url)
@@ -94,18 +96,24 @@ function inlineFill(style: string | null): string | undefined {
 
 // An axis-aligned rect as SVGO writes it: M0 0h300v187H0z, M10 20v100h100V20Z, …
 // Three or four alternating H/V edges (relative or absolute) that close back on the start.
-function isRectPath(d: string): boolean {
+// Returns the start point and the rect's extent relative to it, or null for other paths.
+interface RectPath {
+  start: number[]
+  min: number[]
+  size: number[]
+}
+function rectPath(d: string): RectPath | null {
   const tokens = d.match(PATH_TOKEN) ?? []
   if (tokens.at(-1)?.toLowerCase() === 'z') tokens.pop()
-  if (!/^m$/i.test(tokens[0] ?? '')) return false
+  if (!/^m$/i.test(tokens[0] ?? '')) return null
   const start = [Number(tokens[1]), Number(tokens[2])]
-  if (!start.every(Number.isFinite)) return false
+  if (!start.every(Number.isFinite)) return null
   // points relative to the start, so a huge origin cannot swallow small differences
   const points = [[0, 0]]
   for (let i = 3; i < tokens.length; i += 2) {
     const command = tokens[i]
     const value = Number(tokens[i + 1])
-    if (!/^[hv]$/i.test(command) || !Number.isFinite(value)) return false
+    if (!/^[hv]$/i.test(command) || !Number.isFinite(value)) return null
     const axis = command.toLowerCase() === 'h' ? 0 : 1
     const point = [...points[points.length - 1]]
     point[axis] =
@@ -115,20 +123,25 @@ function isRectPath(d: string): boolean {
     points.push(point)
   }
   const edges = points.length - 1
-  if (edges !== 3 && edges !== 4) return false
+  if (edges !== 3 && edges !== 4) return null
   const axes = tokens
     .filter((_, i) => i >= 3 && i % 2 === 1)
     .map((c) => c.toLowerCase())
-  if (axes.some((axis, i) => i > 0 && axis === axes[i - 1])) return false
+  if (axes.some((axis, i) => i > 0 && axis === axes[i - 1])) return null
   // tolerance per axis, so a huge x origin cannot hide a y mismatch
   const close = (axis: number, a: number, b: number) =>
     Math.abs(a - b) <= floatError(...points.map((p) => p[axis]))
   const [, , opposite, last] = points
-  if (close(0, opposite[0], 0) || close(1, opposite[1], 0)) return false
+  if (close(0, opposite[0], 0) || close(1, opposite[1], 0)) return null
   const lastAxis = axes[2] === 'h' ? 0 : 1
-  return edges === 4
-    ? close(0, points[4][0], 0) && close(1, points[4][1], 0)
-    : close(lastAxis, last[lastAxis], 0)
+  const closed =
+    edges === 4
+      ? close(0, points[4][0], 0) && close(1, points[4][1], 0)
+      : close(lastAxis, last[lastAxis], 0)
+  if (!closed) return null
+  const min = [0, 1].map((axis) => Math.min(...points.map((p) => p[axis])))
+  const max = [0, 1].map((axis) => Math.max(...points.map((p) => p[axis])))
+  return { start, min, size: [max[0] - min[0], max[1] - min[1]] }
 }
 
 function isUnfilled(node: HTMLElement | SVGElement): boolean {
@@ -277,21 +290,29 @@ export default class ShapePlugin extends SqipPlugin {
       if (!sizeKnown) return false
       if (el.node.parentNode !== canvas.node) return false
       if (el.node.getAttribute('transform')) return false
+      let left: number, top: number, width: number, height: number
       if (el.type === 'path') {
-        if (!isRectPath(el.node.getAttribute('d') ?? '')) return false
-      } else if (el.type !== 'rect') return false
-      const { x, y, width, height } = localBBox(el)
+        // measure from the path's own relative geometry, before rounding at the origin
+        const rect = rectPath(el.node.getAttribute('d') ?? '')
+        if (!rect) return false
+        left = rect.start[0] - canvasX + rect.min[0]
+        top = rect.start[1] - canvasY + rect.min[1]
+        ;[width, height] = rect.size
+      } else if (el.type === 'rect') {
+        const box = localBBox(el)
+        left = box.x - canvasX
+        top = box.y - canvasY
+        ;({ width, height } = box)
+      } else return false
       // Edge gaps relative to the viewport, tolerance scaled by the viewport size only,
       // so neither a huge origin nor a huge off-screen span can swallow a partial cover
-      const left = x - canvasX
-      const top = y - canvasY
       const epsX = floatError(canvasWidth)
       const epsY = floatError(canvasHeight)
       return (
         left <= epsX &&
         top <= epsY &&
-        left - canvasWidth + width >= -epsX &&
-        top - canvasHeight + height >= -epsY
+        left + width - canvasWidth >= -epsX &&
+        top + height - canvasHeight >= -epsY
       )
     }
 

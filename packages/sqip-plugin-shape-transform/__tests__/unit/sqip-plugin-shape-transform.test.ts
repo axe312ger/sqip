@@ -634,7 +634,8 @@ describe('sqip-plugin-shape-transform', () => {
     'fill: rgb(1, 2 3)',
     'fill: rgb(1%, 2, 3)',
     'fill: hsl(10, 20, 30)',
-    'fill: lab(50 20 30)'
+    'fill: lab(50, 20, 30)',
+    'fill: lch(50 20 30% 5)'
   ])(
     'invalid functional fill %j does not override fill="none"',
     async (style) => {
@@ -664,8 +665,35 @@ describe('sqip-plugin-shape-transform', () => {
     expect.soft($('svg > use')).toHaveLength(1)
   })
 
+  test('a rect ending exactly at the viewport start is a shape, not the background', async () => {
+    const $ = await applyShape({
+      content: Buffer.from(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><rect fill="#111" width="1" height="1"/><rect id="before" fill="#222" x="-1e16" y="0" width="1e16" height="1"/></svg>'
+      ),
+      metadata: { ...mockedMetadata, type: 'svg' }
+    } as SqipResult)
+    expect.soft($('svg > [fill="#111"]').not('use')).toHaveLength(1)
+    expect.soft($('#before')).toHaveLength(0)
+    expect.soft($('svg > use')).toHaveLength(1)
+  })
+
+  test('a fractional background path at a large viewBox origin stays', async () => {
+    const $ = await applyShape({
+      content: Buffer.from(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="1e9 0 .3 1"><path id="bg" fill="#111" d="M1e9 0h.3v1h-.3z"/><path id="fg" fill="#222" d="M1e9 0h.2v1h-.2z"/></svg>'
+      ),
+      metadata: { ...mockedMetadata, type: 'svg' }
+    } as SqipResult)
+    expect.soft($('#bg')).toHaveLength(1)
+    expect.soft($('#fg')).toHaveLength(0)
+    expect.soft($('svg > use')).toHaveLength(1)
+  })
+
   test.each([
     'fill: rgb(10 20 30 / .5)',
+    'fill: lab(50 20 30)',
+    'fill: oklch(70% 0.1 120deg / .5)',
+    'fill: hwb(120 10% 20%)',
     'fill: rgba(1, 2, 3, 0.5)',
     'fill: rgb(10% 20% none)',
     'fill: hsl(120deg 50% 40% / 50%)',
