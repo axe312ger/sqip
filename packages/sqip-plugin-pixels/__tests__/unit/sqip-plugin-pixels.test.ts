@@ -289,6 +289,11 @@ describe('pixels options', () => {
     expect($('svg').attr('height')).toBe('640')
   })
 
+  test('draws crisp edges, so scaling shows no lines between pixels', async () => {
+    const { $ } = await run(fileContent)
+    expect($('svg > g').attr('shape-rendering')).toBe('crispEdges')
+  })
+
   test('uses colors of the image', async () => {
     const { rects } = await run(await solidImage(10, 20, 30), { merge: false })
     expect(rects).toHaveLength(8 * 5)

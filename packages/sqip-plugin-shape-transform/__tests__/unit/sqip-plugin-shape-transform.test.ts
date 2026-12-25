@@ -348,6 +348,14 @@ describe('sqip-plugin-shape-transform', () => {
     expect($('use')).toHaveLength(1)
   })
 
+  test('drops the crisp edges of pixels, which would make shapes jagged', async () => {
+    const generated = await generate({ name: 'pixels', options: {} })
+    expect(generated.content.toString()).toContain('crispEdges')
+    const $ = await applyShape(generated, { shape: 'circle' })
+    expect($('use').length).toBeGreaterThan(0)
+    expect($('[shape-rendering]')).toHaveLength(0)
+  })
+
   test('different shapes get different ids', async () => {
     const generated = await generate({ name: 'pixels', options: { pixels: 2 } })
     const ids = await Promise.all(

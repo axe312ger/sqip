@@ -189,6 +189,11 @@ export default class ShapePlugin extends SqipPlugin {
       el.replace(use)
     }
 
+    // Meant for the replaced pixels, but would make curved shapes jagged
+    canvas
+      .find('[shape-rendering="crispEdges"]')
+      .forEach((el) => el.node.removeAttribute('shape-rendering'))
+
     for (const el of canvas.find('use')) {
       replacedSymbols.delete(hrefOf(el.node))
     }
