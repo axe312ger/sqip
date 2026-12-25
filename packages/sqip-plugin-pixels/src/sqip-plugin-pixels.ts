@@ -186,6 +186,8 @@ export default class PixelsPlugin extends SqipPlugin {
         )
         const top = edge(row === 0 ? -1 : row, cellHeight)
         const bottom = edge(row === rows - 1 ? rows + 1 : row + 1, cellHeight)
+        // Pixels smaller than one unit round to nothing and would block merging
+        if (right === left || bottom === top) continue
         cells.push({
           x: left,
           y: top,

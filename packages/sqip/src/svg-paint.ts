@@ -69,10 +69,11 @@ export function mapSvgPaint(
     return `rgba(${mapped.join(',')},${alpha})`
   }
   const hexAlpha = typeof alpha === 'string' ? alpha : ''
-  if (mapped.every((c) => c % 17 === 0) && hexAlpha[0] === hexAlpha[1]) {
-    return `#${mapped.map((c) => (c / 17).toString(16)).join('')}${hexAlpha.slice(0, 1)}`
+  const bytes = mapped.map(Math.round)
+  if (bytes.every((c) => c % 17 === 0) && hexAlpha[0] === hexAlpha[1]) {
+    return `#${bytes.map((c) => (c / 17).toString(16)).join('')}${hexAlpha.slice(0, 1)}`
   }
-  return `#${mapped.map((c) => c.toString(16).padStart(2, '0')).join('')}${hexAlpha}`
+  return `#${bytes.map((c) => c.toString(16).padStart(2, '0')).join('')}${hexAlpha}`
 }
 
 // Read declaration boundaries, leaving nested values, strings and comments intact.
