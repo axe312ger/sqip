@@ -42,8 +42,32 @@ export const blurhashCanvas: Strategy = {
   }
 }
 
+/** Root `<svg>` with a viewBox, so inline markup scales to the card like an `<img>` does. */
+export function withViewBox(markup: string, width: number, height: number): string {
+  const end = markup.indexOf('>')
+  const root = markup.slice(0, end)
+  if (!root.startsWith('<svg') || /\sviewBox=/.test(root)) return markup
+  return `<svg viewBox="0 0 ${width} ${height}"${markup.slice(4)}`
+}
+
+/**
+ * An inline strategy whose previews scale to the displayed size: primitive, pixels and
+ * logo-grid output has no root viewBox, so inline it would stay at its intrinsic 300 px.
+ */
+const scaled = (s: Strategy): Strategy => ({
+  name: `${s.name}-vb`,
+  render: (previews, ctx) => {
+    const r = s.render(previews, ctx)
+    return { ...r, perPreview: r.perPreview.map((m, i) => withViewBox(m, previews[i].width, previews[i].height)) }
+  }
+})
+
+export const inlineSvgScaled = scaled(inlineSvg)
+export const hoistedScaled = scaled(hoistedInline)
+
+/** Every embedding here scales to the card; data URIs and CSS backgrounds scale by themselves. */
 export const STRATEGIES: Record<Kind, Strategy[]> = {
   lqip: [nativeImg, groupPreviewsStrategy],
   blurhash: [blurhashCanvas],
-  svg: [miniUriImg, inlineSvg, groupPreviewsStrategy, hoistedInline]
+  svg: [miniUriImg, inlineSvgScaled, groupPreviewsStrategy, hoistedScaled]
 }

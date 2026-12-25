@@ -10,7 +10,7 @@ import { loadMethod, METHOD_NAMES } from '../corpus.ts'
 import { measureRow, order, perImage, type Row, spread } from '../measure.ts'
 import { PHOTOS } from '../photos.ts'
 import type { Results } from '../report.ts'
-import { STRATEGIES } from '../strategies.ts'
+import { STRATEGIES, withViewBox } from '../strategies.ts'
 
 const results = JSON.parse(
   readFileSync(path.join(import.meta.dirname, '../results/results.json'), 'utf8')
@@ -68,9 +68,10 @@ describe('measurement', () => {
   test.each([
     ['lqip-16-webp', 'native-img', 'adjacent', 25],
     ['blurhash', 'canvas-js', 'spread', 10],
-    ['sqip-default', 'inline-svg', 'spread', 25],
+    ['sqip-default', 'inline-svg-vb', 'spread', 25],
     ['sqip-default-q16', 'group-previews', 'spread', 25],
-    ['logo-grid', 'hoisted', 'adjacent', 5],
+    ['logo-grid', 'hoisted-vb', 'adjacent', 5],
+    ['pixels3-q16', 'inline-svg-vb', 'spread', 25],
     ['shapes3-q16', 'group-previews', 'spread', 25],
     ['primitive4-blur', 'mini-uri-img', 'adjacent', 10],
     ['lqip-12-webp', 'native-img', 'spread', 25]
@@ -91,5 +92,34 @@ describe('ssim', () => {
   test('identical images score 1, different ones less', () => {
     expect(ssim(flat(120), flat(120), 16, 16)).toBeCloseTo(1, 10)
     expect(ssim(flat(120), flat(30), 16, 16)).toBeLessThan(0.5)
+  })
+})
+
+describe('inline embeddings scale', () => {
+  test('withViewBox adds a viewBox only where the root has none', () => {
+    expect(withViewBox('<svg width="300" height="225"><rect/></svg>', 300, 225)).toBe('<svg viewBox="0 0 300 225" width="300" height="225"><rect/></svg>')
+    const has = '<svg width="300" height="225" viewBox="0 0 64 48"><path/></svg>'
+    expect(withViewBox(has, 300, 225)).toBe(has)
+  })
+
+  test('every inline SVG measured in results has a root viewBox', async () => {
+    for (const name of ['sqip-default', 'pixels3-q16', 'primitive3-blur-q16', 'logo-grid']) {
+      const m = await loadMethod(name)
+      for (const s of STRATEGIES.svg.filter((x) => x.name.endsWith('-vb'))) {
+        const r = s.render(m.previews, { layout: 'adjacent', n: m.previews.length })
+        for (const html of r.perPreview) expect(html.slice(0, html.indexOf('>'))).toMatch(/viewBox=/)
+      }
+    }
+  })
+})
+
+describe('REPORT.md', () => {
+  test('every decimal it quotes comes from the generated facts or tables', () => {
+    const read = (p: string) => readFileSync(path.join(import.meta.dirname, '..', p), 'utf8')
+    const generated = read('results/facts.md') + read('results/results.md')
+    // tool versions in the run line are not measurements
+    const versions = new Set(['24.18', '0.35', '8.18', '2.63'])
+    const missing = [...new Set(read('REPORT.md').match(/\d+\.\d+/g))].filter((n) => !versions.has(n) && !generated.includes(n))
+    expect(missing).toEqual([])
   })
 })

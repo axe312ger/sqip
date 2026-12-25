@@ -18,6 +18,7 @@ import {
 } from './config.ts'
 import { loadMethods, METHOD_NAMES } from './corpus.ts'
 import { DEMO_DATA, demoData, writeDemoData } from './demo.ts'
+import { factsMd } from './facts.ts'
 import { curve, curveSvg, type Results, resultsMd } from './report.ts'
 import { contactSheet } from './similarity.ts'
 
@@ -33,6 +34,7 @@ if (args[0] === '--regenerate') {
 }
 
 const BROWSER_PATH = path.join(OUT, 'browser.json')
+const FACTS_PATH = path.join(OUT, 'facts.md')
 const readBrowser = () =>
   readFile(BROWSER_PATH, 'utf8').then(JSON.parse, () => undefined)
 
@@ -43,6 +45,7 @@ if (args[0] === '--md') {
   const methods = await loadMethods()
   await writeFile(path.join(OUT, 'results.md'), resultsMd(res, methods, await readBrowser()))
   await writeFile(path.join(OUT, 'curve.svg'), curveSvg(curve(res, await readBrowser())))
+  await writeFile(FACTS_PATH, factsMd(res, await readBrowser()))
   await writeDemoData(methods, await readBrowser())
   process.exit(0)
 }
@@ -106,11 +109,15 @@ if (args[0] === '--check') {
     console.error('results differ from results/results.json')
     process.exit(1)
   }
+  if (factsMd(fresh, await readBrowser()) !== (await readFile(FACTS_PATH, 'utf8'))) {
+    console.error('results/facts.md is stale: run node benchmark/sqip-vs-lqip/run.ts --md')
+    process.exit(1)
+  }
   if ((await demoData(methods, await readBrowser())) !== (await readFile(DEMO_DATA, 'utf8'))) {
     console.error('demo-app/src/data/placeholder-compare.json is stale: run node benchmark/sqip-vs-lqip/run.ts --md')
     process.exit(1)
   }
-  console.log(`check ok: ${fresh.rows.length} rows, ${fresh.similarity.length} methods match results/results.json, demo data up to date`)
+  console.log(`check ok: ${fresh.rows.length} rows, ${fresh.similarity.length} methods match results/results.json, facts and demo data up to date`)
   process.exit(0)
 }
 
@@ -118,6 +125,7 @@ await mkdir(OUT, { recursive: true })
 await writeFile(JSON_PATH, JSON.stringify(results) + '\n')
 await writeFile(path.join(OUT, 'results.md'), resultsMd(results, methods, await readBrowser()))
 await writeFile(path.join(OUT, 'curve.svg'), curveSvg(curve(results, await readBrowser())))
+await writeFile(FACTS_PATH, factsMd(results, await readBrowser()))
 const SHEET = [
   'lqip-8-webp',
   'lqip-16-webp',

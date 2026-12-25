@@ -67,6 +67,7 @@ const SWEEP_FAMILIES: Family[] = [
     plugins: [{ name: 'pixels', options: { pixels: n } }, blur],
     stages: [
       { generator: `pixels${n}-blur`, from: 'final' as const, q16: false, variant: 'A' as const, label: `pixels ${n} + blur` },
+      { generator: `pixels${n}-blur-q16`, from: 'final' as const, q16: true, variant: 'A' as const, label: `pixels ${n} + blur, colorLevels 16` },
       { generator: `pixels${n}`, from: 'raw' as const, q16: false, variant: 'B' as const, label: `pixels ${n}, no blur` },
       { generator: `pixels${n}-q16`, from: 'raw' as const, q16: true, variant: 'B' as const, label: `pixels ${n}, no blur, colorLevels 16` }
     ]
