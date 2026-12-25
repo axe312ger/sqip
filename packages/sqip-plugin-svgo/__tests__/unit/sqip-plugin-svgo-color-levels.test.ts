@@ -79,6 +79,8 @@ describe('sqip-plugin-svgo colorLevels', () => {
     expect(style('fill:#7a1e09 !important;stroke:#7a1e09')).toContain(
       'fill:#721 !important;stroke:#721'
     )
+    // strings elsewhere in the style no longer block quantising
+    expect(style(`fill:#7a1e09;--n:'x'`)).toContain(`fill:#721;--n:'x'`)
     const start = performance.now()
     style(`fill:${' '.repeat(5000)}!invalid`)
     expect(performance.now() - start).toBeLessThan(1000)

@@ -240,6 +240,33 @@ test.each([
   )
 })
 
+test('a swatch missing from a flat image falls back to the background', async () => {
+  const metadata: SqipImageMetadata = {
+    ...mockedMetadata,
+    type: 'svg',
+    backgroundColor: '#FFFFFF00',
+    palette: { ...mockedMetadata.palette, DarkMuted: undefined }
+  }
+  const $ = load(
+    await apply(wrap('<rect fill="#000"/>'), ['DarkMuted'], metadata)
+  )
+  expect($('rect').attr('fill')).toBe('#fff')
+})
+
+test.each([['#12'], ['#12345678'], [''], 'a,,b'])(
+  'rejects a malformed palette %j in the constructor',
+  (option) => {
+    expect(
+      () =>
+        new PalettePlugin({
+          pluginOptions: { palette: option },
+          options: {},
+          sqipConfig: { input: 'mocked', plugins: ['palette'] }
+        })
+    ).toThrow(/palette/i)
+  }
+)
+
 test('rejects raster input with a clear SVG-only error', async () => {
   await expect(
     apply('raster bytes', palette, { ...mockedMetadata, type: 'pixel' })
