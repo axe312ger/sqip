@@ -1,6 +1,6 @@
 {
   "name": "sqip-plugin-potrace",
-  "version": "1.0.0-beta.4",
+  "version": "1.0.0-beta.5",
   "type": "module",
   "description": "SQIP plugin to trace raster images into SVG vector paths",
   "author": "Benedikt Rötsch <benedikt@hashbite.net>",
@@ -32,7 +32,7 @@
   },
   "dependencies": {
     "@gatsbyjs/potrace": "^3.0.0",
-    "sqip": "^1.0.0-beta.4"
+    "sqip": "^1.0.0-beta.5"
   },
   "devDependencies": {
     "cheerio": "^1.0.0"

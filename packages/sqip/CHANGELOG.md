@@ -3,6 +3,19 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.0.0-beta.5](https://github.com/axe312ger/sqip/compare/sqip%401.0.0-beta.4...sqip%401.0.0-beta.5) (2026-12-25)
+
+### Bug Fixes
+
+* **palette:** fall back for missing swatches, validate early, share style rewriter with svgo ([850d822](https://github.com/axe312ger/sqip/commit/850d82275fb84fefb6392f3ae1ad5fe3f9eabaaa))
+* **sqip:** mergeRects returns sparse input with a huge grid unchanged ([6040099](https://github.com/axe312ger/sqip/commit/604009953de8f91cd0edf4ac0691417f9e9bf525))
+
+### Features
+
+* **palette:** recolour SVG paints to an ordered palette ([09b5160](https://github.com/axe312ger/sqip/commit/09b5160b671735ac5c1b08aea2e409686436ba55))
+* **sqip:** mergeRects helper merges equal neighbouring rects ([0a54819](https://github.com/axe312ger/sqip/commit/0a5481921dc951de1810da840fdc4cc8286c7a5a))
+
+
 # [1.0.0-beta.4](https://github.com/axe312ger/sqip/compare/sqip%401.0.0-beta.3...sqip%401.0.0-beta.4) (2026-12-24)
 
 ### Features

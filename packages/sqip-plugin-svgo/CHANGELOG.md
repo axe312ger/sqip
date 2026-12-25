@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.0.0-beta.5](https://github.com/axe312ger/sqip/compare/sqip-plugin-svgo%401.0.0-beta.4...sqip-plugin-svgo%401.0.0-beta.5) (2026-12-25)
+
+### Bug Fixes
+
+* **palette:** fall back for missing swatches, validate early, share style rewriter with svgo ([850d822](https://github.com/axe312ger/sqip/commit/850d82275fb84fefb6392f3ae1ad5fe3f9eabaaa))
+
+### Features
+
+* **palette:** recolour SVG paints to an ordered palette ([09b5160](https://github.com/axe312ger/sqip/commit/09b5160b671735ac5c1b08aea2e409686436ba55))
+
+
 # [1.0.0-beta.4](https://github.com/axe312ger/sqip/compare/sqip-plugin-svgo%401.0.0-beta.3...sqip-plugin-svgo%401.0.0-beta.4) (2026-12-24)
 
 ### Features
