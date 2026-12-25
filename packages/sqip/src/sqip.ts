@@ -523,6 +523,7 @@ export async function sqip(
 }
 
 export * from './helpers.js'
+export * from './merge-rects.js'
 
 export const mockedMetadata: SqipImageMetadata = {
   filename: 'mocked',
