@@ -1,0 +1,46 @@
+---
+import Layout from '../../layouts/Layout.astro'
+import data from '../../data/placeholder-compare.json'
+
+const pages = data.pages
+const fmt = (v: number | null | undefined, digits = 0) => (v == null ? '–' : v.toFixed(digits))
+---
+<Layout title="Placeholders compared · SQIP Demo">
+  <main class="container pc-index">
+    <h1>Placeholders compared</h1>
+    <p class="subtitle">The same {data.photos} photos on every page, each with one placeholder method. Open a page to see it load; run each URL through PageSpeed Insights to compare real loading.</p>
+    <table>
+      <thead>
+        <tr><th>Page</th><th>Embedding</th><th>Brotli B/photo</th><th>gzip B/photo</th><th>Raw B/photo</th><th>SSIM</th></tr>
+      </thead>
+      <tbody>
+        {pages.map((p) => (
+          <tr data-page={p.slug}>
+            <td><a href={`/placeholders/${p.slug}/`}>{p.title}</a></td>
+            <td>{p.strategy ?? '–'}</td>
+            <td>{fmt(p.bytesPerImage?.br11)}</td>
+            <td>{fmt(p.bytesPerImage?.gzip9)}</td>
+            <td>{fmt(p.bytesPerImage?.raw)}</td>
+            <td>{fmt(p.ssim, 3)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="note">Bytes: what the placeholders add to the compressed gallery HTML of that page, per photo (Brotli quality 11, gzip level 9), including the shared CSS or script a method needs. The photo files are the same on every page and not counted. SSIM: similarity to the photo at 400 px in Chromium (1 = identical). It undervalues deliberate styles like the logo grid.</p>
+    <h2>Measure with PageSpeed Insights</h2>
+    <ol>
+      <li>Deploy the demo app.</li>
+      <li>Open <a href="https://pagespeed.web.dev/">pagespeed.web.dev</a> and test each page above with its full URL, starting with <a href="/placeholders/none/">No placeholder</a> as the reference.</li>
+      <li>Compare the transfer size of the HTML document and LCP. The photos are identical and lazy-loaded on every page, so differences come from the placeholders.</li>
+    </ol>
+    <p>The full benchmark (25 methods, N = 1 to 25, gzip and Brotli, image orders) is in <code>benchmark/sqip-vs-lqip/REPORT.md</code>. Photo credits are on each page; licences in <code>benchmark/sqip-vs-lqip/CREDITS.md</code>.</p>
+  </main>
+</Layout>
+
+<style>
+  .pc-index table { border-collapse: collapse; width: 100%; margin: 1rem 0; background: var(--bg-card); }
+  .pc-index th, .pc-index td { padding: .45rem .6rem; border-bottom: 1px solid var(--border); text-align: right; }
+  .pc-index th:first-child, .pc-index td:first-child, .pc-index th:nth-child(2), .pc-index td:nth-child(2) { text-align: left; }
+  .pc-index .note { color: var(--text-muted); }
+  @media (max-width: 600px) { .pc-index { padding: 1rem; } .pc-index table { font-size: .85rem; } }
+</style>

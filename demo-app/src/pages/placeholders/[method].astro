@@ -1,0 +1,34 @@
+---
+import Layout from '../../layouts/Layout.astro'
+import data from '../../data/placeholder-compare.json'
+
+export function getStaticPaths() {
+  return data.pages.map((page) => ({ params: { method: page.slug }, props: { page } }))
+}
+
+const { page } = Astro.props
+const others = data.pages.filter((p) => p.slug !== page.slug)
+---
+<Layout title={`${page.title} · Placeholders compared · SQIP Demo`}>
+  <main class="container pc-page">
+    <p><a href="/placeholders/">← All placeholder pages</a></p>
+    <h1>{page.title}</h1>
+    <p class="subtitle">{page.summary}</p>
+    {page.bytesPerImage && (
+      <p class="pc-meta" data-bytes>Placeholders add <strong>{page.bytesPerImage.br11} B Brotli</strong> · {page.bytesPerImage.gzip9} B gzip per photo to this gallery ({data.photos} photos){page.ssim != null && <span> · SSIM {page.ssim.toFixed(3)}</span>}.</p>
+    )}
+    <pre><code>{page.snippet}</code></pre>
+    <Fragment set:html={`<style>${data.css}</style>`} />
+    <Fragment set:html={page.html} />
+    <nav class="pc-others" aria-label="Other placeholder pages">
+      {others.map((p) => <a href={`/placeholders/${p.slug}/`}>{p.title}</a>)}
+    </nav>
+  </main>
+</Layout>
+
+<style>
+  .pc-page .pc-meta { color: var(--text-muted); }
+  .pc-page pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: .75rem 1rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-card); }
+  .pc-others { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-top: 1.5rem; }
+  @media (max-width: 600px) { .pc-page { padding: 1rem; } }
+</style>

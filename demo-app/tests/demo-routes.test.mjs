@@ -96,3 +96,24 @@ test('optimized gallery shows the default previews in fewer bytes', async () => 
     for (const value of defaults) assert.ok(html.includes(value.toLocaleString('en-US')))
   }
 })
+
+test('placeholder comparison pages: index, nav link and 25 photos with one placeholder each', async () => {
+  const index = await readPage('placeholders/')
+  assert.match(await readPage(''), /href="\/placeholders"/)
+  assert.match(index, /pagespeed\.web\.dev/)
+  const slugs = [...index.matchAll(/<tr data-page="([a-z0-9-]+)"/g)].map((m) => m[1])
+  assert.deepEqual(slugs, ['none', 'lqip-16-webp', 'lqip-32-webp', 'blurhash', 'sqip-default', 'sqip-grouped', 'triangle', 'logo-grid'])
+  const photos = await readdir(new URL('../dist/compare-photos/', import.meta.url))
+  for (const slug of slugs) {
+    const html = await readPage(`placeholders/${slug}/`)
+    const srcs = [...html.matchAll(/<img class="pc-photo" src="\/compare-photos\/([^"]+)"/g)].map((m) => m[1])
+    assert.equal(srcs.length, 25, slug)
+    for (const src of srcs) assert.ok(photos.includes(src), `${slug}: ${src} is built`)
+    assert.equal((html.match(/class="pc-ph[ "]/g) ?? []).length, slug === 'none' ? 0 : 25, slug)
+    assert.match(html, /on <a href="https:\/\/unsplash\.com\/photos\//)
+  }
+  const blurhash = await readPage('placeholders/blurhash/')
+  assert.equal((blurhash.match(/<canvas [^>]*data-bh="/g) ?? []).length, 25)
+  assert.match(blurhash, /<script>\(\(\)=>/)
+  assert.equal((await readPage('placeholders/logo-grid/')).match(/<symbol/g)?.length, 1)
+})
