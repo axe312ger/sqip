@@ -21,6 +21,7 @@ const PACKAGES = [
   'packages/sqip-plugin-blur',
   'packages/sqip-plugin-blurhash',
   'packages/sqip-plugin-data-uri',
+  'packages/sqip-plugin-palette',
   'packages/sqip-plugin-pixels',
   'packages/sqip-plugin-potrace',
   'packages/sqip-plugin-primitive',
@@ -28,6 +29,7 @@ const PACKAGES = [
   'packages/sqip-plugin-shapes',
   'packages/sqip-plugin-svgo',
   'packages/sqip-plugin-triangle',
+  'integrations/next-plugin-sqip',
   'integrations/sqip-webpack-loader',
   'integrations/vite-plugin-sqip'
 ]
@@ -129,5 +131,6 @@ describe('published packages', () => {
       output = (error as { stdout: string }).stdout
     }
     expect(output).toBe('')
-  })
+    // Unpacks and type checks every package, slow on a busy machine
+  }, 60_000)
 })
