@@ -2,13 +2,15 @@
 
 > SQIP plugin to create pixelated SVG placeholders
 
-Creates a pixelated SVG placeholder by downsampling the image to a small grid of colored rectangles. Uses [sharp](https://sharp.pixelplumbing.com/) for image downsampling and [@svgdotjs/svg.js](https://github.com/svgdotjs/svg.js) for SVG generation. The result is a tiny SVG that gives a color impression of the original image. It can be combined with the blur plugin for a smoother appearance.
+Creates a pixelated SVG placeholder by downsampling the whole image to a small grid of colored rectangles with [sharp](https://sharp.pixelplumbing.com/). Neighbouring pixels of the same color are merged into one rectangle, and pixels can be square, wide or tall. The result is a tiny SVG that gives a color impression of the original image. It can be combined with the blur plugin for a smoother appearance.
+
+Outer pixels overgrow the image so blurred edges stay filled, and the grid is centered on the image.
 
 ## Examples
 
-| Original (59 KB) | Pixels — 8px (1.8 KB) | Pixels + Blur (854 B) |
-|---|---|---|
-| <img src="./examples/beach.jpg" width="300" alt="Original" /> | <img src="./examples/beach-sqip-pixels.svg" width="300" alt="Pixels" /> | <img src="./examples/beach-sqip-pixels-placeholder.svg" width="300" alt="Pixels blurred" /> |
+| Original (59 KB) | Pixels — 8px (1.8 KB) | Wide pixels — `cellRatio: 2` (3.6 KB) | Pixels 4 + Blur (738 B) |
+|---|---|---|---|
+| <img src="./examples/beach.jpg" width="300" alt="Original" /> | <img src="./examples/beach-sqip-pixels.svg" width="300" alt="Pixels" /> | <img src="./examples/beach-sqip-pixels-wide.svg" width="300" alt="Wide pixels" /> | <img src="./examples/beach-sqip-pixels-placeholder.svg" width="300" alt="Pixels blurred" /> |
 
 > Try the [interactive demo](https://sqip.vercel.app/) to compare all plugins and configurations side by side.
 
@@ -20,10 +22,16 @@ npm install sqip sqip-plugin-pixels
 
 ## Options
 
-| Option            | Type   | Default    | CLI Flag          | Description                                                                 |
-| ----------------- | ------ | ---------- | ----------------- | --------------------------------------------------------------------------- |
-| `pixels`          | Number | `8`        | `--pixels-pixels` | Number of pixels on the longer axis                                         |
-| `backgroundColor` | String | `'DETECT'` |                   | Color treated as transparent — hex value with alpha (e.g. `#FFFFFF00`) or palette color name |
+| Option            | Type    | Default    | CLI Flag                   | Description                                                                                                          |
+| ----------------- | ------- | ---------- | -------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `pixels`          | Number  | `8`        | `--pixels-pixels`          | Number of pixels on the longer axis, an integer of at least 1                                                        |
+| `cellRatio`       | Number  | `1`        | `--pixels-cellRatio`       | Width to height ratio of a pixel, from `0.125` to `8`: `2` gives wide pixels, `0.5` tall ones                        |
+| `merge`           | Boolean | `true`     | `--pixels-merge false`     | Merge neighbouring pixels of the same color into one rectangle. `false` keeps one rectangle per pixel, for plugins that replace single pixels |
+| `backgroundColor` | String  | `'DETECT'` | `--pixels-backgroundColor` | Color treated as transparent — hex value with alpha (e.g. `#FFFFFF00`) or palette color name                         |
+
+`pixels` always counts the longer side of the image; `cellRatio` decides how many pixels fit on the shorter side, which gets at least one. A grid above 65536 pixels throws an error: lower `pixels` or bring `cellRatio` closer to `1`.
+
+Rectangles, not one combined path, keep the edges crisp with `shape-rendering="crispEdges"` in WebKit. To merge rectangles of your own, `mergeRects(rects)` is exported from `sqip`.
 
 ## Usage
 
@@ -52,6 +60,15 @@ const soft = await sqip({
     'sqip-plugin-data-uri',
   ],
 })
+
+// Wide pixels, two times wider than high
+const wide = await sqip({
+  input: 'photo.jpg',
+  plugins: [
+    { name: 'sqip-plugin-pixels', options: { cellRatio: 2 } },
+    'sqip-plugin-svgo',
+  ],
+})
 ```
 
 ### CLI
@@ -62,6 +79,9 @@ sqip -i photo.jpg -p pixels -p svgo
 
 # Fewer pixels with blur
 sqip -i photo.jpg -p pixels -p blur -p svgo --pixels-pixels 4 -b 24
+
+# Tall pixels, one rectangle per pixel
+sqip -i photo.jpg -p pixels -p svgo --pixels-cellRatio 0.5 --pixels-merge false
 ```
 
 ## Part of SQIP
