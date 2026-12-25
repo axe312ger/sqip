@@ -18,6 +18,7 @@ import {
 } from './config.ts'
 import { loadMethods, METHOD_NAMES } from './corpus.ts'
 import { DEMO_DATA, demoData, writeDemoData } from './demo.ts'
+import { claims, fillReport } from './claims.ts'
 import { factsMd } from './facts.ts'
 import { curve, curveSvg, type Results, resultsMd } from './report.ts'
 import { contactSheet } from './similarity.ts'
@@ -35,6 +36,9 @@ if (args[0] === '--regenerate') {
 
 const BROWSER_PATH = path.join(OUT, 'browser.json')
 const FACTS_PATH = path.join(OUT, 'facts.md')
+const REPORT_PATH = path.join(import.meta.dirname, 'REPORT.md')
+const writeReport = async (res: Results, browser: Awaited<ReturnType<typeof readBrowser>>) =>
+  writeFile(REPORT_PATH, fillReport(await readFile(REPORT_PATH, 'utf8'), claims(res, browser)))
 const readBrowser = () =>
   readFile(BROWSER_PATH, 'utf8').then(JSON.parse, (error) => {
     // Optional, but an unreadable file must not silently replace its numbers
@@ -49,6 +53,7 @@ if (args[0] === '--md') {
   await writeFile(path.join(OUT, 'results.md'), resultsMd(res, methods, await readBrowser()))
   await writeFile(path.join(OUT, 'curve.svg'), curveSvg(curve(res, await readBrowser())))
   await writeFile(FACTS_PATH, factsMd(res, await readBrowser()))
+  await writeReport(res, await readBrowser())
   await writeDemoData(methods, await readBrowser())
   process.exit(0)
 }
@@ -112,6 +117,11 @@ if (args[0] === '--check') {
     console.error('results differ from results/results.json')
     process.exit(1)
   }
+  const report = await readFile(REPORT_PATH, 'utf8')
+  if (fillReport(report, claims(fresh, await readBrowser())) !== report) {
+    console.error('REPORT.md claims blocks differ from the data: run node benchmark/sqip-vs-lqip/run.ts --md')
+    process.exit(1)
+  }
   if (factsMd(fresh, await readBrowser()) !== (await readFile(FACTS_PATH, 'utf8'))) {
     console.error('results/facts.md is stale: run node benchmark/sqip-vs-lqip/run.ts --md')
     process.exit(1)
@@ -120,7 +130,7 @@ if (args[0] === '--check') {
     console.error('demo-app/src/data/placeholder-compare.json is stale: run node benchmark/sqip-vs-lqip/run.ts --md')
     process.exit(1)
   }
-  console.log(`check ok: ${fresh.rows.length} rows, ${fresh.similarity.length} methods match results/results.json, facts and demo data up to date`)
+  console.log(`check ok: ${fresh.rows.length} rows, ${fresh.similarity.length} methods match results/results.json, REPORT claims, facts and demo data up to date`)
   process.exit(0)
 }
 
@@ -129,6 +139,7 @@ await writeFile(JSON_PATH, JSON.stringify(results) + '\n')
 await writeFile(path.join(OUT, 'results.md'), resultsMd(results, methods, await readBrowser()))
 await writeFile(path.join(OUT, 'curve.svg'), curveSvg(curve(results, await readBrowser())))
 await writeFile(FACTS_PATH, factsMd(results, await readBrowser()))
+await writeReport(results, await readBrowser())
 const SHEET = [
   'lqip-8-webp',
   'lqip-16-webp',

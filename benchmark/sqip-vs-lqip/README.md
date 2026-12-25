@@ -1,6 +1,6 @@
 # SQIP vs LQIP benchmark
 
-Transfer size and similarity of 65 placeholder methods (LQIP 8/12/16/32 px in WebP/JPEG/AVIF/PNG, blurhash, SQIP blurred and unblurred styles at several detail levels, pixels v2 with and without palette, a shared logo shape) on one HTML page with up to 25 different photos. Findings: [REPORT.md](REPORT.md). Generated tables: [results/results.md](results/results.md), size against similarity: [results/curve.svg](results/curve.svg), every number the report quotes: [results/facts.md](results/facts.md) (`--check` fails when it is stale).
+Transfer size and similarity of 65 placeholder methods (LQIP 8/12/16/32 px in WebP/JPEG/AVIF/PNG, blurhash, SQIP blurred and unblurred styles at several detail levels, pixels v2 with and without palette, a shared logo shape) on one HTML page with up to 25 different photos. Findings: [REPORT.md](REPORT.md). Generated tables: [results/results.md](results/results.md), size against similarity: [results/curve.svg](results/curve.svg), every number the report quotes: [results/facts.md](results/facts.md) (`--check` fails when it is stale). The numbers in REPORT.md live in `<!-- claims:… -->` blocks written by `claims.ts`; `--check` and a test fail when they differ from the data.
 
 ```sh
 npm run build                                   # sqip packages are used from dist/

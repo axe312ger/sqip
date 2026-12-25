@@ -11,6 +11,7 @@ import { measureRow, order, perImage, type Row, spread } from '../measure.ts'
 import { PHOTOS } from '../photos.ts'
 import type { Results } from '../report.ts'
 import { STRATEGIES, withViewBox } from '../strategies.ts'
+import { claims, fillReport } from '../claims.ts'
 
 const results = JSON.parse(
   readFileSync(path.join(import.meta.dirname, '../results/results.json'), 'utf8')
@@ -114,12 +115,20 @@ describe('inline embeddings scale', () => {
 })
 
 describe('REPORT.md', () => {
-  test('every decimal it quotes comes from the generated facts or tables', () => {
-    const read = (p: string) => readFileSync(path.join(import.meta.dirname, '..', p), 'utf8')
-    const generated = read('results/facts.md') + read('results/results.md')
+  const read = (p: string) => readFileSync(path.join(import.meta.dirname, '..', p), 'utf8')
+  const report = read('REPORT.md')
+
+  test('its claims blocks are exactly what the pinned results give', () => {
+    const browser = JSON.parse(read('results/browser.json'))
+    expect(report.match(/<!-- claims:\w+ -->/g)?.length).toBeGreaterThanOrEqual(7)
+    expect(fillReport(report, claims(results, browser))).toBe(report)
+  })
+
+  test('no measured number appears outside the generated blocks', () => {
+    const prose = report.replace(/<!-- claims:\w+ -->[\s\S]*?<!-- \/claims -->/g, '')
     // tool versions in the run line are not measurements
     const versions = new Set(['24.18', '0.35', '8.18', '2.63'])
-    const missing = [...new Set(read('REPORT.md').match(/\d+\.\d+/g))].filter((n) => !versions.has(n) && !generated.includes(n))
-    expect(missing).toEqual([])
+    expect([...new Set(prose.match(/\d+\.\d+/g))].filter((n) => !versions.has(n))).toEqual([])
+    expect(prose).not.toMatch(/\d+(\.\d+)? ?(B|ms|%)\b/)
   })
 })
