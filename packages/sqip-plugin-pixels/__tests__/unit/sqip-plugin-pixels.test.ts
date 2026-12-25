@@ -240,6 +240,18 @@ describe('cellRatio', () => {
     expect(rects[0]).toMatchObject({ y: -500, height: 1500 })
     expect(transform).toEqual('translate(0, -245)')
   })
+
+  test('drops pixels that round to nothing on tiny images', async () => {
+    const { rects } = await run(
+      fileContent,
+      { cellRatio: 8, merge: false },
+      { width: 8, height: 8 }
+    )
+    expect(rects.length).toBeGreaterThan(0)
+    expect(rects.every(({ width, height }) => width > 0 && height > 0)).toBe(
+      true
+    )
+  })
 })
 
 describe('validation', () => {
