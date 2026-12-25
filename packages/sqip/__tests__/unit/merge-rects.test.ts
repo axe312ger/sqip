@@ -77,6 +77,29 @@ describe('mergeRects', () => {
     expect(mergeRects(rects)).toBe(rects)
   })
 
+  it('returns sparse input with a huge grid unchanged, and fast', () => {
+    // 300 scattered cells span a 600 x 600 grid, above the 65536 bound
+    const rects: Rect[] = Array.from({ length: 300 }, (_, i) => ({
+      x: i * 7,
+      y: ((i * 131) % 300) * 7,
+      width: 1,
+      height: 1,
+      fill: 'a'
+    }))
+    const start = performance.now()
+    expect(mergeRects(rects)).toBe(rects)
+    expect(performance.now() - start).toBeLessThan(100)
+    // 128 x 128 cells stay within the bound and merge
+    expect(
+      mergeRects(
+        cells(
+          Array.from({ length: 128 }, () => 'a'.repeat(128)),
+          1
+        )
+      )
+    ).toHaveLength(1)
+  })
+
   it('leaves a grid without equal neighbours as it is', () => {
     const rects = cells(['ab', 'ba'])
     expect(mergeRects(rects)).toEqual(rects)

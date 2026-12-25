@@ -1,3 +1,6 @@
+// Sparse input like scattered rects of an arbitrary SVG would build a huge grid
+const MAX_GRID_CELLS = 65536
+
 export interface Rect {
   x: number
   y: number
@@ -11,7 +14,8 @@ export interface Rect {
  * greedily row by row. The grid comes from the rect edges, so cells may differ
  * in size (like overgrowing outer cells). Uncovered cells stay empty. Rects
  * that overlap or have no area are returned unchanged, as merging could change
- * what is painted.
+ * what is painted. Input whose edges span more than 65536 grid cells is
+ * returned unchanged too.
  *
  * Rects rather than one multi-subpath path keep WebKit's crispEdges snapping
  * identical to the unmerged output.
@@ -23,10 +27,11 @@ export function mergeRects(rects: Rect[]): Rect[] {
   const edges = (values: number[]) => [...new Set(values)].sort((a, b) => a - b)
   const xs = edges(rects.flatMap(({ x, width }) => [x, x + width]))
   const ys = edges(rects.flatMap(({ y, height }) => [y, y + height]))
-  const column = new Map(xs.map((x, i) => [x, i]))
-  const row = new Map(ys.map((y, i) => [y, i]))
   const columns = xs.length - 1
   const rows = ys.length - 1
+  if (columns * rows > MAX_GRID_CELLS) return rects
+  const column = new Map(xs.map((x, i) => [x, i]))
+  const row = new Map(ys.map((y, i) => [y, i]))
 
   const fills: (string | undefined)[] = new Array(columns * rows)
   for (const { x, y, width, height, fill } of rects) {
