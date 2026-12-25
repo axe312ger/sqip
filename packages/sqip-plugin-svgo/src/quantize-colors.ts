@@ -1,4 +1,4 @@
-import { mapSvgPaint, SVG_PAINT_PROPS } from 'sqip'
+import { mapStyle, mapSvgPaint, SVG_PAINT_PROPS } from 'sqip'
 import { _collections, type CustomPlugin } from 'svgo'
 
 /**
@@ -29,32 +29,6 @@ export function assertColorLevels(levels: unknown): number {
   return levels
 }
 
-// shortcut: styles with strings, escapes, comments or `;` in parentheses stay
-// unchanged, use a CSS parser if such styles should be quantised too
-const COMPLEX_STYLE = /["'\\]|\/\*|\([^();]*;/
-
-function quantizeStyle(style: string, levels: number): string {
-  if (COMPLEX_STYLE.test(style)) return style
-  return style
-    .split(';')
-    .map((declaration) => {
-      const colon = declaration.indexOf(':')
-      const prop = declaration.slice(0, colon).trim().toLowerCase()
-      if (colon < 0 || !SVG_PAINT_PROPS.some((key) => key === prop))
-        return declaration
-      const [value, ...flags] = declaration.slice(colon + 1).split('!')
-      const color = value.trim()
-      return (
-        declaration.slice(0, colon + 1) +
-        [
-          value.replace(color, () => quantizeColor(color, levels)),
-          ...flags
-        ].join('!')
-      )
-    })
-    .join(';')
-}
-
 /** svgo plugin: quantize colour attributes and style declarations. */
 export function quantizeColorsPlugin(levels: number): CustomPlugin {
   return {
@@ -69,7 +43,9 @@ export function quantizeColorsPlugin(levels: number): CustomPlugin {
           }
           const style = node.attributes.style
           if (style !== undefined) {
-            node.attributes.style = quantizeStyle(style, levels)
+            node.attributes.style = mapStyle(style, (color) =>
+              quantizeColor(color, levels)
+            )
           }
         }
       }
