@@ -13,7 +13,7 @@ test('benchmark is linked and renders both tables before JavaScript', async () =
   assert.match(html, /<h1[^>]*>[^<]*Benchmark/)
   assert.match(html, /Complete previews/)
   assert.match(html, /Blur step only/)
-  assert.equal((html.match(/<tr[^>]*data-variant=/g) ?? []).length, 30)
+  assert.equal((html.match(/<tr[^>]*data-variant=/g) ?? []).length, 33)
   assert.match(html, /hashbite-consent-manager-logo/)
 })
 

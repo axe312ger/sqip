@@ -20,7 +20,7 @@ assert(process.argv.length === (smoke ? 3 : 2), 'Usage: benchmark.ts [--smoke]')
 const repetitions = smoke ? 1 : 3
 const inputs = smoke ? dataset.filter(i => i.originalPath === 'beach.jpg') : dataset
 assert.equal(inputs.length, smoke ? 1 : 8)
-assert.equal(variants.length, 30)
+assert.equal(variants.length, 33)
 const selected = smoke
   ? variants.filter(v => ['thumbnail', 'sqip-default', 'sqip-pixels', 'sqip-triangle', 'lqip-modern-webp'].includes(v.name) || v.deriveFrom)
   : variants
