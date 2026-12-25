@@ -628,7 +628,13 @@ describe('sqip-plugin-shape-transform', () => {
     'fill: rgb(1 2)',
     'fill: hsl()',
     'fill: url(#p) nope',
-    'fill: none; fill: rgb(nope)'
+    'fill: none; fill: rgb(nope)',
+    'fill: rgb(1deg 2 3)',
+    'fill: rgb(1 2 3 0.5)',
+    'fill: rgb(1, 2 3)',
+    'fill: rgb(1%, 2, 3)',
+    'fill: hsl(10, 20, 30)',
+    'fill: lab(50 20 30)'
   ])(
     'invalid functional fill %j does not override fill="none"',
     async (style) => {
@@ -644,9 +650,26 @@ describe('sqip-plugin-shape-transform', () => {
     }
   )
 
+  test('a partial cover with a huge off-screen span is a shape, not the background', async () => {
+    const $ = await applyShape({
+      content: Buffer.from(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="2000000000000000 0 1 1"><rect fill="#111" x="2000000000000000" y="0" width="1" height="1"/><rect id="partial" fill="#222" x="1000000000000000" y="0" width="1000000000000000.75" height="1"/><rect id="wide" fill="#333" x="1000000000000000" y="0" width="1000000000000001" height="1"/></svg>'
+      ),
+      metadata: { ...mockedMetadata, type: 'svg' }
+    } as SqipResult)
+    expect.soft($('svg > [fill="#111"]').not('use')).toHaveLength(1)
+    expect.soft($('#partial')).toHaveLength(0)
+    // a cover that reaches the right edge exactly is still a background
+    expect.soft($('#wide')).toHaveLength(1)
+    expect.soft($('svg > use')).toHaveLength(1)
+  })
+
   test.each([
     'fill: rgb(10 20 30 / .5)',
     'fill: rgba(1, 2, 3, 0.5)',
+    'fill: rgb(10% 20% none)',
+    'fill: hsl(120deg 50% 40% / 50%)',
+    'fill: hsla(120, 50%, 40%, .3)',
     'fill: url(#p) red'
   ])('valid functional fill %j overrides fill="none"', async (style) => {
     const $ = await applyShape({

@@ -39,20 +39,24 @@ const NAMED_COLORS = new Set(
 )
 const PAINT_KEYWORD =
   /^(none|currentcolor|transparent|context-fill|context-stroke|inherit|unset|initial|revert|revert-layer|#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8}))$/
-const COLOR_COMPONENT =
-  /^(?:[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?(?:%|deg|rad|grad|turn)?|none)$/
-// rgb(1 2 3 / .5), hsl(…) and friends with 3 components plus an optional alpha
-function isColorFunction(value: string): boolean {
-  const match = /^(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\((.*)\)$/.exec(value)
-  if (!match) return false
-  const parts = match[1].split(/[\s,/]+/).filter(Boolean)
-  return (
-    (parts.length === 3 || parts.length === 4) &&
-    parts.every((part) => COLOR_COMPONENT.test(part))
-  )
-}
+// rgb() and hsl() in their legacy (comma) and modern (space, `/ alpha`) CSS syntax
+const N = String.raw`[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?`
+const P = `${N}%`
+const ALPHA = `(?:${N}%?)`
+const HUE = `(?:${N}(?:deg|rad|grad|turn)?)`
+const MODERN_ALPHA = String.raw`(?:\s*/\s*(?:${ALPHA}|none))?`
+const LEGACY_ALPHA = String.raw`(?:\s*,\s*${ALPHA})?`
+const COLOR_FUNCTIONS = [
+  String.raw`rgba?\(\s*(?:${N}\s*,\s*${N}\s*,\s*${N}|${P}\s*,\s*${P}\s*,\s*${P})${LEGACY_ALPHA}\s*\)`,
+  String.raw`rgba?\(\s*(?:${N}%?|none)\s+(?:${N}%?|none)\s+(?:${N}%?|none)${MODERN_ALPHA}\s*\)`,
+  String.raw`hsla?\(\s*${HUE}\s*,\s*${P}\s*,\s*${P}${LEGACY_ALPHA}\s*\)`,
+  String.raw`hsla?\(\s*(?:${HUE}|none)\s+(?:${N}%?|none)\s+(?:${N}%?|none)${MODERN_ALPHA}\s*\)`
+].map((source) => new RegExp(`^${source}$`))
+const isColorFunction = (value: string) =>
+  COLOR_FUNCTIONS.some((grammar) => grammar.test(value))
 // A valid `fill` value; invalid ones are ignored as CSS and SVG do.
-// shortcut: color(), color-mix() and relative colors count as invalid, add them when a generator emits them
+// shortcut: hwb(), lab(), lch(), oklab(), oklch(), color(), color-mix() and relative colors
+// count as invalid (so a fill="none" attribute stays in charge), add them when a generator emits them
 function isPaint(value: string): boolean {
   const url = /^url\((?:"[^"]*"|'[^']*'|[^)\s]*)\)(?:\s+(.+))?$/.exec(value)
   if (url)
@@ -277,17 +281,17 @@ export default class ShapePlugin extends SqipPlugin {
         if (!isRectPath(el.node.getAttribute('d') ?? '')) return false
       } else if (el.type !== 'rect') return false
       const { x, y, width, height } = localBBox(el)
-      // compare relative to the viewport origin with a per-axis float tolerance,
-      // so a huge origin cannot swallow a partial cover
+      // Edge gaps relative to the viewport, tolerance scaled by the viewport size only,
+      // so neither a huge origin nor a huge off-screen span can swallow a partial cover
       const left = x - canvasX
       const top = y - canvasY
-      const epsX = floatError(left, width, canvasWidth)
-      const epsY = floatError(top, height, canvasHeight)
+      const epsX = floatError(canvasWidth)
+      const epsY = floatError(canvasHeight)
       return (
         left <= epsX &&
         top <= epsY &&
-        left + width >= canvasWidth - epsX &&
-        top + height >= canvasHeight - epsY
+        left - canvasWidth + width >= -epsX &&
+        top - canvasHeight + height >= -epsY
       )
     }
 
