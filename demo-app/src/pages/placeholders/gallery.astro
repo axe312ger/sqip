@@ -1,0 +1,43 @@
+---
+import Layout from '../../layouts/Layout.astro'
+import PlaceholderViews from '../../components/PlaceholderViews.astro'
+import { css, frame, methods, photos } from '../../data/placeholders'
+
+const [reference, ...compared] = methods
+const subject = (photo: string) => photo.match(/alt="([^"]*)"/)![1]
+const upper = (text: string) => text[0].toUpperCase() + text.slice(1)
+---
+<Layout title="Placeholder gallery · SQIP Demo">
+  <main class="container pg">
+    <h1>Placeholder gallery</h1>
+    <p class="subtitle">Every placeholder for all {photos} photos, without the photo on top. The original comes first, then the methods from the table.</p>
+    <PlaceholderViews current="gallery" />
+    <Fragment set:html={`<style>${css}</style>` + compared.map(({ head }) => head).join('')} />
+    {reference.frames.map((original, i) => (
+      <section>
+        <h2 set:html={upper(subject(original.photo))} />
+        <div class="pg-grid">
+          <figure>
+            <Fragment set:html={frame(original, original.photo)} />
+            <figcaption><strong>Original</strong><br /><Fragment set:html={original.credit} /></figcaption>
+          </figure>
+          {compared.map((m) => (
+            <figure data-method={m.slug}>
+              <Fragment set:html={frame(m.frames[i], m.frames[i].placeholder)} />
+              <figcaption><a href={`/placeholders/${m.slug}/`}>{m.title}</a><br />{m.bytesPerImage!.br11.toFixed(0)} B Brotli on average</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+    ))}
+    <Fragment set:html={compared.map(({ tail }) => tail).join('')} />
+  </main>
+</Layout>
+
+<style>
+  .pg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 11.5rem), 1fr)); gap: 1rem .75rem; }
+  figure { margin: 0; }
+  figure :global(.pc-frame) { border-radius: var(--radius); }
+  figcaption { padding-top: .25rem; font-size: .85rem; line-height: 1.4; color: var(--text-muted); overflow-wrap: anywhere; }
+  @media (max-width: 600px) { .pg { padding: 1rem; } .pg-grid { grid-template-columns: 1fr 1fr; } }
+</style>

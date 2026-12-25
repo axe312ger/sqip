@@ -126,6 +126,8 @@ const showBytes = (size: number) => Math.round(size).toLocaleString('en-US')
 </Layout>
 
 <script>
+  import { makeSortable } from '../scripts/sortable-table'
+
   const floating = document.querySelector<HTMLElement>('.floating-examples')!
   const hideExamples = () => { if (floating.matches(':popover-open')) floating.hidePopover() }
   // In the top layer, so rows keep their place and the table cannot clip it.
@@ -142,31 +144,8 @@ const showBytes = (size: number) => Math.round(size).toLocaleString('en-US')
   addEventListener('keydown', event => { if (event.key === 'Escape') hideExamples() })
 
   for (const table of document.querySelectorAll<HTMLTableElement>('table[data-benchmark]')) {
-    const body = table.tBodies[0]
-    const rows = [...body.rows]
-    const headers = [...(table.tHead?.rows[0].cells ?? [])]
-    let last = -1
-    let direction = 1
-    headers.forEach((header, index) => {
-      const button = header.querySelector('button')!
-      header.querySelector<HTMLElement>('[data-label]')!.hidden = true
-      button.hidden = false
-      button.addEventListener('click', () => {
-        direction = last === index ? -direction : 1
-        last = index
-        headers.forEach((cell, i) => {
-          if (i === index) cell.setAttribute('aria-sort', direction === 1 ? 'ascending' : 'descending')
-          else cell.removeAttribute('aria-sort')
-          cell.querySelector('button span')!.textContent = i !== index ? '↕' : direction === 1 ? '↑' : '↓'
-        })
-        rows.sort((a, b) => {
-          const left = a.cells[index].dataset.value ?? ''
-          const right = b.cells[index].dataset.value ?? ''
-          return direction * (index < 2 ? left.localeCompare(right) : Number(left) - Number(right))
-        })
-        body.append(...rows)
-      })
-    })
+    makeSortable(table)
+    const rows = [...table.tBodies[0].rows]
     for (const row of rows) {
       const details = row.querySelector('details')!
       const summary = details.querySelector('summary')!
