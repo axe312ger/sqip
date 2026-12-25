@@ -220,8 +220,9 @@ export default class PixelsPlugin extends SqipPlugin {
     metadata.type = 'svg'
     metadata.mimeType = 'image/svg+xml'
 
+    // crispEdges avoids hairlines between the rects when the preview is scaled
     return Buffer.from(
-      `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><g${transform}>${body}</g></svg>`
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><g shape-rendering="crispEdges"${transform}>${body}</g></svg>`
     )
   }
 }

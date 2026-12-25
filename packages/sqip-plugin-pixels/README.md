@@ -8,7 +8,7 @@ Outer pixels overgrow the image so blurred edges stay filled, and the grid is ce
 
 ## Examples
 
-| Original (59 KB) | Pixels — 8px (1.8 KB) | Wide pixels — `cellRatio: 2` (3.6 KB) | Pixels 4 + Blur (738 B) |
+| Original (59 KB) | Pixels — 8px (1.9 KB) | Wide pixels — `cellRatio: 2` (3.6 KB) | Pixels 4 + Blur (774 B) |
 |---|---|---|---|
 | <img src="./examples/beach.jpg" width="300" alt="Original" /> | <img src="./examples/beach-sqip-pixels.svg" width="300" alt="Pixels" /> | <img src="./examples/beach-sqip-pixels-wide.svg" width="300" alt="Wide pixels" /> | <img src="./examples/beach-sqip-pixels-placeholder.svg" width="300" alt="Pixels blurred" /> |
 
@@ -31,7 +31,7 @@ npm install sqip sqip-plugin-pixels
 
 `pixels` always counts the longer side of the image; `cellRatio` decides how many pixels fit on the shorter side, which gets at least one. A grid above 65536 pixels throws an error: lower `pixels` or bring `cellRatio` closer to `1`.
 
-Rectangles, not one combined path, keep the edges crisp with `shape-rendering="crispEdges"` in WebKit. To merge rectangles of your own, `mergeRects(rects)` is exported from `sqip`.
+Pixels are drawn with crisp edges, so no thin lines appear between them when the preview is scaled. To merge rectangles of your own, `mergeRects(rects)` is exported from `sqip`.
 
 ## Usage
 
