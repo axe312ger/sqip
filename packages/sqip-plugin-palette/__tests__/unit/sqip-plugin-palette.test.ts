@@ -1,5 +1,11 @@
 import { load as cheerioLoad } from 'cheerio'
-import { mockedMetadata, type SqipImageMetadata } from 'sqip'
+import sharp from 'sharp'
+import {
+  mockedMetadata,
+  sqip,
+  type SqipImageMetadata,
+  type SqipResult
+} from 'sqip'
 
 import PalettePlugin from '../../src/sqip-plugin-palette.js'
 
@@ -134,6 +140,104 @@ test.each([
   ['#000', '']
 ])('rejects invalid palette %j', async (option) => {
   await expect(apply(wrap(''), option)).rejects.toThrow(/palette/i)
+})
+
+test('merges distinct cells only after their paints match, preserving coverage and alpha', async () => {
+  const $ = load(
+    await apply(
+      wrap(`<g transform="translate(1 0)">
+    <rect x="0" y="1" width="2" height="1" fill="rgba(10,20,30,.5)"/>
+    <rect fill="rgb(40 50 60 / 50%)" height="1" y="1" width="3" x="2"/>
+    <rect x="5" y="1" width="1" height="1" fill="rgba(10,20,30,.2)"/>
+    <rect x="7" y="1" width="1" height="1" fill="rgba(10,20,30,.5)"/>
+  </g>`)
+    )
+  )
+  expect($('g').attr('transform')).toBe('translate(1 0)')
+  expect(
+    $('rect')
+      .toArray()
+      .map((node) => $(node).attr())
+  ).toEqual([
+    { x: '0', y: '1', width: '5', height: '1', fill: 'rgba(17,34,51,0.5)' },
+    { x: '5', y: '1', width: '1', height: '1', fill: 'rgba(17,34,51,0.2)' },
+    { x: '7', y: '1', width: '1', height: '1', fill: 'rgba(17,34,51,0.5)' }
+  ])
+})
+
+test('merges real pixels without changing the rendered viewport or transparency', async () => {
+  const width = 4
+  const data = Buffer.from(
+    Array.from({ length: 12 }, (_, i) => [
+      i * 4,
+      i * 4,
+      i * 4,
+      [0, 128][i - 5] ?? 255
+    ]).flat()
+  )
+  const input = await sharp(data, { raw: { width, height: 3, channels: 4 } })
+    .png()
+    .toBuffer()
+  const generated = (await sqip({
+    input,
+    outputFileName: 'grid',
+    width,
+    plugins: [
+      { name: 'pixels', options: { pixels: 4, backgroundColor: '#ff00ff' } }
+    ]
+  })) as SqipResult
+  const source = generated.content.toString()
+  const baseline = await apply(
+    source.replace('<g', '<g style="stroke:none"'),
+    palette,
+    generated.metadata
+  )
+  const merged = await apply(source, palette, generated.metadata)
+  expect(
+    load(baseline)('rect')
+      .toArray()
+      .some((node) => Number(node.attribs.x) < 0)
+  ).toBe(true)
+  expect(load(merged)('rect').length).toBeLessThan(
+    load(baseline)('rect').length / 2
+  )
+  const rgba = (svg: string) =>
+    sharp(Buffer.from(svg)).ensureAlpha().raw().toBuffer()
+  const before = await rgba(baseline)
+  expect(before[(width + 1) * 4 + 3]).toBe(0)
+  expect(before[(width + 2) * 4 + 3]).toBe(128)
+  expect(await rgba(merged)).toEqual(before)
+})
+
+const left = '<rect width="1" height="1" fill="#000"/>'
+const right = '<rect x="1" width="1" height="1" fill="#222"/>'
+
+test.each([
+  `<g>${left}<path d="M0 0h2v1z" fill="#fff"/>${right}</g>`,
+  `<g>${left}</g><g>${right}</g>`,
+  `<g stroke="#fff">${left}${right}</g>`,
+  `<style>rect + rect { stroke: red }</style><g>${left}${right}</g>`,
+  `<g>${left}${left}</g>`,
+  ...[
+    'transform="translate(0 1)"',
+    'opacity=".5"',
+    'stroke="none"',
+    'rx=".5"',
+    'id="cell"'
+  ].map((attr) => `<g>${left}${right.replace('<rect ', `<rect ${attr} `)}</g>`)
+])('preserves noneligible rectangles: %s', async (body) => {
+  const $ = load(await apply(wrap(body)))
+  expect($('rect')).toHaveLength(2)
+  const before = load(wrap(body))
+  expect(
+    $('rect')
+      .toArray()
+      .map((node) => ({ ...$(node).attr(), fill: undefined }))
+  ).toEqual(
+    before('rect')
+      .toArray()
+      .map((node) => ({ ...before(node).attr(), fill: undefined }))
+  )
 })
 
 test('rejects raster input with a clear SVG-only error', async () => {
