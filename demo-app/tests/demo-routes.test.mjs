@@ -129,4 +129,5 @@ test('placeholder table shows examples and the gallery shows every method withou
   const gallery = await readPage('placeholders/gallery/')
   assert.equal((gallery.match(/<img class="pc-photo"/g) ?? []).length, 25, 'only the originals')
   assert.equal((gallery.match(/class="pc-ph[ "]/g) ?? []).length, 25 * 11)
+  assert.match(await readPage('placeholders/shapes-4/'), /role="switch" checked[^>]*> Show original photos/)
 })
