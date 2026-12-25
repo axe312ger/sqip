@@ -102,6 +102,8 @@ const SHEET = [
   'primitive-noblur',
   'triangle',
   'shapes',
+  'pixels',
+  'pixels-palette',
   'logo-grid',
   'logo-shapes'
 ]

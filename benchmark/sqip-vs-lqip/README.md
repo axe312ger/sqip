@@ -1,6 +1,6 @@
 # SQIP vs LQIP benchmark
 
-Transfer size and similarity of 25 placeholder methods (LQIP 8/16/32 px in WebP/JPEG/AVIF/PNG, blurhash, SQIP blurred and unblurred styles, a shared logo shape) on one HTML page with up to 25 different photos. Findings: [REPORT.md](REPORT.md). Generated tables: [results/results.md](results/results.md).
+Transfer size and similarity of 29 placeholder methods (LQIP 8/16/32 px in WebP/JPEG/AVIF/PNG, blurhash, SQIP blurred and unblurred styles, pixels v2 with and without palette, a shared logo shape) on one HTML page with up to 25 different photos. Findings: [REPORT.md](REPORT.md). Generated tables: [results/results.md](results/results.md).
 
 ```sh
 npm run build                                   # sqip packages are used from dist/

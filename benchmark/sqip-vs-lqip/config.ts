@@ -27,6 +27,9 @@ export const BLURHASH_COMPONENTS = { x: 4, y: 3 }
 
 export const OSI_SHAPE = path.join(ROOT, 'demo-app/shapes/osi-solid.svg')
 
+/** A deliberate style: four neutral greys, dark to light. */
+export const NEUTRAL_PALETTE = ['#2e2e2e', '#6e6e6e', '#a9a9a9', '#e3e3e3']
+
 const blur = {
   name: 'blur',
   options: { blur: 12, legacyBlur: false, backgroundColor: 'Muted' }
@@ -78,6 +81,35 @@ export const FAMILIES: Family[] = [
     stages: [
       { generator: 'logo-grid', from: 'final', q16: false, variant: 'B', label: 'pixels 8 + shape-transform (osi-solid symbol)' },
       { generator: 'logo-grid-q16', from: 'final', q16: true, variant: 'B', label: 'logo grid, colorLevels 16' }
+    ]
+  },
+  // sqip-plugin-pixels v2 (merged cells) and sqip-plugin-palette, from beta.5
+  {
+    name: 'pixels',
+    plugins: [{ name: 'pixels', options: { pixels: 8 } }],
+    stages: [
+      { generator: 'pixels', from: 'final', q16: false, variant: 'B', label: 'pixels 8 (v2, merged cells)' },
+      { generator: 'pixels-q16', from: 'final', q16: true, variant: 'B', label: 'pixels 8, colorLevels 16' }
+    ]
+  },
+  {
+    name: 'pixels-palette',
+    plugins: [
+      { name: 'pixels', options: { pixels: 8 } },
+      { name: 'palette', options: { palette: NEUTRAL_PALETTE } }
+    ],
+    stages: [
+      { generator: 'pixels-palette', from: 'final', q16: false, variant: 'B', label: 'pixels 8 + palette (4 neutral greys)' }
+    ]
+  },
+  {
+    name: 'pixels5-palette',
+    plugins: [
+      { name: 'pixels', options: { pixels: 5 } },
+      { name: 'palette', options: { palette: NEUTRAL_PALETTE } }
+    ],
+    stages: [
+      { generator: 'pixels5-palette', from: 'final', q16: false, variant: 'B', label: 'pixels 5 + palette (4 neutral greys)' }
     ]
   },
   {
