@@ -394,3 +394,7 @@ describe('potrace options', () => {
     expect(find('blackOnWhite')?.defaultValue).toBeDefined()
   })
 })
+
+test('repeated CLI steps flags can hold lists', () => {
+  expect(parseSteps(['60,180', '220'])).toEqual([60, 180, 220])
+})

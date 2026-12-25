@@ -36,7 +36,9 @@ const floatError = (...numbers: number[]) =>
 function inlineFill(style: string | null): string | undefined {
   let fill: string | undefined
   let important = false
-  const declarations = (style ?? '').replace(/\/\*[\s\S]*?\*\//g, '').split(';')
+  const declarations = (style ?? '')
+    .replace(/\/\*[\s\S]*?(?:\*\/|$)/g, '')
+    .split(';')
   for (const declaration of declarations) {
     const colon = declaration.indexOf(':')
     if (declaration.slice(0, colon).trim().toLowerCase() !== 'fill') continue
@@ -137,12 +139,11 @@ const COPIED_ATTRIBUTES = [
   'stroke-width',
   'stroke-linecap',
   'stroke-linejoin',
-  'clip-path',
-  'mask',
-  'filter',
-  'style',
   'transform'
 ]
+// These go on a wrapper: the position of a <use> would shift clips and filters,
+// and a style could override its size
+const WRAPPER_ATTRIBUTES = ['clip-path', 'mask', 'filter', 'style']
 
 export default class ShapePlugin extends SqipPlugin {
   static get cliOptions(): SqipCliOptionDefinition[] {
@@ -304,11 +305,16 @@ export default class ShapePlugin extends SqipPlugin {
         width: round(width),
         height: round(height)
       })
-      for (const name of COPIED_ATTRIBUTES) {
+      const wrapped = WRAPPER_ATTRIBUTES.some((name) =>
+        el.node.hasAttribute(name)
+      )
+      const target = wrapped ? SVG('<g/>') : use
+      for (const name of [...COPIED_ATTRIBUTES, ...WRAPPER_ATTRIBUTES]) {
         // svg.js attr() returns defaults for missing attributes, the DOM does not
         const value = el.node.getAttribute(name)
-        if (value !== null) use.attr(name, value)
+        if (value !== null) target.attr(name, value)
       }
+      if (wrapped) use.addTo(target)
       if (rotate) {
         const own = use.attr('transform')
         use.attr(
@@ -316,7 +322,7 @@ export default class ShapePlugin extends SqipPlugin {
           `${own ? `${own} ` : ''}rotate(${round(rotate)} ${round(cx)} ${round(cy)})`
         )
       }
-      el.replace(use)
+      el.replace(target)
     }
 
     // Meant for the replaced pixels, but would make curved shapes jagged

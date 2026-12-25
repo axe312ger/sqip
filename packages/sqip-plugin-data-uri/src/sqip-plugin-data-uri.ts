@@ -8,7 +8,8 @@ export default class DataUriPlugin extends SqipPlugin {
   }
 
   apply(imageBuffer: Buffer, metadata: SqipImageMetadata): Buffer {
-    if (metadata.type !== 'svg') {
+    // The type is unknown when the input file itself is an SVG
+    if (metadata.type !== 'svg' && !imageBuffer.includes('<svg')) {
       throw new Error(
         'The data-uri plugin needs an SVG buffer as input. Check if you run a vector plugin before it.'
       )

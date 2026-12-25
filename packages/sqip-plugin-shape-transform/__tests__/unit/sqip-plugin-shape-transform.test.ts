@@ -1,5 +1,6 @@
 import { resolve } from 'path'
 
+import sharp from 'sharp'
 import { load as cheerioLoad, type CheerioAPI } from 'cheerio'
 import { sqip, mockedMetadata, SqipResult, PluginResolver } from 'sqip'
 
@@ -403,12 +404,14 @@ describe('sqip-plugin-shape-transform', () => {
       .soft($('#definition, clipPath rect, mask rect, pattern rect'))
       .toHaveLength(4)
     expect.soft($('g > use[fill="blue"]')).toHaveLength(1)
-    expect.soft($('svg > use').attr()).toMatchObject({
-      'clip-path': 'url(#clip)',
-      mask: 'url(#mask)',
-      filter: 'url(#filter)',
-      style: 'fill:red;opacity:.5'
-    })
+    expect
+      .soft($('svg > g:has(> use[x]):not([fill="none"] > *)').last().attr())
+      .toMatchObject({
+        'clip-path': 'url(#clip)',
+        mask: 'url(#mask)',
+        filter: 'url(#filter)',
+        style: 'fill:red;opacity:.5'
+      })
   })
 
   test('keeps offset viewBox backgrounds and rejects inherited preset names', async () => {
@@ -664,7 +667,7 @@ describe('sqip-plugin-shape-transform', () => {
       metadata: { ...mockedMetadata, type: 'svg' }
     } as SqipResult)
     expect.soft($('#filled')).toHaveLength(0)
-    expect.soft($('svg > use')).toHaveLength(1)
+    expect.soft($('use')).toHaveLength(1)
   })
 
   test('valid named inline fill overrides fill="none"', async () => {
@@ -675,7 +678,32 @@ describe('sqip-plugin-shape-transform', () => {
       metadata: { ...mockedMetadata, type: 'svg' }
     } as SqipResult)
     expect.soft($('#filled')).toHaveLength(0)
-    expect.soft($('svg > use')).toHaveLength(1)
+    expect.soft($('use')).toHaveLength(1)
+  })
+
+  test('clips stay in place and styles cannot override the new size', async () => {
+    const plugin = new ShapePlugin({
+      pluginOptions: { shape: 'circle', scale: 2 },
+      options: {},
+      sqipConfig: { input: 'mocked', plugins: ['shape-transform'] }
+    })
+    const result = await plugin.apply(
+      Buffer.from(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60"><clipPath id="c"><rect x="20" y="20" width="10" height="10"/></clipPath><rect x="20" y="20" width="10" height="10" fill="#f00" clip-path="url(#c)" style="width:10px;height:10px"/></svg>'
+      ),
+      { ...mockedMetadata, type: 'svg' }
+    )
+    const { data, info } = await sharp(result)
+      .flatten({ background: '#fff' })
+      .raw()
+      .toBuffer({ resolveWithObject: true })
+    const green = (x: number, y: number) =>
+      data[(y * info.width + x) * info.channels + 1]
+    // Clip is still at 20–30, and the doubled circle fills its corners
+    expect(green(25, 25)).toBeLessThan(30)
+    expect(green(21, 21)).toBeLessThan(30)
+    expect(green(45, 45)).toBe(255)
+    expect(green(17, 25)).toBe(255)
   })
 
   test('a huge malformed fill is handled quickly', async () => {

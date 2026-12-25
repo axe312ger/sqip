@@ -26,7 +26,11 @@ export function parseSteps(steps: unknown): number | number[] {
       ? single.split(',')
       : single
   if (Array.isArray(list)) {
-    const thresholds = list.map(Number).filter(Number.isFinite)
+    // repeated flags can hold lists too: ['60,180', '220']
+    const thresholds = list
+      .flatMap((step) => (typeof step === 'string' ? step.split(',') : step))
+      .map(Number)
+      .filter(Number.isFinite)
     return thresholds.length ? thresholds : 4
   }
   // a finite scalar passes through unchanged, as before
