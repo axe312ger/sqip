@@ -28,6 +28,11 @@ describe('corpus', () => {
       expect(p.sha256).toMatch(/^[0-9a-f]{64}$/)
       expect(p.download).toMatch(/^https:\/\/images\.unsplash\.com\//)
     }
+    for (const p of PHOTOS.filter((x) => x.origin === 'demo')) {
+      expect(p.sha256).toMatch(/^[0-9a-f]{64}$/)
+      expect(p.provenance).toBeTruthy()
+      expect(p.licence).toBeTruthy()
+    }
   })
 
   test('every method has one preview per photo, in photos.json order', async () => {

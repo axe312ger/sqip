@@ -1,6 +1,6 @@
 # Photo credits
 
-The 25 photos of this benchmark and of the demo comparison pages (`demo-app/public/compare-photos`, ~1200 px WebP copies; full-size files are not committed, `download.ts` fetches them).
+The 25 photos of this benchmark and of the demo comparison pages (`demo-app/public/compare-photos`, ~1200 px WebP copies; full-size files are not committed, `download.ts` fetches the Unsplash ones and checks every sha256).
 
 ## Unsplash (Unsplash License, https://unsplash.com/license)
 
@@ -21,18 +21,20 @@ The 25 photos of this benchmark and of the demo comparison pages (`demo-app/publ
 | product-4r-wemhx8og | product | [Fabian Heimann](https://unsplash.com/@fabianheimann) | https://unsplash.com/photos/round-silver-colored-fossil-chronograph-watch-at-922-with-brown-leather-band-4R_WEmhx8og | `e680ef65edfbd41b…` |
 | architecture-c3hvkjmw2au | architecture | [Luca Herrmann](https://unsplash.com/@lucaher) | https://unsplash.com/photos/grey-concrete-buildings-during-daytime-c3hVKjmw2aU | `f6384950d9c9175b…` |
 
-## Existing demo photos (`demo/public/original`, already in the repository)
+## Existing demo photos (`demo/public/original`, in the repository since 335209b, 2019)
 
-| id | subject |
-|---|---|
-| aaron-burden-151465-unsplash | busy (aerial autumn forest) |
-| anthony-esau-173126-unsplash | architecture |
-| aron-visuals-974734-unsplash | landscape, dark blue |
-| beach | bright (beach) |
-| charles-550068-unsplash | animal (pug), plain background |
-| eric-marty-780304-unsplash | landscape (castle) |
-| ian-dooley-298769-unsplash | face, plain pink |
-| meric-dagli-487815-unsplash | abstract colour |
-| mona-lisa | face (painting) |
-| quino-al-101314-unsplash | black and white (hands) |
-| shane-young-769905-unsplash | animal (squirrel) |
+No credits were recorded when they were added. Nine have legacy Unsplash download names (`<photographer>-<numeric id>-unsplash.jpg`): the photographer comes from the file name, the old numeric id no longer resolves to a photo page, and the profile link comes from a name search on Unsplash (not linked where several profiles match). Unknown fields say so.
+
+| id | subject | photographer | provenance | licence | sha256 of the original |
+|---|---|---|---|---|---|
+| aaron-burden-151465-unsplash | busy (aerial autumn forest) | [Aaron Burden](https://unsplash.com/@aaronburden) | Unsplash download (legacy file name, numeric photo id 151465); photo page not resolvable from that id, photographer from the file name; profile found by name search | Unsplash License presumed (Unsplash download name); in the repository since 335209b (2019) | `5c7124e0b1755044…` |
+| anthony-esau-173126-unsplash | architecture | [Anthony Esau](https://unsplash.com/@anthonyesau) | Unsplash download (legacy file name, numeric photo id 173126); photo page not resolvable from that id, photographer from the file name; profile found by name search | Unsplash License presumed (Unsplash download name); in the repository since 335209b (2019) | `e7551909f77feee3…` |
+| aron-visuals-974734-unsplash | landscape, dark blue | [Aron Visuals](https://unsplash.com/@aronvisuals) | Unsplash download (legacy file name, numeric photo id 974734); photo page not resolvable from that id, photographer from the file name; profile found by name search | Unsplash License presumed (Unsplash download name); in the repository since 335209b (2019) | `af00897662ac7a30…` |
+| beach | bright (beach) | unknown | unknown: no source recorded in the repository | unknown; in the repository since 335209b (2019) | `bb86febc23e007e8…` |
+| charles-550068-unsplash | animal (pug), plain background | Charles | Unsplash download (legacy file name, numeric photo id 550068); photo page not resolvable from that id, photographer from the file name; profile ambiguous, not linked | Unsplash License presumed (Unsplash download name); in the repository since 335209b (2019) | `3cf81de2a8eddd9b…` |
+| eric-marty-780304-unsplash | landscape (castle) | [Eric Marty](https://unsplash.com/@martye) | Unsplash download (legacy file name, numeric photo id 780304); photo page not resolvable from that id, photographer from the file name; profile found by name search | Unsplash License presumed (Unsplash download name); in the repository since 335209b (2019) | `218bb3cd1fb9858a…` |
+| ian-dooley-298769-unsplash | face, plain pink | [ian dooley](https://unsplash.com/@sadswim) | Unsplash download (legacy file name, numeric photo id 298769); photo page not resolvable from that id, photographer from the file name; profile found by name search | Unsplash License presumed (Unsplash download name); in the repository since 335209b (2019) | `e2e5cc813809f0fe…` |
+| meric-dagli-487815-unsplash | abstract colour | [Meriç Dağlı](https://unsplash.com/@meric) | Unsplash download (legacy file name, numeric photo id 487815); photo page not resolvable from that id, photographer from the file name; profile found by name search | Unsplash License presumed (Unsplash download name); in the repository since 335209b (2019) | `979053b8bbc59687…` |
+| mona-lisa | face (painting) | Leonardo da Vinci (painting) | reproduction of a public-domain painting; source of this file unknown | public domain (painting); in the repository since 335209b (2019) | `8e99c69e7d981e39…` |
+| quino-al-101314-unsplash | black and white (hands) | [Quino Al](https://unsplash.com/@quinoal) | Unsplash download (legacy file name, numeric photo id 101314); photo page not resolvable from that id, photographer from the file name; profile found by name search | Unsplash License presumed (Unsplash download name); in the repository since 335209b (2019) | `7ae6810e47c9ecd9…` |
+| shane-young-769905-unsplash | animal (squirrel) | Shane Young | Unsplash download (legacy file name, numeric photo id 769905); photo page not resolvable from that id, photographer from the file name; profile ambiguous, not linked | Unsplash License presumed (Unsplash download name); in the repository since 335209b (2019) | `f7c35daba115b13d…` |

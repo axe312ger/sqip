@@ -54,9 +54,12 @@ export async function demoData(methods: Method[], browser?: BrowserResults): Pro
   const card = (i: number, placeholder: string) => {
     const p = PHOTOS[i]
     const { width, height } = dims[i]
+    const who = p.photographer
+      ? p.photographerUrl ? `<a href="${esc(p.photographerUrl)}">${esc(p.photographer)}</a>` : esc(p.photographer)
+      : 'Unknown photographer'
     const credit = p.origin === 'unsplash'
-      ? `Photo: <a href="${esc(p.photographerUrl as string)}">${esc(p.photographer as string)}</a> on <a href="${esc(p.page as string)}">Unsplash</a>`
-      : 'Demo photo'
+      ? `Photo: ${who} on <a href="${esc(p.page as string)}">Unsplash</a>`
+      : p.id === 'mona-lisa' ? `${who}, public domain` : `Photo: ${who}${p.photographer ? ' (Unsplash, legacy download)' : ', source unknown'}`
     return `<figure class="pc-card"><div class="pc-frame" style="aspect-ratio:${width}/${height}">${placeholder}<img class="pc-photo" src="${photoUrl(p.id)}" width="${width}" height="${height}" loading="lazy" decoding="async" alt="${esc(p.subject)}"></div><figcaption>${credit}</figcaption></figure>`
   }
   const gallery = (head: string, placeholders: string[], bodyEnd: string) =>

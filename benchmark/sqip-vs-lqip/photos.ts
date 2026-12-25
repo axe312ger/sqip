@@ -19,12 +19,15 @@ export interface Photo {
   file?: string
   unsplashId?: string
   description?: string
-  photographer?: string
+  photographer?: string | null
   photographerUrl?: string
-  page?: string
+  /** Photo page; null when unknown (see provenance). */
+  page?: string | null
+  /** demo: where the file comes from, and what is unknown. */
+  provenance?: string
   /** unsplash: pinned resized download URL. */
   download?: string
-  /** unsplash: sha256 of the downloaded file. */
+  /** sha256 of the downloaded file (unsplash) or of the original in the repository (demo). */
   sha256?: string
 }
 

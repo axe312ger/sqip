@@ -59,14 +59,15 @@ export function resultsMd(
     })
     out.push(...lines.sort((a, b) => a.key - b.key).map((l) => l.line), '')
   }
-  for (const k of ['br11', 'br5', 'gzip9', 'gzip6', 'raw'] as SizeKey[]) {
-    out.push(`## Bytes per image by N, ${k}, spread, best embedding`, '')
-    out.push(`| method | ${NS.map((n) => `N=${n}`).join(' | ')} |`)
-    out.push(`|---|${NS.map(() => '---:').join('|')}|`)
-    for (const m of methods)
-      out.push(`| ${m.name} | ${NS.map((n) => fmt(perImage(best(res.rows, m.name, 'spread', n, k), k))).join(' | ')} |`)
-    out.push('')
-  }
+  for (const layout of ['adjacent', 'spread'] as Layout[])
+    for (const k of ['br11', 'br5', 'gzip9', 'gzip6', 'raw'] as SizeKey[]) {
+      out.push(`## Bytes per image by N, ${k}, ${layout}, best embedding`, '')
+      out.push(`| method | ${NS.map((n) => `N=${n}`).join(' | ')} |`)
+      out.push(`|---|${NS.map(() => '---:').join('|')}|`)
+      for (const m of methods)
+        out.push(`| ${m.name} | ${NS.map((n) => fmt(perImage(best(res.rows, m.name, layout, n, k), k))).join(' | ')} |`)
+      out.push('')
+    }
   out.push('## Every embedding, N = 25 (br11 / gzip9 bytes per image, median)', '')
   out.push('| method | embedding | adjacent br11 | adjacent gzip9 | spread br11 | spread gzip9 |')
   out.push('|---|---|---:|---:|---:|---:|')

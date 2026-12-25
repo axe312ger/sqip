@@ -67,7 +67,7 @@ blurhash (70 B, 0.544) is cheaper per extra image than anything else (29 B once 
 
 ## 3. Does repetition help? By N
 
-br11 bytes per image, spread, best embedding (gzip and raw by N: `results/results.md`):
+br11 bytes per image, spread, best embedding (all compressors, adjacent and spread, by N: `results/results.md`):
 
 | method | N=1 | N=5 | N=10 | N=25 |
 |---|---:|---:|---:|---:|
@@ -90,7 +90,7 @@ br11 bytes per image, spread, best embedding (gzip and raw by N: `results/result
   - A WebP data URI is about 212 B raw, roughly 110 B of pixel data plus header, base64 encoded. Brotli removes most of the base64 expansion and part of the shared RIFF/VP8 header (8 px: 168 → 55 B).
   - AVIF shows the header effect most clearly: 478 B raw per 8 px image, but 64 B after Brotli, because its large container header repeats across the 25 images.
 - **gzip vs Brotli:** under gzip 9 the gap widens (spread: 122 vs 239 B for 16 px WebP vs SQIP default), because gzip's 32 KiB window loses the shared context when cards are spread out. `group-previews` recovers some of it for SQIP (238.7 vs 258.2 inline), as multi-preview found.
-- **Order:** orders move the per-image cost by at most ±2.5 % at N=25 for every method, embedding and compressor. At N=1 the spread is large (one photo decides), e.g. lqip-16-webp 132–247 B.
+- **Order:** at N=25, no order moves a method's cost more than 4.1 % from its median, for any embedding or compressor (721 of 730 combinations stay within 2 %; the largest is lqip-8-avif, native-img, spread, br11: 1737–1825 B for all 25 images, median 1810.5 B). At N=1 the spread is large (one photo decides), e.g. lqip-16-webp 132–247 B.
 
 ## 4. Variant B: a deliberate style
 
@@ -109,7 +109,7 @@ br11 bytes per image, spread, best embedding (gzip and raw by N: `results/result
 | SQIP A (blur) | none | the browser rasterises the SVG with a blur filter; the blur is the most expensive paint here, but render time is below the noise |
 | SQIP B (shapes, logo) | none | plain SVG fills; the logo grid paints 40–64 `<use>` per image |
 
-Rendering all 25 placeholders of a method in Chromium (set content until two frames are painted, median of 3) took 60–190 ms for every method. The spread between reruns of the same method was as large as the spread between methods, so this machine (in daily use) cannot rank them by render time. Sizes are the reliable result.
+Rendering all 25 placeholders of a method in Chromium (set content until two frames are painted, median of 3) took 49–141 ms (median per method; single runs 21–506 ms). The spread between reruns of the same method was as large as the spread between methods, so this machine (in daily use) cannot rank them by render time. Sizes are the reliable result.
 
 ## 6. Recommendation (ranked)
 
@@ -122,7 +122,7 @@ The demo app has one page per curated method (`/placeholders/`), so these result
 
 ## 7. Limitations
 
-- One corpus of 25 photos, one display width (400 px), one card layout. Pages with very different markup (or a different compressor setup on the server) shift the numbers but not the ranking: the gaps are 1.5–3×, the order spread ±2.5 %.
+- One corpus of 25 photos, one display width (400 px), one card layout. Pages with very different markup (or a different compressor setup on the server) shift the numbers but not the ranking: the gaps are 1.5–3×, the order spread at most 4.1 %.
 - Similarity is SSIM on luma plus the mean RGB difference. It does not model perceived quality and undervalues deliberate styles (section 4). LQIP is scaled by the browser's default filter, without the CSS `filter: blur()` many LQIP setups add, which would make it look smoother at no byte cost.
 - primitive and triangle output is not deterministic; the numbers are pinned to the checked-in `corpus/`. `--regenerate` rebuilds it, after which the numbers move slightly.
 - `inline-svg` and `hoisted` are measured as multi-preview renders them. Primitive and logo-grid output has no root `viewBox`, so inline it does not scale to a larger card. A `viewBox` adds about 20 B raw per image (not measured; the demo's logo-grid page adds one). The `<img>` and `group-previews` embeddings scale without it.

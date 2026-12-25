@@ -4,77 +4,128 @@
     "origin": "demo",
     "file": "demo/public/original/aaron-burden-151465-unsplash.jpg",
     "subject": "busy (aerial autumn forest)",
-    "licence": "existing repository asset (demo/public/original)"
+    "licence": "Unsplash License presumed (Unsplash download name); in the repository since 335209b (2019)",
+    "sha256": "5c7124e0b175504488ea3d743c0de6094877dd65bc3d6fdbfc115b48d5aff0c2",
+    "photographer": "Aaron Burden",
+    "photographerUrl": "https://unsplash.com/@aaronburden",
+    "page": null,
+    "provenance": "Unsplash download (legacy file name, numeric photo id 151465); photo page not resolvable from that id, photographer from the file name; profile found by name search"
   },
   {
     "id": "anthony-esau-173126-unsplash",
     "origin": "demo",
     "file": "demo/public/original/anthony-esau-173126-unsplash.jpg",
     "subject": "architecture",
-    "licence": "existing repository asset (demo/public/original)"
+    "licence": "Unsplash License presumed (Unsplash download name); in the repository since 335209b (2019)",
+    "sha256": "e7551909f77feee33d7273bc3b62645d42e1aa3f34276203ed74f90af6a0d93e",
+    "photographer": "Anthony Esau",
+    "photographerUrl": "https://unsplash.com/@anthonyesau",
+    "page": null,
+    "provenance": "Unsplash download (legacy file name, numeric photo id 173126); photo page not resolvable from that id, photographer from the file name; profile found by name search"
   },
   {
     "id": "aron-visuals-974734-unsplash",
     "origin": "demo",
     "file": "demo/public/original/aron-visuals-974734-unsplash.jpg",
     "subject": "landscape, dark blue",
-    "licence": "existing repository asset (demo/public/original)"
+    "licence": "Unsplash License presumed (Unsplash download name); in the repository since 335209b (2019)",
+    "sha256": "af00897662ac7a30954bf710a73e4849f7b9c355cbaf0ee3648b0d804c8206a3",
+    "photographer": "Aron Visuals",
+    "photographerUrl": "https://unsplash.com/@aronvisuals",
+    "page": null,
+    "provenance": "Unsplash download (legacy file name, numeric photo id 974734); photo page not resolvable from that id, photographer from the file name; profile found by name search"
   },
   {
     "id": "beach",
     "origin": "demo",
     "file": "demo/public/original/beach.jpg",
     "subject": "bright (beach)",
-    "licence": "existing repository asset (demo/public/original)"
+    "licence": "unknown; in the repository since 335209b (2019)",
+    "sha256": "bb86febc23e007e8cc8fd7b1471ae3b851d0c77f4a2b7e6954507f23ec278fb5",
+    "photographer": null,
+    "page": null,
+    "provenance": "unknown: no source recorded in the repository"
   },
   {
     "id": "charles-550068-unsplash",
     "origin": "demo",
     "file": "demo/public/original/charles-550068-unsplash.jpg",
     "subject": "animal (pug), plain background",
-    "licence": "existing repository asset (demo/public/original)"
+    "licence": "Unsplash License presumed (Unsplash download name); in the repository since 335209b (2019)",
+    "sha256": "3cf81de2a8eddd9bdecb43d84e07746d4d974b99da5bd27c851eb3e8e683088e",
+    "photographer": "Charles",
+    "page": null,
+    "provenance": "Unsplash download (legacy file name, numeric photo id 550068); photo page not resolvable from that id, photographer from the file name; profile ambiguous, not linked"
   },
   {
     "id": "eric-marty-780304-unsplash",
     "origin": "demo",
     "file": "demo/public/original/eric-marty-780304-unsplash.jpg",
     "subject": "landscape (castle)",
-    "licence": "existing repository asset (demo/public/original)"
+    "licence": "Unsplash License presumed (Unsplash download name); in the repository since 335209b (2019)",
+    "sha256": "218bb3cd1fb9858a750880b108c6f641c2d84e5d85932edf38839c34b343eacd",
+    "photographer": "Eric Marty",
+    "photographerUrl": "https://unsplash.com/@martye",
+    "page": null,
+    "provenance": "Unsplash download (legacy file name, numeric photo id 780304); photo page not resolvable from that id, photographer from the file name; profile found by name search"
   },
   {
     "id": "ian-dooley-298769-unsplash",
     "origin": "demo",
     "file": "demo/public/original/ian-dooley-298769-unsplash.jpg",
     "subject": "face, plain pink",
-    "licence": "existing repository asset (demo/public/original)"
+    "licence": "Unsplash License presumed (Unsplash download name); in the repository since 335209b (2019)",
+    "sha256": "e2e5cc813809f0fe298e696661285819253ea948a7619c3ef669a176c04b713d",
+    "photographer": "ian dooley",
+    "photographerUrl": "https://unsplash.com/@sadswim",
+    "page": null,
+    "provenance": "Unsplash download (legacy file name, numeric photo id 298769); photo page not resolvable from that id, photographer from the file name; profile found by name search"
   },
   {
     "id": "meric-dagli-487815-unsplash",
     "origin": "demo",
     "file": "demo/public/original/meric-dagli-487815-unsplash.jpg",
     "subject": "abstract colour",
-    "licence": "existing repository asset (demo/public/original)"
+    "licence": "Unsplash License presumed (Unsplash download name); in the repository since 335209b (2019)",
+    "sha256": "979053b8bbc5968774cd4c81830747623ff376f838cb87c483242313aefd6c4c",
+    "photographer": "Meriç Dağlı",
+    "photographerUrl": "https://unsplash.com/@meric",
+    "page": null,
+    "provenance": "Unsplash download (legacy file name, numeric photo id 487815); photo page not resolvable from that id, photographer from the file name; profile found by name search"
   },
   {
     "id": "mona-lisa",
     "origin": "demo",
     "file": "demo/public/original/mona-lisa.jpg",
     "subject": "face (painting)",
-    "licence": "existing repository asset (demo/public/original)"
+    "licence": "public domain (painting); in the repository since 335209b (2019)",
+    "sha256": "8e99c69e7d981e39c0605e0b141d32038c1cc4e20e00e346a2d9f1cd665feb28",
+    "photographer": "Leonardo da Vinci (painting)",
+    "page": null,
+    "provenance": "reproduction of a public-domain painting; source of this file unknown"
   },
   {
     "id": "quino-al-101314-unsplash",
     "origin": "demo",
     "file": "demo/public/original/quino-al-101314-unsplash.jpg",
     "subject": "black and white (hands)",
-    "licence": "existing repository asset (demo/public/original)"
+    "licence": "Unsplash License presumed (Unsplash download name); in the repository since 335209b (2019)",
+    "sha256": "7ae6810e47c9ecd94cadbaae1ec7f2d8200c2588893be1bcb474c36de15f1750",
+    "photographer": "Quino Al",
+    "photographerUrl": "https://unsplash.com/@quinoal",
+    "page": null,
+    "provenance": "Unsplash download (legacy file name, numeric photo id 101314); photo page not resolvable from that id, photographer from the file name; profile found by name search"
   },
   {
     "id": "shane-young-769905-unsplash",
     "origin": "demo",
     "file": "demo/public/original/shane-young-769905-unsplash.jpg",
     "subject": "animal (squirrel)",
-    "licence": "existing repository asset (demo/public/original)"
+    "licence": "Unsplash License presumed (Unsplash download name); in the repository since 335209b (2019)",
+    "sha256": "f7c35daba115b13d56c8170101d57bed1b095acaf59f455ccac9444a9cc6f20c",
+    "photographer": "Shane Young",
+    "page": null,
+    "provenance": "Unsplash download (legacy file name, numeric photo id 769905); photo page not resolvable from that id, photographer from the file name; profile ambiguous, not linked"
   },
   {
     "id": "bright-fgvrz-becko",

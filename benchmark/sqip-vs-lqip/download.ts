@@ -28,6 +28,11 @@ for (const p of PHOTOS) {
   let input: Buffer
   if (p.origin === 'demo') {
     input = await readFile(path.join(ROOT, p.file as string))
+    if (p.sha256 !== sha(input)) {
+      console.error(`${p.id}: sha256 does not match photos.json`)
+      failed++
+      continue
+    }
   } else {
     const cached = path.join(CACHE_DIR, `${p.id}.jpg`)
     input = await readFile(cached).catch(async () => {
