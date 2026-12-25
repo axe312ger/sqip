@@ -9,8 +9,8 @@
     "url": "git+https://github.com/axe312ger/sqip.git",
     "directory": "integrations/next-plugin-sqip"
   },
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
