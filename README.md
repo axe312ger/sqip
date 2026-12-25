@@ -474,6 +474,7 @@ Here is a list of all current core plugins:
 - [sqip-plugin-data-uri](https://github.com/axe312ger/sqip/tree/master/packages/sqip-plugin-data-uri#readme) — Convert SVG output into embeddable Data URI strings
 - [sqip-plugin-pixels](https://github.com/axe312ger/sqip/tree/master/packages/sqip-plugin-pixels#readme) — Create pixelated SVG placeholders with square, wide or tall pixels
 - [sqip-plugin-shape-transform](https://github.com/axe312ger/sqip/tree/master/packages/sqip-plugin-shape-transform#readme) — Replace generated shapes with a custom SVG shape
+- [sqip-plugin-palette](https://github.com/axe312ger/sqip/tree/master/packages/sqip-plugin-palette#readme) — Recolour SVG placeholders to a palette you choose
 - [sqip-plugin-potrace](https://github.com/axe312ger/sqip/tree/master/packages/sqip-plugin-potrace#readme) — Trace raster images into SVG vector paths
 - [sqip-plugin-triangle](https://github.com/axe312ger/sqip/tree/master/packages/sqip-plugin-triangle#readme) — Generate triangulated SVG art
 - [sqip-plugin-shapes](https://github.com/axe312ger/sqip/tree/master/packages/sqip-plugin-shapes#readme) — Place fitted shapes (or your own SVG shape) in plain TypeScript, no binaries

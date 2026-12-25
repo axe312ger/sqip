@@ -5,7 +5,7 @@ import { isBlurhashValid } from 'blurhash'
 import sharp from 'sharp'
 import { vi } from 'vitest'
 
-import { sqip, SqipResult, PluginType } from '../../src/sqip'
+import { sqip, parseSvgPaint, SqipResult, PluginType } from '../../src/sqip.js'
 
 // Runs the node api with the real plugins and their binaries, nothing is
 // mocked. Ensures all plugins work on their own and combined with each other.
@@ -84,6 +84,53 @@ describe('plugins e2e', () => {
     expect($('svg > g > rect')).toHaveLength(8 * 5)
     expect($('svg').attr('width')).toBe('300')
     expect($('svg').attr('height')).toBe('188')
+  })
+
+  describe('palette chains', () => {
+    const palette = ['#182c43', '#426e79', '#cb895c', '#f5e1b5']
+    const transformer = { name: 'palette', options: { palette } }
+    const rgb = (colour: string) => parseSvgPaint(colour)?.slice(0, 3)
+
+    function expectPalette(
+      $: ReturnType<typeof cheerioLoad>,
+      selector: string
+    ) {
+      const paints = $(selector)
+        .toArray()
+        .flatMap((node) => [$(node).attr('fill'), $(node).attr('stroke')])
+        .filter(
+          (value): value is string => value !== undefined && value !== 'none'
+        )
+      expect(paints.length).toBeGreaterThan(0)
+      for (const paint of paints)
+        expect(palette.map(rgb)).toContainEqual(rgb(paint))
+    }
+
+    test.each(['pixels', 'shapes', 'primitive', 'triangle', 'potrace'])(
+      'recolours output from %s',
+      async (generator) => {
+        const { $ } = expectSvg(await run([generator, transformer]))
+        expectPalette($, '[fill], [stroke]')
+      }
+    )
+
+    test('recolours use elements after shape-transform', async () => {
+      const { $ } = expectSvg(
+        await run(['pixels', 'shape-transform', transformer])
+      )
+      const href = $('use').first().attr('href')
+      expect(href).toBe(`#${$('symbol').attr('id')}`)
+      expectPalette($, 'use')
+    })
+
+    test('runs before SVGO and data-uri', async () => {
+      const result = await run(['pixels', transformer, 'svgo', 'data-uri'])
+      const { $, content } = expectSvg(result)
+      expectPalette($, '[fill], [stroke]')
+      expect(result.metadata.dataURIBase64).toBe(
+        'data:image/svg+xml;base64,' + Buffer.from(content).toString('base64')
+      )
+    })
   })
 
   test('pixels with options', async () => {
