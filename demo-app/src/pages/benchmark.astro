@@ -20,6 +20,7 @@ interface Benchmark {
     loadBefore: number[]
     loadAfter: number[]
     repetitions: number
+    updated?: { startedAt: string; variants: string[] }
   }
   rows: Measurement[]
 }
@@ -114,7 +115,7 @@ const showBytes = (size: number) => Math.round(size).toLocaleString('en-US')
       <p>Sequential elapsed times: take the median of {benchmark?.provenance.repetitions ?? 3} samples per image, then the median across the {dataset.length} images. Times for complete previews include reading the input and running all plugins. Times for the blur step start with the shared SVG in memory. Both exclude measurement of asset sizes and writes of the final assets.</p>
       <p><strong>Times are approximate.</strong> The computer was in normal use during the run. Large differences are meaningful, small ones are not.</p>
       <p>Sizes are medians across the same inputs, measured from the exact published SVG/JPEG/WebP files, not encoded data URIs or new timing samples. Gzip and Brotli use Node zlib defaults; either can be larger than raw. The previews link to those published files. Output from nondeterministic generators can differ in new runs.</p>
-      {benchmark && <p>Run: {benchmark.provenance.startedAt}, {benchmark.provenance.cpu} ({benchmark.provenance.logicalCpus} logical CPUs), {benchmark.provenance.platform}, Node {benchmark.provenance.node}; load averages before/after: {benchmark.provenance.loadBefore.map(n => n.toFixed(2)).join(', ')} / {benchmark.provenance.loadAfter.map(n => n.toFixed(2)).join(', ')}.</p>}
+      {benchmark && <p>Run: {benchmark.provenance.startedAt}, {benchmark.provenance.cpu} ({benchmark.provenance.logicalCpus} logical CPUs), {benchmark.provenance.platform}, Node {benchmark.provenance.node}; load averages before/after: {benchmark.provenance.loadBefore.map(n => n.toFixed(2)).join(', ')} / {benchmark.provenance.loadAfter.map(n => n.toFixed(2)).join(', ')}.{benchmark.provenance.updated && ` The pixels and palette variants were measured again on ${benchmark.provenance.updated.startedAt.slice(0, 10)}.`}</p>}
       <details>
         <summary>Source inputs</summary>
         <ul>{dataset.map(image => <li><a href={served(image.referenceImage)}>{image.originalPath}</a></li>)}</ul>
