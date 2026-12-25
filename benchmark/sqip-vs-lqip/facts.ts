@@ -2,7 +2,7 @@
 import type { Layout, SizeKey } from '../multi-preview/types.ts'
 import { NS } from './config.ts'
 import { perImage, type Row, spread } from './measure.ts'
-import { best, type BrowserResults, curve, type CurvePoint, type Results } from './report.ts'
+import { best, type BrowserResults, curve, type CurvePoint, equalBytes, type Results } from './report.ts'
 
 const KEYS: SizeKey[] = ['raw', 'gzip6', 'gzip9', 'br5', 'br11']
 const LAYOUTS: Layout[] = ['adjacent', 'spread']
@@ -29,15 +29,12 @@ export function factsMd(res: Results, browser?: BrowserTimings): string {
   const L = front('LQIP'), S = front('SQIP')
   out.push('## Fronts', '', '| family | method | embedding | B/image | SSIM |', '|---|---|---|---:|---:|')
   for (const p of [...L, ...S]) out.push(`| ${p.family} | ${p.method} | ${p.strategy} | ${f1(p.bytes)} | ${f3(p.ssim)} |`)
-  const lo = Math.max(L[0].bytes, S[0].bytes), hi = Math.min(L[L.length - 1].bytes, S[S.length - 1].bytes)
-  out.push('', `Comparable budget (both fronts have points on both sides or at it): ${f1(lo)}–${f1(hi)} B per image.`, '')
+  out.push('', `Byte range of the fronts: LQIP ${f1(L[0].bytes)}–${f1(L[L.length - 1].bytes)} B, SQIP ${f1(S[0].bytes)}–${f1(S[S.length - 1].bytes)} B per image.`, '')
 
   // equal bytes: each SQIP front point against the LQIP front point with the closest byte count
-  out.push('## Equal bytes', '', '| SQIP | B | SSIM | closest LQIP | B | SSIM | LQIP closer to photo |', '|---|---:|---:|---|---:|---:|---|')
-  for (const s of S) {
-    const l = L.reduce((a, b) => (Math.abs(b.bytes - s.bytes) < Math.abs(a.bytes - s.bytes) ? b : a))
-    out.push(`| ${s.method} | ${f1(s.bytes)} | ${f3(s.ssim)} | ${l.method} | ${f1(l.bytes)} | ${f3(l.ssim)} | ${l.ssim > s.ssim ? 'yes' : 'no'} |`)
-  }
+  out.push('## Equal bytes', '', 'For each SQIP front point, the most similar LQIP that costs no more.', '', '| SQIP | B | SSIM | LQIP within budget | B | SSIM | LQIP closer to photo |', '|---|---:|---:|---|---:|---:|---|')
+  for (const { s, l } of equalBytes(pts))
+    out.push(l ? `| ${s.method} | ${f1(s.bytes)} | ${f3(s.ssim)} | ${l.method} | ${f1(l.bytes)} | ${f3(l.ssim)} | ${l.ssim > s.ssim ? 'yes' : 'no'} |` : `| ${s.method} | ${f1(s.bytes)} | ${f3(s.ssim)} | none | – | – | – |`)
   // equal similarity: cheapest SQIP at least as similar as each LQIP front point
   out.push('', '## Equal similarity', '', '| LQIP | B | SSIM | cheapest SQIP with SSIM ≥ | B | SSIM | SQIP / LQIP bytes |', '|---|---:|---:|---|---:|---:|---:|')
   const sqipAll = pts.filter((p) => p.family === 'SQIP')

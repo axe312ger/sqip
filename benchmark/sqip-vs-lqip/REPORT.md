@@ -3,21 +3,24 @@
 **Question:** many different images on one page, each with an inline placeholder. SQIP previews are SVG markup that repeats (the same tags, attributes and, for variant B, the same shape), so compression can reuse it across images. LQIP previews are tiny raster files in base64, whose pixel data neither compresses nor repeats. Does SQIP come out smaller in transferred bytes?
 
 **Answer:**
-- **Bytes:** a few heavily reduced SQIP settings can edge out the smallest LQIP, but only on full pages.
-- **Equal similarity:** LQIP wins.
-- **Default SQIP:** about twice the bytes of a 16 px LQIP.
+
+<!-- claims:summary -->
+- **Bytes:** reduced SQIP settings (`shapes2-q16`, `pixels3-q16`) are smaller than the smallest LQIP in 6 of 40 cells, all at N ≥ 10.
+- **Equal similarity:** LQIP wins: SQIP needs more bytes for the same SSIM, and the most similar LQIPs are out of SQIP's reach.
+- **Default SQIP:** 2.0× the bytes of `lqip-16-webp`, at lower SSIM.
+<!-- /claims -->
 
 Every number in this report sits in a generated block (`<!-- claims:… -->`). `run.ts` writes these blocks from the pinned results, `--check` fails when they differ from the data, and a test rejects measured numbers outside them.
 
 <!-- claims:answer -->
-- **Equal bytes.** In the budget both families cover (57.3–140.3 B per image; N=25, Brotli 11, spread layout), the nearest LQIP is closer to the photo for 7 of 7 points on the SQIP front:
-  - `shapes2-q16` 55.7 B, SSIM 0.566, against `lqip-8-webp` 57.3 B, SSIM 0.575;
-  - `shapes3-q16` 70.3 B, SSIM 0.570, against `lqip-12-webp` 74.2 B, SSIM 0.585;
-  - `shapes4-q16` 84.1 B, SSIM 0.574, against `lqip-16-webp` 90.6 B, SSIM 0.596;
+- **Equal bytes** (N=25, Brotli 11, spread layout). For each point on the SQIP front, the most similar LQIP that costs no more is closer to the photo in 6 of 6 cases:
+  - `shapes3-q16` 70.3 B, SSIM 0.570, against `lqip-8-avif` 65.4 B, SSIM 0.576;
+  - `shapes4-q16` 84.1 B, SSIM 0.574, against `lqip-12-webp` 74.2 B, SSIM 0.585;
   - `shapes4` 94.7 B, SSIM 0.574, against `lqip-16-webp` 90.6 B, SSIM 0.596;
   - `shapes6-q16` 112.4 B, SSIM 0.580, against `lqip-16-avif` 110.5 B, SSIM 0.597;
   - `shapes6` 124.8 B, SSIM 0.580, against `lqip-16-avif` 110.5 B, SSIM 0.597;
   - `shapes-q16` 140.3 B, SSIM 0.586, against `lqip-16-avif` 110.5 B, SSIM 0.597;
+  - `shapes2-q16` 55.7 B, SSIM 0.566 has no LQIP at or below its budget (the cheapest LQIP, `lqip-8-webp`, costs 57.3 B).
 - **Equal similarity.** Matching an LQIP's SSIM takes SQIP 1.72–1.96× its bytes:
   - `lqip-8-webp` (57.3 B, SSIM 0.575): cheapest SQIP at least as similar is `shapes6-q16` (112.4 B, SSIM 0.580);
   - `lqip-8-avif` (65.4 B, SSIM 0.576): cheapest SQIP at least as similar is `shapes6-q16` (112.4 B, SSIM 0.580);
@@ -121,14 +124,14 @@ Brotli 11, bytes per image, median (min–max at N=1) over orders. Gzip and the 
 - From N=1 to N=25 (Brotli 11, spread) `shapes2-q16` drops by 64.1 %, `lqip-8-webp` by 41.6 % and `sqip-default` by 47.8 %.
 - Under Brotli 11 `shapes2-q16` passes `lqip-8-webp` between N=10 and N=25 when cards are spread out, and passes `lqip-8-webp` between N=5 and N=10 when they are adjacent.
 - Header effect: `lqip-8-avif` is 503.8 B raw but 65.4 B with Brotli 11 (13.0 %).
-- gzip 9, spread, N=25: `shapes2-q16` 79.0 B vs `lqip-8-webp` 77.2 B.
+- gzip with spread cards: the smallest SQIP is smaller than the smallest LQIP in 0 of 8 cells (gzip 9, N=25: `shapes2-q16` 79.0 B vs `lqip-8-webp` 77.2 B).
 - Image order at N=25: the largest deviation of one order from the median is 6.5 % (`shapes2-q16`, `mini-uri-img`, spread, Brotli 11: 1491–1624 B for 25 images, median 1524.5 B); 2111 of 2250 method × embedding × layout × compressor combinations stay within 2 %. At N=1 one photo decides, e.g. `lqip-16-webp` 147 (132–247) B.
 <!-- /claims -->
 
 - **Repetition is what lets reduced SQIP catch up.**
   - Each SQIP preview carries its own coordinates and colours, which do not repeat across images. The tags and attributes around them compress away, and fewer shapes leave fewer unique numbers.
   - LQIP base64 mostly compresses back towards its binary size plus the shared header.
-- **gzip vs Brotli:** gzip's 32 KiB window loses the shared context when cards are spread out, so under gzip with spread cards no reduced SQIP wins.
+- **gzip vs Brotli:** gzip's 32 KiB window loses the shared context when cards are spread out (cell counts in the block above).
 
 ## 4. Cheapest embedding
 
@@ -143,11 +146,14 @@ Bytes per image at N=25 (next best in brackets).
 | shapes2-q16 | inline-svg-vb 55.7 (next hoisted-vb 55.7) | inline-svg-vb 79.0 (next hoisted-vb 79.0) | inline-svg-vb 49.1 (next hoisted-vb 49.1) | inline-svg-vb 58.9 (next hoisted-vb 58.9) |
 | shapes4-q16 | inline-svg-vb 84.1 (next hoisted-vb 84.1) | group-previews 117.7 (next inline-svg-vb 119.6) | inline-svg-vb 75.5 (next hoisted-vb 75.5) | inline-svg-vb 91.2 (next hoisted-vb 91.2) |
 | lqip-16-webp | group-previews 90.6 (next native-img 95.0) | group-previews 122.5 (next native-img 125.6) | native-img 89.4 (next group-previews 91.8) | native-img 97.9 (next group-previews 103.2) |
+
+- Brotli 11, spread: `group-previews` is the cheapest embedding for 35 of 48 SQIP methods; not for `logo-grid`, `logo-grid-q16`, `logo-shapes`, `logo-shapes-q16`, `shapes2`, `shapes2-q16`, `shapes3`, `shapes3-q16`, `shapes4`, `shapes4-q16`, `shapes6-q16`, `primitive3`, `primitive3-q16`.
+- gzip 9, spread: `group-previews` is the cheapest embedding for 40 of 48 SQIP methods; not for `logo-grid`, `logo-grid-q16`, `logo-shapes`, `logo-shapes-q16`, `shapes2`, `shapes2-q16`, `shapes3`, `shapes3-q16`.
+- Brotli 11, adjacent: `group-previews` is the cheapest embedding for 1 of 48 SQIP methods (`pixels5-blur`).
+- gzip 9, adjacent: `group-previews` is the cheapest embedding for 0 of 48 SQIP methods.
 <!-- /claims -->
 
-- Which embedding wins depends on the method and the layout; there is no single best.
-- Grouping all previews in one stylesheet (`group-previews`) wins for the primitive chains when cards are spread out, under both compressors (multi-preview found the same). With adjacent cards, inline SVG wins.
-- For 2-shape previews inline SVG wins in all four columns, probably because the CSS rule and URL encoding cost more per preview than grouping saves. At 4 shapes grouping wins again under gzip with spread cards.
+Which embedding wins depends on the method, the layout and the compressor; the counts above say how often grouping all previews in one stylesheet pays. For previews with very few shapes, the CSS rule and URL encoding per preview probably cost more than grouping saves.
 
 ## 5. Variant B: a deliberate style
 
@@ -179,14 +185,13 @@ Reruns of the same method varied as much as different methods (timings in sectio
 2. **SQIP when its look is wanted:** sqip-plugin-shapes forms the whole SQIP front (every point); its `colorLevels: 16` points: 2 shapes 55.7 B / 0.566, 3 shapes 70.3 B / 0.570, 4 shapes 84.1 B / 0.574, 6 shapes 112.4 B / 0.580, 8 shapes 140.3 B / 0.586. SSIM 0.580 or more needs 6 shapes or more.
    - For a blurred SQIP: `primitive3-blur-q16` 83.9 B, SSIM 0.564 against `sqip-default` 182.8 B, SSIM 0.578.
    - Cheapest embedding at N=25 (more in the embedding table): `sqip-default`: Brotli 11 spread group-previews, gzip 9 spread group-previews, Brotli 11 adjacent inline-svg-vb, gzip 9 adjacent inline-svg-vb; `primitive3-blur-q16`: Brotli 11 spread group-previews, gzip 9 spread group-previews, Brotli 11 adjacent inline-svg-vb, gzip 9 adjacent inline-svg-vb; `shapes2-q16`: Brotli 11 spread inline-svg-vb, gzip 9 spread inline-svg-vb, Brotli 11 adjacent inline-svg-vb, gzip 9 adjacent inline-svg-vb.
-3. **blurhash** costs 29.4 B per extra image (N 10→25, Brotli 11, spread) once its script is on the page, at SSIM 0.544.
-4. **SQIP is smaller than the smallest LQIP in 6 of 40 cells**, all at N ≥ 10, by at most 5.9 B per image.
+3. **blurhash** costs 29.4 B per extra image (N 10→25, Brotli 11, spread) once its script is on the page, at SSIM 0.544; `lqip-8-webp` (57.3 B, SSIM 0.575) is cheaper and more similar, and `shapes2-q16` (55.7 B, SSIM 0.566) is cheaper and more similar.
+4. **SQIP is smaller than the smallest LQIP in 6 of 40 cells**, all at N ≥ 10, by at most 5.9 B per image. Wherever an LQIP fits the same budget, it is closer to the photo (6 of 6 front points), so SQIP does not save bytes at equal likeness.
 <!-- /claims -->
 
 Notes:
-- Item 2: few shapes buy bytes at the cost of likeness. For a blurred look, fewer primitives keep most of the default look at well under its bytes.
-- Item 3: blurhash needs JavaScript, shows nothing before its script runs, and lies below both fronts on similarity.
-- Item 4: do not pick SQIP to save bytes at equal likeness. In every comparable budget LQIP is closer to the photo.
+- Item 2: few shapes buy bytes at the cost of likeness.
+- Item 3: blurhash needs JavaScript and shows nothing before its script runs.
 - Suggestion, not measured: a brand style as page-level CSS rather than per image.
 
 The demo app has one page per curated method (`/placeholders/`), including the reduced SQIP variants, so these results can be checked with PageSpeed Insights once the site is deployed.

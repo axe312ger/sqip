@@ -12,6 +12,7 @@ import { PHOTOS } from '../photos.ts'
 import type { Results } from '../report.ts'
 import { STRATEGIES, withViewBox } from '../strategies.ts'
 import { claims, fillReport } from '../claims.ts'
+import { curve, equalBytes } from '../report.ts'
 
 const results = JSON.parse(
   readFileSync(path.join(import.meta.dirname, '../results/results.json'), 'utf8')
@@ -122,6 +123,21 @@ describe('REPORT.md', () => {
     const browser = JSON.parse(read('results/browser.json'))
     expect(report.match(/<!-- claims:\w+ -->/g)?.length).toBeGreaterThanOrEqual(7)
     expect(fillReport(report, claims(results, browser))).toBe(report)
+  })
+
+  test('equal-bytes comparisons never give LQIP a bigger budget than the SQIP point', () => {
+    const pts = curve(results, JSON.parse(read('results/browser.json')))
+    const lqip = pts.filter((p) => p.family === 'LQIP')
+    const pairs = equalBytes(pts)
+    expect(pairs.length).toBe(pts.filter((p) => p.family === 'SQIP' && p.front).length)
+    for (const { s, l } of pairs) {
+      const fit = lqip.filter((x) => x.bytes <= s.bytes)
+      if (!l) expect(fit).toEqual([])
+      else {
+        expect(l.bytes).toBeLessThanOrEqual(s.bytes)
+        expect(l.ssim).toBe(Math.max(...fit.map((x) => x.ssim)))
+      }
+    }
   })
 
   test('no measured number appears outside the generated blocks', () => {

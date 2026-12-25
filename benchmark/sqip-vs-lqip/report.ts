@@ -64,6 +64,20 @@ export function curve(res: Results, browser?: BrowserResults): CurvePoint[] {
   return pts
 }
 
+/**
+ * Equal bytes: for each point on the SQIP front, the most similar LQIP that costs no more
+ * (null when no LQIP fits in that budget).
+ */
+export function equalBytes(pts: CurvePoint[]): { s: CurvePoint; l: CurvePoint | null }[] {
+  const lqip = pts.filter((p) => p.family === 'LQIP')
+  return pts
+    .filter((p) => p.family === 'SQIP' && p.front)
+    .map((s) => {
+      const fit = lqip.filter((l) => l.bytes <= s.bytes)
+      return { s, l: fit.length ? fit.reduce((a, b) => (b.ssim > a.ssim ? b : a)) : null }
+    })
+}
+
 /** Scatter plot of the curve (bytes on a log axis, 40–400 B, SSIM 0.50–0.66); fronts joined by lines. */
 export function curveSvg(all: CurvePoint[]): string {
   const W = 760, H = 460, L = 60, R = 20, T = 20, B = 70

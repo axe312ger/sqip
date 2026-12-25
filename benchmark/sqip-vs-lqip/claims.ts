@@ -4,7 +4,7 @@
 import type { Layout, SizeKey } from '../multi-preview/types.ts'
 import { NS } from './config.ts'
 import { perImage, type Row, spread } from './measure.ts'
-import { best, type BrowserResults, curve, type CurvePoint, increment, type Results } from './report.ts'
+import { best, type BrowserResults, curve, type CurvePoint, equalBytes, increment, type Results } from './report.ts'
 import type { BrowserTimings } from './facts.ts'
 
 const KEYS: SizeKey[] = ['raw', 'gzip6', 'gzip9', 'br5', 'br11']
@@ -29,11 +29,12 @@ export function claims(res: Results, browser?: BrowserTimings): Record<string, s
   const at = (n: string) => `${f1(pt(n).bytes)} B, SSIM ${f3(ssim(n))}`
   const L = pts.filter((p) => p.family === 'LQIP' && p.front)
   const S = pts.filter((p) => p.family === 'SQIP' && p.front)
-  const lo = Math.max(L[0].bytes, S[0].bytes), hi = Math.min(L[L.length - 1].bytes, S[S.length - 1].bytes)
   const out: Record<string, string> = {}
 
   // answer
-  const pairs = S.filter((s) => s.bytes <= hi * 1.05).map((s) => ({ s, l: L.reduce((a, b) => (Math.abs(b.bytes - s.bytes) < Math.abs(a.bytes - s.bytes) ? b : a)) }))
+  const eq = equalBytes(pts)
+  const pairs = eq.filter((p) => p.l) as { s: CurvePoint; l: CurvePoint }[]
+  const alone = eq.filter((p) => !p.l).map((p) => p.s)
   const lqipCloser = pairs.filter((p) => p.l.ssim > p.s.ssim).length
   const sqipAll = pts.filter((p) => p.family === 'SQIP')
   const matches = L.map((l) => ({ l, s: sqipAll.filter((p) => p.ssim >= l.ssim).sort((a, b) => a.bytes - b.bytes)[0] }))
@@ -48,9 +49,15 @@ export function claims(res: Results, browser?: BrowserTimings): Record<string, s
   const lqipNames = [...new Set(cells.map((c) => c.a.n))]
   const minWinN = Math.min(...sqipWins.map((c) => c.N))
   const ratio = (n: string, l: Layout) => { const r = bestRow(n, l, 25, 'br11'); return perImage(r, 'br11').median / perImage(r, 'raw').median }
+  out.summary = [
+    `- **Bytes:** ${sqipWins.length ? `reduced SQIP settings (${[...new Set(sqipWins.map((c) => code(c.b.n)))].join(', ')}) are smaller than the smallest LQIP in ${sqipWins.length} of ${cells.length} cells, all at N ≥ ${minWinN}` : 'the smallest LQIP is smaller in every cell'}.`,
+    `- **Equal similarity:** ${matched.every((m) => m.s.bytes > m.l.bytes) && matches.some((m) => !m.s) ? 'LQIP wins: SQIP needs more bytes for the same SSIM, and the most similar LQIPs are out of SQIP\'s reach' : 'mixed, see below'}.`,
+    `- **Default SQIP:** ${(pt('sqip-default').bytes / pt('lqip-16-webp').bytes).toFixed(1)}× the bytes of ${code('lqip-16-webp')}, at ${ssim('sqip-default') < ssim('lqip-16-webp') ? 'lower' : 'higher'} SSIM.`
+  ].join('\n')
   out.answer = [
-    `- **Equal bytes.** In the budget both families cover (${f1(lo)}–${f1(hi)} B per image; N=25, Brotli 11, spread layout), the nearest LQIP is closer to the photo for ${lqipCloser} of ${pairs.length} points on the SQIP front:`,
+    `- **Equal bytes** (N=25, Brotli 11, spread layout). For each point on the SQIP front, the most similar LQIP that costs no more is closer to the photo in ${lqipCloser} of ${pairs.length} cases:`,
     ...pairs.map((p) => `  - ${code(p.s.method)} ${at(p.s.method)}, against ${code(p.l.method)} ${at(p.l.method)};`),
+    ...alone.map((s) => `  - ${code(s.method)} ${at(s.method)} has no LQIP at or below its budget (the cheapest LQIP, ${code(L[0].method)}, costs ${f1(L[0].bytes)} B).`),
     `- **Equal similarity.** Matching an LQIP's SSIM takes SQIP ${ratios.length ? `${Math.min(...ratios).toFixed(2)}–${Math.max(...ratios).toFixed(2)}×` : 'no'} its bytes:`,
     ...matched.map((m) => `  - ${code(m.l.method)} (${at(m.l.method)}): cheapest SQIP at least as similar is ${code(m.s.method)} (${at(m.s.method)});`),
     `  - no SQIP reaches ${matches.filter((m) => !m.s).map((m) => code(m.l.method)).join(', ')}. The highest SQIP SSIM is ${f3(Math.max(...sqipAll.map((p) => p.ssim)))}.`,
@@ -101,7 +108,7 @@ export function claims(res: Results, browser?: BrowserTimings): Record<string, s
     `- From N=1 to N=25 (Brotli 11, spread) ${code('shapes2-q16')} drops by ${drop('shapes2-q16')}, ${code('lqip-8-webp')} by ${drop('lqip-8-webp')} and ${code('sqip-default')} by ${drop('sqip-default')}.`,
     `- Under Brotli 11 ${code('shapes2-q16')} ${cross('shapes2-q16', 'lqip-8-webp', 'spread')} when cards are spread out, and ${cross('shapes2-q16', 'lqip-8-webp', 'adjacent')} when they are adjacent.`,
     `- Header effect: ${code('lqip-8-avif')} is ${f1(perImage(avif, 'raw').median)} B raw but ${f1(perImage(avif, 'br11').median)} B with Brotli 11 (${pct(perImage(avif, 'br11').median / perImage(avif, 'raw').median)}).`,
-    `- gzip 9, spread, N=25: ${code('shapes2-q16')} ${f1(med('shapes2-q16', 'spread', 25, 'gzip9'))} B vs ${code('lqip-8-webp')} ${f1(med('lqip-8-webp', 'spread', 25, 'gzip9'))} B.`,
+    `- gzip with spread cards: the smallest SQIP is smaller than the smallest LQIP in ${cells.filter((c) => c.l === 'spread' && c.k.startsWith('gzip') && c.b.b < c.a.b).length} of ${cells.filter((c) => c.l === 'spread' && c.k.startsWith('gzip')).length} cells (gzip 9, N=25: ${code('shapes2-q16')} ${f1(med('shapes2-q16', 'spread', 25, 'gzip9'))} B vs ${code('lqip-8-webp')} ${f1(med('lqip-8-webp', 'spread', 25, 'gzip9'))} B).`,
     `- Image order at N=25: the largest deviation of one order from the median is ${pct(mx)} (${who}); ${within} of ${total} method × embedding × layout × compressor combinations stay within 2 %. At N=1 one photo decides, e.g. ${code('lqip-16-webp')} ${fmtCell(cellN('lqip-16-webp', 'spread', 1), true)} B.`
   ].join('\n')
 
@@ -115,7 +122,13 @@ export function claims(res: Results, browser?: BrowserTimings): Record<string, s
   out.embeddings = [
     '| method | Brotli 11 spread | gzip 9 spread | Brotli 11 adjacent | gzip 9 adjacent |',
     '|---|---|---|---|---|',
-    ...EMB.map((n) => `| ${n} | ${win(n, 'spread', 'br11')} | ${win(n, 'spread', 'gzip9')} | ${win(n, 'adjacent', 'br11')} | ${win(n, 'adjacent', 'gzip9')} |`)
+    ...EMB.map((n) => `| ${n} | ${win(n, 'spread', 'br11')} | ${win(n, 'spread', 'gzip9')} | ${win(n, 'adjacent', 'br11')} | ${win(n, 'adjacent', 'gzip9')} |`),
+    '',
+    ...(['spread', 'adjacent'] as Layout[]).flatMap((l) => (['br11', 'gzip9'] as SizeKey[]).map((k) => {
+      const svg = names.filter(isSqip)
+      const grouped = svg.filter((n) => bestRow(n, l, 25, k).strategy === 'group-previews')
+      return `- ${KEY_LABEL[k]}, ${l}: ${code('group-previews')} is the cheapest embedding for ${grouped.length} of ${svg.length} SQIP methods${grouped.length && grouped.length <= 20 ? ` (${grouped.map(code).join(', ')})` : ''}${grouped.length > 20 ? `; not for ${svg.filter((n) => !grouped.includes(n)).map(code).join(', ')}` : ''}.`
+    }))
   ].join('\n')
 
   // variant B
@@ -151,8 +164,8 @@ export function claims(res: Results, browser?: BrowserTimings): Record<string, s
     `2. **SQIP when its look is wanted:** sqip-plugin-shapes forms the whole SQIP front (${S.every((p) => p.method.startsWith('shapes')) ? 'every point' : 'not every point'}); its ${code('colorLevels: 16')} points: ${shapesFront.map((p) => `${p.method.match(/^shapes(\d*)/)?.[1] || '8'} shapes ${f1(p.bytes)} B / ${f3(p.ssim)}`).join(', ')}. SSIM ${f3(S.find((p) => p.method === 'shapes6-q16')?.ssim ?? NaN)} or more needs 6 shapes or more.`,
     `   - For a blurred SQIP: ${code('primitive3-blur-q16')} ${at('primitive3-blur-q16')} against ${code('sqip-default')} ${at('sqip-default')}.`,
     `   - Cheapest embedding at N=25 (more in the embedding table): ${['sqip-default', 'primitive3-blur-q16', 'shapes2-q16'].map(embedNote).join('; ')}.`,
-    `3. **blurhash** costs ${f1(blurInc)} B per extra image (N 10→25, Brotli 11, spread) once its script is on the page, at SSIM ${f3(ssim('blurhash'))}.`,
-    `4. **SQIP is smaller than the smallest LQIP in ${sqipWins.length} of ${cells.length} cells**, all at N ≥ ${minWinN}, by at most ${f1(Math.max(...sqipWins.map((c) => c.a.b - c.b.b)))} B per image.`
+    `3. **blurhash** costs ${f1(blurInc)} B per extra image (N 10→25, Brotli 11, spread) once its script is on the page, at SSIM ${f3(ssim('blurhash'))}; ${(['LQIP', 'SQIP'] as const).map((f) => { const d = pts.find((p) => p.family === f && p.bytes <= pt('blurhash').bytes && p.ssim >= ssim('blurhash')); return d ? `${code(d.method)} (${at(d.method)}) is cheaper and more similar` : `no ${f} is both cheaper and more similar` }).join(', and ')}.`,
+    `4. **SQIP is smaller than the smallest LQIP in ${sqipWins.length} of ${cells.length} cells**, all at N ≥ ${minWinN}, by at most ${f1(Math.max(...sqipWins.map((c) => c.a.b - c.b.b)))} B per image. ${lqipCloser === pairs.length ? `Wherever an LQIP fits the same budget, it is closer to the photo (${pairs.length} of ${pairs.length} front points), so SQIP does not save bytes at equal likeness.` : `An LQIP in the same budget is closer to the photo in ${lqipCloser} of ${pairs.length} front points.`}`
   ].join('\n')
   return out
 }
