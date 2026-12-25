@@ -375,11 +375,11 @@ export const variants: VariantConfig[] = [
     description: 'Every pixel becomes a circle via sqip-plugin-shape-transform.',
     pluginChain: ['pixels(16)', 'shape-transform', 'svgo', 'data-uri'],
     resultFileType: 'svg',
-    configSnippet: `import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'pixels', options: { pixels: 16 } },\n    { name: 'shape-transform', options: { shape: 'circle' } },\n    'svgo',\n    'data-uri',\n  ],\n})`,
+    configSnippet: `import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'pixels', options: { pixels: 16, merge: false } },\n    { name: 'shape-transform', options: { shape: 'circle' } },\n    'svgo',\n    'data-uri',\n  ],\n})`,
     dependencies: ['sharp'],
     sqipConfig: {
       plugins: [
-        { name: 'pixels', options: { pixels: 16 } },
+        { name: 'pixels', options: { pixels: 16, merge: false } },
         { name: 'shape-transform', options: { shape: 'circle' } },
         'svgo',
         'data-uri',
@@ -422,6 +422,59 @@ export const variants: VariantConfig[] = [
   // The generate script runs primitive once per image and caches the raw SVG.
   // Each variant then applies its own plugins (blur/svgo/data-uri) on that
   // same base, ensuring identical primitive shapes for fair comparison.
+  {
+    name: 'sqip-pixels-wide',
+    title: 'Wide Pixels',
+    category: 'artistic',
+    description: 'Pixels twice as wide as they are high, with the cellRatio option.',
+    pluginChain: ['pixels(16, wide)', 'svgo', 'data-uri'],
+    resultFileType: 'svg',
+    configSnippet: `import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'pixels', options: { pixels: 16, cellRatio: 2 } },\n    'svgo',\n    'data-uri',\n  ],\n})`,
+    dependencies: ['sharp'],
+    sqipConfig: {
+      plugins: [
+        { name: 'pixels', options: { pixels: 16, cellRatio: 2 } },
+        'svgo',
+        'data-uri',
+      ],
+    },
+  },
+  {
+    name: 'sqip-heatmap',
+    title: 'Heatmap',
+    category: 'artistic',
+    description: 'Wide pixels recoloured by brightness via sqip-plugin-palette.',
+    pluginChain: ['pixels(12, wide)', 'palette', 'svgo', 'data-uri'],
+    resultFileType: 'svg',
+    configSnippet: `import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'pixels', options: { pixels: 12, cellRatio: 1.5 } },\n    { name: 'palette', options: { palette: ['#1b0c41', '#4a0c6b', '#a52c60', '#e25734', '#fb9b06', '#fcffa4'] } },\n    'svgo',\n    'data-uri',\n  ],\n})`,
+    dependencies: ['sharp'],
+    sqipConfig: {
+      plugins: [
+        { name: 'pixels', options: { pixels: 12, cellRatio: 1.5 } },
+        { name: 'palette', options: { palette: ['#1b0c41', '#4a0c6b', '#a52c60', '#e25734', '#fb9b06', '#fcffa4'] } },
+        'svgo',
+        'data-uri',
+      ],
+    },
+  },
+  {
+    name: 'sqip-triangle-palette',
+    title: 'Triangles in Your Colours',
+    category: 'artistic',
+    description: 'Any SVG preview in your own colours via sqip-plugin-palette.',
+    pluginChain: ['triangle', 'palette', 'svgo', 'data-uri'],
+    resultFileType: 'svg',
+    configSnippet: `import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    'triangle',\n    { name: 'palette', options: { palette: ['#16324f', '#2a628f', '#3e92cc', '#9ad1d4', '#fff4d6'] } },\n    'svgo',\n    'data-uri',\n  ],\n})`,
+    dependencies: ['Go', 'sharp'],
+    sqipConfig: {
+      plugins: [
+        'triangle',
+        { name: 'palette', options: { palette: ['#16324f', '#2a628f', '#3e92cc', '#9ad1d4', '#fff4d6'] } },
+        'svgo',
+        'data-uri',
+      ],
+    },
+  },
   {
     name: 'blur-none',
     title: 'No Blur',

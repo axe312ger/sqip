@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.0.0-beta.5](https://github.com/axe312ger/sqip/compare/sqip-plugin-pixels%401.0.0-beta.4...sqip-plugin-pixels%401.0.0-beta.5) (2026-12-25)
+
+### Bug Fixes
+
+* **pixels:** no lines between pixels when scaled ([188c9fe](https://github.com/axe312ger/sqip/commit/188c9fe4a8e13de9e27e868e5a9217c592ef0cc8))
+
+### Features
+
+* **pixels:** v2 with merged rects, cellRatio, merge option and validation ([1c1c613](https://github.com/axe312ger/sqip/commit/1c1c6131979e1a71690b0f2d7153998e6a741231))
+
+
 # [1.0.0-beta.4](https://github.com/axe312ger/sqip/compare/sqip-plugin-pixels%401.0.0-beta.3...sqip-plugin-pixels%401.0.0-beta.4) (2026-12-24)
 
 **Note:** Version bump only for package sqip-plugin-pixels

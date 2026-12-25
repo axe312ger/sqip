@@ -472,8 +472,9 @@ Here is a list of all current core plugins:
 - [sqip-plugin-blur](https://github.com/axe312ger/sqip/tree/master/packages/sqip-plugin-blur#readme) — Add CSS or SVG blur effects to images
 - [sqip-plugin-svgo](https://github.com/axe312ger/sqip/tree/master/packages/sqip-plugin-svgo#readme) — Optimize SVG output with SVGO
 - [sqip-plugin-data-uri](https://github.com/axe312ger/sqip/tree/master/packages/sqip-plugin-data-uri#readme) — Convert SVG output into embeddable Data URI strings
-- [sqip-plugin-pixels](https://github.com/axe312ger/sqip/tree/master/packages/sqip-plugin-pixels#readme) — Create pixelated SVG placeholders
+- [sqip-plugin-pixels](https://github.com/axe312ger/sqip/tree/master/packages/sqip-plugin-pixels#readme) — Create pixelated SVG placeholders with square, wide or tall pixels
 - [sqip-plugin-shape-transform](https://github.com/axe312ger/sqip/tree/master/packages/sqip-plugin-shape-transform#readme) — Replace generated shapes with a custom SVG shape
+- [sqip-plugin-palette](https://github.com/axe312ger/sqip/tree/master/packages/sqip-plugin-palette#readme) — Recolour SVG placeholders to a palette you choose
 - [sqip-plugin-potrace](https://github.com/axe312ger/sqip/tree/master/packages/sqip-plugin-potrace#readme) — Trace raster images into SVG vector paths
 - [sqip-plugin-triangle](https://github.com/axe312ger/sqip/tree/master/packages/sqip-plugin-triangle#readme) — Generate triangulated SVG art
 - [sqip-plugin-shapes](https://github.com/axe312ger/sqip/tree/master/packages/sqip-plugin-shapes#readme) — Place fitted shapes (or your own SVG shape) in plain TypeScript, no binaries
@@ -560,10 +561,12 @@ No configuration options. Converts the SVG output to a Data URI string, availabl
 <details>
 <summary><strong>sqip-plugin-pixels</strong> — Pixelated placeholder</summary>
 
-| Option            | Type   | Default    | Description                                                    |
-| ----------------- | ------ | ---------- | -------------------------------------------------------------- |
-| `pixels`          | Number | `8`        | Number of pixels on the longer axis                            |
-| `backgroundColor` | String | `'DETECT'` | Transparent pixel color (hex with alpha or palette color name) |
+| Option            | Type    | Default    | Description                                                                    |
+| ----------------- | ------- | ---------- | ------------------------------------------------------------------------------ |
+| `pixels`          | Number  | `8`        | Number of pixels on the longer axis (integer, at least 1)                      |
+| `cellRatio`       | Number  | `1`        | Width to height ratio of a pixel, `0.125` to `8` (`2` wide, `0.5` tall)        |
+| `merge`           | Boolean | `true`     | Merge neighbouring pixels of the same color; `false` keeps one rect per pixel  |
+| `backgroundColor` | String  | `'DETECT'` | Transparent pixel color (hex with alpha or palette color name)                 |
 
 </details>
 

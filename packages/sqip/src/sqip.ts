@@ -17,6 +17,12 @@ import { OptionDefinition } from 'command-line-args'
 import { findBackgroundColor, locateFiles, PALETTE_KEYS } from './helpers.js'
 
 export { loadSVG, parseColor } from './helpers.js'
+export {
+  mapStyle,
+  mapSvgPaint,
+  parseSvgPaint,
+  SVG_PAINT_PROPS
+} from './svg-paint.js'
 export { loadShape, localBBox } from './shape-source.js'
 export type { Box, ShapeElement, ShapeSource } from './shape-source.js'
 export {
@@ -523,6 +529,7 @@ export async function sqip(
 }
 
 export * from './helpers.js'
+export * from './merge-rects.js'
 
 export const mockedMetadata: SqipImageMetadata = {
   filename: 'mocked',

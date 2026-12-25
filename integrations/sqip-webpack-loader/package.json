@@ -1,6 +1,6 @@
 {
   "name": "sqip-webpack-loader",
-  "version": "1.0.0-beta.4",
+  "version": "1.0.0-beta.5",
   "type": "module",
   "description": "Webpack/Turbopack loader for SQIP - SVG-Based Image Placeholder",
   "author": "Benedikt Rötsch <benedikt@hashbite.net>",
@@ -41,7 +41,7 @@
     "images"
   ],
   "dependencies": {
-    "sqip": "^1.0.0-beta.4"
+    "sqip": "^1.0.0-beta.5"
   },
   "peerDependencies": {
     "webpack": "^5.0.0"
