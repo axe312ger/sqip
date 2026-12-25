@@ -18,7 +18,8 @@
     "format": "prettier --write 'packages/*/src/**/*.ts' 'packages/*/__tests__/**/*.ts' 'integrations/*/src/**/*.ts' 'integrations/*/__tests__/**/*.ts' '**/*.md'",
     "publish": "npm run build && lerna publish --conventional-commits",
     "publish:beta": "npm run publish -- --dist-tag beta",
-    "bench:multi-preview": "node benchmark/multi-preview/run.ts"
+    "bench:multi-preview": "node benchmark/multi-preview/run.ts",
+    "bench:sqip-vs-lqip": "node benchmark/sqip-vs-lqip/run.ts"
   },
   "devDependencies": {
     "@vitest/coverage-v8": "^4.0.18",

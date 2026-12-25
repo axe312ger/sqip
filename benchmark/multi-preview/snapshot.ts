@@ -40,11 +40,15 @@ const load = (e: StoredEntry): SnapshotEntry => {
   return { ...rest, content: svg !== undefined ? Buffer.from(svg, 'utf8').toString('base64') : (base64 as string) }
 }
 
-const file = (generator: string) =>
-  path.join(CORPUS_DIR, `${generator}.json.br`)
+const file = (generator: string, dir: string) =>
+  path.join(dir, `${generator}.json.br`)
 
-export async function writeSnapshot(snapshot: Snapshot): Promise<void> {
-  await mkdir(CORPUS_DIR, { recursive: true })
+/** `dir` lets other benchmarks (sqip-vs-lqip) keep their own pinned corpus in the same format. */
+export async function writeSnapshot(
+  snapshot: Snapshot,
+  dir = CORPUS_DIR
+): Promise<void> {
+  await mkdir(dir, { recursive: true })
   const json = Buffer.from(JSON.stringify({ ...snapshot, previews: snapshot.previews.map(store) }))
   const br = brotliCompressSync(json, {
     params: {
@@ -52,13 +56,16 @@ export async function writeSnapshot(snapshot: Snapshot): Promise<void> {
       [constants.BROTLI_PARAM_SIZE_HINT]: json.length
     }
   })
-  await writeFile(file(snapshot.generator), br)
+  await writeFile(file(snapshot.generator, dir), br)
 }
 
-export async function readSnapshot(generator: string): Promise<Snapshot> {
+export async function readSnapshot(
+  generator: string,
+  dir = CORPUS_DIR
+): Promise<Snapshot> {
   let br: Buffer
   try {
-    br = await readFile(file(generator))
+    br = await readFile(file(generator, dir))
   } catch {
     throw new Error(
       `No corpus snapshot for ${generator}: run node benchmark/multi-preview/run.ts --regenerate`
