@@ -21,7 +21,7 @@
     "bench:multi-preview": "node benchmark/multi-preview/run.ts"
   },
   "devDependencies": {
-    "@vitest/coverage-v8": "^4.0.18",
+    "@vitest/coverage-v8": "^5.0.0",
     "cz-conventional-changelog": "3.3.0",
     "eslint": "^10.0.0",
     "eslint-config-prettier": "^10.1.8",
@@ -30,7 +30,7 @@
     "prettier": "^3.8.1",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.56.1",
-    "vitest": "^4.0.18"
+    "vitest": "^5.0.0"
   },
   "overrides": {
     "gifwrap": "^0.10.1",
