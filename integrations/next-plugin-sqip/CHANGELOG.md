@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.0.0-beta.5](https://github.com/axe312ger/sqip/compare/next-plugin-sqip%401.0.0-beta.4...next-plugin-sqip%401.0.0-beta.5) (2026-12-25)
+
+**Note:** Version bump only for package next-plugin-sqip
+
+
+
+
+
 # 1.0.0-beta.4 (2026-12-24)
 
 ### Features
