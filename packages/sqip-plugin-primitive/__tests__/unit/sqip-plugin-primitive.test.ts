@@ -85,7 +85,7 @@ describe('checkForPrimitive', () => {
       expect.stringMatching(/primitive-linux-arm64$/),
       constants.X_OK
     )
-    expect(global.process.exit).not.toHaveBeenCalled()
+    expect(proccessExitSpy).not.toHaveBeenCalled()
     expect(mockedExeca).not.toHaveBeenCalled()
   })
 
@@ -114,6 +114,7 @@ describe('checkForPrimitive', () => {
 
   test('bundled executable does not exist but primitive is globally installed', async () => {
     await expect(primitivePlugin.checkForPrimitive()).resolves.toBeUndefined()
+    expect(proccessExitSpy).not.toHaveBeenCalled()
   })
 
   test('bundled executable does not exist, primitive not installed globally', async () => {
@@ -335,5 +336,52 @@ describe('primitive options', () => {
     expect(result).toContain('fill="#bada55"')
     expect(result).toContain('width="100%"')
     expect(result).toContain('height="100%"')
+  })
+
+  test.each(['notacolor', 'ff#0000', 'a#vg', '##fff'])(
+    'rejects a non-hex background %s',
+    async (background) => {
+      const plugin = new PrimitivePlugin({
+        pluginOptions: { background },
+        options: {},
+        sqipConfig: mockedConfig
+      })
+      await expect(
+        plugin.apply(fileContent, { ...sqipMockedMetadata })
+      ).rejects.toThrow(/Invalid primitive background/)
+    }
+  )
+
+  test('expands 4-digit transparent background and drops the rect', async () => {
+    mockedExeca.mockImplementationOnce((() => ({ stdout: '' })) as any)
+    mockedExeca.mockImplementationOnce((() => ({
+      stdout:
+        '<svg viewBox="0 0 1024 768"><rect x="0" y="0" width="1024" height="768" fill="#ff0000"/><g></g></svg>'
+    })) as any)
+    const { arg, result } = await run({ background: '#f000' })
+    expect(arg('-bg')).toBe('ff000000')
+    expect(result).not.toContain('<rect')
+  })
+
+  test('keeps rect for partial-alpha background', async () => {
+    mockedExeca.mockImplementationOnce((() => ({ stdout: '' })) as any)
+    mockedExeca.mockImplementationOnce((() => ({
+      stdout:
+        '<svg viewBox="0 0 1024 768"><rect x="0" y="0" width="1024" height="768" fill="#ff0000"/><g></g></svg>'
+    })) as any)
+    const { arg, result } = await run({ background: '#f008' })
+    expect(arg('-bg')).toBe('ff000088')
+    expect(result).toContain('<rect')
+    expect(result).toContain('fill-opacity="0.533"')
+  })
+
+  test('keeps rect without fill-opacity for opaque 8-digit background', async () => {
+    mockedExeca.mockImplementationOnce((() => ({ stdout: '' })) as any)
+    mockedExeca.mockImplementationOnce((() => ({
+      stdout:
+        '<svg viewBox="0 0 1024 768"><rect x="0" y="0" width="1024" height="768" fill="#ff0000"/><g></g></svg>'
+    })) as any)
+    const { result } = await run({ background: '#ff0000ff' })
+    expect(result).not.toContain('fill-opacity')
   })
 })

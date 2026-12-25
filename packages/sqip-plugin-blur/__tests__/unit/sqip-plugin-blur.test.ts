@@ -173,3 +173,94 @@ describe('blur options', () => {
     expect($('svg > polygon')).toHaveLength(0)
   })
 })
+
+describe('blur edge cases', () => {
+  const applyBlur = async (
+    pluginOptions: Record<string, unknown>,
+    svg = sampleWithoutGroup
+  ) => {
+    const svgPlugin = new SvgPlugin({
+      options: {},
+      sqipConfig: mockedConfig,
+      pluginOptions
+    })
+    const result = await svgPlugin.apply(svg, mockedMetadata)
+    return result.toString()
+  }
+
+  test('cli blur option accepts css lengths, so it must be a String type', () => {
+    const blurOption = SvgPlugin.cliOptions.find(
+      (o: { name: string }) => o.name === 'blur'
+    )
+    expect(blurOption?.type).toBe(String)
+  })
+
+  test.each([
+    [
+      'malformed viewBox',
+      '<svg width="300" viewBox="0 0"><rect width="9" height="9"/></svg>'
+    ],
+    [
+      'viewBox with non-finite width',
+      '<svg width="300" viewBox="0 0 Infinity 50"><rect width="9" height="9"/></svg>'
+    ],
+    [
+      'viewBox with zero width',
+      '<svg width="300" viewBox="0 0 0 50"><rect width="9" height="9"/></svg>'
+    ]
+  ])('viewBox scale stays finite for %s', async (_, svg) => {
+    const result = await applyBlur({ blur: 12 }, Buffer.from(svg))
+    expect(result).toContain('filter="blur(12px)"')
+    expect(result).not.toMatch(/blur\((NaN|Infinity)/)
+  })
+
+  test('blur undefined in plugin options falls back to the default', async () => {
+    const result = await applyBlur({ blur: undefined })
+    expect(result).toContain('<g filter="blur(12px)">')
+  })
+
+  test.each([-5, '-5'])(
+    'negative blur %s is clamped to no blur',
+    async (blur) => {
+      const result = await applyBlur({ blur })
+      expect(result).toBe(sampleWithoutGroup.toString())
+    }
+  )
+
+  test('legacy blur converts px to unitless stdDeviation', async () => {
+    const result = await applyBlur({ blur: '3px', legacyBlur: true })
+    expect(result).toContain('stdDeviation="3"')
+  })
+
+  test('legacy blur rejects units it cannot express in user units', async () => {
+    await expect(applyBlur({ blur: '1rem', legacyBlur: true })).rejects.toThrow(
+      /legacyBlur/
+    )
+  })
+
+  test.each(['#fff0', '#0000'])(
+    'skips background rect for transparent 4-digit hex %s',
+    async (backgroundColor) => {
+      const result = await applyBlur({ backgroundColor })
+      expect(result).not.toContain('width="200%"')
+    }
+  )
+
+  test('keeps background rect for opaque 4-digit hex', async () => {
+    const result = await applyBlur({ backgroundColor: '#fffa' })
+    expect(result).toContain('fill="#fffa"')
+  })
+
+  test.each(['-1rem', ' -2em', '-0.5px'])(
+    'negative css length %s means no blur',
+    async (blur) => {
+      const result = await applyBlur({ blur })
+      expect(result).not.toContain('blur(')
+    }
+  )
+
+  test('skips background rect for transparent keyword', async () => {
+    const result = await applyBlur({ backgroundColor: 'transparent' })
+    expect(result).not.toContain('width="200%"')
+  })
+})

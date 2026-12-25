@@ -14,13 +14,42 @@ import potrace, { PotraceDefaultOptions } from '@gatsbyjs/potrace'
 const trace = promisify(potrace.trace)
 const posterize = promisify(potrace.posterize)
 
+// A number is a step count, an array a threshold list. The CLI (String, lazyMultiple)
+// yields strings: ['4'] is a count, ['60', '180'] or '60,180' are thresholds.
+export function parseSteps(steps: unknown): number | number[] {
+  const single =
+    Array.isArray(steps) && steps.length === 1 && typeof steps[0] === 'string'
+      ? steps[0]
+      : steps
+  const list =
+    typeof single === 'string' && single.includes(',')
+      ? single.split(',')
+      : single
+  if (Array.isArray(list)) {
+    const thresholds = list.map(Number).filter(Number.isFinite)
+    return thresholds.length ? thresholds : 4
+  }
+  // a finite scalar passes through unchanged, as before
+  const count = Number(list)
+  return Number.isFinite(count) ? count : 4
+}
+
 interface PotracePluginOptions extends SqipPluginOptions {
   pluginOptions: Partial<PotraceOptions> & { [key: string]: unknown }
 }
 
 interface PotraceOptions extends PotraceDefaultOptions, PluginOptions {
   posterize: boolean
+  steps: number | number[]
 }
+
+// CLI flags arrive as strings, so 'false' must disable them. Only an explicit
+// false (boolean or string) turns a flag off; everything else stays enabled.
+const isEnabled = (value: unknown): boolean =>
+  !(
+    value === false ||
+    (typeof value === 'string' && value.toLowerCase() === 'false')
+  )
 
 export default class sqipPluginPotrace extends SqipPlugin {
   static get cliOptions(): SqipCliOptionDefinition[] {
@@ -44,9 +73,11 @@ export default class sqipPluginPotrace extends SqipPlugin {
       },
       {
         name: 'steps',
-        type: Number,
-        description: 'Posterize only: Number of steps or array of thresholds',
-        defaultValue: 4,
+        type: String,
+        description:
+          'Posterize only: number of steps (4), or thresholds as repeated flags or comma-separated (60,180)',
+        // a string, so the CLI default ['4'] stays a count
+        defaultValue: '4',
         lazyMultiple: true
       },
       {
@@ -70,9 +101,9 @@ export default class sqipPluginPotrace extends SqipPlugin {
       },
       {
         name: 'optCurve',
-        type: Boolean,
-        description: 'curve optimization',
-        default: true
+        type: String,
+        description: "curve optimization. Set to 'false' to disable",
+        defaultValue: 'true'
       },
       {
         name: 'optTolerance',
@@ -88,10 +119,10 @@ export default class sqipPluginPotrace extends SqipPlugin {
       },
       {
         name: 'blackOnWhite',
-        type: Boolean,
+        type: String,
         description:
-          'specifies colors by which side from threshold should be turned into vector shape',
-        defaultValue: true
+          "specifies colors by which side from threshold should be turned into vector shape. Set to 'false' to invert",
+        defaultValue: 'true'
       }
     ]
   }
@@ -112,14 +143,14 @@ export default class sqipPluginPotrace extends SqipPlugin {
       steps: 4,
       turdSize: 2,
       alphaMax: 1,
-      optCurve: true,
       optTolerance: 0.2,
-      blackOnWhite: true,
       color: 'COLOR_AUTO',
       background: 'COLOR_AUTO',
       threshold: potrace.Potrace.THRESHOLD_AUTO,
       ...pluginOptions,
-      turnPolicy
+      turnPolicy,
+      optCurve: isEnabled(pluginOptions?.optCurve),
+      blackOnWhite: isEnabled(pluginOptions?.blackOnWhite)
     }
   }
 
@@ -149,19 +180,19 @@ export default class sqipPluginPotrace extends SqipPlugin {
     const { palette, backgroundColor: detectedBackground } = metadata
 
     if (this.options.posterize) {
-      const background =
-        (userBackground === 'COLOR_AUTO' && palette.DarkMuted?.hex) ||
-        parseColor({
-          color: userBackground,
-          palette,
-          backgroundColor: detectedBackground
-        })
-      const color =
-        (userColor === 'COLOR_AUTO' && palette.LightVibrant?.hex) ||
-        parseColor({ color: userColor, palette })
+      const background = parseColor({
+        color: userBackground === 'COLOR_AUTO' ? 'DarkMuted' : userBackground,
+        palette,
+        backgroundColor: detectedBackground
+      })
+      const color = parseColor({
+        color: userColor === 'COLOR_AUTO' ? 'LightVibrant' : userColor,
+        palette,
+        backgroundColor: detectedBackground
+      })
 
       const result = await posterize(imageBuffer, {
-        steps: Number(steps),
+        steps: parseSteps(steps),
         background,
         color,
         turnPolicy,
@@ -187,9 +218,11 @@ export default class sqipPluginPotrace extends SqipPlugin {
             palette,
             backgroundColor: detectedBackground
           })
-    const color =
-      (userColor === 'COLOR_AUTO' && palette.Vibrant?.hex) ||
-      parseColor({ color: userColor, palette })
+    const color = parseColor({
+      color: userColor === 'COLOR_AUTO' ? 'Vibrant' : userColor,
+      palette,
+      backgroundColor: detectedBackground
+    })
 
     const result = await trace(imageBuffer, {
       background,

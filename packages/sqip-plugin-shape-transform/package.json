@@ -12,7 +12,6 @@
     "node": ">=22.22.0"
   },
   "directories": {
-    "lib": "dist",
     "test": "__tests__"
   },
   "files": [
@@ -32,5 +31,8 @@
   },
   "dependencies": {
     "sqip": "^1.0.0-beta.5"
+  },
+  "devDependencies": {
+    "cheerio": "^1.0.0"
   }
 }

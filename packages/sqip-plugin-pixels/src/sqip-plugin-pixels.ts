@@ -36,6 +36,13 @@ const MAX_CELLS = 65536
 const toHex = (value: number) =>
   value.toString(16).toUpperCase().padStart(2, '0')
 const round = (value: number) => Number(value.toFixed(3))
+// '#rgb', '#rgba', '#rrggbb' or '#rrggbbaa' as numbers [r, g, b, a]
+const hexToChannels = (hex: string): number[] => {
+  const digits = hex.replace('#', '')
+  const full =
+    digits.length <= 4 ? [...digits].map((c) => c + c).join('') : digits
+  return (full.match(/../g) ?? []).map((pair) => parseInt(pair, 16))
+}
 
 export default class PixelsPlugin extends SqipPlugin {
   static get cliOptions(): SqipCliOptionDefinition[] {
@@ -150,11 +157,13 @@ export default class PixelsPlugin extends SqipPlugin {
       .raw()
       .toBuffer({ resolveWithObject: true })
 
+    const [bgRed, bgGreen, bgBlue, bgAlpha = 255] = hexToChannels(bg)
     for (let i = 0; i < bgData.length; i += 4) {
       if (
-        `#${toHex(bgData[i])}${toHex(bgData[i + 1])}${toHex(bgData[i + 2])}` ===
-          bg.toUpperCase() &&
-        bgData[i + 3] === 255
+        bgData[i] === bgRed &&
+        bgData[i + 1] === bgGreen &&
+        bgData[i + 2] === bgBlue &&
+        bgData[i + 3] === bgAlpha
       ) {
         bgData[i + 3] = 0
       }

@@ -300,10 +300,7 @@ describe('plugins e2e', () => {
         const result = (await sqip({
           input: await createBlank(1),
           outputFileName: 'white',
-          plugins: [
-            'pixels',
-            { name: 'blur', options: { backgroundColor } }
-          ]
+          plugins: ['pixels', { name: 'blur', options: { backgroundColor } }]
         })) as SqipResult
         const { $ } = expectSvg(result)
 
@@ -321,10 +318,7 @@ describe('plugins e2e', () => {
         const result = (await sqip({
           input: await createBlank(0),
           outputFileName: 'transparent',
-          plugins: [
-            'pixels',
-            { name: 'blur', options: { backgroundColor } }
-          ]
+          plugins: ['pixels', { name: 'blur', options: { backgroundColor } }]
         })) as SqipResult
         const { content } = expectSvg(result)
 
@@ -355,18 +349,21 @@ describe('plugins e2e', () => {
     test.each([
       ['trace', { background: 'Muted' }],
       ['posterize', { posterize: true, background: 'Muted' }]
-    ])('potrace %s resolves a missing background palette key', async (_mode, options) => {
-      const result = (await sqip({
-        input: await createBlank(1),
-        outputFileName: 'white',
-        plugins: [{ name: 'potrace', options }]
-      })) as SqipResult
-      const { content } = expectSvg(result)
+    ])(
+      'potrace %s resolves a missing background palette key',
+      async (_mode, options) => {
+        const result = (await sqip({
+          input: await createBlank(1),
+          outputFileName: 'white',
+          plugins: [{ name: 'potrace', options }]
+        })) as SqipResult
+        const { content } = expectSvg(result)
 
-      expect(result.metadata.palette.Muted).toBeFalsy()
-      expect(content).not.toContain('"Muted"')
-      expect(content).toContain('#ffffffff')
-    })
+        expect(result.metadata.palette.Muted).toBeFalsy()
+        expect(content).not.toContain('"Muted"')
+        expect(content).toContain('#ffffffff')
+      }
+    )
 
     test('potrace keeps literal backgrounds and automatic colors', async () => {
       const literal = (await sqip({

@@ -131,8 +131,11 @@ function validate(options: ShapesConfig): void {
       `Unknown quality "${quality}": use one of ${Object.keys(PRESETS).join(', ')}`
     )
   }
-  if (!Number.isSafeInteger(seed)) throw new Error('seed must be an integer')
-  if (shape === 'custom' && !path?.trim()) {
+  if (!Number.isInteger(seed) || seed < 0 || seed > 0xffffffff) {
+    throw new Error('seed must be an integer from 0 to 4294967295')
+  }
+  if (typeof path !== 'string') throw new Error('path must be a string')
+  if (shape === 'custom' && !path.trim()) {
     throw new Error(
       'Shape "custom" needs a path option (.svg file, SVG markup or path data)'
     )

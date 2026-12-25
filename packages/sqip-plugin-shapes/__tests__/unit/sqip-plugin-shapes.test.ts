@@ -97,10 +97,18 @@ describe('sqip-plugin-shapes options', () => {
     [{ alpha: -1 }, 'alpha must be an integer'],
     [{ quality: 'ultra' }, 'Unknown quality "ultra"'],
     [{ seed: 0.5 }, 'seed must be an integer'],
+    [{ seed: -1 }, 'seed must be an integer from 0 to 4294967295'],
+    [{ seed: 0x100000000 }, 'seed must be an integer from 0 to 4294967295'],
+    [{ path: 42 }, 'path must be a string'],
+    [{ shape: 'custom', path: 42 }, 'path must be a string'],
     [{ shape: 'custom' }, 'needs a path option'],
     [{ shape: 'custom', path: '  ' }, 'needs a path option']
   ])('rejects %j', (options, message) => {
     expect(() => plugin(options)).toThrow(message)
+  })
+
+  it.each([0, 0x80000000, 0xffffffff])('accepts seed %i', (seed) => {
+    expect(plugin({ seed }).options.seed).toBe(seed)
   })
 
   it.each([

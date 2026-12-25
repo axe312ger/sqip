@@ -11,7 +11,7 @@ declare module '@gatsbyjs/potrace' {
     background: string
   }
   export interface PotracePosterizeOptions extends PotraceDefaultOptions {
-    steps: number
+    steps: number | number[]
   }
 
   export function trace(
@@ -25,18 +25,6 @@ declare module '@gatsbyjs/potrace' {
     options: PotracePosterizeOptions,
     cb: (err: Error, val: string) => void
   ): string
-
-  enum PotraceConstants {
-    COLOR_AUTO = 'auto',
-    COLOR_TRANSPARENT = 'transparent',
-    THRESHOLD_AUTO = -1,
-    TURNPOLICY_BLACK = 'black',
-    TURNPOLICY_WHITE = 'white',
-    TURNPOLICY_LEFT = 'left',
-    TURNPOLICY_RIGHT = 'right',
-    TURNPOLICY_MINORITY = 'minority',
-    TURNPOLICY_MAJORITY = 'majority'
-  }
 
   export const Potrace: any
 }

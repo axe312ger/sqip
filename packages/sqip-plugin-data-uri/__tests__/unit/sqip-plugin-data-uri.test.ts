@@ -22,6 +22,16 @@ describe('sqip-plugin-data-uri', () => {
     const result = plugin.apply(EXAMPLE_SVG, mockedMetadata)
     expect(result).toBe(EXAMPLE_SVG)
   })
+  it('throws on non-svg input', () => {
+    const plugin = new sqipPluginDataUri({
+      pluginOptions: {},
+      options: {},
+      sqipConfig: mockedConfig
+    })
+    expect(() =>
+      plugin.apply(EXAMPLE_SVG, { ...mockedMetadata, type: 'pixel' })
+    ).toThrow(/SVG/)
+  })
   it('encodes in mini-svg-data-uri and base64', () => {
     const metadata = { ...mockedMetadata }
     const plugin = new sqipPluginDataUri({

@@ -5,6 +5,7 @@ import { fileURLToPath } from 'url'
 import os from 'os'
 import { execa } from 'execa'
 import Debug from 'debug'
+import sharp from 'sharp'
 
 import {
   SqipPlugin,
@@ -130,7 +131,6 @@ export default class TrianglePlugin extends SqipPlugin {
       wf: 0,
       st: 1,
       gr: false,
-      web: false,
       bg: 'Muted',
       ...pluginOptions
     }
@@ -153,12 +153,21 @@ export default class TrianglePlugin extends SqipPlugin {
 
     // Private per-run directory: concurrent runs never share input or output paths
     const tmpDir = await mkdtemp(path.join(os.tmpdir(), 'sqip-triangle-'))
-    const tmpFile = path.join(tmpDir, 'input')
+    const tmpFile = path.join(tmpDir, 'input.png')
     const tmpSvgFile = path.join(tmpDir, 'output.svg')
 
     let result: Buffer
     try {
-      await writeFile(tmpFile, imageBuffer)
+      // Triangle decodes only a few formats; hand it PNG so WebP etc. work
+      let pngBuffer: Buffer
+      try {
+        pngBuffer = await sharp(imageBuffer).png().toBuffer()
+      } catch (err) {
+        throw new Error(
+          `Triangle could not decode the input image: ${(err as Error).message}`
+        )
+      }
+      await writeFile(tmpFile, pngBuffer)
 
       const bg = parseColor({
         color: this.options.bg,
@@ -191,7 +200,6 @@ export default class TrianglePlugin extends SqipPlugin {
         '-st',
         this.options.st.toString(),
         this.options.gr ? '-gr' : null,
-        this.options.web ? '-web' : null,
         '-bg',
         bg,
         '-out',
@@ -200,19 +208,31 @@ export default class TrianglePlugin extends SqipPlugin {
 
       await execa(triangleExecutable, triangleArgs)
 
-      result = await readFile(tmpSvgFile)
+      try {
+        result = await readFile(tmpSvgFile)
+      } catch (err) {
+        // a run that wrote no file produced no output, other read errors stay as they are
+        if ((err as NodeJS.ErrnoException).code !== 'ENOENT') throw err
+        result = Buffer.alloc(0)
+      }
     } finally {
       await rm(tmpDir, { recursive: true, force: true })
     }
 
-    const { svg: canvas } = await loadSVG(
-      result
-        .toString()
-        .replace(/<!DOCTYPE[^>]+>/, '')
-        .replace(/<\?xml[^>]+>/, '')
-        .replace(/<rect[^>]*\/?>(<\/rect>)?/g, '')
-        .trim()
-    )
+    // Guard the content as it will be parsed: output without an <svg> element (empty,
+    // whitespace, header or comment only) is empty too
+    const svgText = result
+      .toString()
+      .replace(/<!DOCTYPE[^>]+>/, '')
+      .replace(/<\?xml[^>]+>/, '')
+      .trim()
+    if (!/<svg[\s>/]/i.test(svgText.replace(/<!--[\s\S]*?-->/g, ''))) {
+      throw new Error(
+        'Triangle produced empty output. The input image may be empty or in an unsupported format.'
+      )
+    }
+
+    const { svg: canvas } = await loadSVG(svgText)
 
     metadata.type = 'svg'
     metadata.mimeType = 'image/svg+xml'

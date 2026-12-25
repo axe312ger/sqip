@@ -12,7 +12,6 @@
   },
   "main": "dist/sqip-plugin-svgo.js",
   "directories": {
-    "lib": "dist",
     "test": "__tests__"
   },
   "files": [

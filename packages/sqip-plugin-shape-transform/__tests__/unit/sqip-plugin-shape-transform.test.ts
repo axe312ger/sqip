@@ -336,7 +336,12 @@ describe('sqip-plugin-shape-transform', () => {
 
   test.each([
     ['rect in viewBox units', '<rect width="64" height="43" fill="#111"/>'],
-    ['path written by SVGO', '<path fill="#111" d="M0 0h64v43H0z"/>']
+    ['path written by SVGO', '<path fill="#111" d="M0 0h64v43H0z"/>'],
+    ['path with absolute edges', '<path fill="#111" d="M0 0H64V43H0z"/>'],
+    [
+      'offset path with mixed edges',
+      '<path fill="#111" d="M-1 -1H65v45h-66z"/>'
+    ]
   ])('keeps a full-size background %s', async (_, background) => {
     const $ = await applyShape({
       content: Buffer.from(
@@ -354,6 +359,356 @@ describe('sqip-plugin-shape-transform', () => {
     const $ = await applyShape(generated, { shape: 'circle' })
     expect($('use').length).toBeGreaterThan(0)
     expect($('[shape-rendering]')).toHaveLength(0)
+  })
+
+  test.each(['M.1 .1h.2v.2h-.2z', 'M.1 .1H.3V.3H.1z', 'M.1 .1H.3v.2H.1z'])(
+    'keeps a full-size background path %s at a fractional viewBox origin',
+    async (d) => {
+      const $ = await applyShape({
+        content: Buffer.from(
+          `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox=".1 .1 .2 .2"><path fill="#111" d="${d}"/><rect x=".12" y=".12" width=".02" height=".02"/></svg>`
+        ),
+        metadata: { ...mockedMetadata, type: 'svg' }
+      } as SqipResult)
+      expect($('svg > [fill="#111"]').not('use')).toHaveLength(1)
+      expect($('use')).toHaveLength(1)
+    }
+  )
+
+  test('preserves unfilled and definition geometry and copies rendering attributes', async () => {
+    const $ = await applyShape({
+      content: Buffer.from(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 43">
+          <g fill="none"><g>
+            <path id="inherited" d="M1 1h8v8z" stroke="black"/>
+            <rect id="inherited-rect" x="1" y="1" width="8" height="8"/>
+            <circle cx="5" cy="5" r="3" fill="blue"/>
+          </g></g>
+          <g style="fill:none"><ellipse id="inherited-style" cx="5" cy="5" rx="3" ry="2"/></g>
+          <path id="inline" d="M1 1h8v8z" fill="red" style="stroke:black; fill: none !important"/>
+          <defs><rect id="definition" width="4" height="4"/></defs>
+          <clipPath id="clip"><g><rect width="4" height="4"/></g></clipPath>
+          <mask id="mask"><rect width="4" height="4"/></mask>
+          <pattern id="pattern"><rect width="4" height="4"/></pattern>
+          <filter id="filter"><feGaussianBlur stdDeviation="1"/></filter>
+          <rect x="1" y="1" width="8" height="8" clip-path="url(#clip)"
+            mask="url(#mask)" filter="url(#filter)" fill="none" style="fill:red;opacity:.5"/>
+        </svg>`),
+      metadata: { ...mockedMetadata, type: 'svg' }
+    } as SqipResult)
+    expect
+      .soft($('#inherited, #inherited-rect, #inherited-style, #inline'))
+      .toHaveLength(4)
+    expect
+      .soft($('#definition, clipPath rect, mask rect, pattern rect'))
+      .toHaveLength(4)
+    expect.soft($('g > use[fill="blue"]')).toHaveLength(1)
+    expect.soft($('svg > use').attr()).toMatchObject({
+      'clip-path': 'url(#clip)',
+      mask: 'url(#mask)',
+      filter: 'url(#filter)',
+      style: 'fill:red;opacity:.5'
+    })
+  })
+
+  test('keeps offset viewBox backgrounds and rejects inherited preset names', async () => {
+    const input = {
+      content: Buffer.from(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 5 64 43">
+          <rect id="background-rect" x="-10" y="5" width="64" height="43"/>
+          <path id="background-path" d="M-10 5h64v43H-10z"/>
+          <rect x="-9" y="6" width="64" height="43"/>
+        </svg>`),
+      metadata: { ...mockedMetadata, type: 'svg' }
+    } as SqipResult
+    const $ = await applyShape(input)
+    expect.soft($('#background-rect, #background-path')).toHaveLength(2)
+    expect.soft($('svg > use')).toHaveLength(1)
+    expect.soft($('svg > use').attr('x')).toBe('-9')
+    await expect
+      .soft(applyShape(input, { shape: 'toString' }))
+      .rejects.toThrow('shape "toString" is neither SVG markup')
+  })
+
+  test('uses metadata size for the background when the svg has no viewBox or size', async () => {
+    const input = {
+      content: Buffer.from(`
+        <svg xmlns="http://www.w3.org/2000/svg">
+          <rect id="background-rect" x="0" y="0" width="64" height="43"/>
+          <rect x="4" y="4" width="8" height="8"/>
+        </svg>`),
+      metadata: { ...mockedMetadata, width: 64, height: 43, type: 'svg' }
+    } as SqipResult
+    const $ = await applyShape(input)
+    expect.soft($('#background-rect')).toHaveLength(1)
+    expect.soft($('svg > use')).toHaveLength(1)
+    expect.soft($('svg > use').attr('x')).toBe('4')
+  })
+
+  test('uses metadata size for the background when the viewBox is empty', async () => {
+    const $ = await applyShape({
+      content: Buffer.from(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="">
+          <rect id="background" width="64" height="43"/>
+          <rect x="4" y="4" width="8" height="8"/>
+        </svg>`),
+      metadata: { ...mockedMetadata, width: 64, height: 43, type: 'svg' }
+    } as SqipResult)
+    expect.soft($('#background')).toHaveLength(1)
+    expect.soft($('svg > use')).toHaveLength(1)
+  })
+
+  test.each(['0 0 0 10', '0 0 10 10 20', '0 0 10px 10'])(
+    'prefers root dimensions over metadata when viewBox "%s" is invalid',
+    async (viewBox) => {
+      const $ = await applyShape({
+        content: Buffer.from(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" width="64" height="43">
+            <rect id="background" width="64" height="43"/>
+            <rect x="0" y="0" width="10" height="10"/>
+          </svg>`),
+        metadata: { ...mockedMetadata, width: 128, height: 86, type: 'svg' }
+      } as SqipResult)
+      expect($('#background')).toHaveLength(1)
+      expect($('svg > use').attr('width')).toBe('10')
+    }
+  )
+
+  test('treats an origin rect as a shape when metadata dimensions are zero', async () => {
+    const $ = await applyShape({
+      content: Buffer.from(`
+        <svg xmlns="http://www.w3.org/2000/svg">
+          <rect id="shape" width="8" height="8"/>
+        </svg>`),
+      metadata: { ...mockedMetadata, width: 0, height: 0, type: 'svg' }
+    } as SqipResult)
+    expect.soft($('#shape')).toHaveLength(0)
+    expect.soft($('svg > use')).toHaveLength(1)
+  })
+
+  test('keeps a 100% background without any numeric size and still transforms shapes', async () => {
+    const $ = await applyShape({
+      content: Buffer.from(`
+        <svg xmlns="http://www.w3.org/2000/svg">
+          <rect id="bg" width="100%" height="100%" fill="#111"/>
+          <rect id="shape" width="8" height="8"/>
+        </svg>`),
+      metadata: { ...mockedMetadata, width: 0, height: 0, type: 'svg' }
+    } as SqipResult)
+    expect.soft($('#bg')).toHaveLength(1)
+    expect.soft($('#shape')).toHaveLength(0)
+    expect.soft($('svg > use')).toHaveLength(1)
+  })
+
+  test('keeps the compact offset background path SVGO writes', async () => {
+    // optimize(<rect x="-10" y="-20" width="100" height="100"/>, convertShapeToPath) output
+    const $ = await applyShape({
+      content: Buffer.from(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -20 100 100"><path fill="#111" d="M-10-20H90V80H-10z"/><rect x="1" y="1" width="9" height="9"/></svg>'
+      ),
+      metadata: { ...mockedMetadata, type: 'svg' }
+    } as SqipResult)
+    expect.soft($('svg > [fill="#111"]').not('use')).toHaveLength(1)
+    expect.soft($('svg > use')).toHaveLength(1)
+  })
+
+  test.each([
+    [
+      '10 20 100 100',
+      'M10 20v100h100V20Z',
+      '<rect x="11" y="21" width="9" height="9"/>'
+    ],
+    [
+      '10 20 100 100',
+      'M10 20V120H110V20H10z',
+      '<rect x="11" y="21" width="9" height="9"/>'
+    ],
+    [
+      '1000000000 0 1 1',
+      'M1000000000 0h1v1h-1z',
+      '<rect x="1000000000.1" y=".1" width=".2" height=".2"/>'
+    ]
+  ])(
+    'keeps background path %s %s and transforms the foreground',
+    async (viewBox, d, foreground) => {
+      const $ = await applyShape({
+        content: Buffer.from(
+          `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}"><path fill="#111" d="${d}"/>${foreground}</svg>`
+        ),
+        metadata: { ...mockedMetadata, type: 'svg' }
+      } as SqipResult)
+      expect.soft($('svg > [fill="#111"]').not('use')).toHaveLength(1)
+      expect.soft($('svg > use')).toHaveLength(1)
+    }
+  )
+
+  test('uses metadata only for the missing root dimension', async () => {
+    const $ = await applyShape({
+      content: Buffer.from(`
+        <svg xmlns="http://www.w3.org/2000/svg" width="64">
+          <rect id="bg" width="64" height="43" fill="#111"/>
+          <rect id="shape" x="1" y="1" width="8" height="8"/>
+        </svg>`),
+      metadata: { ...mockedMetadata, width: 128, height: 43, type: 'svg' }
+    } as SqipResult)
+    expect.soft($('#bg')).toHaveLength(1)
+    expect.soft($('#shape')).toHaveLength(0)
+    expect.soft($('svg > use')).toHaveLength(1)
+  })
+
+  test.each([
+    'fill: none; fill: /* unset */',
+    'fill: none !important; fill: red',
+    'fill: red; fill: /* x */ none'
+  ])('inline style %j leaves the outline unfilled', async (style) => {
+    const $ = await applyShape({
+      content: Buffer.from(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 43"><path id="outline" d="M1 1h8v8z" stroke="black" style="${style}"/><rect id="shape" x="20" y="20" width="8" height="8"/></svg>`
+      ),
+      metadata: { ...mockedMetadata, type: 'svg' }
+    } as SqipResult)
+    expect.soft($('#outline')).toHaveLength(1)
+    expect.soft($('#shape')).toHaveLength(0)
+    expect.soft($('svg > use')).toHaveLength(1)
+  })
+
+  test('a near-rect trapezoid at a large viewBox origin is a shape, not the background', async () => {
+    const $ = await applyShape({
+      content: Buffer.from(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="1000000000 0 1 1"><path fill="#111" d="M1000000000 0h1v1h-1z"/><path id="trapezoid" fill="#222" d="M1000000000 0h1v1h-.5z"/></svg>'
+      ),
+      metadata: { ...mockedMetadata, type: 'svg' }
+    } as SqipResult)
+    expect.soft($('svg > [fill="#111"]').not('use')).toHaveLength(1)
+    expect.soft($('#trapezoid')).toHaveLength(0)
+    expect.soft($('svg > use[fill="#222222"]')).toHaveLength(1)
+  })
+
+  test('half-unit y mismatches at a huge x origin are shapes, not the background', async () => {
+    const $ = await applyShape({
+      content: Buffer.from(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="1000000000000000 0 1 1"><path fill="#111" d="M1000000000000000 0h1v1h-1z"/><rect id="half" fill="#222" x="1000000000000000" y="0" width="1" height=".5"/><path id="trapezoid" fill="#333" d="M1000000000000000 0v1h1v-.5z"/></svg>'
+      ),
+      metadata: { ...mockedMetadata, type: 'svg' }
+    } as SqipResult)
+    expect.soft($('svg > [fill="#111"]').not('use')).toHaveLength(1)
+    expect.soft($('#half, #trapezoid')).toHaveLength(0)
+    expect.soft($('svg > use')).toHaveLength(2)
+  })
+
+  test.each(['fill: nope', 'fill: none; fill: nope', 'fill: 12px'])(
+    'invalid inline fill %j does not override fill="none"',
+    async (style) => {
+      const $ = await applyShape({
+        content: Buffer.from(
+          `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 43"><path id="outline" d="M1 1h8v8z" stroke="black" fill="none" style="${style}"/><rect id="shape" x="20" y="20" width="8" height="8"/></svg>`
+        ),
+        metadata: { ...mockedMetadata, type: 'svg' }
+      } as SqipResult)
+      expect.soft($('#outline')).toHaveLength(1)
+      expect.soft($('#shape')).toHaveLength(0)
+      expect.soft($('svg > use')).toHaveLength(1)
+    }
+  )
+
+  test('quarter-unit partial covers at a huge origin are shapes, not the background', async () => {
+    const $ = await applyShape({
+      content: Buffer.from(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="1000000000000000 0 1 1"><path fill="#111" d="M1000000000000000 0h1v1h-1z"/><rect id="narrow" fill="#222" x="1000000000000000" y="0" width=".75" height="1"/><path id="trapezoid" fill="#333" d="M1e15 0h1v1h-.75z"/></svg>'
+      ),
+      metadata: { ...mockedMetadata, type: 'svg' }
+    } as SqipResult)
+    expect.soft($('svg > [fill="#111"]').not('use')).toHaveLength(1)
+    expect.soft($('#narrow, #trapezoid')).toHaveLength(0)
+    expect.soft($('svg > use')).toHaveLength(2)
+  })
+
+  test.each([
+    'fill: rgb(nope)',
+    'fill: rgb(1 2)',
+    'fill: hsl()',
+    'fill: url(#p) nope',
+    'fill: none; fill: rgb(nope)'
+  ])(
+    'invalid functional fill %j does not override fill="none"',
+    async (style) => {
+      const $ = await applyShape({
+        content: Buffer.from(
+          `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 43"><path id="outline" d="M1 1h8v8z" stroke="black" fill="none" style="${style}"/><rect id="shape" x="20" y="20" width="8" height="8"/></svg>`
+        ),
+        metadata: { ...mockedMetadata, type: 'svg' }
+      } as SqipResult)
+      expect.soft($('#outline')).toHaveLength(1)
+      expect.soft($('#shape')).toHaveLength(0)
+      expect.soft($('svg > use')).toHaveLength(1)
+    }
+  )
+
+  test.each([
+    'fill: rgb(10 20 30 / .5)',
+    'fill: rgba(1, 2, 3, 0.5)',
+    'fill: url(#p) red'
+  ])('valid functional fill %j overrides fill="none"', async (style) => {
+    const $ = await applyShape({
+      content: Buffer.from(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 43"><path id="filled" d="M1 1h8v8z" fill="none" style="${style}"/></svg>`
+      ),
+      metadata: { ...mockedMetadata, type: 'svg' }
+    } as SqipResult)
+    expect.soft($('#filled')).toHaveLength(0)
+    expect.soft($('svg > use')).toHaveLength(1)
+  })
+
+  test('valid named inline fill overrides fill="none"', async () => {
+    const $ = await applyShape({
+      content: Buffer.from(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 43"><path id="filled" d="M1 1h8v8z" fill="none" style="fill: rebeccapurple"/></svg>'
+      ),
+      metadata: { ...mockedMetadata, type: 'svg' }
+    } as SqipResult)
+    expect.soft($('#filled')).toHaveLength(0)
+    expect.soft($('svg > use')).toHaveLength(1)
+  })
+
+  test('a comment-only inline fill keeps the fill="none" attribute', async () => {
+    const $ = await applyShape({
+      content: Buffer.from(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 43"><path id="outline" d="M1 1h8v8z" stroke="black" fill="none" style="fill: /* unset */"/><rect id="shape" x="20" y="20" width="8" height="8"/></svg>'
+      ),
+      metadata: { ...mockedMetadata, type: 'svg' }
+    } as SqipResult)
+    expect.soft($('#outline')).toHaveLength(1)
+    expect.soft($('#shape')).toHaveLength(0)
+    expect.soft($('svg > use')).toHaveLength(1)
+  })
+
+  test('treats fill: none with a CSS comment as unfilled', async () => {
+    const $ = await applyShape({
+      content: Buffer.from(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 43"><path id="outline" d="M1 1h8v8z" stroke="black" style="fill:none /* comment */"/></svg>'
+      ),
+      metadata: { ...mockedMetadata, type: 'svg' }
+    } as SqipResult)
+    expect.soft($('#outline')).toHaveLength(1)
+    expect.soft($('svg > use')).toHaveLength(0)
+  })
+
+  test('treats no element as background when the svg and metadata have no size', async () => {
+    const input = {
+      content: Buffer.from(`
+        <svg xmlns="http://www.w3.org/2000/svg">
+          <rect id="background-rect" x="0" y="0" width="64" height="43"/>
+        </svg>`),
+      metadata: {
+        ...mockedMetadata,
+        width: undefined as unknown as number,
+        height: undefined as unknown as number,
+        type: 'svg'
+      }
+    } as SqipResult
+    const $ = await applyShape(input)
+    expect($('#background-rect')).toHaveLength(0)
+    expect($('svg > use')).toHaveLength(1)
   })
 
   test('different shapes get different ids', async () => {

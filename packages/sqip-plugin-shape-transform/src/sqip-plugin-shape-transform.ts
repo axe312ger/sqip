@@ -24,9 +24,124 @@ const hrefOf = (node: Element) =>
 
 const round = (n: number): string => String(Number(n.toFixed(3)))
 
-// A full-size rect the way SVGO writes it: M0 0h300v187H0z
-const RECT_PATH =
-  /^M\s*0[\s,]+0\s*h\s*([\d.]+)\s*v\s*([\d.]+)\s*h\s*(?:0|-\1)\s*z?$/i
+// Path data tokens; numbers follow SVG grammar, so compact forms like M-10-20 or M.1.1 split
+const PATH_TOKEN = /[MmHhVvZz]|[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?|[^\s,]/g
+
+// Rounding error of sums such as .1 + .2 - .2 at the magnitude of the given numbers
+const floatError = (...numbers: number[]) =>
+  2 * Number.EPSILON * Math.max(1, ...numbers.map(Math.abs))
+
+// CSS named colors (CSS Color 4), so invalid fills such as `nope` can be ignored
+const NAMED_COLORS = new Set(
+  'aliceblue antiquewhite aqua aquamarine azure beige bisque black blanchedalmond blue blueviolet brown burlywood cadetblue chartreuse chocolate coral cornflowerblue cornsilk crimson cyan darkblue darkcyan darkgoldenrod darkgray darkgreen darkgrey darkkhaki darkmagenta darkolivegreen darkorange darkorchid darkred darksalmon darkseagreen darkslateblue darkslategray darkslategrey darkturquoise darkviolet deeppink deepskyblue dimgray dimgrey dodgerblue firebrick floralwhite forestgreen fuchsia gainsboro ghostwhite gold goldenrod gray green greenyellow grey honeydew hotpink indianred indigo ivory khaki lavender lavenderblush lawngreen lemonchiffon lightblue lightcoral lightcyan lightgoldenrodyellow lightgray lightgreen lightgrey lightpink lightsalmon lightseagreen lightskyblue lightslategray lightslategrey lightsteelblue lightyellow lime limegreen linen magenta maroon mediumaquamarine mediumblue mediumorchid mediumpurple mediumseagreen mediumslateblue mediumspringgreen mediumturquoise mediumvioletred midnightblue mintcream mistyrose moccasin navajowhite navy oldlace olive olivedrab orange orangered orchid palegoldenrod palegreen paleturquoise palevioletred papayawhip peachpuff peru pink plum powderblue purple rebeccapurple red rosybrown royalblue saddlebrown salmon sandybrown seagreen seashell sienna silver skyblue slateblue slategray slategrey snow springgreen steelblue tan teal thistle tomato turquoise violet wheat white whitesmoke yellow yellowgreen'.split(
+    ' '
+  )
+)
+const PAINT_KEYWORD =
+  /^(none|currentcolor|transparent|context-fill|context-stroke|inherit|unset|initial|revert|revert-layer|#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8}))$/
+const COLOR_COMPONENT =
+  /^(?:[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?(?:%|deg|rad|grad|turn)?|none)$/
+// rgb(1 2 3 / .5), hsl(…) and friends with 3 components plus an optional alpha
+function isColorFunction(value: string): boolean {
+  const match = /^(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\((.*)\)$/.exec(value)
+  if (!match) return false
+  const parts = match[1].split(/[\s,/]+/).filter(Boolean)
+  return (
+    (parts.length === 3 || parts.length === 4) &&
+    parts.every((part) => COLOR_COMPONENT.test(part))
+  )
+}
+// A valid `fill` value; invalid ones are ignored as CSS and SVG do.
+// shortcut: color(), color-mix() and relative colors count as invalid, add them when a generator emits them
+function isPaint(value: string): boolean {
+  const url = /^url\((?:"[^"]*"|'[^']*'|[^)\s]*)\)(?:\s+(.+))?$/.exec(value)
+  if (url)
+    return (
+      url[1] === undefined || (!url[1].startsWith('url(') && isPaint(url[1]))
+    )
+  return (
+    PAINT_KEYWORD.test(value) ||
+    NAMED_COLORS.has(value) ||
+    isColorFunction(value)
+  )
+}
+
+// The winning inline `fill` declaration: comments stripped first, empty or invalid
+// declarations dropped, later wins unless an earlier one is !important
+function inlineFill(style: string | null): string | undefined {
+  let fill: string | undefined
+  let important = false
+  const declarations = (style ?? '').replace(/\/\*[\s\S]*?\*\//g, '').split(';')
+  for (const declaration of declarations) {
+    const colon = declaration.indexOf(':')
+    if (declaration.slice(0, colon).trim().toLowerCase() !== 'fill') continue
+    const raw = declaration
+      .slice(colon + 1)
+      .trim()
+      .toLowerCase()
+    const isImportant = /!\s*important$/.test(raw)
+    const value = raw.replace(/!\s*important$/, '').trim()
+    if (!isPaint(value) || (important && !isImportant)) continue
+    fill = value
+    important = isImportant
+  }
+  return fill
+}
+
+// An axis-aligned rect as SVGO writes it: M0 0h300v187H0z, M10 20v100h100V20Z, …
+// Three or four alternating H/V edges (relative or absolute) that close back on the start.
+function isRectPath(d: string): boolean {
+  const tokens = d.match(PATH_TOKEN) ?? []
+  if (tokens.at(-1)?.toLowerCase() === 'z') tokens.pop()
+  if (!/^m$/i.test(tokens[0] ?? '')) return false
+  const start = [Number(tokens[1]), Number(tokens[2])]
+  if (!start.every(Number.isFinite)) return false
+  // points relative to the start, so a huge origin cannot swallow small differences
+  const points = [[0, 0]]
+  for (let i = 3; i < tokens.length; i += 2) {
+    const command = tokens[i]
+    const value = Number(tokens[i + 1])
+    if (!/^[hv]$/i.test(command) || !Number.isFinite(value)) return false
+    const axis = command.toLowerCase() === 'h' ? 0 : 1
+    const point = [...points[points.length - 1]]
+    point[axis] =
+      command === command.toUpperCase()
+        ? value - start[axis]
+        : point[axis] + value
+    points.push(point)
+  }
+  const edges = points.length - 1
+  if (edges !== 3 && edges !== 4) return false
+  const axes = tokens
+    .filter((_, i) => i >= 3 && i % 2 === 1)
+    .map((c) => c.toLowerCase())
+  if (axes.some((axis, i) => i > 0 && axis === axes[i - 1])) return false
+  // tolerance per axis, so a huge x origin cannot hide a y mismatch
+  const close = (axis: number, a: number, b: number) =>
+    Math.abs(a - b) <= floatError(...points.map((p) => p[axis]))
+  const [, , opposite, last] = points
+  if (close(0, opposite[0], 0) || close(1, opposite[1], 0)) return false
+  const lastAxis = axes[2] === 'h' ? 0 : 1
+  return edges === 4
+    ? close(0, points[4][0], 0) && close(1, points[4][1], 0)
+    : close(lastAxis, last[lastAxis], 0)
+}
+
+function isUnfilled(node: HTMLElement | SVGElement): boolean {
+  for (
+    let el: typeof node | null = node;
+    el?.nodeType === 1;
+    el = el.parentNode as typeof el
+  ) {
+    // the inline style wins over the presentation attribute; invalid values are ignored
+    const attribute = el.getAttribute('fill')?.trim().toLowerCase()
+    const fill =
+      inlineFill(el.getAttribute('style')) ??
+      (attribute && isPaint(attribute) ? attribute : undefined)
+    if (fill && fill !== 'inherit' && fill !== 'unset') return fill === 'none'
+  }
+  return false
+}
 
 interface ShapePluginOptions extends SqipPluginOptions {
   options: ShapeOptions
@@ -48,6 +163,10 @@ const COPIED_ATTRIBUTES = [
   'stroke-width',
   'stroke-linecap',
   'stroke-linejoin',
+  'clip-path',
+  'mask',
+  'filter',
+  'style',
   'transform'
 ]
 
@@ -104,56 +223,85 @@ export default class ShapePlugin extends SqipPlugin {
     }
 
     const input = String(this.options.shape).trim()
-    const { id, symbol } = await loadShape(presets[input] ?? input)
+    const { id, symbol } = await loadShape(
+      Object.hasOwn(presets, input) ? presets[input] : input
+    )
     const { rotate, scale } = this.options as Required<ShapeOptions>
 
     const { svg: canvas, SVG } = await loadSVG(imageBuffer.toString())
 
-    const [canvasWidth, canvasHeight] = (
-      canvas.node
-        .getAttribute('viewBox')
-        ?.trim()
-        .split(/[\s,]+/)
-        .slice(2) ?? [
-        canvas.node.getAttribute('width'),
-        canvas.node.getAttribute('height')
-      ]
-    ).map((size) => parseFloat(size ?? ''))
+    const svgNumber = (value: string) =>
+      /^[+-]?(\d+(\.\d*)?|\.\d+)(e[+-]?\d+)?$/i.test(value)
+        ? Number(value)
+        : NaN
+    const validSize = (width: number, height: number) =>
+      Number.isFinite(width) &&
+      width > 0 &&
+      Number.isFinite(height) &&
+      height > 0
+    const viewBox = canvas.node
+      .getAttribute('viewBox')
+      ?.trim()
+      .split(/\s*,\s*|\s+/)
+      .map(svgNumber)
+    const rootSize = (name: string) =>
+      svgNumber(
+        (canvas.node.getAttribute(name) ?? '').trim().replace(/px$/i, '')
+      )
+    const width = rootSize('width')
+    const height = rootSize('height')
+    // each usable root dimension wins; metadata fills only the missing axis
+    const positive = (n: number) => Number.isFinite(n) && n > 0
+    const fallbackSize = [
+      positive(width) ? width : metadata.width,
+      positive(height) ? height : metadata.height
+    ]
+    const [canvasX, canvasY, canvasWidth, canvasHeight] =
+      viewBox?.length === 4 &&
+      viewBox.every(Number.isFinite) &&
+      validSize(viewBox[2], viewBox[3])
+        ? viewBox
+        : [0, 0, ...fallbackSize]
+    const sizeKnown = validSize(canvasWidth, canvasHeight)
 
     // Generators paint the background as a rect directly in the root
     const isBackground = (el: typeof canvas) => {
       if (el.type === 'rect') {
         if (`${el.attr('width')}${el.attr('height')}`.includes('%')) return true
       }
+      // Without any size no other element can be told apart as the background
+      if (!sizeKnown) return false
       if (el.node.parentNode !== canvas.node) return false
       if (el.node.getAttribute('transform')) return false
       if (el.type === 'path') {
-        const match = RECT_PATH.exec(el.node.getAttribute('d') ?? '')
-        return (
-          !!match &&
-          Number(match[1]) >= canvasWidth &&
-          Number(match[2]) >= canvasHeight
-        )
-      }
-      if (el.type !== 'rect') return false
+        if (!isRectPath(el.node.getAttribute('d') ?? '')) return false
+      } else if (el.type !== 'rect') return false
       const { x, y, width, height } = localBBox(el)
+      // compare relative to the viewport origin with a per-axis float tolerance,
+      // so a huge origin cannot swallow a partial cover
+      const left = x - canvasX
+      const top = y - canvasY
+      const epsX = floatError(left, width, canvasWidth)
+      const epsY = floatError(top, height, canvasHeight)
       return (
-        x <= 0 &&
-        y <= 0 &&
-        x + width >= canvasWidth &&
-        y + height >= canvasHeight
+        left <= epsX &&
+        top <= epsY &&
+        left + width >= canvasWidth - epsX &&
+        top + height >= canvasHeight - epsY
       )
     }
 
-    const inDefs = new Set(canvas.find('defs *').map((el) => el.node))
+    const inDefs = new Set(
+      canvas.find('defs *, clipPath *, mask *, pattern *').map((el) => el.node)
+    )
     const shapes = canvas
       .find('rect, ellipse, circle, polygon, path, use')
       .filter((el) => {
-        if (inDefs.has(el.node)) return false
-        if (isBackground(el)) return false
+        if (inDefs.has(el.node) || isUnfilled(el.node) || isBackground(el)) {
+          return false
+        }
         // Shapes placed by a previous run or by the shapes plugin
-        if (el.type === 'use') return el.node.hasAttribute('width')
-        return el.type !== 'path' || el.node.getAttribute('fill') !== 'none'
+        return el.type !== 'use' || el.node.hasAttribute('width')
       })
 
     const replacedSymbols = new Set(

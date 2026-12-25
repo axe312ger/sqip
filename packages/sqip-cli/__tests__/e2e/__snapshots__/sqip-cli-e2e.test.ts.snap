@@ -59,7 +59,7 @@ Options
  Disable this when you combine the
  primitive plugin with the blur
  plugin.
- -b, --blur-blur number Set the radius value [pixel] for
+ -b, --blur-blur string Set the radius value [pixel] for
  the GaussianBlur CSS filter. See:
  https://developer.mozilla.org/en-
  US/docs/Web/CSS/Reference/Values/filter-

@@ -27,7 +27,7 @@ npm install sqip sqip-plugin-pixels
 | `pixels`          | Number  | `8`        | `--pixels-pixels`          | Number of pixels on the longer axis, an integer of at least 1                                                        |
 | `cellRatio`       | Number  | `1`        | `--pixels-cellRatio`       | Width to height ratio of a pixel, from `0.125` to `8`: `2` gives wide pixels, `0.5` tall ones                        |
 | `merge`           | Boolean | `true`     | `--pixels-merge false`     | Merge neighbouring pixels of the same color into one rectangle. `false` keeps one rectangle per pixel, for plugins that replace single pixels |
-| `backgroundColor` | String  | `'DETECT'` | `--pixels-backgroundColor` | Color treated as transparent — hex value with alpha (e.g. `#FFFFFF00`) or palette color name                         |
+| `backgroundColor` | String  | `'DETECT'` | `--pixels-backgroundColor` | Color treated as transparent: pixels with exactly this RGBA color. Hex value with 3, 4, 6 or 8 digits, or palette color name |
 
 `pixels` always counts the longer side of the image; `cellRatio` decides how many pixels fit on the shorter side, which gets at least one. A grid above 65536 pixels throws an error: lower `pixels` or bring `cellRatio` closer to `1`.
 
@@ -43,11 +43,7 @@ import { sqip } from 'sqip'
 // Sharp pixels
 const result = await sqip({
   input: 'photo.jpg',
-  plugins: [
-    'sqip-plugin-pixels',
-    'sqip-plugin-svgo',
-    'sqip-plugin-data-uri',
-  ],
+  plugins: ['sqip-plugin-pixels', 'sqip-plugin-svgo', 'sqip-plugin-data-uri']
 })
 
 // Soft pixels (with blur)
@@ -57,8 +53,8 @@ const soft = await sqip({
     { name: 'sqip-plugin-pixels', options: { pixels: 4 } },
     { name: 'sqip-plugin-blur', options: { blur: 24 } },
     'sqip-plugin-svgo',
-    'sqip-plugin-data-uri',
-  ],
+    'sqip-plugin-data-uri'
+  ]
 })
 
 // Wide pixels, two times wider than high

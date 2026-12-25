@@ -5,8 +5,9 @@ import { readFileSync } from 'fs'
 import { load as cheerioLoad } from 'cheerio'
 import potrace from '@gatsbyjs/potrace'
 import sharp from 'sharp'
+import commandLineArgs from 'command-line-args'
 
-import sqipPluginPotrace from '../../src/sqip-plugin-potrace'
+import sqipPluginPotrace, { parseSteps } from '../../src/sqip-plugin-potrace'
 import { SqipImageMetadata, mockedMetadata } from 'sqip'
 
 const potraceMockedMetadata: SqipImageMetadata = {
@@ -234,5 +235,162 @@ describe('potrace options', () => {
     expect(fallback.options.turnPolicy).toBe(
       potrace.Potrace.TURNPOLICY_MINORITY
     )
+  })
+
+  test('posterize accepts an array of thresholds for steps', async () => {
+    const { svg, $ } = await run({ posterize: true, steps: [60, 180] })
+    expect(svg).not.toContain('NaN')
+    expect($('svg path').length).toBeGreaterThan(0)
+  })
+
+  test('CLI steps count stays a count, not a threshold list', async () => {
+    const { steps } = commandLineArgs(sqipPluginPotrace.cliOptions, {
+      argv: ['--steps', '4']
+    })
+    expect(steps).toEqual(['4'])
+    const cli = await run({ posterize: true, steps })
+    const api = await run({ posterize: true, steps: 4 })
+    expect(cli.$('svg path').length).toBe(api.$('svg path').length)
+    expect(cli.$('svg path').length).toBeGreaterThan(1)
+  })
+
+  test.each([
+    [
+      ['--steps', '60', '--steps', '180'],
+      [60, 180]
+    ],
+    [
+      ['--steps', '60,180'],
+      [60, 180]
+    ],
+    [[], 4]
+  ])('CLI steps %j parse to %j', (argv, expected) => {
+    const { steps } = commandLineArgs(sqipPluginPotrace.cliOptions, { argv })
+    expect(parseSteps(steps)).toEqual(expected)
+  })
+
+  test('repeated CLI thresholds posterize without NaN', async () => {
+    const { steps } = commandLineArgs(sqipPluginPotrace.cliOptions, {
+      argv: ['--steps', '60', '--steps', '180']
+    })
+    const { svg, $ } = await run({ posterize: true, steps })
+    expect(svg).not.toContain('NaN')
+    expect($('svg path').length).toBeGreaterThan(0)
+  })
+
+  test.each([
+    [[4], [4]],
+    [
+      [60, 180],
+      [60, 180]
+    ],
+    [[], 4],
+    [4, 4],
+    ['8', 8],
+    [undefined, 4]
+  ])('parseSteps(%j) is %j', (input, expected) => {
+    expect(parseSteps(input)).toEqual(expected)
+  })
+
+  test.each([0, 2, 4])(
+    'scalar steps %i posterizes exactly like the raw potrace call',
+    async (steps) => {
+      const options = { steps, threshold: 128 }
+      const { $ } = await run({ posterize: true, ...options })
+      const direct = await new Promise<string>((resolve, reject) =>
+        potrace.posterize(smallImage, options, (err: Error, svg: string) =>
+          err ? reject(err) : resolve(svg)
+        )
+      )
+      expect($('svg path').length).toBe(
+        cheerioLoad(direct, { xml: true })('svg path').length
+      )
+    }
+  )
+
+  test('empty and singleton API steps arrays never pass NaN', async () => {
+    for (const steps of [[], [128]]) {
+      const { svg, $ } = await run({ posterize: true, steps })
+      expect(svg).not.toContain('NaN')
+      expect($('svg path').length).toBeGreaterThan(0)
+    }
+  })
+
+  test('blank image does not emit COLOR_AUTO as fill', async () => {
+    const blank = await sharp({
+      create: { width: 64, height: 64, channels: 3, background: '#ffffff' }
+    })
+      .png()
+      .toBuffer()
+    const plugin = new sqipPluginPotrace({
+      pluginOptions: {},
+      options: {},
+      sqipConfig: mockedConfig
+    })
+    const metadata: SqipImageMetadata = {
+      ...potraceMockedMetadata,
+      palette: {},
+      backgroundColor: '#FFFFFF'
+    }
+    const result = await plugin.apply(blank, metadata)
+    expect(result.toString()).not.toContain('COLOR_AUTO')
+
+    const posterized = await new sqipPluginPotrace({
+      pluginOptions: { posterize: true, steps: 2 },
+      options: {},
+      sqipConfig: mockedConfig
+    }).apply(blank, {
+      ...potraceMockedMetadata,
+      palette: {},
+      backgroundColor: '#FFFFFF'
+    })
+    expect(posterized.toString()).not.toContain('COLOR_AUTO')
+  })
+
+  test('optCurve and blackOnWhite can be disabled with "false"', () => {
+    const plugin = new sqipPluginPotrace({
+      pluginOptions: { optCurve: 'false', blackOnWhite: 'false' },
+      options: {},
+      sqipConfig: mockedConfig
+    })
+    expect(plugin.options.optCurve).toBe(false)
+    expect(plugin.options.blackOnWhite).toBe(false)
+  })
+
+  test('CLI can disable optCurve and blackOnWhite', () => {
+    const parsed = commandLineArgs(sqipPluginPotrace.cliOptions, {
+      argv: ['--optCurve', 'false', '--blackOnWhite', 'false']
+    })
+    expect(parsed.optCurve).toBe('false')
+    expect(parsed.blackOnWhite).toBe('false')
+    const plugin = new sqipPluginPotrace({
+      pluginOptions: parsed,
+      options: {},
+      sqipConfig: mockedConfig
+    })
+    expect(plugin.options.optCurve).toBe(false)
+    expect(plugin.options.blackOnWhite).toBe(false)
+  })
+
+  test('CLI defaults keep optCurve and blackOnWhite enabled', () => {
+    const defaults = commandLineArgs(sqipPluginPotrace.cliOptions, {
+      argv: []
+    })
+    const plugin = new sqipPluginPotrace({
+      pluginOptions: defaults,
+      options: {},
+      sqipConfig: mockedConfig
+    })
+    expect(plugin.options.optCurve).toBe(true)
+    expect(plugin.options.blackOnWhite).toBe(true)
+  })
+
+  test('cli definitions use defaultValue', () => {
+    const find = (name: string) =>
+      sqipPluginPotrace.cliOptions.find(
+        (o: { name: string }) => o.name === name
+      )
+    expect(find('optCurve')?.defaultValue).toBeDefined()
+    expect(find('blackOnWhite')?.defaultValue).toBeDefined()
   })
 })
