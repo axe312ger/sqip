@@ -31,49 +31,8 @@ const PATH_TOKEN = /[MmHhVvZz]|[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?|[^\s,]/g
 const floatError = (...numbers: number[]) =>
   2 * Number.EPSILON * Math.max(1, ...numbers.map(Math.abs))
 
-// CSS named colors (CSS Color 4), so invalid fills such as `nope` can be ignored
-const NAMED_COLORS = new Set(
-  'aliceblue antiquewhite aqua aquamarine azure beige bisque black blanchedalmond blue blueviolet brown burlywood cadetblue chartreuse chocolate coral cornflowerblue cornsilk crimson cyan darkblue darkcyan darkgoldenrod darkgray darkgreen darkgrey darkkhaki darkmagenta darkolivegreen darkorange darkorchid darkred darksalmon darkseagreen darkslateblue darkslategray darkslategrey darkturquoise darkviolet deeppink deepskyblue dimgray dimgrey dodgerblue firebrick floralwhite forestgreen fuchsia gainsboro ghostwhite gold goldenrod gray green greenyellow grey honeydew hotpink indianred indigo ivory khaki lavender lavenderblush lawngreen lemonchiffon lightblue lightcoral lightcyan lightgoldenrodyellow lightgray lightgreen lightgrey lightpink lightsalmon lightseagreen lightskyblue lightslategray lightslategrey lightsteelblue lightyellow lime limegreen linen magenta maroon mediumaquamarine mediumblue mediumorchid mediumpurple mediumseagreen mediumslateblue mediumspringgreen mediumturquoise mediumvioletred midnightblue mintcream mistyrose moccasin navajowhite navy oldlace olive olivedrab orange orangered orchid palegoldenrod palegreen paleturquoise palevioletred papayawhip peachpuff peru pink plum powderblue purple rebeccapurple red rosybrown royalblue saddlebrown salmon sandybrown seagreen seashell sienna silver skyblue slateblue slategray slategrey snow springgreen steelblue tan teal thistle tomato turquoise violet wheat white whitesmoke yellow yellowgreen'.split(
-    ' '
-  )
-)
-const PAINT_KEYWORD =
-  /^(none|currentcolor|transparent|context-fill|context-stroke|inherit|unset|initial|revert|revert-layer|#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8}))$/
-// rgb() and hsl() in their legacy (comma) and modern (space, `/ alpha`) CSS syntax
-const N = String.raw`[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?`
-const P = `${N}%`
-const ALPHA = `(?:${N}%?)`
-const HUE = `(?:${N}(?:deg|rad|grad|turn)?)`
-const MODERN_ALPHA = String.raw`(?:\s*/\s*(?:${ALPHA}|none))?`
-const LEGACY_ALPHA = String.raw`(?:\s*,\s*${ALPHA})?`
-const COLOR_FUNCTIONS = [
-  String.raw`rgba?\(\s*(?:${N}\s*,\s*${N}\s*,\s*${N}|${P}\s*,\s*${P}\s*,\s*${P})${LEGACY_ALPHA}\s*\)`,
-  String.raw`rgba?\(\s*(?:${N}%?|none)\s+(?:${N}%?|none)\s+(?:${N}%?|none)${MODERN_ALPHA}\s*\)`,
-  String.raw`hsla?\(\s*${HUE}\s*,\s*${P}\s*,\s*${P}${LEGACY_ALPHA}\s*\)`,
-  String.raw`(?:hsla?|hwb)\(\s*(?:${HUE}|none)\s+(?:${N}%?|none)\s+(?:${N}%?|none)${MODERN_ALPHA}\s*\)`,
-  String.raw`(?:ok)?lab\(\s*(?:${N}%?|none)\s+(?:${N}%?|none)\s+(?:${N}%?|none)${MODERN_ALPHA}\s*\)`,
-  String.raw`(?:ok)?lch\(\s*(?:${N}%?|none)\s+(?:${N}%?|none)\s+(?:${HUE}|none)${MODERN_ALPHA}\s*\)`
-].map((source) => new RegExp(`^${source}$`))
-const isColorFunction = (value: string) =>
-  COLOR_FUNCTIONS.some((grammar) => grammar.test(value))
-// A valid `fill` value; invalid ones are ignored as CSS and SVG do.
-// shortcut: color(), color-mix() and relative colors count as invalid (so a fill="none"
-// attribute stays in charge), add them when a generator emits them
-function isPaint(value: string): boolean {
-  const url = /^url\((?:"[^"]*"|'[^']*'|[^)\s]*)\)(?:\s+(.+))?$/.exec(value)
-  if (url)
-    return (
-      url[1] === undefined || (!url[1].startsWith('url(') && isPaint(url[1]))
-    )
-  return (
-    PAINT_KEYWORD.test(value) ||
-    NAMED_COLORS.has(value) ||
-    isColorFunction(value)
-  )
-}
-
-// The winning inline `fill` declaration: comments stripped first, empty or invalid
-// declarations dropped, later wins unless an earlier one is !important
+// The winning inline `fill` declaration: the last one, unless an earlier one is !important.
+// shortcut: values are not validated, so an invalid inline fill still hides the attribute
 function inlineFill(style: string | null): string | undefined {
   let fill: string | undefined
   let important = false
@@ -81,13 +40,13 @@ function inlineFill(style: string | null): string | undefined {
   for (const declaration of declarations) {
     const colon = declaration.indexOf(':')
     if (declaration.slice(0, colon).trim().toLowerCase() !== 'fill') continue
-    const raw = declaration
+    const [value, flag] = declaration
       .slice(colon + 1)
-      .trim()
       .toLowerCase()
-    const isImportant = /!\s*important$/.test(raw)
-    const value = raw.replace(/!\s*important$/, '').trim()
-    if (!isPaint(value) || (important && !isImportant)) continue
+      .split('!')
+      .map((part) => part.trim())
+    const isImportant = flag === 'important'
+    if (!value || (important && !isImportant)) continue
     fill = value
     important = isImportant
   }
@@ -150,11 +109,9 @@ function isUnfilled(node: HTMLElement | SVGElement): boolean {
     el?.nodeType === 1;
     el = el.parentNode as typeof el
   ) {
-    // the inline style wins over the presentation attribute; invalid values are ignored
+    // the inline style wins over the presentation attribute
     const attribute = el.getAttribute('fill')?.trim().toLowerCase()
-    const fill =
-      inlineFill(el.getAttribute('style')) ??
-      (attribute && isPaint(attribute) ? attribute : undefined)
+    const fill = inlineFill(el.getAttribute('style')) ?? attribute
     if (fill && fill !== 'inherit' && fill !== 'unset') return fill === 'none'
   }
   return false

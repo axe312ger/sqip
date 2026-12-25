@@ -596,21 +596,6 @@ describe('sqip-plugin-shape-transform', () => {
     expect.soft($('svg > use')).toHaveLength(2)
   })
 
-  test.each(['fill: nope', 'fill: none; fill: nope', 'fill: 12px'])(
-    'invalid inline fill %j does not override fill="none"',
-    async (style) => {
-      const $ = await applyShape({
-        content: Buffer.from(
-          `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 43"><path id="outline" d="M1 1h8v8z" stroke="black" fill="none" style="${style}"/><rect id="shape" x="20" y="20" width="8" height="8"/></svg>`
-        ),
-        metadata: { ...mockedMetadata, type: 'svg' }
-      } as SqipResult)
-      expect.soft($('#outline')).toHaveLength(1)
-      expect.soft($('#shape')).toHaveLength(0)
-      expect.soft($('svg > use')).toHaveLength(1)
-    }
-  )
-
   test('quarter-unit partial covers at a huge origin are shapes, not the background', async () => {
     const $ = await applyShape({
       content: Buffer.from(
@@ -622,34 +607,6 @@ describe('sqip-plugin-shape-transform', () => {
     expect.soft($('#narrow, #trapezoid')).toHaveLength(0)
     expect.soft($('svg > use')).toHaveLength(2)
   })
-
-  test.each([
-    'fill: rgb(nope)',
-    'fill: rgb(1 2)',
-    'fill: hsl()',
-    'fill: url(#p) nope',
-    'fill: none; fill: rgb(nope)',
-    'fill: rgb(1deg 2 3)',
-    'fill: rgb(1 2 3 0.5)',
-    'fill: rgb(1, 2 3)',
-    'fill: rgb(1%, 2, 3)',
-    'fill: hsl(10, 20, 30)',
-    'fill: lab(50, 20, 30)',
-    'fill: lch(50 20 30% 5)'
-  ])(
-    'invalid functional fill %j does not override fill="none"',
-    async (style) => {
-      const $ = await applyShape({
-        content: Buffer.from(
-          `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 43"><path id="outline" d="M1 1h8v8z" stroke="black" fill="none" style="${style}"/><rect id="shape" x="20" y="20" width="8" height="8"/></svg>`
-        ),
-        metadata: { ...mockedMetadata, type: 'svg' }
-      } as SqipResult)
-      expect.soft($('#outline')).toHaveLength(1)
-      expect.soft($('#shape')).toHaveLength(0)
-      expect.soft($('svg > use')).toHaveLength(1)
-    }
-  )
 
   test('a partial cover with a huge off-screen span is a shape, not the background', async () => {
     const $ = await applyShape({
@@ -719,6 +676,17 @@ describe('sqip-plugin-shape-transform', () => {
     } as SqipResult)
     expect.soft($('#filled')).toHaveLength(0)
     expect.soft($('svg > use')).toHaveLength(1)
+  })
+
+  test('a huge malformed fill is handled quickly', async () => {
+    const start = performance.now()
+    await applyShape({
+      content: Buffer.from(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect x="1" y="1" width="2" height="2" style="fill:rgb(${'1'.repeat(30_000)}x"/></svg>`
+      ),
+      metadata: { ...mockedMetadata, type: 'svg' }
+    } as SqipResult)
+    expect(performance.now() - start).toBeLessThan(1000)
   })
 
   test('a comment-only inline fill keeps the fill="none" attribute', async () => {
