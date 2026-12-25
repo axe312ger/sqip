@@ -1,22 +1,27 @@
 import sharp from 'sharp'
-import { SVG, registerWindow } from '@svgdotjs/svg.js'
 
 import {
   PluginOptions,
+  Rect,
   SqipCliOptionDefinition,
   SqipImageMetadata,
   SqipPlugin,
   SqipPluginOptions,
+  mergeRects,
   parseColor
 } from 'sqip'
 
 interface PixelOptions extends PluginOptions {
   pixels?: number
+  cellRatio?: number
+  merge?: boolean | string
   backgroundColor?: string
 }
 
 interface PixelConfig extends PluginOptions {
   pixels: number
+  cellRatio: number
+  merge: boolean
   backgroundColor: string
 }
 
@@ -24,10 +29,13 @@ interface PixelPluginOptions extends SqipPluginOptions {
   pluginOptions: PixelOptions
 }
 
-const toHex = (value: number) => {
-  const hex = value.toString(16).toUpperCase()
-  return hex.length < 2 ? '0' + hex : hex
-}
+const MIN_CELL_RATIO = 1 / 8
+const MAX_CELL_RATIO = 8
+const MAX_CELLS = 65536
+
+const toHex = (value: number) =>
+  value.toString(16).toUpperCase().padStart(2, '0')
+const round = (value: number) => Number(value.toFixed(3))
 
 export default class PixelsPlugin extends SqipPlugin {
   static get cliOptions(): SqipCliOptionDefinition[] {
@@ -35,8 +43,22 @@ export default class PixelsPlugin extends SqipPlugin {
       {
         name: 'pixels',
         type: Number,
-        description: 'The number of pixels of longer axis',
+        description: 'The number of pixels (cells) on the longer axis',
         defaultValue: 8
+      },
+      {
+        name: 'cellRatio',
+        type: Number,
+        description:
+          'Width to height ratio of a pixel: 2 for wide, 0.5 for tall pixels (0.125 to 8)',
+        defaultValue: 1
+      },
+      {
+        name: 'merge',
+        type: String,
+        description:
+          'Merge neighbouring pixels of the same color into one rect. Pass false to keep one rect per pixel',
+        defaultValue: 'true'
       },
       {
         name: 'backgroundColor',
@@ -52,13 +74,40 @@ export default class PixelsPlugin extends SqipPlugin {
   constructor(options: PixelPluginOptions) {
     super(options)
 
-    const { pluginOptions } = options
+    const {
+      pixels = 8,
+      cellRatio = 1,
+      merge = true,
+      backgroundColor = 'DETECT',
+      ...rest
+    } = options.pluginOptions
 
-    this.options = Object.assign(
-      {},
-      { pixels: 8, backgroundColor: 'DETECT' },
-      pluginOptions
-    )
+    if (!Number.isInteger(pixels) || pixels < 1) {
+      throw new Error(
+        `The pixels option must be an integer of at least 1, got ${pixels}`
+      )
+    }
+    if (
+      !Number.isFinite(cellRatio) ||
+      cellRatio < MIN_CELL_RATIO ||
+      cellRatio > MAX_CELL_RATIO
+    ) {
+      throw new Error(
+        `The cellRatio option must be a number from ${MIN_CELL_RATIO} to ${MAX_CELL_RATIO}, got ${cellRatio}`
+      )
+    }
+    // The CLI passes strings
+    if (![true, false, 'true', 'false'].includes(merge)) {
+      throw new Error(`The merge option must be true or false, got ${merge}`)
+    }
+
+    this.options = {
+      ...rest,
+      pixels,
+      cellRatio,
+      merge: merge === true || merge === 'true',
+      backgroundColor
+    }
   }
 
   async apply(
@@ -71,13 +120,8 @@ export default class PixelsPlugin extends SqipPlugin {
       )
     }
 
-    const { createSVGWindow } = await import('svgdom')
-    const window = createSVGWindow()
-    const document = window.document
-
-    registerWindow(window, document)
-
-    const { pixels, backgroundColor } = this.options
+    const { pixels, cellRatio, merge, backgroundColor } = this.options
+    const { width, height } = metadata
 
     const bg =
       backgroundColor === 'DETECT'
@@ -88,11 +132,17 @@ export default class PixelsPlugin extends SqipPlugin {
             backgroundColor: metadata.backgroundColor
           })
 
-    const pixelSize = Math.ceil(
-      Math.max(metadata.width, metadata.height) / pixels
-    )
-    const pixelsHorizontal = Math.ceil(metadata.width / pixelSize)
-    const pixelsVertical = Math.ceil(metadata.height / pixelSize)
+    // `pixels` cells span the longer axis, the ratio sets the other side
+    const longer = Math.ceil(Math.max(width, height) / pixels)
+    const cellWidth = width >= height ? longer : longer * cellRatio
+    const cellHeight = width >= height ? longer / cellRatio : longer
+    const columns = Math.max(1, Math.ceil(width / cellWidth))
+    const rows = Math.max(1, Math.ceil(height / cellHeight))
+    if (columns * rows > MAX_CELLS) {
+      throw new Error(
+        `The pixels plugin would create ${columns * rows} cells (${columns} x ${rows}), the limit is ${MAX_CELLS}. Lower pixels or bring cellRatio closer to 1.`
+      )
+    }
 
     // Turn non-transparent pixels with detected background color into actually transparent pixels
     const { data: bgData, info: bgInfo } = await sharp(imageBuffer)
@@ -110,80 +160,68 @@ export default class PixelsPlugin extends SqipPlugin {
       }
     }
 
-    const { data, info } = await sharp(bgData, {
-      raw: {
-        width: bgInfo.width,
-        height: bgInfo.height,
-        channels: 4
-      }
+    // Fill samples the whole image: no crop when the grid ratio differs
+    const { data } = await sharp(bgData, {
+      raw: { width: bgInfo.width, height: bgInfo.height, channels: 4 }
     })
-      .toFormat('png')
-      .resize({
-        width: pixelsHorizontal,
-        height: pixelsVertical
-      })
+      .resize(columns, rows, { fit: 'fill' })
       .raw()
       .toBuffer({ resolveWithObject: true })
 
-    let column = 0
-    let row = 0
+    // Whole-pixel edges, so fractional cell sizes render without seams.
+    // Outer cells overgrow the view port to support better blurring.
+    const edge = (index: number, size: number) => Math.round(index * size)
 
-    const canvas = SVG().size(metadata.width, metadata.height)
-    // canvas.css('outline', '1px dashed red')
+    const cells: Rect[] = []
+    for (let row = 0; row < rows; row++) {
+      for (let column = 0; column < columns; column++) {
+        const i = (row * columns + column) * 4
+        const alpha = Number((data[i + 3] / 255).toFixed(2))
+        if (alpha === 0) continue
+        const [r, g, b] = data.subarray(i, i + 3)
+        const left = edge(column === 0 ? -1 : column, cellWidth)
+        const right = edge(
+          column === columns - 1 ? columns + 1 : column + 1,
+          cellWidth
+        )
+        const top = edge(row === 0 ? -1 : row, cellHeight)
+        const bottom = edge(row === rows - 1 ? rows + 1 : row + 1, cellHeight)
+        cells.push({
+          x: left,
+          y: top,
+          width: right - left,
+          height: bottom - top,
+          // Only use alpha when relevant
+          fill:
+            alpha < 1
+              ? `rgba(${r},${g},${b},${alpha})`
+              : `#${toHex(r)}${toHex(g)}${toHex(b)}`.toLowerCase()
+        })
+      }
+    }
 
-    const group = canvas.group()
+    const rects = merge ? mergeRects(cells) : cells
 
-    const overflowHorizontal = info.width * pixelSize - metadata.width
-    const overflowVertical = info.height * pixelSize - metadata.height
+    // Center the grid on the image
+    const overflowHorizontal = round((edge(columns, cellWidth) - width) / 2)
+    const overflowVertical = round((edge(rows, cellHeight) - height) / 2)
+    const transform =
+      overflowHorizontal || overflowVertical
+        ? ` transform="translate(${-overflowHorizontal}, ${-overflowVertical})"`
+        : ''
 
-    if (metadata.width % pixelSize !== 0 || metadata.height % pixelSize !== 0) {
-      group.attr(
-        'transform',
-        `translate(-${(overflowHorizontal / 2).toFixed(3)}, -${(overflowVertical / 2).toFixed(3)})`
+    const body = rects
+      .map(
+        ({ x, y, width, height, fill }) =>
+          `<rect width="${width}" height="${height}" x="${x}" y="${y}" fill="${fill}"/>`
       )
-    }
-
-    for (let i = 0; i < data.length; i += info.channels) {
-      const red = data[i]
-      const green = data[i + 1]
-      const blue = data[i + 2]
-      const alpha = (data[i + 3] / 255).toFixed(2)
-      if (parseFloat(alpha) > 0) {
-        // Outer pixels should overgrow the view port to support better blurring
-        const horizontalSizeModifier =
-          column === 0 || column === info.width - 1 ? 2 : 1
-        const verticalSizeModifier =
-          row === 0 || row === info.height - 1 ? 2 : 1
-        const horizontalShift = column === 0 ? pixelSize * -1 : 0
-        const verticalShift = row === 0 ? pixelSize * -1 : 0
-
-        const rect = group
-          .rect(
-            horizontalSizeModifier * pixelSize,
-            verticalSizeModifier * pixelSize
-          )
-          .move(
-            column * pixelSize + horizontalShift,
-            row * pixelSize + verticalShift
-          )
-
-        // Only use alpha when relevant
-        if (parseFloat(alpha) < 1) {
-          rect.attr({ fill: `rgba(${red},${green},${blue},${alpha})` })
-        } else {
-          rect.attr({ fill: `rgb(${red},${green},${blue})` })
-        }
-      }
-      column++
-      if (column >= info.width) {
-        column = 0
-        row++
-      }
-    }
+      .join('')
 
     metadata.type = 'svg'
     metadata.mimeType = 'image/svg+xml'
 
-    return Buffer.from(canvas.svg())
+    return Buffer.from(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><g${transform}>${body}</g></svg>`
+    )
   }
 }
