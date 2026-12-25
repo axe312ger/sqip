@@ -11,13 +11,14 @@ const others = data.pages.filter((p) => p.slug !== page.slug)
 ---
 <Layout title={`${page.title} · Placeholders compared · SQIP Demo`}>
   <main class="container pc-page">
-    <p><a href="/placeholders/">← All placeholder pages</a></p>
+    <p><a href="/placeholders/">← All placeholders</a> · <a href="/placeholders/gallery/">Gallery</a></p>
     <h1>{page.title}</h1>
     <p class="subtitle">{page.summary}</p>
     {page.bytesPerImage && (
       <p class="pc-meta" data-bytes>Placeholders add <strong>{page.bytesPerImage.br11} B Brotli</strong> · {page.bytesPerImage.gzip9} B gzip per photo to this gallery ({data.photos} photos){page.ssim != null && <span> · SSIM {page.ssim.toFixed(3)}</span>}.</p>
     )}
     <pre><code>{page.snippet}</code></pre>
+    {page.bytesPerImage && <label class="pc-only"><input type="checkbox" /> Placeholders only, hide the photos</label>}
     <Fragment set:html={`<style>${data.css}</style>`} />
     <Fragment set:html={page.html} />
     <nav class="pc-others" aria-label="Other placeholder pages">
@@ -29,6 +30,8 @@ const others = data.pages.filter((p) => p.slug !== page.slug)
 <style>
   .pc-page .pc-meta { color: var(--text-muted); }
   .pc-page pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: .75rem 1rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-card); }
+  .pc-only { display: inline-block; margin-bottom: .75rem; }
+  .pc-page:has(.pc-only :checked) :global(.pc-photo) { visibility: hidden; }
   .pc-others { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-top: 1.5rem; }
   @media (max-width: 600px) { .pc-page { padding: 1rem; } }
 </style>

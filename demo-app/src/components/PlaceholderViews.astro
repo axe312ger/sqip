@@ -1,0 +1,20 @@
+---
+interface Props {
+  current: 'table' | 'gallery'
+}
+const { current } = Astro.props
+const views = [
+  { id: 'table', label: 'Table', href: '/placeholders/' },
+  { id: 'gallery', label: 'Gallery', href: '/placeholders/gallery/' },
+]
+---
+<nav class="views" aria-label="View">
+  {views.map(({ id, label, href }) => <a href={href} aria-current={id === current ? 'page' : undefined}>{label}</a>)}
+</nav>
+
+<style>
+  .views { display: inline-flex; margin: .5rem 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--bg-card); }
+  a { padding: .35rem .9rem; color: var(--text); }
+  a:hover { background: var(--bg-hover); text-decoration: none; }
+  a[aria-current] { background: var(--accent-hover); color: #fff; }
+</style>

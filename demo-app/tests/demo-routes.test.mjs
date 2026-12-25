@@ -120,3 +120,13 @@ test('placeholder comparison pages: index, nav link and 25 photos with one place
   for (const slug of ['shapes-2', 'shapes-4', 'primitive-3-blur'])
     assert.equal((await readPage(`placeholders/${slug}/`)).match(/<svg class="pc-ph"[^>]*viewBox=/g)?.length, 25, slug)
 })
+
+test('placeholder table shows examples and the gallery shows every method without photos', async () => {
+  const index = await readPage('placeholders/')
+  const rows = index.split('<tr data-page="').slice(1)
+  assert.equal(rows.length, 12)
+  for (const row of rows) assert.equal((row.match(/class="pc-frame"/g) ?? []).length, 3)
+  const gallery = await readPage('placeholders/gallery/')
+  assert.equal((gallery.match(/<img class="pc-photo"/g) ?? []).length, 25, 'only the originals')
+  assert.equal((gallery.match(/class="pc-ph[ "]/g) ?? []).length, 25 * 11)
+})

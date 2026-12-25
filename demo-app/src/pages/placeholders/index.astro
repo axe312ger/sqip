@@ -1,31 +1,58 @@
 ---
 import Layout from '../../layouts/Layout.astro'
-import data from '../../data/placeholder-compare.json'
+import PlaceholderViews from '../../components/PlaceholderViews.astro'
+import { css, frame, methods, photos } from '../../data/placeholders'
 
-const pages = data.pages
+// Beach, Mona Lisa and the busy forest: simple, portrait and hard
+const examples = methods[0].frames
+  .map(({ photo }, index) => ({ photo, index }))
+  .filter(({ photo }) => /\/(beach|mona-lisa|aaron-burden[^"]*)\.webp/.test(photo))
+  .map(({ index }) => index)
+const columns = ['Method', 'Example', 'Embedding', 'Brotli B/photo', 'gzip B/photo', 'Raw B/photo', 'Similarity (SSIM)']
 const fmt = (v: number | null | undefined, digits = 0) => (v == null ? '–' : v.toFixed(digits))
+// Only the rules of the examples, the full stylesheet is on the method's own page
+const headFor = (head: string) =>
+  head.replace(/\.sqip-(\d+)\{[^\n]*?\}\s*(?=\.sqip-|<\/style>)/g, (rule, i) => (examples.includes(Number(i)) ? rule : ''))
 ---
 <Layout title="Placeholders compared · SQIP Demo">
   <main class="container pc-index">
     <h1>Placeholders compared</h1>
-    <p class="subtitle">The same {data.photos} photos on every page, each with one placeholder method. Open a page to see it load; run each URL through PageSpeed Insights to compare real loading.</p>
-    <table>
-      <thead>
-        <tr><th>Page</th><th>Embedding</th><th>Brotli B/photo</th><th>gzip B/photo</th><th>Raw B/photo</th><th>SSIM</th></tr>
-      </thead>
-      <tbody>
-        {pages.map((p) => (
-          <tr data-page={p.slug}>
-            <td><a href={`/placeholders/${p.slug}/`}>{p.title}</a></td>
-            <td>{p.strategy ?? '–'}</td>
-            <td>{fmt(p.bytesPerImage?.br11)}</td>
-            <td>{fmt(p.bytesPerImage?.gzip9)}</td>
-            <td>{fmt(p.bytesPerImage?.raw)}</td>
-            <td>{fmt(p.ssim, 3)}</td>
+    <p class="subtitle">The same {photos} photos on every page, each with one placeholder method. Open a page to see it load; run each URL through PageSpeed Insights to compare real loading.</p>
+    <PlaceholderViews current="table" />
+    <Fragment set:html={`<style>${css}</style>`} />
+    <div class="pc-scroll" tabindex="0" role="region" aria-label="Placeholder methods">
+      <table data-sortable>
+        <thead>
+          <tr>
+            {columns.map((label) => (
+              <th scope="col">
+                {label === 'Example' ? label : (
+                  <>
+                    <span data-label>{label}</span>
+                    <button type="button" hidden>{label} <span aria-hidden="true">↕</span></button>
+                  </>
+                )}
+              </th>
+            ))}
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {methods.map((m) => (
+            <tr data-page={m.slug}>
+              <th scope="row" data-value={m.title}><a href={`/placeholders/${m.slug}/`}>{m.title}</a></th>
+              <td class="pc-examples">
+                <Fragment set:html={headFor(m.head) + examples.map((i) => frame(m.frames[i], m.frames[i].placeholder || m.frames[i].photo)).join('') + m.tail} />
+              </td>
+              <td data-value={m.strategy}>{m.strategy ?? '–'}</td>
+              <td data-value={m.bytesPerImage?.br11}>{fmt(m.bytesPerImage?.br11)}</td>
+              <td data-value={m.bytesPerImage?.gzip9}>{fmt(m.bytesPerImage?.gzip9)}</td>
+              <td data-value={m.bytesPerImage?.raw}>{fmt(m.bytesPerImage?.raw)}</td>
+              <td data-value={m.ssim}>{fmt(m.ssim, 3)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
     <p class="note">Bytes: what the placeholders add to the compressed gallery HTML of that page, per photo (Brotli quality 11, gzip level 9), including the shared CSS or script a method needs. The photo files are the same on every page and not counted. SSIM: similarity to the photo at 400 px in Chromium (1 = identical). It undervalues deliberate styles like the logo grid.</p>
     <h2>Measure with PageSpeed Insights</h2>
     <ol>
@@ -36,10 +63,23 @@ const fmt = (v: number | null | undefined, digits = 0) => (v == null ? '–' : v
   </main>
 </Layout>
 
+<script>
+  import { makeSortable } from '../../scripts/sortable-table'
+  document.querySelectorAll<HTMLTableElement>('table[data-sortable]').forEach(makeSortable)
+</script>
+
 <style>
-  .pc-index table { border-collapse: collapse; width: 100%; margin: 1rem 0; background: var(--bg-card); }
-  .pc-index th, .pc-index td { padding: .45rem .6rem; border-bottom: 1px solid var(--border); text-align: right; }
-  .pc-index th:first-child, .pc-index td:first-child, .pc-index th:nth-child(2), .pc-index td:nth-child(2) { text-align: left; }
-  .pc-index .note { color: var(--text-muted); }
-  @media (max-width: 600px) { .pc-index { padding: 1rem; } .pc-index table { font-size: .85rem; } }
+  .pc-scroll { overflow-x: auto; margin: 1rem 0; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-card); }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { padding: .45rem .6rem; border-bottom: 1px solid var(--border); text-align: right; }
+  tbody tr:last-child > * { border-bottom: 0; }
+  thead th { white-space: nowrap; }
+  tbody th { min-width: 11rem; font-weight: normal; }
+  th:nth-child(-n+3), td:nth-child(-n+3) { text-align: left; }
+  button { border: 0; padding: 0; min-height: 24px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+  button span { color: var(--text-muted); }
+  .pc-examples { white-space: nowrap; }
+  .pc-examples :global(.pc-frame) { display: inline-block; height: 4.5rem; margin-right: .35rem; vertical-align: middle; }
+  .note { color: var(--text-muted); }
+  @media (max-width: 600px) { .pc-index { padding: 1rem; } table { font-size: .85rem; } }
 </style>
