@@ -36,7 +36,10 @@ if (args[0] === '--regenerate') {
 const BROWSER_PATH = path.join(OUT, 'browser.json')
 const FACTS_PATH = path.join(OUT, 'facts.md')
 const readBrowser = () =>
-  readFile(BROWSER_PATH, 'utf8').then(JSON.parse, () => undefined)
+  readFile(BROWSER_PATH, 'utf8').then(JSON.parse, (error) => {
+    // Optional, but an unreadable file must not silently replace its numbers
+    if (error.code !== 'ENOENT') throw error
+  })
 
 if (args[0] === '--md') {
   // rewrite results.md from results.json (+ browser.json) without measuring
