@@ -70,19 +70,22 @@ export function toSvg(input: SvgInput): string {
     svg += `<rect width="${viewWidth}" height="${viewHeight}" fill="${hexColor(background)}"/>`
   }
   if (input.custom && shapes.length) {
-    svg += `<defs>${input.custom.symbol}</defs>`
+    // Only matters for strokes, which are never drawn here
+    const symbol = input.custom.symbol.replaceAll(
+      ' vector-effect="non-scaling-stroke"',
+      ''
+    )
+    svg += `<defs>${symbol}</defs>`
   }
   const alphas = new Set(shapes.map((shape) => shape.alpha))
   const shared = alphas.size === 1 ? shapes[0].alpha : null
-  // Parts of a custom shape may overlap, fill-opacity would add up there
-  const attribute = input.custom ? 'opacity' : 'fill-opacity'
   const grouped = shared !== null && shared < 1 && !input.custom
   if (grouped) svg += `<g fill-opacity="${formatNumber(shared)}">`
   for (const shape of shapes) {
     const opacity =
       grouped || shape.alpha === 1
         ? ''
-        : ` ${attribute}="${formatNumber(shape.alpha)}"`
+        : ` opacity="${formatNumber(shape.alpha)}"`
     const fill = ` fill="${hexColor(shape.color)}"${opacity}`
     svg += element(shape, fill, input.custom?.id)
   }

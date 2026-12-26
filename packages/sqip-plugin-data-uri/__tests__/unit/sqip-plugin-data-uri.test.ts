@@ -1,4 +1,4 @@
-import sqipPluginDataUri from '../../src/sqip-plugin-data-uri'
+import sqipPluginDataUri, { shortenIds } from '../../src/sqip-plugin-data-uri'
 
 import { mockedMetadata } from 'sqip'
 
@@ -92,5 +92,51 @@ describe('data uris', () => {
   test('mini data uri is smaller than base64', () => {
     const { dataURI, dataURIBase64 } = run()
     expect(dataURI.length).toBeLessThan(dataURIBase64.length)
+  })
+})
+
+describe('shortenIds', () => {
+  test('renames ids and everything that refers to them', () => {
+    expect(
+      shortenIds(
+        `<svg><symbol id="sabc123__a"/><filter id='b'/><use href="#sabc123__a"/><use xlink:href='#sabc123__a'/><g filter="url(#b)" style="mask:url('#b')"/></svg>`
+      )
+    ).toBe(
+      `<svg><symbol id="a"/><filter id='b'/><use href="#a"/><use xlink:href='#a'/><g filter="url(#b)" style="mask:url('#b')"/></svg>`
+    )
+  })
+
+  test('keeps references to other files, colors and unknown ids', () => {
+    const svg =
+      '<svg><path id="a" fill="#abc"/><use href="other.svg#a"/><use href="#missing"/></svg>'
+    expect(shortenIds(svg)).toBe(svg)
+  })
+
+  test.each(['<style>#a{fill:red}</style>', '<animate begin="a.click"/>'])(
+    'leaves an svg with %s alone',
+    (extra) => {
+      const svg = `<svg><path id="a"/>${extra}</svg>`
+      expect(shortenIds(svg)).toBe(svg)
+    }
+  )
+
+  test('only the data uris get short ids, the content keeps unique ones', () => {
+    const svg = Buffer.from(
+      '<svg xmlns="http://www.w3.org/2000/svg"><symbol id="s1a2b3c__a"/><use href="#s1a2b3c__a"/></svg>'
+    )
+    const metadata = { ...mockedMetadata }
+    const result = new sqipPluginDataUri({
+      pluginOptions: {},
+      options: {},
+      sqipConfig: mockedConfig
+    }).apply(svg, metadata)
+    expect(result).toBe(svg)
+    expect(metadata.dataURI).not.toContain('s1a2b3c')
+    expect(
+      Buffer.from(
+        String(metadata.dataURIBase64).split(',')[1],
+        'base64'
+      ).toString()
+    ).toContain('<symbol id="a"/><use href="#a"/>')
   })
 })

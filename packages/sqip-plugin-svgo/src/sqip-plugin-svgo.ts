@@ -74,6 +74,8 @@ export default class SVGOPlugin extends SqipPlugin {
         'removeStyleElement',
         'removeTitle',
         'reusePaths',
+        // reusePaths declares xlink even where nothing uses it
+        'removeUnusedNS',
         // Sort attributes added by the extra plugins after preset-default.
         'sortAttrs'
         // 'mergePaths' risky?
