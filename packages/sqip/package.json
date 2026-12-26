@@ -1,6 +1,6 @@
 {
   "name": "sqip",
-  "version": "1.0.0-beta.6",
+  "version": "1.0.0-beta.7",
   "type": "module",
   "description": "SQIP - SVG-Based Image Placeholder",
   "author": "Benedikt Rötsch <benedikt@hashbite.net>",
@@ -56,7 +56,7 @@
     "term-img": "^7.1.0"
   },
   "peerDependencies": {
-    "sqip-plugin-blur": "^1.0.0-beta.6",
+    "sqip-plugin-blur": "^1.0.0-beta.7",
     "sqip-plugin-data-uri": "^1.0.0-beta.6",
     "sqip-plugin-shapes": "^1.0.0-beta.7",
     "sqip-plugin-svgo": "^1.0.0-beta.6"
