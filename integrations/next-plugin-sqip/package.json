@@ -1,6 +1,6 @@
 {
   "name": "next-plugin-sqip",
-  "version": "1.0.0-beta.5",
+  "version": "1.0.0-beta.6",
   "type": "module",
   "description": "SQIP image placeholders for Next.js",
   "license": "MIT",
@@ -31,12 +31,12 @@
     "build": "tsc -b"
   },
   "dependencies": {
-    "sqip": "^1.0.0-beta.5",
-    "sqip-plugin-blur": "^1.0.0-beta.5",
-    "sqip-plugin-data-uri": "^1.0.0-beta.5",
-    "sqip-plugin-primitive": "^1.0.0-beta.5",
-    "sqip-plugin-svgo": "^1.0.0-beta.5",
-    "sqip-webpack-loader": "^1.0.0-beta.5"
+    "sqip": "^1.0.0-beta.6",
+    "sqip-plugin-blur": "^1.0.0-beta.6",
+    "sqip-plugin-data-uri": "^1.0.0-beta.6",
+    "sqip-plugin-primitive": "^1.0.0-beta.6",
+    "sqip-plugin-svgo": "^1.0.0-beta.6",
+    "sqip-webpack-loader": "^1.0.0-beta.6"
   },
   "peerDependencies": {
     "next": "^16.5.3"

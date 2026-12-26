@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.0.0-beta.6](https://github.com/axe312ger/sqip/compare/sqip-plugin-triangle%401.0.0-beta.5...sqip-plugin-triangle%401.0.0-beta.6) (2026-12-26)
+
+### Bug Fixes
+
+* support WebP and other image formats ([#440](https://github.com/axe312ger/sqip/issues/440)) ([a73c444](https://github.com/axe312ger/sqip/commit/a73c444e80d6eb85508608a0564d0b164dc1b96f))
+* clear errors for unreadable images and empty output ([#440](https://github.com/axe312ger/sqip/issues/440)) ([a73c444](https://github.com/axe312ger/sqip/commit/a73c444e80d6eb85508608a0564d0b164dc1b96f))
+* remove the `web` option, it broke the output ([#440](https://github.com/axe312ger/sqip/issues/440)) ([a73c444](https://github.com/axe312ger/sqip/commit/a73c444e80d6eb85508608a0564d0b164dc1b96f))
+
+
 # [1.0.0-beta.5](https://github.com/axe312ger/sqip/compare/sqip-plugin-triangle%401.0.0-beta.4...sqip-plugin-triangle%401.0.0-beta.5) (2026-12-25)
 
 **Note:** Version bump only for package sqip-plugin-triangle

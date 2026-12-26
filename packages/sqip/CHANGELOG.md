@@ -3,6 +3,11 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.0.0-beta.6](https://github.com/axe312ger/sqip/compare/sqip%401.0.0-beta.5...sqip%401.0.0-beta.6) (2026-12-26)
+
+**Note:** Version bump only for package sqip
+
+
 # [1.0.0-beta.5](https://github.com/axe312ger/sqip/compare/sqip%401.0.0-beta.4...sqip%401.0.0-beta.5) (2026-12-25)
 
 ### Bug Fixes
