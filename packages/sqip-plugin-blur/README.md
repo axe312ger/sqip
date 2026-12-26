@@ -20,12 +20,12 @@ npm install sqip sqip-plugin-blur
 
 ## Options
 
-| Option            | Type          | Default   | CLI Flag                 | Description                                                                                                                                      |
-| ----------------- | ------------- | --------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `blur`            | Number/String | `12`      | `-b`, `--blur-blur`      | Blur radius: a number of px, a px string (`'12px'`) or another CSS length (`'1rem'`, CSS blur only). Negative values are clamped to 0 (no blur). |
-| `legacyBlur`      | Boolean       | `false`   | `--blur-legacyBlur`      | Use SVG `feGaussianBlur` filter instead of CSS `filter: blur()`. Needs a number or px value.                                                     |
-| `styleBlur`       | Boolean       | `false`   | `--blur-styleBlur`       | Put the CSS blur in the `style` attribute instead of the `filter` attribute.                                                                     |
-| `backgroundColor` | String        | `'Muted'` | `--blur-backgroundColor` | Background rectangle color to prevent transparent edges when blurring. Hex value or palette color name.                                          |
+| Option            | Type          | Default  | CLI Flag                 | Description                                                                                                                                                            |
+| ----------------- | ------------- | -------- | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `blur`            | Number/String | `12`     | `-b`, `--blur-blur`      | Blur radius: a number of px, a px string (`'12px'`) or another CSS length (`'1rem'`, CSS blur only). Negative values are clamped to 0 (no blur).                       |
+| `legacyBlur`      | Boolean       | `false`  | `--blur-legacyBlur`      | Use SVG `feGaussianBlur` filter instead of CSS `filter: blur()`. Needs a number or px value.                                                                           |
+| `styleBlur`       | Boolean       | `false`  | `--blur-styleBlur`       | Put the CSS blur in the `style` attribute instead of the `filter` attribute.                                                                                           |
+| `backgroundColor` | String        | `'auto'` | `--blur-backgroundColor` | Color behind the blurred image, so its edges do not fade out. `auto` reuses the background of the preview, or `Muted` if it has none. Hex value or palette color name. |
 
 ### CSS Blur vs Legacy SVG Blur
 

@@ -52,7 +52,7 @@ Check out the [interactive demo](https://sqip.vercel.app/):
 <strong>Non-64bit operating systems requirements</strong>
 </summary>
 
-The most common plugin `sqip-plugin-primitive` is packed with a 64bit executable for all 3 major operating systems. Users with non 32-bit operating system or those who simply want to use the latest and greatest verison of primitive need:
+The default preview needs nothing else. The optional plugin `sqip-plugin-primitive` is packed with a 64bit executable for all 3 major operating systems. Users with non 32-bit operating system or those who simply want to use the latest and greatest verison of primitive need:
 
 - Golang (https://golang.org/doc/install)
 - Primitive (https://github.com/fogleman/primitive) (`go get -u github.com/fogleman/primitive`)
@@ -87,7 +87,7 @@ You need the core plugin `sqip` plus all the plugins you want to use like `sqip-
 For example:
 
 ```bash
-npm install sqip sqip-plugin-primitive sqip-plugin-svgo sqip-plugin-data-uri
+npm install sqip
 ```
 
 **Hint:** SQIP is plugin based, you might want to install more plugins later on. See [Plugins](#plugins-1) section.
@@ -351,7 +351,7 @@ Set the width of the resulting image. Negative values and 0 will fall back to th
 
 ### `plugins`
 
-**Default:** `['primitive', 'blur', 'svgo', 'data-uri']`
+**Default:** `['shapes', 'blur', 'svgo', 'data-uri']`, with 8 shapes and 16 colour levels
 
 Array of plugins. Either as a string (default config will be applied) or as a config object.
 
@@ -531,11 +531,11 @@ See the [plugin README](https://github.com/axe312ger/sqip/tree/master/packages/s
 <details>
 <summary><strong>sqip-plugin-blur</strong> — Add blur effect</summary>
 
-| Option            | Type    | Default   | CLI Flag | Description                                                     |
-| ----------------- | ------- | --------- | -------- | --------------------------------------------------------------- |
-| `blur`            | Number  | `12`      | `-b`     | Blur value in px for CSS blur / stdDeviation for SVG blur       |
-| `legacyBlur`      | Boolean | `false`   |          | Use SVG `feGaussianBlur` filter instead of CSS `filter: blur()` |
-| `backgroundColor` | String  | `'Muted'` |          | Background rectangle color to prevent transparent blur edges    |
+| Option            | Type    | Default  | CLI Flag | Description                                                             |
+| ----------------- | ------- | -------- | -------- | ----------------------------------------------------------------------- |
+| `blur`            | Number  | `12`     | `-b`     | Blur value in px for CSS blur / stdDeviation for SVG blur               |
+| `legacyBlur`      | Boolean | `false`  |          | Use SVG `feGaussianBlur` filter instead of CSS `filter: blur()`         |
+| `backgroundColor` | String  | `'auto'` |          | Color behind the blurred image: background of the preview, else `Muted` |
 
 </details>
 
@@ -652,7 +652,7 @@ SQIP integrates with **Webpack, Turbopack, Vite, and Rollup** and frameworks bui
 Webpack/Turbopack loader. Receives raw image buffers and emits JS modules with SQIP metadata.
 
 ```bash
-npm install sqip-webpack-loader sqip sqip-plugin-primitive sqip-plugin-blur sqip-plugin-svgo sqip-plugin-data-uri
+npm install sqip-webpack-loader sqip
 ```
 
 **webpack.config.js:**
@@ -669,11 +669,11 @@ module.exports = {
             options: {
               plugins: [
                 {
-                  name: 'primitive',
-                  options: { numberOfPrimitives: 8, mode: 0 }
+                  name: 'shapes',
+                  options: { numberOfShapes: 8 }
                 },
                 'blur',
-                'svgo',
+                { name: 'svgo', options: { colorLevels: 16 } },
                 'data-uri'
               ],
               width: 300
@@ -702,7 +702,7 @@ For a standalone **Webpack** reference, see [`integrations/__tests__/fixtures/we
 Vite/Rollup plugin. Uses the `?sqip` query parameter to opt-in per import, so it doesn't interfere with Vite's built-in asset handling.
 
 ```bash
-npm install vite-plugin-sqip sqip sqip-plugin-primitive sqip-plugin-blur sqip-plugin-svgo sqip-plugin-data-uri
+npm install vite-plugin-sqip sqip
 ```
 
 **vite.config.js:**
@@ -714,9 +714,9 @@ export default {
   plugins: [
     sqipPlugin({
       plugins: [
-        { name: 'primitive', options: { numberOfPrimitives: 8, mode: 0 } },
+        { name: 'shapes', options: { numberOfShapes: 8 } },
         'blur',
-        'svgo',
+        { name: 'svgo', options: { colorLevels: 16 } },
         'data-uri'
       ],
       width: 300

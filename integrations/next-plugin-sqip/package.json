@@ -34,7 +34,7 @@
     "sqip": "^1.0.0-beta.6",
     "sqip-plugin-blur": "^1.0.0-beta.6",
     "sqip-plugin-data-uri": "^1.0.0-beta.6",
-    "sqip-plugin-primitive": "^1.0.0-beta.6",
+    "sqip-plugin-shapes": "^1.0.0-beta.7",
     "sqip-plugin-svgo": "^1.0.0-beta.6",
     "sqip-webpack-loader": "^1.0.0-beta.6"
   },

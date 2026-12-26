@@ -10,7 +10,7 @@ Command-line tool for [SQIP](https://github.com/axe312ger/sqip). Process images 
 npm install -g sqip-cli
 ```
 
-This installs the `sqip` command globally. The default plugin chain (`primitive → blur → svgo → data-uri`) is included with `sqip`, so no extra install is needed for the standard pipeline. If you want to use non-default plugins (e.g. `sqip-plugin-pixels`, `sqip-plugin-potrace`, `sqip-plugin-triangle`, `sqip-plugin-blurhash`), install them globally as well:
+This installs the `sqip` command globally. The default plugin chain (`shapes → blur → svgo`) is included with `sqip`, so no extra install is needed for the standard pipeline. If you want to use non-default plugins (e.g. `sqip-plugin-primitive`, `sqip-plugin-pixels`, `sqip-plugin-potrace`, `sqip-plugin-triangle`, `sqip-plugin-blurhash`), install them globally as well:
 
 ```bash
 npm install -g sqip-plugin-pixels
@@ -20,7 +20,7 @@ npm install -g sqip-plugin-pixels
 
 ### Basic Usage
 
-Process a single image with default settings (primitive → blur → svgo → data-uri):
+Process a single image with default settings (shapes → blur → svgo):
 
 ```bash
 sqip -i path/to/image.jpg
@@ -93,17 +93,17 @@ When reading from stdin, `--silent` is on by default and `--print` is on as long
 
 ## Options
 
-| Option              | Short | Description                                                     |
-| ------------------- | ----- | --------------------------------------------------------------- |
-| `--help`            | `-h`  | Show help (include `-p` flags to see plugin-specific options)   |
-| `--version`         |       | Show version number                                             |
-| `--input`           | `-i`  | Input file, directory, or glob pattern. Use `-` for stdin       |
-| `--output`          | `-o`  | Output file or directory                                        |
-| `--plugins`         | `-p`  | One or more plugins (can be repeated: `-p primitive -p blur`)   |
-| `--width`           | `-w`  | Width of the resulting image (0 or negative = original)         |
-| `--silent`          |       | Suppress all output (default for stdin input)                   |
-| `--parseable-output`|       | Machine-readable output (no preview images, no table borders)   |
-| `--print`           |       | Print resulting SVG to stdout (default for stdin without `-o`)  |
+| Option               | Short | Description                                                    |
+| -------------------- | ----- | -------------------------------------------------------------- |
+| `--help`             | `-h`  | Show help (include `-p` flags to see plugin-specific options)  |
+| `--version`          |       | Show version number                                            |
+| `--input`            | `-i`  | Input file, directory, or glob pattern. Use `-` for stdin      |
+| `--output`           | `-o`  | Output file or directory                                       |
+| `--plugins`          | `-p`  | One or more plugins (can be repeated: `-p primitive -p blur`)  |
+| `--width`            | `-w`  | Width of the resulting image (0 or negative = original)        |
+| `--silent`           |       | Suppress all output (default for stdin input)                  |
+| `--parseable-output` |       | Machine-readable output (no preview images, no table borders)  |
+| `--print`            |       | Print resulting SVG to stdout (default for stdin without `-o`) |
 
 ### Plugin-Specific Options
 
@@ -118,11 +118,11 @@ sqip -i photo.jpg -p primitive -p blur -p svgo \
 
 Common shortcuts:
 
-| Shortcut | Expands to                          |
-| -------- | ----------------------------------- |
-| `-n`     | `--primitive-numberOfPrimitives`    |
-| `-m`     | `--primitive-mode`                  |
-| `-b`     | `--blur-blur`                       |
+| Shortcut | Expands to                       |
+| -------- | -------------------------------- |
+| `-n`     | `--primitive-numberOfPrimitives` |
+| `-m`     | `--primitive-mode`               |
+| `-b`     | `--blur-blur`                    |
 
 ## Debugging
 

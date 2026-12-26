@@ -36,6 +36,51 @@ function parsePixelRadius(value: unknown): number | undefined {
   return match ? Math.max(0, Number(match[1])) : undefined
 }
 
+/**
+ * Removes the background rect a generator painted first and returns its color.
+ * The larger rect behind the blur replaces it: another color there would shine
+ * through at the borders, and painting both wastes bytes.
+ */
+function takeBackground(svg: Element): string | undefined {
+  const rect = Array.from(svg.childNodes).find(
+    (node): node is Element => node.nodeType === 1
+  )
+  const allowed = new Set(['x', 'y', 'width', 'height', 'fill'])
+  if (
+    rect?.nodeName !== 'rect' ||
+    Array.from(rect.attributes).some(({ name }) => !allowed.has(name))
+  ) {
+    return
+  }
+  const fill = rect.getAttribute('fill') ?? ''
+  // Only opaque hex colors
+  if (!/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(fill)) return
+  const [x, y, viewWidth, viewHeight] = svg
+    .getAttribute('viewBox')
+    ?.trim()
+    .split(/[\s,]+/)
+    .map(Number) ?? [
+    0,
+    0,
+    Number(svg.getAttribute('width')),
+    Number(svg.getAttribute('height'))
+  ]
+  const covers = (side: 'width' | 'height', size: number) => {
+    const value = rect.getAttribute(side) ?? ''
+    return value === '100%' || (size > 0 && Number(value) >= size)
+  }
+  if (
+    Number(rect.getAttribute('x') ?? 0) > x ||
+    Number(rect.getAttribute('y') ?? 0) > y ||
+    !covers('width', viewWidth) ||
+    !covers('height', viewHeight)
+  ) {
+    return
+  }
+  rect.parentNode?.removeChild(rect)
+  return fill
+}
+
 export default class SVGPlugin extends SqipPlugin {
   static get cliOptions(): SqipCliOptionDefinition[] {
     return [
@@ -65,8 +110,8 @@ export default class SVGPlugin extends SqipPlugin {
         name: 'backgroundColor',
         type: String,
         description:
-          'If set, the plugin will add an rectangle overlapping the image dimensions to ensure css blur will not create ugly or transparent image borders and corners. Only takes effect when using css blur.',
-        defaultValue: 'Muted'
+          'Color behind the blurred image, so its borders do not fade out: auto (background of the preview, else Muted), a palette color name or hex. Only takes effect when using css blur.',
+        defaultValue: 'auto'
       }
     ]
   }
@@ -75,7 +120,7 @@ export default class SVGPlugin extends SqipPlugin {
     const { pluginOptions } = options
     this.options = {
       legacyBlur: false,
-      backgroundColor: 'Muted',
+      backgroundColor: 'auto',
       ...pluginOptions,
       // an explicit blur: undefined must not erase the default
       blur: (pluginOptions?.blur as BlurOptions['blur']) ?? 12
@@ -142,11 +187,16 @@ export default class SVGPlugin extends SqipPlugin {
         group.attr('style', `filter: blur(${cssBlur});`)
       else group.attr('filter', `blur(${cssBlur})`)
 
-      const bg = parseColor({
-        color: this.options.backgroundColor || 'Muted',
-        palette: metadata.palette,
-        backgroundColor: metadata.backgroundColor
-      }).toLowerCase()
+      const { backgroundColor } = this.options
+      const auto = !backgroundColor || backgroundColor === 'auto'
+      const own = auto ? takeBackground(canvas.node) : undefined
+      const bg =
+        own ??
+        parseColor({
+          color: auto ? 'Muted' : backgroundColor,
+          palette: metadata.palette,
+          backgroundColor: metadata.backgroundColor
+        }).toLowerCase()
 
       // transparent: #rgba with alpha 0 or #rrggbbaa with alpha 00
       const transparent =
