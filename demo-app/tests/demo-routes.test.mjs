@@ -82,15 +82,14 @@ test('loading routes render original and crop galleries with matching previews a
   assert.equal(hashes.size, 100)
 })
 
-test('optimized gallery shows the default previews in fewer bytes', async () => {
+test('optimized gallery needs fewer bytes than the default one', async () => {
   const generated = (name) => readFile(new URL(`../generated/${name}`, import.meta.url), 'utf8')
   const { sourceSha256 } = JSON.parse(await generated('loading-optimized.json'))
   assert.equal(sourceSha256, createHash('sha256').update(await generated('loading.json')).digest('hex'), 'run generate-loading-optimized.mjs')
   const bytes = (html) => ['gzip', 'brotli'].map((name) => Number(html.match(new RegExp(`data-${name}="(\\d+)"`))[1]))
   for (const [size, count] of [['', 11], ['crops/', 100]]) {
     const html = await readPage(`loading/optimized/${size}`)
-    assert.equal((html.match(/<div class="loading-preview sqip sqip-\d+" aria-hidden="true">/g) ?? []).length, count)
-    assert.equal((html.match(/\.sqip-\d+\{background-image:url\("data:image\/svg/g) ?? []).length, count)
+    assert.equal((html.match(/<img class="loading-preview" [^>]*src="data:image\/svg/g) ?? []).length, count)
     const defaults = bytes(await readPage(`loading/${size}`))
     bytes(html).forEach((value, index) => assert.ok(value < defaults[index], `${value} < ${defaults[index]}`))
     for (const value of defaults) assert.ok(html.includes(value.toLocaleString('en-US')))
@@ -102,7 +101,7 @@ test('placeholder comparison pages: index, nav link and 25 photos with one place
   assert.match(await readPage(''), /href="\/placeholders"/)
   assert.match(index, /pagespeed\.web\.dev/)
   const slugs = [...index.matchAll(/<tr data-page="([a-z0-9-]+)"/g)].map((m) => m[1])
-  assert.deepEqual(slugs, ['none', 'lqip-8-webp', 'lqip-16-webp', 'lqip-32-webp', 'blurhash', 'sqip-default', 'sqip-grouped', 'triangle', 'logo-grid', 'shapes-2', 'shapes-4', 'shapes-6', 'primitive-3-blur'])
+  assert.deepEqual(slugs, ['none', 'lqip-8-webp', 'lqip-16-webp', 'lqip-32-webp', 'blurhash', 'sqip-default', 'sqip-grouped', 'sqip-primitive', 'triangle', 'logo-grid', 'shapes-2', 'shapes-4', 'shapes-6', 'primitive-3-blur'])
   const photos = await readdir(new URL('../dist/compare-photos/', import.meta.url))
   for (const slug of slugs) {
     const html = await readPage(`placeholders/${slug}/`)
@@ -124,10 +123,10 @@ test('placeholder comparison pages: index, nav link and 25 photos with one place
 test('placeholder table shows examples and the gallery shows every method without photos', async () => {
   const index = await readPage('placeholders/')
   const rows = index.split('<tr data-page="').slice(1)
-  assert.equal(rows.length, 13)
+  assert.equal(rows.length, 14)
   for (const row of rows) assert.equal((row.match(/class="pc-frame"/g) ?? []).length, 3)
   const gallery = await readPage('placeholders/gallery/')
   assert.equal((gallery.match(/<img class="pc-photo"/g) ?? []).length, 25, 'only the originals')
-  assert.equal((gallery.match(/class="pc-ph[ "]/g) ?? []).length, 25 * 12)
+  assert.equal((gallery.match(/class="pc-ph[ "]/g) ?? []).length, 25 * 13)
   assert.match(await readPage('placeholders/shapes-4/'), /role="switch" checked[^>]*> Show original photos/)
 })

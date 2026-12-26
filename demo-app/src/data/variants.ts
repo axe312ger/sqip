@@ -96,9 +96,9 @@ export const variants: VariantConfig[] = [
   },
   {
     name: 'sqip-default',
-    title: 'SQIP Default',
+    title: 'SQIP Primitive',
     category: 'placeholder',
-    description: 'Default settings: 8 geometric primitives + SVGO optimization.',
+    description: '8 geometric primitives + SVGO optimization.',
     pluginChain: ['primitive', 'svgo', 'data-uri'],
     resultFileType: 'svg',
     configSnippet: `import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: ['primitive', 'svgo', 'data-uri'],\n})`,
@@ -193,9 +193,9 @@ export const variants: VariantConfig[] = [
   // === Placeholders with Blur ===
   {
     name: 'sqip-default-blur',
-    title: 'SQIP Default + Blur',
+    title: 'SQIP Primitive + Blur',
     category: 'placeholder-blur',
-    description: '8 geometric primitives smoothed with CSS blur (12px).',
+    description: 'The default until beta.6: 8 geometric primitives smoothed with blur.',
     pluginChain: ['primitive', 'blur', 'svgo', 'data-uri'],
     resultFileType: 'svg',
     configSnippet: `import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: ['primitive', 'blur', 'svgo', 'data-uri'],\n})`,
@@ -206,18 +206,18 @@ export const variants: VariantConfig[] = [
   },
   {
     name: 'sqip-shapes-blur',
-    title: 'SQIP Shapes + Blur',
+    title: 'SQIP Default',
     category: 'placeholder-blur',
-    description: 'Fitted shapes smoothed with the default blur (12px).',
+    description: 'The default preview: 8 fitted shapes in 16 colour levels, smoothed with blur.',
     pluginChain: ['shapes', 'blur', 'svgo', 'data-uri'],
     resultFileType: 'svg',
-    configSnippet: `import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    'shapes',\n    'blur',\n    'svgo',\n    'data-uri',\n  ],\n})`,
+    configSnippet: `import { sqip } from 'sqip'\nconst result = await sqip({ input: 'image.jpg' })`,
     dependencies: ['sharp'],
     sqipConfig: {
       plugins: [
         'shapes',
         'blur',
-        'svgo',
+        { name: 'svgo', options: { colorLevels: 16 } },
         'data-uri',
       ],
     },

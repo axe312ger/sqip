@@ -114,16 +114,16 @@
     {
       "variant": "sqip-default-blur",
       "medianMs": 1049.047270499992,
-      "raw": 806.5,
-      "gzip": 419,
-      "brotli": 373
+      "raw": 770.5,
+      "gzip": 402,
+      "brotli": 357.5
     },
     {
       "variant": "sqip-shapes-blur",
-      "medianMs": 272.336604000011,
-      "raw": 782,
-      "gzip": 409,
-      "brotli": 360.5
+      "medianMs": 274.1910414999984,
+      "raw": 715,
+      "gzip": 374.5,
+      "brotli": 320.5
     },
     {
       "variant": "sqip-pixels-blur",
@@ -142,16 +142,16 @@
     {
       "variant": "sqip-triangle-blur",
       "medianMs": 151.7078749999837,
-      "raw": 1523.5,
+      "raw": 1528.5,
       "gzip": 549,
-      "brotli": 488.5
+      "brotli": 493
     },
     {
       "variant": "sqip-primitive-circles-blur",
       "medianMs": 2815.3612710000016,
-      "raw": 1700.5,
-      "gzip": 578.5,
-      "brotli": 484
+      "raw": 1637,
+      "gzip": 566,
+      "brotli": 468
     },
     {
       "variant": "sqip-potrace-posterize",
@@ -233,30 +233,30 @@
     {
       "variant": "blur-none",
       "medianMs": 2.87168749999546,
-      "raw": 742,
-      "gzip": 382.5,
-      "brotli": 341
+      "raw": 743,
+      "gzip": 388,
+      "brotli": 347.5
     },
     {
       "variant": "blur-legacy",
       "medianMs": 4.118292000002839,
-      "raw": 949,
-      "gzip": 512.5,
-      "brotli": 451
+      "raw": 950,
+      "gzip": 515.5,
+      "brotli": 455
     },
     {
       "variant": "blur-css",
       "medianMs": 3.469458499999746,
-      "raw": 836,
-      "gzip": 413,
-      "brotli": 365.5
+      "raw": 788,
+      "gzip": 408.5,
+      "brotli": 357.5
     },
     {
       "variant": "blur-browser",
       "medianMs": 2.320624999985739,
-      "raw": 742,
-      "gzip": 382.5,
-      "brotli": 341
+      "raw": 743,
+      "gzip": 388,
+      "brotli": 347.5
     },
     {
       "variant": "blur-lqip-24",
@@ -440,9 +440,9 @@
           "variant": "sqip-default-blur",
           "file": "aaron-burden-151465-unsplash-sqip-default-blur.svg",
           "sizes": {
-            "raw": 803,
-            "gzip": 423,
-            "brotli": 371
+            "raw": 802,
+            "gzip": 419,
+            "brotli": 369
           },
           "samplesMs": [
             1560.3221249999997,
@@ -455,16 +455,16 @@
           "variant": "sqip-shapes-blur",
           "file": "aaron-burden-151465-unsplash-sqip-shapes-blur.svg",
           "sizes": {
-            "raw": 781,
-            "gzip": 399,
-            "brotli": 352
+            "raw": 714,
+            "gzip": 362,
+            "brotli": 316
           },
           "samplesMs": [
-            352.2409170000001,
-            314.9146669999973,
-            257.8312919999953
+            259.8388749999999,
+            240.97725000000037,
+            238.0116250000001
           ],
-          "medianMs": 314.9146669999973
+          "medianMs": 240.97725000000037
         },
         {
           "variant": "sqip-pixels-blur",
@@ -500,9 +500,9 @@
           "variant": "sqip-triangle-blur",
           "file": "aaron-burden-151465-unsplash-sqip-triangle-blur.svg",
           "sizes": {
-            "raw": 1498,
-            "gzip": 538,
-            "brotli": 487
+            "raw": 1529,
+            "gzip": 555,
+            "brotli": 501
           },
           "samplesMs": [
             228.2603340000005,
@@ -515,9 +515,9 @@
           "variant": "sqip-primitive-circles-blur",
           "file": "aaron-burden-151465-unsplash-sqip-primitive-circles-blur.svg",
           "sizes": {
-            "raw": 1717,
-            "gzip": 591,
-            "brotli": 504
+            "raw": 1659,
+            "gzip": 582,
+            "brotli": 486
           },
           "samplesMs": [
             4090.1702079999995,
@@ -695,9 +695,9 @@
           "variant": "blur-none",
           "file": "aaron-burden-151465-unsplash-blur-none.svg",
           "sizes": {
-            "raw": 905,
-            "gzip": 377,
-            "brotli": 335
+            "raw": 781,
+            "gzip": 391,
+            "brotli": 350
           },
           "samplesMs": [
             2.9409580000028654,
@@ -710,9 +710,9 @@
           "variant": "blur-legacy",
           "file": "aaron-burden-151465-unsplash-blur-legacy.svg",
           "sizes": {
-            "raw": 1112,
-            "gzip": 514,
-            "brotli": 450
+            "raw": 988,
+            "gzip": 520,
+            "brotli": 459
           },
           "samplesMs": [
             5.9134999999987485,
@@ -725,9 +725,9 @@
           "variant": "blur-css",
           "file": "aaron-burden-151465-unsplash-blur-css.svg",
           "sizes": {
-            "raw": 999,
-            "gzip": 413,
-            "brotli": 359
+            "raw": 826,
+            "gzip": 410,
+            "brotli": 358
           },
           "samplesMs": [
             3.9147909999992407,
@@ -740,9 +740,9 @@
           "variant": "blur-browser",
           "file": "aaron-burden-151465-unsplash-blur-browser.svg",
           "sizes": {
-            "raw": 905,
-            "gzip": 377,
-            "brotli": 335
+            "raw": 781,
+            "gzip": 391,
+            "brotli": 350
           },
           "samplesMs": [
             2.4200830000008864,
@@ -941,9 +941,9 @@
           "variant": "sqip-default-blur",
           "file": "anthony-esau-173126-unsplash-sqip-default-blur.svg",
           "sizes": {
-            "raw": 878,
-            "gzip": 410,
-            "brotli": 375
+            "raw": 766,
+            "gzip": 399,
+            "brotli": 352
           },
           "samplesMs": [
             986.3061670000025,
@@ -956,16 +956,16 @@
           "variant": "sqip-shapes-blur",
           "file": "anthony-esau-173126-unsplash-sqip-shapes-blur.svg",
           "sizes": {
-            "raw": 774,
-            "gzip": 400,
-            "brotli": 355
+            "raw": 707,
+            "gzip": 363,
+            "brotli": 316
           },
           "samplesMs": [
-            246.83304200001294,
-            205.82154100001208,
-            225.21279200000572
+            313.3464589999994,
+            291.12183300000015,
+            282.57958300000064
           ],
-          "medianMs": 225.21279200000572
+          "medianMs": 291.12183300000015
         },
         {
           "variant": "sqip-pixels-blur",
@@ -1001,9 +1001,9 @@
           "variant": "sqip-triangle-blur",
           "file": "anthony-esau-173126-unsplash-sqip-triangle-blur.svg",
           "sizes": {
-            "raw": 1527,
-            "gzip": 542,
-            "brotli": 488
+            "raw": 1532,
+            "gzip": 548,
+            "brotli": 496
           },
           "samplesMs": [
             141.1325829999987,
@@ -1016,9 +1016,9 @@
           "variant": "sqip-primitive-circles-blur",
           "file": "anthony-esau-173126-unsplash-sqip-primitive-circles-blur.svg",
           "sizes": {
-            "raw": 1702,
-            "gzip": 563,
-            "brotli": 469
+            "raw": 1637,
+            "gzip": 541,
+            "brotli": 460
           },
           "samplesMs": [
             2401.083541999993,
@@ -1196,9 +1196,9 @@
           "variant": "blur-none",
           "file": "anthony-esau-173126-unsplash-blur-none.svg",
           "sizes": {
-            "raw": 808,
-            "gzip": 382,
-            "brotli": 340
+            "raw": 776,
+            "gzip": 410,
+            "brotli": 368
           },
           "samplesMs": [
             2.374207999993814,
@@ -1211,9 +1211,9 @@
           "variant": "blur-legacy",
           "file": "anthony-esau-173126-unsplash-blur-legacy.svg",
           "sizes": {
-            "raw": 1015,
-            "gzip": 509,
-            "brotli": 446
+            "raw": 983,
+            "gzip": 538,
+            "brotli": 469
           },
           "samplesMs": [
             3.6867910000000848,
@@ -1226,9 +1226,9 @@
           "variant": "blur-css",
           "file": "anthony-esau-173126-unsplash-blur-css.svg",
           "sizes": {
-            "raw": 902,
-            "gzip": 411,
-            "brotli": 366
+            "raw": 821,
+            "gzip": 433,
+            "brotli": 380
           },
           "samplesMs": [
             2.959625000003143,
@@ -1241,9 +1241,9 @@
           "variant": "blur-browser",
           "file": "anthony-esau-173126-unsplash-blur-browser.svg",
           "sizes": {
-            "raw": 808,
-            "gzip": 382,
-            "brotli": 340
+            "raw": 776,
+            "gzip": 410,
+            "brotli": 368
           },
           "samplesMs": [
             1.7827090000064345,
@@ -1442,9 +1442,9 @@
           "variant": "sqip-default-blur",
           "file": "aron-visuals-974734-unsplash-sqip-default-blur.svg",
           "sizes": {
-            "raw": 905,
-            "gzip": 424,
-            "brotli": 386
+            "raw": 811,
+            "gzip": 388,
+            "brotli": 340
           },
           "samplesMs": [
             1384.2464579999942,
@@ -1457,16 +1457,16 @@
           "variant": "sqip-shapes-blur",
           "file": "aron-visuals-974734-unsplash-sqip-shapes-blur.svg",
           "sizes": {
-            "raw": 783,
-            "gzip": 410,
-            "brotli": 356
+            "raw": 716,
+            "gzip": 377,
+            "brotli": 324
           },
           "samplesMs": [
-            312.25637500001176,
-            282.93445800000336,
-            255.01291700001457
+            334.4828749999997,
+            333.0139170000002,
+            330.5261250000003
           ],
-          "medianMs": 282.93445800000336
+          "medianMs": 333.0139170000002
         },
         {
           "variant": "sqip-pixels-blur",
@@ -1502,9 +1502,9 @@
           "variant": "sqip-triangle-blur",
           "file": "aron-visuals-974734-unsplash-sqip-triangle-blur.svg",
           "sizes": {
-            "raw": 1482,
-            "gzip": 545,
-            "brotli": 489
+            "raw": 1503,
+            "gzip": 550,
+            "brotli": 488
           },
           "samplesMs": [
             199.40558299999975,
@@ -1517,9 +1517,9 @@
           "variant": "sqip-primitive-circles-blur",
           "file": "aron-visuals-974734-unsplash-sqip-primitive-circles-blur.svg",
           "sizes": {
-            "raw": 1681,
-            "gzip": 581,
-            "brotli": 483
+            "raw": 1630,
+            "gzip": 570,
+            "brotli": 475
           },
           "samplesMs": [
             2909.2175840000127,
@@ -1697,9 +1697,9 @@
           "variant": "blur-none",
           "file": "aron-visuals-974734-unsplash-blur-none.svg",
           "sizes": {
-            "raw": 746,
-            "gzip": 391,
-            "brotli": 355
+            "raw": 773,
+            "gzip": 374,
+            "brotli": 331
           },
           "samplesMs": [
             3.761832999996841,
@@ -1712,9 +1712,9 @@
           "variant": "blur-legacy",
           "file": "aron-visuals-974734-unsplash-blur-legacy.svg",
           "sizes": {
-            "raw": 953,
-            "gzip": 519,
-            "brotli": 463
+            "raw": 980,
+            "gzip": 500,
+            "brotli": 438
           },
           "samplesMs": [
             4.510083000001032,
@@ -1727,9 +1727,9 @@
           "variant": "blur-css",
           "file": "aron-visuals-974734-unsplash-blur-css.svg",
           "sizes": {
-            "raw": 840,
-            "gzip": 420,
-            "brotli": 383
+            "raw": 818,
+            "gzip": 396,
+            "brotli": 351
           },
           "samplesMs": [
             4.1322090000030585,
@@ -1742,9 +1742,9 @@
           "variant": "blur-browser",
           "file": "aron-visuals-974734-unsplash-blur-browser.svg",
           "sizes": {
-            "raw": 746,
-            "gzip": 391,
-            "brotli": 355
+            "raw": 773,
+            "gzip": 374,
+            "brotli": 331
           },
           "samplesMs": [
             2.560624999983702,
@@ -1943,9 +1943,9 @@
           "variant": "sqip-default-blur",
           "file": "beach-sqip-default-blur.svg",
           "sizes": {
-            "raw": 810,
-            "gzip": 429,
-            "brotli": 388
+            "raw": 775,
+            "gzip": 426,
+            "brotli": 383
           },
           "samplesMs": [
             613.1483329999901,
@@ -1958,16 +1958,16 @@
           "variant": "sqip-shapes-blur",
           "file": "beach-sqip-shapes-blur.svg",
           "sizes": {
-            "raw": 789,
-            "gzip": 416,
-            "brotli": 365
+            "raw": 722,
+            "gzip": 385,
+            "brotli": 327
           },
           "samplesMs": [
-            118.28904100001091,
-            586.4088749999937,
-            128.42204200002016
+            180.85404199999903,
+            177.07687500000247,
+            164.89504099999976
           ],
-          "medianMs": 128.42204200002016
+          "medianMs": 177.07687500000247
         },
         {
           "variant": "sqip-pixels-blur",
@@ -2004,8 +2004,8 @@
           "file": "beach-sqip-triangle-blur.svg",
           "sizes": {
             "raw": 1542,
-            "gzip": 554,
-            "brotli": 496
+            "gzip": 553,
+            "brotli": 494
           },
           "samplesMs": [
             53.881082999985665,
@@ -2018,9 +2018,9 @@
           "variant": "sqip-primitive-circles-blur",
           "file": "beach-sqip-primitive-circles-blur.svg",
           "sizes": {
-            "raw": 1703,
-            "gzip": 576,
-            "brotli": 465
+            "raw": 1655,
+            "gzip": 562,
+            "brotli": 460
           },
           "samplesMs": [
             1999.4951249999867,
@@ -2198,9 +2198,9 @@
           "variant": "blur-none",
           "file": "beach-blur-none.svg",
           "sizes": {
-            "raw": 806,
-            "gzip": 391,
-            "brotli": 354
+            "raw": 744,
+            "gzip": 402,
+            "brotli": 360
           },
           "samplesMs": [
             2.618791000015335,
@@ -2213,9 +2213,9 @@
           "variant": "blur-legacy",
           "file": "beach-blur-legacy.svg",
           "sizes": {
-            "raw": 1013,
-            "gzip": 521,
-            "brotli": 458
+            "raw": 951,
+            "gzip": 531,
+            "brotli": 464
           },
           "samplesMs": [
             3.6327499999897555,
@@ -2228,9 +2228,9 @@
           "variant": "blur-css",
           "file": "beach-blur-css.svg",
           "sizes": {
-            "raw": 900,
-            "gzip": 422,
-            "brotli": 383
+            "raw": 789,
+            "gzip": 425,
+            "brotli": 374
           },
           "samplesMs": [
             2.9336659999971744,
@@ -2243,9 +2243,9 @@
           "variant": "blur-browser",
           "file": "beach-blur-browser.svg",
           "sizes": {
-            "raw": 806,
-            "gzip": 391,
-            "brotli": 354
+            "raw": 744,
+            "gzip": 402,
+            "brotli": 360
           },
           "samplesMs": [
             1.8922079999756534,
@@ -2444,9 +2444,9 @@
           "variant": "sqip-default-blur",
           "file": "eric-marty-780304-unsplash-sqip-default-blur.svg",
           "sizes": {
-            "raw": 751,
-            "gzip": 415,
-            "brotli": 368
+            "raw": 761,
+            "gzip": 405,
+            "brotli": 365
           },
           "samplesMs": [
             1392.0084170000046,
@@ -2459,16 +2459,16 @@
           "variant": "sqip-shapes-blur",
           "file": "eric-marty-780304-unsplash-sqip-shapes-blur.svg",
           "sizes": {
-            "raw": 784,
-            "gzip": 408,
-            "brotli": 367
+            "raw": 717,
+            "gzip": 374,
+            "brotli": 336
           },
           "samplesMs": [
-            322.78404200001387,
-            287.4507080000185,
-            274.77579099999275
+            322.97858300000007,
+            320.7589169999992,
+            317.5249590000021
           ],
-          "medianMs": 287.4507080000185
+          "medianMs": 320.7589169999992
         },
         {
           "variant": "sqip-pixels-blur",
@@ -2504,9 +2504,9 @@
           "variant": "sqip-triangle-blur",
           "file": "eric-marty-780304-unsplash-sqip-triangle-blur.svg",
           "sizes": {
-            "raw": 1538,
-            "gzip": 553,
-            "brotli": 500
+            "raw": 1528,
+            "gzip": 548,
+            "brotli": 492
           },
           "samplesMs": [
             175.40587499999674,
@@ -2519,9 +2519,9 @@
           "variant": "sqip-primitive-circles-blur",
           "file": "eric-marty-780304-unsplash-sqip-primitive-circles-blur.svg",
           "sizes": {
-            "raw": 1711,
-            "gzip": 600,
-            "brotli": 495
+            "raw": 1656,
+            "gzip": 586,
+            "brotli": 490
           },
           "samplesMs": [
             3636.8318340000114,
@@ -2699,9 +2699,9 @@
           "variant": "blur-none",
           "file": "eric-marty-780304-unsplash-blur-none.svg",
           "sizes": {
-            "raw": 708,
-            "gzip": 385,
-            "brotli": 345
+            "raw": 742,
+            "gzip": 394,
+            "brotli": 357
           },
           "samplesMs": [
             2.5374169999849983,
@@ -2714,9 +2714,9 @@
           "variant": "blur-legacy",
           "file": "eric-marty-780304-unsplash-blur-legacy.svg",
           "sizes": {
-            "raw": 915,
-            "gzip": 516,
-            "brotli": 452
+            "raw": 949,
+            "gzip": 520,
+            "brotli": 461
           },
           "samplesMs": [
             3.511000000027707,
@@ -2729,9 +2729,9 @@
           "variant": "blur-css",
           "file": "eric-marty-780304-unsplash-blur-css.svg",
           "sizes": {
-            "raw": 802,
-            "gzip": 418,
-            "brotli": 369
+            "raw": 787,
+            "gzip": 416,
+            "brotli": 374
           },
           "samplesMs": [
             2.835332999995444,
@@ -2744,9 +2744,9 @@
           "variant": "blur-browser",
           "file": "eric-marty-780304-unsplash-blur-browser.svg",
           "sizes": {
-            "raw": 708,
-            "gzip": 385,
-            "brotli": 345
+            "raw": 742,
+            "gzip": 394,
+            "brotli": 357
           },
           "samplesMs": [
             1.856792000005953,
@@ -2945,9 +2945,9 @@
           "variant": "sqip-default-blur",
           "file": "hashbite-consent-manager-logo-sqip-default-blur.svg",
           "sizes": {
-            "raw": 795,
-            "gzip": 382,
-            "brotli": 340
+            "raw": 702,
+            "gzip": 385,
+            "brotli": 337
           },
           "samplesMs": [
             2625.3273749999935,
@@ -2960,16 +2960,16 @@
           "variant": "sqip-shapes-blur",
           "file": "hashbite-consent-manager-logo-sqip-shapes-blur.svg",
           "sizes": {
-            "raw": 774,
-            "gzip": 393,
-            "brotli": 347
+            "raw": 707,
+            "gzip": 358,
+            "brotli": 307
           },
           "samplesMs": [
-            173.3756660000072,
-            174.52754099998856,
-            310.8807500000112
+            213.77220800000214,
+            212.0751670000027,
+            213.91129100000035
           ],
-          "medianMs": 174.52754099998856
+          "medianMs": 213.77220800000214
         },
         {
           "variant": "sqip-pixels-blur",
@@ -3005,9 +3005,9 @@
           "variant": "sqip-triangle-blur",
           "file": "hashbite-consent-manager-logo-sqip-triangle-blur.svg",
           "sizes": {
-            "raw": 1471,
-            "gzip": 450,
-            "brotli": 411
+            "raw": 1287,
+            "gzip": 498,
+            "brotli": 442
           },
           "samplesMs": [
             64.5447920000297,
@@ -3020,9 +3020,9 @@
           "variant": "sqip-primitive-circles-blur",
           "file": "hashbite-consent-manager-logo-sqip-primitive-circles-blur.svg",
           "sizes": {
-            "raw": 1513,
-            "gzip": 523,
-            "brotli": 443
+            "raw": 1479,
+            "gzip": 519,
+            "brotli": 437
           },
           "samplesMs": [
             4288.543999999994,
@@ -3200,8 +3200,8 @@
           "variant": "blur-none",
           "file": "hashbite-consent-manager-logo-blur-none.svg",
           "sizes": {
-            "raw": 707,
-            "gzip": 357,
+            "raw": 641,
+            "gzip": 361,
             "brotli": 319
           },
           "samplesMs": [
@@ -3215,9 +3215,9 @@
           "variant": "blur-legacy",
           "file": "hashbite-consent-manager-logo-blur-legacy.svg",
           "sizes": {
-            "raw": 914,
-            "gzip": 482,
-            "brotli": 419
+            "raw": 848,
+            "gzip": 489,
+            "brotli": 433
           },
           "samplesMs": [
             5.606374999973923,
@@ -3230,9 +3230,9 @@
           "variant": "blur-css",
           "file": "hashbite-consent-manager-logo-blur-css.svg",
           "sizes": {
-            "raw": 801,
-            "gzip": 386,
-            "brotli": 339
+            "raw": 686,
+            "gzip": 382,
+            "brotli": 330
           },
           "samplesMs": [
             3.5182499999646097,
@@ -3245,8 +3245,8 @@
           "variant": "blur-browser",
           "file": "hashbite-consent-manager-logo-blur-browser.svg",
           "sizes": {
-            "raw": 707,
-            "gzip": 357,
+            "raw": 641,
+            "gzip": 361,
             "brotli": 319
           },
           "samplesMs": [
@@ -3446,9 +3446,9 @@
           "variant": "sqip-default-blur",
           "file": "ian-dooley-298769-unsplash-sqip-default-blur.svg",
           "sizes": {
-            "raw": 723,
-            "gzip": 387,
-            "brotli": 356
+            "raw": 703,
+            "gzip": 398,
+            "brotli": 351
           },
           "samplesMs": [
             3510.4087500000023,
@@ -3461,16 +3461,16 @@
           "variant": "sqip-shapes-blur",
           "file": "ian-dooley-298769-unsplash-sqip-shapes-blur.svg",
           "sizes": {
-            "raw": 773,
-            "gzip": 410,
-            "brotli": 365
+            "raw": 706,
+            "gzip": 375,
+            "brotli": 317
           },
           "samplesMs": [
-            602.7535420000204,
-            367.3167910000193,
-            315.8485840000212
+            272.7724589999998,
+            270.0294169999979,
+            266.71770900000047
           ],
-          "medianMs": 367.3167910000193
+          "medianMs": 270.0294169999979
         },
         {
           "variant": "sqip-pixels-blur",
@@ -3506,9 +3506,9 @@
           "variant": "sqip-triangle-blur",
           "file": "ian-dooley-298769-unsplash-sqip-triangle-blur.svg",
           "sizes": {
-            "raw": 1579,
-            "gzip": 556,
-            "brotli": 484
+            "raw": 1578,
+            "gzip": 528,
+            "brotli": 468
           },
           "samplesMs": [
             270.39762500004144,
@@ -3521,9 +3521,9 @@
           "variant": "sqip-primitive-circles-blur",
           "file": "ian-dooley-298769-unsplash-sqip-primitive-circles-blur.svg",
           "sizes": {
-            "raw": 1699,
-            "gzip": 577,
-            "brotli": 489
+            "raw": 1633,
+            "gzip": 568,
+            "brotli": 463
           },
           "samplesMs": [
             7893.3970839999965,
@@ -3701,9 +3701,9 @@
           "variant": "blur-none",
           "file": "ian-dooley-298769-unsplash-blur-none.svg",
           "sizes": {
-            "raw": 630,
-            "gzip": 380,
-            "brotli": 337
+            "raw": 621,
+            "gzip": 365,
+            "brotli": 326
           },
           "samplesMs": [
             3.4769589999923483,
@@ -3716,9 +3716,9 @@
           "variant": "blur-legacy",
           "file": "ian-dooley-298769-unsplash-blur-legacy.svg",
           "sizes": {
-            "raw": 837,
-            "gzip": 506,
-            "brotli": 443
+            "raw": 828,
+            "gzip": 494,
+            "brotli": 438
           },
           "samplesMs": [
             5.261916999996174,
@@ -3731,9 +3731,9 @@
           "variant": "blur-css",
           "file": "ian-dooley-298769-unsplash-blur-css.svg",
           "sizes": {
-            "raw": 724,
-            "gzip": 408,
-            "brotli": 360
+            "raw": 666,
+            "gzip": 387,
+            "brotli": 343
           },
           "samplesMs": [
             3.6753329999628477,
@@ -3746,9 +3746,9 @@
           "variant": "blur-browser",
           "file": "ian-dooley-298769-unsplash-blur-browser.svg",
           "sizes": {
-            "raw": 630,
-            "gzip": 380,
-            "brotli": 337
+            "raw": 621,
+            "gzip": 365,
+            "brotli": 326
           },
           "samplesMs": [
             2.741208000050392,
@@ -3947,9 +3947,9 @@
           "variant": "sqip-default-blur",
           "file": "mona-lisa-sqip-default-blur.svg",
           "sizes": {
-            "raw": 835,
-            "gzip": 425,
-            "brotli": 387
+            "raw": 807,
+            "gzip": 411,
+            "brotli": 363
           },
           "samplesMs": [
             1668.2018339999486,
@@ -3962,16 +3962,16 @@
           "variant": "sqip-shapes-blur",
           "file": "mona-lisa-sqip-shapes-blur.svg",
           "sizes": {
-            "raw": 804,
-            "gzip": 422,
-            "brotli": 374
+            "raw": 737,
+            "gzip": 390,
+            "brotli": 334
           },
           "samplesMs": [
-            261.7387500000186,
-            222.17970799992327,
-            270.9252919999417
+            277.29970799999865,
+            300.5152919999964,
+            278.35266599999886
           ],
-          "medianMs": 261.7387500000186
+          "medianMs": 278.35266599999886
         },
         {
           "variant": "sqip-pixels-blur",
@@ -4007,9 +4007,9 @@
           "variant": "sqip-triangle-blur",
           "file": "mona-lisa-sqip-triangle-blur.svg",
           "sizes": {
-            "raw": 1520,
-            "gzip": 562,
-            "brotli": 515
+            "raw": 1510,
+            "gzip": 554,
+            "brotli": 504
           },
           "samplesMs": [
             150.266500000027,
@@ -4022,9 +4022,9 @@
           "variant": "sqip-primitive-circles-blur",
           "file": "mona-lisa-sqip-primitive-circles-blur.svg",
           "sizes": {
-            "raw": 1685,
-            "gzip": 580,
-            "brotli": 485
+            "raw": 1637,
+            "gzip": 564,
+            "brotli": 473
           },
           "samplesMs": [
             3328.9481249999953,
@@ -4202,9 +4202,9 @@
           "variant": "blur-none",
           "file": "mona-lisa-blur-none.svg",
           "sizes": {
-            "raw": 738,
-            "gzip": 383,
-            "brotli": 342
+            "raw": 705,
+            "gzip": 385,
+            "brotli": 345
           },
           "samplesMs": [
             3.2417500000447035,
@@ -4217,9 +4217,9 @@
           "variant": "blur-legacy",
           "file": "mona-lisa-blur-legacy.svg",
           "sizes": {
-            "raw": 945,
+            "raw": 912,
             "gzip": 511,
-            "brotli": 456
+            "brotli": 451
           },
           "samplesMs": [
             4.519083000021055,
@@ -4232,9 +4232,9 @@
           "variant": "blur-css",
           "file": "mona-lisa-blur-css.svg",
           "sizes": {
-            "raw": 832,
-            "gzip": 413,
-            "brotli": 365
+            "raw": 750,
+            "gzip": 407,
+            "brotli": 357
           },
           "samplesMs": [
             3.6230840000789613,
@@ -4247,9 +4247,9 @@
           "variant": "blur-browser",
           "file": "mona-lisa-blur-browser.svg",
           "sizes": {
-            "raw": 738,
-            "gzip": 383,
-            "brotli": 342
+            "raw": 705,
+            "gzip": 385,
+            "brotli": 345
           },
           "samplesMs": [
             2.4824159999843687,
