@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.0.0-beta.7](https://github.com/axe312ger/sqip/compare/sqip-plugin-shapes%401.0.0-beta.6...sqip-plugin-shapes%401.0.0-beta.7) (2026-12-26)
+
+### Features
+
+* **shapes:** keepProportions option for custom shapes ([c12383d](https://github.com/axe312ger/sqip/commit/c12383d7694a8f9aba2469b53578ad9866522100))
+
+
 # [1.0.0-beta.6](https://github.com/axe312ger/sqip/compare/sqip-plugin-shapes%401.0.0-beta.5...sqip-plugin-shapes%401.0.0-beta.6) (2026-12-26)
 
 ### Bug Fixes
