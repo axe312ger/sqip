@@ -12,7 +12,6 @@
     "node": ">=22.22.0"
   },
   "directories": {
-    "lib": "lib",
     "test": "__tests__"
   },
   "files": [

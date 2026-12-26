@@ -39,15 +39,6 @@ const VENDOR_DIR = path.resolve(__dirname, '..', 'primitive-binaries')
 
 let primitiveExecutable = 'primitive'
 
-// Since Primitive is only interested in the larger dimension of the input image, let's find it
-const findLargerImageDimension = ({
-  width,
-  height
-}: {
-  width: number
-  height: number
-}) => (width > height ? width : height)
-
 export default class PrimitivePlugin extends SqipPlugin {
   static get cliOptions(): SqipCliOptionDefinition[] {
     return [
@@ -74,13 +65,6 @@ export default class PrimitivePlugin extends SqipPlugin {
           'add N extra shapes each iteration with reduced search (mostly good for beziers',
         defaultValue: 0
       },
-      // @todo we might support this by throwing every result into the image array sqip uses
-      // {
-      //   name: 'nth',
-      //   type: Number,
-      //   description: 'save every Nth frame (only when %d is in output path)',
-      //   defaultValue: 1
-      // },
       {
         name: 'alpha',
         type: Number,
@@ -152,13 +136,26 @@ export default class PrimitivePlugin extends SqipPlugin {
 
     const { width, height, palette, backgroundColor } = metadata
 
-    const bg = parseColor({
+    const resolved = parseColor({
       color: userBg || 'Muted',
       palette,
       backgroundColor
-    })
-      .replace('#', '')
-      .toLowerCase()
+    }).toLowerCase()
+
+    // `avg` is understood by primitive itself; a `#` is allowed only in front
+    if (
+      resolved !== 'avg' &&
+      !/^#?([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/.test(resolved)
+    ) {
+      throw new Error(
+        `Invalid primitive background "${userBg}": use a palette color name, avg or a 3, 4, 6 or 8 digit hex value`
+      )
+    }
+    let bg = resolved.replace(/^#/, '')
+    // Expand #rgb / #rgba shorthand, primitive only understands 6 or 8 digits
+    if (bg !== 'avg' && bg.length <= 4) {
+      bg = bg.replace(/./g, '$&$&')
+    }
 
     const result = await execa(
       primitiveExecutable,
@@ -172,7 +169,7 @@ export default class PrimitivePlugin extends SqipPlugin {
         '-m',
         String(mode),
         '-s',
-        String(findLargerImageDimension({ width, height })),
+        String(Math.max(width, height)),
         '-rep',
         String(rep),
         '-a',
@@ -192,13 +189,20 @@ export default class PrimitivePlugin extends SqipPlugin {
     const bgRect = canvas.findOne('rect[fill]')
 
     if (bgRect) {
-      if (removeBackgroundElement || bg.match(/[0-9a-f]{6}00/)) {
+      if (removeBackgroundElement || (bg.length === 8 && bg.endsWith('00'))) {
         // Remove background rectangle when using full transparent background
         bgRect.remove()
       } else {
         // Optimize Background Rectangle for compression & responsiveness
         bgRect.attr('width', '100%')
         bgRect.attr('height', '100%')
+        if (bg.length === 8 && !bg.endsWith('ff')) {
+          // primitive drops the requested alpha from the emitted fill
+          bgRect.attr(
+            'fill-opacity',
+            String(Math.round((parseInt(bg.slice(6), 16) / 255) * 1000) / 1000)
+          )
+        }
       }
     }
 

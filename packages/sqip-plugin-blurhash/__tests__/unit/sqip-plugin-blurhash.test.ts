@@ -3,7 +3,7 @@ import { isBlurhashValid } from 'blurhash'
 import sharp from 'sharp'
 import { readFileSync } from 'fs'
 
-import sqipPluginBlurhash from '../../src/sqip-plugin-blurhash'
+import sqipPluginBlurhash from '../../src/sqip-plugin-blurhash.js'
 
 import { SqipImageMetadata, mockedMetadata } from 'sqip'
 
@@ -85,7 +85,8 @@ describe('sqip-plugin-blurhash', () => {
 describe('blurhash options', () => {
   const run = async (
     pluginOptions: Record<string, number>,
-    size = { width: 32, height: 32 }
+    size = { width: 32, height: 32 },
+    image = fileContent
   ) => {
     const plugin = new sqipPluginBlurhash({
       pluginOptions,
@@ -97,7 +98,7 @@ describe('blurhash options', () => {
       ...size,
       type: 'pixel'
     }
-    const result = await plugin.apply(fileContent, metadata)
+    const result = await plugin.apply(image, metadata)
     return { result, metadata, hash: metadata.blurhash as string }
   }
 
@@ -134,6 +135,50 @@ describe('blurhash options', () => {
     const { hash } = await run({ width: 20, height: 20 })
     expect(hash).toHaveLength(hashLength(9, 9))
     expect(isBlurhashValid(hash).result).toBe(true)
+  })
+
+  test('clamps components to at least 1', async () => {
+    const { hash } = await run({ width: 0, height: -3 })
+    expect(isBlurhashValid(hash).result).toBe(true)
+    expect(hash).toHaveLength(hashLength(1, 1))
+    const frac = await run({ width: 2.6, height: 20 })
+    expect(frac.hash).toHaveLength(hashLength(3, 9))
+  })
+
+  test.each([0, -3])(
+    'clamps height %i instead of using auto',
+    async (height) => {
+      const size = { width: 64, height: 32 }
+      const image = await sharp(fileContent).resize(64, 32).toBuffer()
+      const alphabet =
+        '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz#$%*+,-.:;=?@[]^_{|}~'
+      const components = (hash: string) => {
+        const flag = alphabet.indexOf(hash[0])
+        return [(flag % 9) + 1, Math.floor(flag / 9) + 1]
+      }
+
+      const auto = await run({ width: 9, height: -1 }, size, image)
+      expect(components(auto.hash)).toEqual([9, 5])
+      const explicit = await run({ width: 9, height }, size, image)
+      expect(components(explicit.hash)).toEqual([9, 1])
+    }
+  )
+
+  test('rejects on unreadable input instead of hanging', async () => {
+    const plugin = new sqipPluginBlurhash({
+      pluginOptions: {},
+      options: {},
+      sqipConfig: mockedConfig
+    })
+    const metadata: SqipImageMetadata = {
+      ...mockedMetadata,
+      width: 32,
+      height: 32,
+      type: 'pixel'
+    }
+    await expect(
+      plugin.apply(Buffer.from('not an image'), metadata)
+    ).rejects.toThrow()
   })
 
   test('preview keeps the aspect ratio of the image', async () => {

@@ -5,7 +5,7 @@ import sharp from 'sharp'
 import sqipPluginPixels from '../../src/sqip-plugin-pixels.js'
 
 import { load as cheerioLoad } from 'cheerio'
-import { SqipImageMetadata, mockedMetadata } from 'sqip'
+import { SqipImageMetadata, findBackgroundColor, mockedMetadata } from 'sqip'
 
 const pixelMockedMetadata: SqipImageMetadata = {
   ...mockedMetadata,
@@ -351,5 +351,45 @@ describe('pixels options', () => {
     expect(
       (await run(image, { backgroundColor: 'Muted', merge: false })).rects
     ).toHaveLength(8 * 5)
+  })
+
+  test('detected background color of an RGBA image becomes transparent', async () => {
+    const image = await sharp({
+      create: {
+        width: 8,
+        height: 5,
+        channels: 4,
+        background: { r: 10, g: 20, b: 30, alpha: 0.5 }
+      }
+    })
+      .png()
+      .toBuffer()
+    const backgroundColor = await findBackgroundColor(image)
+    expect(backgroundColor).toBe('#0a141e80')
+    expect(
+      (await run(image, { backgroundColor: '#ffffff', merge: false })).rects
+    ).toHaveLength(8 * 5)
+    const { rects } = await run(
+      image,
+      { backgroundColor: 'DETECT' },
+      { backgroundColor }
+    )
+    expect(rects).toHaveLength(0)
+  })
+
+  test('shorthand and 8-digit hex backgroundColor match the same color', async () => {
+    const image = await solidImage(255, 255, 255)
+    expect((await run(image, { backgroundColor: '#fff' })).rects).toHaveLength(
+      0
+    )
+    expect(
+      (await run(image, { backgroundColor: '#ffffffff' })).rects
+    ).toHaveLength(0)
+  })
+
+  test('throws when pixels is below 1', async () => {
+    const image = await solidImage(10, 20, 30)
+    await expect(run(image, { pixels: 0 })).rejects.toThrow('pixels')
+    await expect(run(image, { pixels: -2 })).rejects.toThrow('pixels')
   })
 })

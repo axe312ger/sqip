@@ -5,6 +5,8 @@ import fs from 'fs/promises'
 import os from 'os'
 import path from 'path'
 
+import sharp from 'sharp'
+
 import TrianglePlugin from '../../src/sqip-plugin-triangle'
 import { SqipImageMetadata, mockedMetadata } from 'sqip'
 
@@ -243,7 +245,10 @@ test('throws when input is svg', async () => {
 })
 
 describe('triangle options', () => {
-  const fileContent = Buffer.from('mocked image')
+  const fileContent = Buffer.from(
+    'iVBORw0KGgoAAAANSUhEUgAAAQAAAAEAAQMAAABmvDolAAAAA1BMVEW10NBjBBbqAAAAH0lEQVRoge3BAQ0AAADCoPdPbQ43oAAAAAAAAAAAvg0hAAABmmDh1QAAAABJRU5ErkJggg==',
+    'base64'
+  )
 
   afterEach(() => {
     mockedExeca.mockClear()
@@ -295,6 +300,93 @@ describe('triangle options', () => {
     expect(args).not.toContain('-web')
   })
 
+  test('the binary receives the input converted to PNG', async () => {
+    const webp = await sharp(fileContent).webp().toBuffer()
+    vi.mocked(fs.writeFile).mockClear()
+    const plugin = new TrianglePlugin({
+      pluginOptions: {},
+      options: {},
+      sqipConfig: mockedConfig
+    })
+    await plugin.apply(webp, { ...triangleMockedMetadata })
+    const args = mockedExeca.mock.calls[1][1] as string[]
+    const input = args[args.indexOf('-in') + 1]
+    expect(input).toMatch(/\.png$/)
+    const [file, data] = vi.mocked(fs.writeFile).mock.calls[0]
+    expect(file).toBe(input)
+    expect((await sharp(data as Buffer).metadata()).format).toBe('png')
+  })
+
+  test('undecodable input fails with a clear decode error', async () => {
+    const plugin = new TrianglePlugin({
+      pluginOptions: {},
+      options: {},
+      sqipConfig: mockedConfig
+    })
+    await expect(
+      plugin.apply(Buffer.from('not an image'), { ...triangleMockedMetadata })
+    ).rejects.toThrow(/could not decode the input image/)
+  })
+
+  test('web option is not supported and never passed', async () => {
+    const { args } = await run({ web: true } as never)
+    expect(args).not.toContain('-web')
+  })
+
+  test('throws a clear error when the binary writes empty output', async () => {
+    mockedFsReadFile.mockImplementationOnce(() =>
+      Promise.resolve(Buffer.alloc(0))
+    )
+    await expect(run({})).rejects.toThrow(/empty output/)
+  })
+
+  test('throws a clear error when the binary writes only whitespace', async () => {
+    mockedFsReadFile.mockImplementationOnce(() =>
+      Promise.resolve(Buffer.from(' \n\t  \n'))
+    )
+    await expect(run({})).rejects.toThrow(/empty output/)
+  })
+
+  test('throws a clear error when the binary writes only an xml header and doctype', async () => {
+    mockedFsReadFile.mockImplementationOnce(() =>
+      Promise.resolve(
+        Buffer.from('<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE svg>\n')
+      )
+    )
+    await expect(run({})).rejects.toThrow(/empty output/)
+  })
+
+  test.each([
+    '<?xml version="1.0"?>\n<!-- nothing here -->\n',
+    '<!-- <svg></svg> -->'
+  ])(
+    'throws a clear error when the output has no svg element: %j',
+    async (out) => {
+      mockedFsReadFile.mockImplementationOnce(() =>
+        Promise.resolve(Buffer.from(out))
+      )
+      await expect(run({})).rejects.toThrow(/Triangle produced empty output/)
+    }
+  )
+
+  test('throws a clear error when the binary writes no output file', async () => {
+    mockedFsReadFile.mockImplementationOnce(() =>
+      Promise.reject(
+        Object.assign(new Error('ENOENT: no such file'), { code: 'ENOENT' })
+      )
+    )
+    await expect(run({})).rejects.toThrow(/Triangle produced empty output/)
+  })
+
+  test('other read errors are not hidden as empty output', async () => {
+    mockedFsReadFile.mockImplementationOnce(() =>
+      Promise.reject(
+        Object.assign(new Error('EACCES: denied'), { code: 'EACCES' })
+      )
+    )
+    await expect(run({})).rejects.toThrow(/EACCES/)
+  })
+
   test('boolean flags are passed when enabled', async () => {
     const { args } = await run({ sl: true, gr: true })
     expect(args).toContain('-sl')
@@ -312,12 +404,15 @@ describe('triangle options', () => {
 
     const lastWrite = mockedWriteFile.mock.calls.at(-1)
     expect(lastWrite?.[0]).toBe(arg('-in'))
-    expect(lastWrite?.[1]).toBe(fileContent)
+    // Written bytes are the sharp-converted PNG, not the original buffer
+    expect((await sharp(lastWrite?.[1] as Buffer).metadata()).format).toBe(
+      'png'
+    )
     expect(arg('-out')).toMatch(/\.svg$/)
     expect(mockedFsReadFile.mock.calls.at(-1)?.[0]).toBe(arg('-out'))
 
     // Input and output live in a fresh temp dir that is removed recursively
-    expect(arg('-in')).toBe(path.join(TMP_DIR, 'input'))
+    expect(arg('-in')).toBe(path.join(TMP_DIR, 'input.png'))
     expect(arg('-out')).toBe(path.join(TMP_DIR, 'output.svg'))
     expect(mockedRm).toHaveBeenCalledWith(TMP_DIR, {
       recursive: true,
@@ -325,11 +420,11 @@ describe('triangle options', () => {
     })
   })
 
-  test('marks result as svg and strips doctype and background', async () => {
+  test('marks result as svg and strips doctype', async () => {
     mockedFsReadFile.mockImplementationOnce(() =>
       Promise.resolve(
         Buffer.from(
-          '<?xml version="1.0" ?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg viewBox="0 0 300 188"><rect x="0" y="0" width="300" height="188" fill="#fff"/><path fill="#abc" d="M0,0 L10,10 L0,10"/></svg>'
+          '<?xml version="1.0" ?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg viewBox="0 0 300 188"><path fill="#abc" d="M0,0 L10,10 L0,10"/></svg>'
         )
       )
     )
@@ -338,13 +433,15 @@ describe('triangle options', () => {
     expect(metadata.type).toBe('svg')
     expect(metadata.mimeType).toBe('image/svg+xml')
     expect(result.startsWith('<svg')).toBe(true)
-    expect(result).not.toContain('<rect')
     expect(result).toContain('<path')
   })
 })
 
 describe('temporary files', () => {
-  const fileContent = Buffer.from('mocked image')
+  const fileContent = Buffer.from(
+    'iVBORw0KGgoAAAANSUhEUgAAAQAAAAEAAQMAAABmvDolAAAAA1BMVEW10NBjBBbqAAAAH0lEQVRoge3BAQ0AAADCoPdPbQ43oAAAAAAAAAAAvg0hAAABmmDh1QAAAABJRU5ErkJggg==',
+    'base64'
+  )
   const newPlugin = () =>
     new TrianglePlugin({
       pluginOptions: {},

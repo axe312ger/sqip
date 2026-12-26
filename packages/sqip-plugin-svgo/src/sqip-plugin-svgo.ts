@@ -55,17 +55,11 @@ export default class SVGOPlugin extends SqipPlugin {
             }
           }
         },
-        'cleanupAttrs',
-        'cleanupEnableBackground',
-        'cleanupIds',
         'cleanupListOfValues',
+        // The extra collapse pass preserves output when multipass is disabled.
         'collapseGroups',
-        'convertColors',
         'convertStyleToAttrs',
-        'mergeStyles',
-        'minifyStyles',
         'prefixIds',
-        'removeComments',
         {
           name: 'removeDesc',
           params: {
@@ -73,20 +67,14 @@ export default class SVGOPlugin extends SqipPlugin {
           }
         },
         // 'removeDimensions',
-        'removeEditorsNSData',
         'removeElementsByAttr',
-        'removeEmptyAttrs',
-        'removeEmptyContainers',
-        'removeEmptyText',
-        'removeHiddenElems',
         // 'removeOffCanvasPaths' also deletes paths inside <symbol> and <defs>
         'removeRasterImages',
         'removeScripts',
         'removeStyleElement',
         'removeTitle',
-        'removeUselessDefs',
-        'removeUselessStrokeAndFill',
         'reusePaths',
+        // Sort attributes added by the extra plugins after preset-default.
         'sortAttrs'
         // 'mergePaths' risky?
       ],
@@ -110,12 +98,6 @@ export default class SVGOPlugin extends SqipPlugin {
     // same ids and mix up their shapes when inlined on one page.
     const result = optimize(source, { path: `s${hash}`, ...config })
 
-    if ('data' in result) {
-      return Buffer.from(result.data)
-    }
-
-    throw new Error(
-      `SVGO returned an invalid result:\n${JSON.stringify(result, null, 2)}`
-    )
+    return Buffer.from(result.data)
   }
 }

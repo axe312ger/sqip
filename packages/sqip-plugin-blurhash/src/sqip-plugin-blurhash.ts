@@ -83,34 +83,28 @@ export default class BlurhashPlugin extends SqipPlugin {
         ? this.options.resizeHeight
         : Math.round(resizeWidth / aspectRatio)
 
-    const componentsWidth = Math.min(9, this.options.width)
-    const componentsHeight = Math.min(
-      9,
-      this.options.height > 0
-        ? this.options.height
-        : Math.max(1, Math.round(componentsWidth / aspectRatio))
+    const clamp = (n: number) => Math.min(9, Math.max(1, Math.round(n) || 1))
+    const componentsWidth = clamp(this.options.width)
+    const componentsHeight = clamp(
+      this.options.height === -1
+        ? componentsWidth / aspectRatio
+        : this.options.height
     )
 
-    const hash: string = await new Promise((resolve, reject) => {
-      sharp(imageBuffer)
-        .raw()
-        .ensureAlpha()
-        .resize(resizeWidth, resizeHeight, {
-          fit: 'inside'
-        })
-        .toBuffer((err, buffer, { width, height }) => {
-          if (err) return reject(err)
-          resolve(
-            encode(
-              new Uint8ClampedArray(buffer),
-              width,
-              height,
-              componentsWidth,
-              componentsHeight
-            )
-          )
-        })
-    })
+    const { data, info } = await sharp(imageBuffer)
+      .raw()
+      .ensureAlpha()
+      .resize(resizeWidth, resizeHeight, {
+        fit: 'inside'
+      })
+      .toBuffer({ resolveWithObject: true })
+    const hash = encode(
+      new Uint8ClampedArray(data),
+      info.width,
+      info.height,
+      componentsWidth,
+      componentsHeight
+    )
 
     // Decode to a small but reasonable pixel size for JPEG output
     const decodeWidth = this.options.width > 4 ? 64 : 32

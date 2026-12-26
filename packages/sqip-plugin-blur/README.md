@@ -6,8 +6,8 @@ Adds a blur effect to SVG output using pure SVG/CSS generation — no external i
 
 ## Examples
 
-| Original (59 KB) | Primitive + Blur (962 B) | Primitive only, no blur (2.9 KB) |
-|---|---|---|
+| Original (59 KB)                                              | Primitive + Blur (962 B)                                            | Primitive only, no blur (2.9 KB)                                           |
+| ------------------------------------------------------------- | ------------------------------------------------------------------- | -------------------------------------------------------------------------- |
 | <img src="./examples/beach.jpg" width="300" alt="Original" /> | <img src="./examples/beach-sqip.svg" width="300" alt="With blur" /> | <img src="./examples/beach-sqip-art.svg" width="300" alt="Without blur" /> |
 
 > Try the [interactive demo](https://sqip.vercel.app/) to compare all plugins and configurations side by side.
@@ -20,11 +20,12 @@ npm install sqip sqip-plugin-blur
 
 ## Options
 
-| Option            | Type           | Default   | CLI Flag | Description                                                          |
-| ----------------- | -------------- | --------- | -------- | -------------------------------------------------------------------- |
-| `blur`            | Number/String  | `12`      | `-b`     | Blur value — number of px for CSS blur, or stdDeviation for SVG blur |
-| `legacyBlur`      | Boolean        | `false`   |          | Use SVG `feGaussianBlur` filter instead of CSS `filter: blur()`      |
-| `backgroundColor` | String         | `'Muted'` |          | Background rectangle color to prevent transparent edges when blurring. Hex value or palette color name. |
+| Option            | Type          | Default   | CLI Flag                 | Description                                                                                                                                      |
+| ----------------- | ------------- | --------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `blur`            | Number/String | `12`      | `-b`, `--blur-blur`      | Blur radius: a number of px, a px string (`'12px'`) or another CSS length (`'1rem'`, CSS blur only). Negative values are clamped to 0 (no blur). |
+| `legacyBlur`      | Boolean       | `false`   | `--blur-legacyBlur`      | Use SVG `feGaussianBlur` filter instead of CSS `filter: blur()`. Needs a number or px value.                                                     |
+| `styleBlur`       | Boolean       | `false`   | `--blur-styleBlur`       | Put the CSS blur in the `style` attribute instead of the `filter` attribute.                                                                     |
+| `backgroundColor` | String        | `'Muted'` | `--blur-backgroundColor` | Background rectangle color to prevent transparent edges when blurring. Hex value or palette color name.                                          |
 
 ### CSS Blur vs Legacy SVG Blur
 
@@ -43,8 +44,8 @@ const result = await sqip({
     'sqip-plugin-primitive',
     // remove or comment out to disable blur
     { name: 'sqip-plugin-blur', options: { blur: 12 } },
-    'sqip-plugin-svgo',
-  ],
+    'sqip-plugin-svgo'
+  ]
 })
 ```
 

@@ -19,13 +19,30 @@ interface BlurOptions extends PluginOptions {
   backgroundColor?: string
 }
 
+// a plain number or px length; other CSS lengths such as 1rem do not match
+const PIXEL_RADIUS = /^\s*([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)(?:px)?\s*$/i
+
+// negative radii are invalid for CSS and SVG, so they are clamped to 0 (no blur)
+function parsePixelRadius(value: unknown): number | undefined {
+  if (typeof value === 'number') return Math.max(0, value)
+  // other negative CSS lengths (-1rem) are invalid too
+  if (
+    typeof value === 'string' &&
+    /^\s*-/.test(value) &&
+    !PIXEL_RADIUS.test(value)
+  )
+    return 0
+  const match = typeof value === 'string' ? PIXEL_RADIUS.exec(value) : null
+  return match ? Math.max(0, Number(match[1])) : undefined
+}
+
 export default class SVGPlugin extends SqipPlugin {
   static get cliOptions(): SqipCliOptionDefinition[] {
     return [
       {
         name: 'blur',
         alias: 'b',
-        type: Number || String,
+        type: String,
         description:
           'Set the radius value [pixel] for the GaussianBlur CSS filter. See: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/filter-function/blur',
         defaultValue: 12
@@ -57,10 +74,11 @@ export default class SVGPlugin extends SqipPlugin {
     super(options)
     const { pluginOptions } = options
     this.options = {
-      blur: 12,
       legacyBlur: false,
       backgroundColor: 'Muted',
-      ...pluginOptions
+      ...pluginOptions,
+      // an explicit blur: undefined must not erase the default
+      blur: (pluginOptions?.blur as BlurOptions['blur']) ?? 12
     }
   }
 
@@ -70,7 +88,8 @@ export default class SVGPlugin extends SqipPlugin {
     imageBuffer: Buffer,
     metadata: SqipImageMetadata
   ): Promise<Buffer> {
-    if (!this.options.blur) {
+    const pixels = parsePixelRadius(this.options.blur)
+    if (!this.options.blur || pixels === 0) {
       return imageBuffer
     }
 
@@ -89,13 +108,19 @@ export default class SVGPlugin extends SqipPlugin {
     const width = Number(
       canvas.node.getAttribute('width')?.trim().replace(/px$/, '')
     )
-    const scale = viewBox && width ? Number(viewBox[2]) / width : 1
+    // a malformed or non-finite viewBox scale must not put NaN or Infinity into the blur
+    const rawScale = viewBox && width ? Number(viewBox[2]) / width : 1
+    const scale = Number.isFinite(rawScale) && rawScale > 0 ? rawScale : 1
     const blur =
-      typeof this.options.blur === 'string' && isNaN(Number(this.options.blur))
-        ? this.options.blur
-        : Math.round(Number(this.options.blur) * scale * 1000) / 1000
+      pixels === undefined ? '' : Math.round(pixels * scale * 1000) / 1000
 
     if (this.options.legacyBlur) {
+      // stdDeviation is in user units, a CSS length such as 1rem cannot be expressed there
+      if (pixels === undefined) {
+        throw new Error(
+          `legacyBlur needs a number or px blur, got "${this.options.blur}"`
+        )
+      }
       const blurFilterId = 'b'
       group.attr('filter', `url(#${blurFilterId})`)
 
@@ -110,7 +135,8 @@ export default class SVGPlugin extends SqipPlugin {
         .addTo(canvas)
         .front()
     } else {
-      const cssBlur = typeof blur === 'string' ? blur : `${blur}px`
+      const cssBlur =
+        pixels === undefined ? String(this.options.blur) : `${blur}px`
 
       if (this.options.styleBlur)
         group.attr('style', `filter: blur(${cssBlur});`)
@@ -122,7 +148,10 @@ export default class SVGPlugin extends SqipPlugin {
         backgroundColor: metadata.backgroundColor
       }).toLowerCase()
 
-      if (!bg.match(/[0-9a-f]{6}00/)) {
+      // transparent: #rgba with alpha 0 or #rrggbbaa with alpha 00
+      const transparent =
+        bg === 'transparent' || /^#[0-9a-f]{3}0$|^#[0-9a-f]{6}00$/.test(bg)
+      if (!transparent) {
         const imageBorderFix = SVG(
           `<rect x="-50%" y="-50%" width="200%" height="200%" fill="${bg}"/>`
         )
