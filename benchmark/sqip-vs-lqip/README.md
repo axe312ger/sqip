@@ -9,6 +9,7 @@ node benchmark/sqip-vs-lqip/run.ts --check      # recompute and compare with res
 node benchmark/sqip-vs-lqip/run.ts --md         # rewrite results.md from results.json + browser.json
 node benchmark/sqip-vs-lqip/run.ts --regenerate [generator …]   # rebuild corpus/ from the photos with sqip
 PLAYWRIGHT_MODULE=/path/to/playwright node benchmark/sqip-vs-lqip/browser.ts   # Chromium similarity + render timing
+PLAYWRIGHT_MODULE=/path/to/playwright node benchmark/sqip-vs-lqip/soft.ts      # similarity with one CSS blur, and the overall look
 node benchmark/sqip-vs-lqip/download.ts         # re-download the Unsplash photos (sha256-checked) and rebuild the WebP copies
 npx vitest run benchmark/sqip-vs-lqip
 ```

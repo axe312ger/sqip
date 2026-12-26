@@ -104,6 +104,32 @@ Brotli 11, spread layout, best embedding, median over the orders; SSIM in Chromi
 - Default chains: `sqip-default` 182.8 B, SSIM 0.578 (group-previews); `sqip-default-q16` 167.7 B, SSIM 0.578 (group-previews); `logo-shapes-q16` 180.7 B, SSIM 0.571 (hoisted-vb); `logo-grid-q16` 208.1 B, SSIM 0.306 (hoisted-vb).
 <!-- /claims -->
 
+### Soft previews and the overall look
+
+Similarity compares photo and placeholder at the displayed width, not at the photo's full size. Even there it mostly rewards fine detail, which no placeholder has. The overall look shrinks both first, so only large areas and colours count.
+
+Few hard-edged shapes are small but look rough. One SVG filter for the whole page softens all of them (`SOFT_FILTER` in `strategies.ts`). It raises the alpha after the blur, which keeps the edges filled. A plain CSS `blur()` fades the edges, and enlarging the placeholder to hide that lowers the similarity. `backdrop-filter` did not show up in Firefox and WebKit on the demo pages. The blur is for the eye: it does not make SQIP more similar than LQIP.
+
+<!-- claims:soft -->
+Scores in Chromium 154.0.8037.0. Overall look: photo and placeholder shrunk to 48 px before SSIM.
+
+| method | B/image | similarity | with blur | overall look | with blur |
+|---|---:|---:|---:|---:|---:|
+| `lqip-8-webp` | 57.3 | 0.575 | 0.578 | 0.53 | 0.51 |
+| `lqip-12-webp` | 74.2 | 0.585 | 0.586 | 0.63 | 0.60 |
+| `lqip-16-webp` | 90.6 | 0.596 | 0.591 | 0.71 | 0.65 |
+| `blurhash` | 70.2 | 0.544 | 0.546 | 0.35 | 0.35 |
+| `sqip-default` | 182.8 | 0.578 | 0.576 | 0.54 | 0.51 |
+| `shapes2-q16` | 55.7 | 0.566 | 0.569 | 0.46 | 0.44 |
+| `shapes4-q16` | 84.1 | 0.574 | 0.578 | 0.54 | 0.51 |
+| `shapes6-q16` | 112.4 | 0.580 | 0.582 | 0.60 | 0.56 |
+| `shapes-q16` | 140.3 | 0.586 | 0.586 | 0.65 | 0.60 |
+| `pixels4-q16` | 81.8 | 0.548 | 0.561 | 0.33 | 0.36 |
+
+- The overall look separates the methods better: it ranges from 0.09 to 0.91, similarity at 400 px from 0.306 to 0.651.
+- The blur changes the similarity of the shapes with 16 colour levels by 0.000 to 0.004 and their overall look by -0.05 to -0.01.
+<!-- /claims -->
+
 ## 3. By N
 
 Brotli 11, bytes per image, median (min–max at N=1) over orders. Gzip and the other methods: `results/facts.md`, `results/results.md`.

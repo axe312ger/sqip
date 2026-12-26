@@ -33,3 +33,6 @@ export const frame = ({ ratio }: Method['frames'][number], content: string) =>
 
 export const css = data.css
 export const photos = data.photos
+
+/** Styles, symbols and filters of several methods, each only once. */
+export const shared = (list: Method[], part: 'head' | 'tail') => [...new Set(list.map((m) => m[part]))].join('')
