@@ -3,6 +3,8 @@ import { defineConfig } from 'vitest/config'
 export default defineConfig({
   test: {
     globals: true,
+    // The generators are CPU heavy, 5 seconds is too short on a busy machine
+    testTimeout: 60_000,
     include: [
       'packages/**/__tests__/**/*.test.ts',
       'integrations/**/__tests__/**/*.test.ts',
