@@ -63,14 +63,14 @@ Front = no cheaper method of the same family is as similar. Plot: `curve.svg`.
 | 197.4 | 0.571 | SQIP | logo-shapes | hoisted-vb |  |
 | 205.0 | 0.546 | SQIP | pixels-q16 | group-previews |  |
 | 208.9 | 0.639 | LQIP | lqip-32-avif | group-previews | yes |
-| 211.3 | 0.306 | SQIP | logo-grid-q16 | hoisted-vb |  |
+| 211.3 | 0.309 | SQIP | logo-grid-q16 | hoisted-vb |  |
 | 211.8 | 0.636 | LQIP | lqip-32-webp | group-previews |  |
 | 211.9 | 0.517 | SQIP | triangle-q16 | group-previews |  |
 | 214.4 | 0.614 | LQIP | lqip-32-jpeg | group-previews |  |
 | 241.2 | 0.577 | LQIP | lqip-8-png | group-previews |  |
 | 274.1 | 0.519 | SQIP | triangle | group-previews |  |
 | 280.9 | 0.548 | SQIP | pixels | group-previews |  |
-| 302.5 | 0.306 | SQIP | logo-grid | hoisted-vb |  |
+| 302.5 | 0.309 | SQIP | logo-grid | hoisted-vb |  |
 | 481.5 | 0.590 | LQIP | lqip-12-png | group-previews |  |
 | 753.8 | 0.602 | LQIP | lqip-16-png | group-previews |  |
 | 1545.3 | 0.651 | LQIP | lqip-32-png | group-previews | yes |
@@ -132,7 +132,7 @@ Front = no cheaper method of the same family is as similar. Plot: `curve.svg`.
 | B | primitive-noblur | inline-svg-vb | 170.9 (170.4–171.4) | 200.6 (200.1–201.7) (inline-svg-vb) | 159.2 | 729.2 | 0.576 | 0.576 | 21.9 |
 | A | sqip-default | inline-svg-vb | 175.1 (174.6–175.4) | 207.1 (206.7–208.2) (inline-svg-vb) | 163.0 | 823.2 | 0.542 | 0.578 | 27.6 |
 | B | logo-shapes | hoisted-vb | 179.7 (178.9–180.2) | 219.3 (218.4–220.0) (hoisted-vb) | 140.4 | 1046.6 | 0.571 | 0.571 | 21.2 |
-| B | logo-grid-q16 | hoisted-vb | 191.5 (191.2–192.9) | 326.7 (323.8–329.9) (hoisted-vb) | 140.8 | 3543.8 | 0.309 | 0.306 | 72.6 |
+| B | logo-grid-q16 | hoisted-vb | 191.5 (191.2–192.9) | 326.7 (323.8–329.9) (hoisted-vb) | 140.8 | 3543.8 | 0.309 | 0.309 | 72.6 |
 | B | triangle-q16 | inline-svg-vb | 199.8 (199.4–200.5) | 250.0 (249.0–250.2) (inline-svg-vb) | 190.0 | 940.2 | 0.516 | 0.517 | 37.5 |
 | B | pixels-q16 | inline-svg-vb | 201.8 (197.7–203.1) | 287.7 (284.4–291.9) (inline-svg-vb) | 177.4 | 2004.0 | 0.546 | 0.546 | 25.2 |
 | LQIP | lqip-32-avif | group-previews | 211.1 (210.1–211.8) | 227.8 (227.5–228.0) (native-img) | 195.2 | 690.1 | 0.646 | 0.639 | 13.1 |
@@ -141,7 +141,7 @@ Front = no cheaper method of the same family is as similar. Plot: `curve.svg`.
 | LQIP | lqip-8-png | native-img | 242.7 (241.6–243.2) | 257.6 (257.5–257.7) (native-img) | 232.8 | 472.4 | 0.583 | 0.577 | 21.1 |
 | B | triangle | inline-svg-vb | 265.9 (264.5–266.7) | 329.5 (328.9–331.0) (inline-svg-vb) | 255.7 | 1394.2 | 0.519 | 0.519 | 36.9 |
 | B | pixels | inline-svg-vb | 274.5 (271.6–279.2) | 410.6 (405.7–417.7) (inline-svg-vb) | 242.9 | 2354.2 | 0.548 | 0.548 | 24.4 |
-| B | logo-grid | hoisted-vb | 282.1 (279.2–286.5) | 431.8 (430.3–436.0) (hoisted-vb) | 230.2 | 3678.9 | 0.308 | 0.306 | 72.2 |
+| B | logo-grid | hoisted-vb | 282.1 (279.2–286.5) | 431.8 (430.3–436.0) (hoisted-vb) | 230.2 | 3678.9 | 0.308 | 0.309 | 72.2 |
 | LQIP | lqip-12-png | group-previews | 484.5 (483.6–485.5) | 497.2 (496.7–497.5) (group-previews) | 472.8 | 817.9 | 0.596 | 0.590 | 17.6 |
 | LQIP | lqip-16-png | group-previews | 757.1 (755.5–757.6) | 785.8 (785.6–786.5) (native-img) | 754.7 | 1184.4 | 0.608 | 0.602 | 15.6 |
 | LQIP | lqip-32-png | group-previews | 1552.3 (1549.3–1553.7) | 1571.7 (1570.8–1573.7) (group-previews) | 1534.6 | 2234.7 | 0.661 | 0.651 | 11.5 |
@@ -205,14 +205,14 @@ Front = no cheaper method of the same family is as similar. Plot: `curve.svg`.
 | B | logo-shapes | hoisted-vb | 197.4 (195.4–199.7) | 269.8 (269.4–271.6) (hoisted-vb) | 158.5 | 1046.6 | 0.571 | 0.571 | 21.2 |
 | B | pixels-q16 | group-previews | 205.0 (203.3–206.2) | 319.5 (315.3–323.3) (group-previews) | 170.0 | 2697.8 | 0.546 | 0.546 | 25.2 |
 | LQIP | lqip-32-avif | group-previews | 208.9 (207.4–209.8) | 260.8 (260.4–261.2) (group-previews) | 190.3 | 690.1 | 0.646 | 0.639 | 13.1 |
-| B | logo-grid-q16 | hoisted-vb | 211.3 (207.9–213.7) | 406.1 (403.0–408.1) (hoisted-vb) | 155.6 | 3543.8 | 0.309 | 0.306 | 72.6 |
+| B | logo-grid-q16 | hoisted-vb | 211.3 (207.9–213.7) | 406.1 (403.0–408.1) (hoisted-vb) | 155.6 | 3543.8 | 0.309 | 0.309 | 72.6 |
 | LQIP | lqip-32-webp | group-previews | 211.8 (210.6–213.0) | 262.8 (262.3–263.3) (group-previews) | 200.2 | 400.0 | 0.642 | 0.636 | 14.2 |
 | B | triangle-q16 | group-previews | 211.9 (210.8–212.6) | 283.5 (281.7–284.3) (group-previews) | 192.1 | 1370.3 | 0.516 | 0.517 | 37.5 |
 | LQIP | lqip-32-jpeg | group-previews | 214.4 (212.6–216.1) | 260.2 (260.0–260.3) (group-previews) | 196.3 | 723.2 | 0.616 | 0.614 | 15.5 |
 | LQIP | lqip-8-png | group-previews | 241.2 (239.6–243.2) | 292.3 (291.9–292.5) (group-previews) | 226.0 | 498.5 | 0.583 | 0.577 | 21.1 |
 | B | triangle | group-previews | 274.1 (272.6–275.2) | 363.9 (363.1–365.2) (group-previews) | 255.3 | 1778.3 | 0.519 | 0.519 | 36.9 |
 | B | pixels | group-previews | 280.9 (276.5–281.6) | 446.8 (443.0–454.6) (group-previews) | 241.4 | 3161.3 | 0.548 | 0.548 | 24.4 |
-| B | logo-grid | hoisted-vb | 302.5 (299.8–304.6) | 533.8 (531.9–537.0) (hoisted-vb) | 248.7 | 3678.9 | 0.308 | 0.306 | 72.2 |
+| B | logo-grid | hoisted-vb | 302.5 (299.8–304.6) | 533.8 (531.9–537.0) (hoisted-vb) | 248.7 | 3678.9 | 0.308 | 0.309 | 72.2 |
 | LQIP | lqip-12-png | group-previews | 481.5 (479.2–482.8) | 488.4 (487.8–488.6) (group-previews) | 467.1 | 817.9 | 0.596 | 0.590 | 17.6 |
 | LQIP | lqip-16-png | group-previews | 753.8 (753.0–756.1) | 815.4 (814.3–815.9) (group-previews) | 746.1 | 1184.4 | 0.608 | 0.602 | 15.6 |
 | LQIP | lqip-32-png | group-previews | 1545.3 (1544.1–1546.6) | 1582.6 (1581.3–1585.9) (group-previews) | 1523.1 | 2234.7 | 0.661 | 0.651 | 11.5 |

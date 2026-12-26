@@ -1,37 +1,6 @@
 import { SqipImageMetadata, SqipPlugin } from 'sqip'
 import svgToMiniDataURI from 'mini-svg-data-uri'
 
-/**
- * Ids like `s1a2b3c__a` keep SVGs apart that are inlined on one page. In a data
- * URI every SVG is a document of its own, so short ids do. They also repeat
- * from preview to preview, which compresses better.
- */
-export function shortenIds(svg: string): string {
-  // Scripts, styles and animations can refer to ids in more ways
-  if (/<(style|script|animate|set)\b/i.test(svg)) return svg
-  const ids = new Map<string, string>()
-  for (const [, , id] of svg.matchAll(/\sid=(["'])([^"']+)\1/g)) {
-    // a to z, then i26, i27, …
-    const n = ids.size
-    if (!ids.has(id)) ids.set(id, n < 26 ? (n + 10).toString(36) : `i${n}`)
-  }
-  if (!ids.size) return svg
-  const short = (id: string) => ids.get(id) ?? id
-  return svg
-    .replace(
-      /(\sid=)(["'])([^"']+)\2/g,
-      (_, name, quote, id) => `${name}${quote}${short(id)}${quote}`
-    )
-    .replace(
-      /(\s(?:xlink:)?href=)(["'])#([^"']+)\2/g,
-      (_, name, quote, id) => `${name}${quote}#${short(id)}${quote}`
-    )
-    .replace(
-      /url\((["']?)#([^"')]+)\1\)/g,
-      (_, quote, id) => `url(${quote}#${short(id)}${quote})`
-    )
-}
-
 export default class DataUriPlugin extends SqipPlugin {
   encodeBase64(rawSVGBuffer: Buffer): string {
     const base64 = rawSVGBuffer.toString('base64')
@@ -45,7 +14,9 @@ export default class DataUriPlugin extends SqipPlugin {
         'The data-uri plugin needs an SVG buffer as input. Check if you run a vector plugin before it.'
       )
     }
-    const svg = shortenIds(imageBuffer.toString())
+    // sqip-plugin-svgo prefixes ids per image for SVGs inlined on one page. A
+    // data uri is a document of its own, and equal ids compress better.
+    const svg = imageBuffer.toString().replace(/\bs[0-9a-f]{6}__/g, '')
     metadata.dataURI = svgToMiniDataURI(svg)
     metadata.dataURIBase64 = this.encodeBase64(Buffer.from(svg))
     return imageBuffer

@@ -80,8 +80,8 @@ Run: `node benchmark/sqip-vs-lqip/run.ts`, 2026-12-25, on beta.5 (origin/master 
 
 <!-- claims:renderers -->
 - sharp and Chromium agree within 0.010 SSIM for 51 methods; Chromium scores 0.014–0.039 higher for the 15 blurred ones (`sqip-default`, `sqip-default-q16`, `primitive3-blur`, `primitive3-blur-q16`, `primitive4-blur`, `primitive4-blur-q16`, `primitive6-blur`, `primitive6-blur-q16`, `pixels3-blur`, `pixels3-blur-q16`, `pixels4-blur`, `pixels4-blur-q16`, `pixels5-blur`, `pixels5-blur-q16`, `shapes8-blur-q16`).
-- Chromium render of 25 placeholders (median of 3 per method): 76–249 ms; single runs 9–278 ms.
-- blurhash decode of 25 hashes at 32 px in Node: median 4.9 ms (min 4.8, max 15.7).
+- Chromium render of 25 placeholders (median of 3 per method): 43–136 ms; single runs 18–168 ms.
+- blurhash decode of 25 hashes at 32 px in Node: median 5.0 ms (min 4.9, max 16.9).
 <!-- /claims -->
 
 ## 2. Size against similarity at N = 25
@@ -101,7 +101,7 @@ Brotli 11, spread layout, best embedding, median over the orders; SSIM in Chromi
 
 - Methods on the SQIP front: `shapes`.
 - Below the fronts: `pixels3-q16` 57.4 B, SSIM 0.542; `pixels3-blur-q16` 62.4 B, SSIM 0.553; `primitive3-q16` 79.1 B, SSIM 0.561; `primitive3-blur-q16` 83.9 B, SSIM 0.564; `blurhash` 70.2 B, SSIM 0.544.
-- Default chains: `shapes8-blur-q16` 140.6 B, SSIM 0.581 (group-previews); `sqip-default` 182.8 B, SSIM 0.578 (group-previews); `sqip-default-q16` 167.7 B, SSIM 0.578 (group-previews); `logo-shapes-q16` 179.9 B, SSIM 0.571 (hoisted-vb); `logo-grid-q16` 211.3 B, SSIM 0.306 (hoisted-vb).
+- Default chains: `shapes8-blur-q16` 140.6 B, SSIM 0.581 (group-previews); `sqip-default` 182.8 B, SSIM 0.578 (group-previews); `sqip-default-q16` 167.7 B, SSIM 0.578 (group-previews); `logo-shapes-q16` 179.9 B, SSIM 0.571 (hoisted-vb); `logo-grid-q16` 211.3 B, SSIM 0.309 (hoisted-vb).
 <!-- /claims -->
 
 ### Soft previews and the overall look
@@ -127,7 +127,7 @@ Scores in Chromium 154.0.8037.0. Overall look: photo and placeholder shrunk to 4
 | `shapes-q16` | 139.5 | 0.586 | 0.586 | 0.65 | 0.60 |
 | `pixels4-q16` | 81.8 | 0.548 | 0.561 | 0.33 | 0.36 |
 
-- The overall look separates the methods better: it ranges from 0.09 to 0.91, similarity at 400 px from 0.306 to 0.651.
+- The overall look separates the methods better: it ranges from 0.10 to 0.91, similarity at 400 px from 0.309 to 0.651.
 - The blur changes the similarity of the shapes with 16 colour levels by 0.000 to 0.004 and their overall look by -0.05 to -0.01.
 <!-- /claims -->
 
@@ -188,7 +188,7 @@ Which embedding wins depends on the method, the layout and the compressor; the c
 
 <!-- claims:variantB -->
 - Sending the logo `<symbol>` once (`hoisted-vb` against `inline-svg-vb`, Brotli 11, N=25) saves 15.2 %–19.6 % for the grid and 7.2 %–9.0 % for the shapes.
-- The logo variants still cost 179.9–302.5 B per image (spread), 2.0–3.3× `lqip-16-webp`; SSIM 0.306 for `logo-grid-q16`, 0.571 for `logo-shapes-q16`.
+- The logo variants still cost 179.9–302.5 B per image (spread), 2.0–3.3× `lqip-16-webp`; SSIM 0.309 for `logo-grid-q16`, 0.571 for `logo-shapes-q16`.
 - pixels v2: `pixels` 280.9 B, SSIM 0.548, `pixels-q16` 205.0 B, SSIM 0.546, `pixels3-q16` 57.4 B, SSIM 0.542; with the 4-grey palette `pixels-palette` 122.2 B, SSIM 0.537, `pixels5-palette` 72.1 B, SSIM 0.541.
 <!-- /claims -->
 

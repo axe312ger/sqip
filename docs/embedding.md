@@ -52,7 +52,7 @@ Why it looks like this:
 | Step                   | Do it when                                       | Effect                                                                  |
 | ---------------------- | ------------------------------------------------ | ----------------------------------------------------------------------- |
 | Serve HTML with brotli | always, if your host can                         | the biggest win on long pages                                           |
-| `numberOfShapes: 6`    | a rougher preview is fine                        | about 20 % smaller                                                      |
+| `numberOfShapes: 6`    | a rougher preview is fine                        | 10 to 20 % smaller                                                      |
 | Inline SVG             | many small images close together, such as a grid | a few percent smaller than a data URI, but every shape is a DOM element |
 | `groupPreviews`        | long pages, above all with gzip                  | up to two thirds smaller with gzip                                      |
 | 16 colour levels       | already on by default                            | set it yourself if you list your own `plugins`                          |
@@ -103,7 +103,7 @@ ${images.join('\n')}`
 
 Replace `alt=""` with a description of each photo.
 
-To use **inline SVG** instead, put `previews[i].content` into the HTML with `aria-hidden="true"` on its wrapper, and stack the photo on top of it.
+To use **inline SVG** instead, put `previews[i].content` into the HTML (you can remove its `xmlns` attribute) with `aria-hidden="true"` on its wrapper, and stack the photo on top of it.
 
 ### Measured
 
