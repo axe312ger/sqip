@@ -1,9 +1,12 @@
 import { vi, type MockedFunction } from 'vitest'
+import clipboard from 'clipboardy'
 import { fstatSync } from 'fs'
 import { sqip, resolvePlugins } from 'sqip'
 import sqipCLI from '../../src/sqip-cli'
 
 import semver from 'semver'
+
+vi.mock('clipboardy', () => ({ default: { write: vi.fn() } }))
 
 vi.mock('fs', async (importOriginal) => {
   const actual = await importOriginal<typeof import('fs')>()
@@ -64,6 +67,7 @@ describe('sqip-plugin-cli', () => {
   })
 
   afterEach(() => {
+    vi.mocked(clipboard.write).mockClear()
     logSpy.mockClear()
     errorSpy.mockClear()
     proccessExitSpy.mockClear()
@@ -215,6 +219,63 @@ describe('sqip-plugin-cli', () => {
 
     expect(errorSpy).toHaveBeenCalled()
     expect(proccessExitSpy).toHaveBeenCalledWith(1)
+  })
+
+  describe('--copy', () => {
+    const content = Buffer.from('<svg><title>café</title></svg>')
+
+    beforeEach(() => {
+      process.argv = ['', '', '-i', 'input.jpg', '--copy']
+    })
+
+    async function svgResult() {
+      const { mockedMetadata } =
+        await vi.importActual<typeof import('sqip')>('sqip')
+      return { content, metadata: mockedMetadata }
+    }
+
+    it('copies the resulting SVG as text', async () => {
+      mockedSqip.mockResolvedValueOnce(await svgResult())
+      await sqipCLI()
+
+      expect(clipboard.write).toHaveBeenCalledExactlyOnceWith(
+        content.toString()
+      )
+    })
+
+    it('leaves the clipboard alone by default', async () => {
+      mockedSqip.mockResolvedValueOnce(await svgResult())
+      process.argv.pop()
+      await sqipCLI()
+
+      expect(clipboard.write).not.toHaveBeenCalled()
+    })
+
+    it('reports clipboard errors', async () => {
+      mockedSqip.mockResolvedValueOnce(await svgResult())
+      const error = new Error('Clipboard unavailable')
+      vi.mocked(clipboard.write).mockRejectedValueOnce(error)
+      await sqipCLI()
+
+      expect(errorSpy).toHaveBeenCalledWith(error)
+      expect(proccessExitSpy).toHaveBeenCalledWith(1)
+    })
+
+    it.each(['multiple', 'raster'])('rejects %s results', async (kind) => {
+      const result = await svgResult()
+      mockedSqip.mockResolvedValueOnce(
+        kind === 'multiple'
+          ? [result, result]
+          : { content, metadata: { ...result.metadata, type: 'pixel' } }
+      )
+      await sqipCLI()
+
+      expect(clipboard.write).not.toHaveBeenCalled()
+      expect(errorSpy).toHaveBeenCalledWith(
+        new Error('--copy requires a single SVG result')
+      )
+      expect(proccessExitSpy).toHaveBeenCalledWith(1)
+    })
   })
 
   describe('stdin support', () => {

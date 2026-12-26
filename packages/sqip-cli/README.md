@@ -71,6 +71,16 @@ sqip -i input.jpg -o output.svg
 sqip -i input.jpg --print
 ```
 
+### Copy to the clipboard
+
+Use `--copy` to paste the generated SVG markup directly into an editor:
+
+```bash
+sqip -i input.jpg --copy
+```
+
+This also keeps the usual file and stdout output. Copying requires a working system clipboard and a single SVG result. If a glob produces multiple results or a plugin returns a raster image, the command reports an error and leaves the clipboard unchanged.
+
 ### Read from stdin
 
 Pipe or redirect an image into `sqip`. The resulting SVG is printed to stdout without any other output, so it can be piped further:
@@ -103,6 +113,7 @@ When reading from stdin, `--silent` is on by default and `--print` is on as long
 | `--width`           | `-w`  | Width of the resulting image (0 or negative = original)         |
 | `--silent`          |       | Suppress all output (default for stdin input)                   |
 | `--parseable-output`|       | Machine-readable output (no preview images, no table borders)   |
+| `--copy`            |       | Copy a single resulting SVG to the clipboard as text           |
 | `--print`           |       | Print resulting SVG to stdout (default for stdin without `-o`)  |
 
 ### Plugin-Specific Options

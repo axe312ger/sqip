@@ -68,6 +68,11 @@ const defaultOptionList: SqipCliOptionDefinition[] = [
       'Ensure the output is parseable. Will suppress the preview images and the table borders.'
   },
   {
+    name: 'copy',
+    type: Boolean,
+    description: 'Copy a single resulting SVG to the clipboard.'
+  },
+  {
     name: 'print',
     type: Boolean,
     description:
@@ -252,7 +257,14 @@ export default async function sqipCLI(): Promise<undefined> {
   debug(`Final sqip options:`, options)
 
   try {
-    await sqip(options)
+    const result = await sqip(options)
+    if (args.copy) {
+      if (Array.isArray(result) || result.metadata.type !== 'svg') {
+        throw new Error('--copy requires a single SVG result')
+      }
+      const { default: clipboard } = await import('clipboardy')
+      await clipboard.write(result.content.toString())
+    }
   } catch (err) {
     console.error(err)
     process.exit(1)
