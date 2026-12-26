@@ -11,7 +11,8 @@ import {
   sqip,
   resolvePlugins,
   SqipCliOptionDefinition,
-  SqipOptions
+  SqipOptions,
+  defaultPlugins
 } from 'sqip'
 
 const debug = Debug('sqip-cli')
@@ -92,7 +93,7 @@ function showHelp({ optionList }: { optionList: SqipCliOptionDefinition[] }) {
 $ sqip --input /path/to/input.jpg
 
 Save input.jpg as result.svg with 25 shapes and no blur
-$ sqip -i input.jpg -n 25 -b 0 -o result.svg
+$ sqip -i input.jpg --shapes-numberOfShapes 25 -b 0 -o result.svg
 
 Process an image from stdin
 $ curl -s https://example.com/image.jpg | sqip -p pixels blur svgo
@@ -145,10 +146,16 @@ export default async function sqipCLI(): Promise<undefined> {
   }
 
   let { plugins } = pluginDetectionArgs
+  // The CLI writes a file, so it needs no data URI
+  const cliDefaultPlugins = defaultPlugins
+    .map((plugin) =>
+      typeof plugin === 'string' ? { name: plugin, options: {} } : plugin
+    )
+    .filter(({ name }) => !plugins && name !== 'data-uri')
 
   // Default cli plugins
   if (!plugins) {
-    plugins = ['primitive', 'blur', 'svgo'].filter(Boolean)
+    plugins = cliDefaultPlugins.map(({ name }) => name)
   }
 
   debug(`Found plugins:\n`, plugins)
@@ -228,10 +235,13 @@ export default async function sqipCLI(): Promise<undefined> {
   const pluginsOptions = resolvedPlugins.map(({ name }) => {
     const options = Object.keys(args)
       .filter((args) => args.indexOf(`${name}-`) === 0)
-      .reduce((optionMap, argName) => {
-        const optionName = argName.substr(`${name}-`.length)
-        return { ...optionMap, [optionName]: args[argName] }
-      }, {})
+      .reduce(
+        (optionMap, argName) => {
+          const optionName = argName.substr(`${name}-`.length)
+          return { ...optionMap, [optionName]: args[argName] }
+        },
+        cliDefaultPlugins.find((plugin) => plugin.name === name)?.options ?? {}
+      )
     return { name, options }
   })
 

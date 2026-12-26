@@ -3,10 +3,10 @@ import type { NextConfig } from 'next'
 import type { SqipOptions as SqipRunOptions } from 'sqip'
 
 export interface SqipOptions {
-  /** Width used to generate the preview. Defaults to 128. */
+  /** Width used to generate the preview. Defaults to 300. */
   width?: number
   /**
-   * SQIP plugins to run, ending with `data-uri`. Defaults to `primitive`,
+   * SQIP plugins to run, ending with `data-uri`. Defaults to `shapes`,
    * `blur`, `svgo` and `data-uri`.
    */
   plugins?: SqipRunOptions['plugins']
@@ -16,10 +16,11 @@ const imageGlob = '*.{jpg,jpeg,png,gif,webp}'
 const imageExtension = /\.(?:jpg|jpeg|png|gif|webp)$/
 const sqipQuery = /(?:^\?|&)sqip(?:&|$)/
 
+// The defaults of sqip, repeated so that the Next.js config does not load sqip
 const defaultPlugins: SqipRunOptions['plugins'] = [
-  { name: 'primitive', options: { numberOfPrimitives: 4, mode: 0 } },
+  { name: 'shapes', options: { numberOfShapes: 8 } },
   'blur',
-  'svgo',
+  { name: 'svgo', options: { colorLevels: 16 } },
   'data-uri'
 ]
 
@@ -69,7 +70,7 @@ export function withSqip(
       throw new TypeError(`withSqip: unknown option ${key}`)
     }
   }
-  const { width = 128, plugins = defaultPlugins } = options
+  const { width = 300, plugins = defaultPlugins } = options
   if (typeof width !== 'number' || !Number.isSafeInteger(width) || width <= 0) {
     throw new TypeError('withSqip: width must be a positive integer')
   }

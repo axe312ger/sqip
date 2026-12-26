@@ -188,12 +188,12 @@ Smallest LQIP smaller in 34 of 40 cells.
 
 ## Image order
 
-At N = 25 the largest deviation of one order from the median is 6.5 % (shapes2-q16, mini-uri-img, spread, br11: 1491–1624 B for 25 images, median 1524.5 B); 2111 of 2250 method × embedding × layout × compressor combinations stay within 2 %.
+At N = 25 the largest deviation of one order from the median is 6.5 % (shapes2-q16, mini-uri-img, spread, br11: 1491–1624 B for 25 images, median 1524.5 B); 2151 of 2290 method × embedding × layout × compressor combinations stay within 2 %.
 
 ## Renderers
 
-sharp vs Chromium SSIM within 0.010 for 51 methods; Chromium higher by 0.029–0.039 for 14: sqip-default, sqip-default-q16, primitive3-blur, primitive3-blur-q16, primitive4-blur, primitive4-blur-q16, primitive6-blur, primitive6-blur-q16, pixels3-blur, pixels3-blur-q16, pixels4-blur, pixels4-blur-q16, pixels5-blur, pixels5-blur-q16.
+sharp vs Chromium SSIM within 0.010 for 51 methods; Chromium higher by 0.014–0.039 for 15: sqip-default, sqip-default-q16, primitive3-blur, primitive3-blur-q16, primitive4-blur, primitive4-blur-q16, primitive6-blur, primitive6-blur-q16, pixels3-blur, pixels3-blur-q16, pixels4-blur, pixels4-blur-q16, pixels5-blur, pixels5-blur-q16, shapes8-blur-q16.
 
-Chromium render of 25 placeholders: medians per method 23–159 ms, single runs 20–245 ms.
-blurhash decode of 25 hashes at 32 px (Node): median 5.0 ms, min 4.8, max 16.7.
+Chromium render of 25 placeholders: medians per method 76–249 ms, single runs 9–278 ms.
+blurhash decode of 25 hashes at 32 px (Node): median 4.9 ms, min 4.8, max 15.7.
 

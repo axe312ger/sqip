@@ -147,6 +147,7 @@ const SHEET = [
   'lqip-16-avif',
   'blurhash',
   'sqip-default',
+  'shapes8-blur-q16',
   'sqip-default-q16',
   'primitive-noblur',
   'triangle',

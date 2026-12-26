@@ -4,15 +4,15 @@
 
 **SQIP** (pronounced \skwɪb\) is a flexible, pluggable image processor available as a Node.js API. By combining plugins, you can generate super-tiny SVG previews, create abstract art from photographs, or quickly process a set of images.
 
-This is the core library. You'll also need one or more plugins — see [Plugins](#plugins) below.
+This is the core library. It comes with the plugins for a good default preview, more are listed under [Plugins](#plugins).
 
 ## Installation
 
 ```bash
-npm install sqip sqip-plugin-primitive sqip-plugin-blur sqip-plugin-svgo sqip-plugin-data-uri
+npm install sqip
 ```
 
-Install `sqip` plus whichever plugins you need. The default pipeline uses `primitive → blur → svgo → data-uri`.
+This includes the plugins of the default pipeline: `shapes → blur → svgo → data-uri`. Install any [other plugins](#plugins) you want to use.
 
 ## Usage
 
@@ -24,11 +24,11 @@ import { sqip } from 'sqip'
 const result = await sqip({
   input: 'path/to/image.jpg',
   plugins: [
-    { name: 'sqip-plugin-primitive', options: { numberOfPrimitives: 8, mode: 0 } },
+    { name: 'sqip-plugin-shapes', options: { numberOfShapes: 8 } },
     'sqip-plugin-blur',
-    'sqip-plugin-svgo',
-    'sqip-plugin-data-uri',
-  ],
+    { name: 'sqip-plugin-svgo', options: { colorLevels: 16 } },
+    'sqip-plugin-data-uri'
+  ]
 })
 
 console.log(result)
@@ -69,7 +69,7 @@ import { resolve } from 'path'
 
 const results = await sqip({
   input: resolve('images/originals'),
-  output: resolve('images/previews'),
+  output: resolve('images/previews')
 })
 
 console.log(results) // Array of result objects
@@ -81,34 +81,37 @@ console.log(results) // Array of result objects
 const result = await sqip({
   input: 'photo.jpg',
   plugins: [
-    { name: 'sqip-plugin-primitive', options: { numberOfPrimitives: 20, mode: 1 } },
+    {
+      name: 'sqip-plugin-primitive',
+      options: { numberOfPrimitives: 20, mode: 1 }
+    },
     'sqip-plugin-svgo',
-    'sqip-plugin-data-uri',
-  ],
+    'sqip-plugin-data-uri'
+  ]
 })
 ```
 
 ## Options
 
-| Option    | Type             | Default                                         | Description                                              |
-| --------- | ---------------- | ----------------------------------------------- | -------------------------------------------------------- |
-| `input`   | String           | *(required)*                                    | Input file, directory, or glob pattern                   |
-| `output`  | String           |                                                 | Output file or directory                                 |
-| `width`   | Number           | `300`                                           | Width of the resulting SVG (0 or negative = original)    |
-| `plugins` | Array            | `['primitive', 'blur', 'svgo', 'data-uri']`     | Array of plugin names or `{ name, options }` objects     |
+| Option    | Type   | Default                                  | Description                                           |
+| --------- | ------ | ---------------------------------------- | ----------------------------------------------------- |
+| `input`   | String | _(required)_                             | Input file, directory, or glob pattern                |
+| `output`  | String |                                          | Output file or directory                              |
+| `width`   | Number | `300`                                    | Width of the resulting SVG (0 or negative = original) |
+| `plugins` | Array  | `['shapes', 'blur', 'svgo', 'data-uri']` | Array of plugin names or `{ name, options }` objects  |
 
 ## Plugins
 
-| Plugin | Description |
-| ------ | ----------- |
+| Plugin                                                                                                         | Description                                                                  |
+| -------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
 | [`sqip-plugin-primitive`](https://github.com/axe312ger/sqip/tree/master/packages/sqip-plugin-primitive#readme) | Generate SVG shapes using [Primitive](https://github.com/fogleman/primitive) |
-| [`sqip-plugin-blur`](https://github.com/axe312ger/sqip/tree/master/packages/sqip-plugin-blur#readme) | Add CSS or SVG blur effects to images |
-| [`sqip-plugin-svgo`](https://github.com/axe312ger/sqip/tree/master/packages/sqip-plugin-svgo#readme) | Optimize SVG output with SVGO |
-| [`sqip-plugin-data-uri`](https://github.com/axe312ger/sqip/tree/master/packages/sqip-plugin-data-uri#readme) | Convert SVG output into embeddable Data URI strings |
-| [`sqip-plugin-pixels`](https://github.com/axe312ger/sqip/tree/master/packages/sqip-plugin-pixels#readme) | Create pixelated SVG placeholders |
-| [`sqip-plugin-potrace`](https://github.com/axe312ger/sqip/tree/master/packages/sqip-plugin-potrace#readme) | Trace raster images into SVG vector paths |
-| [`sqip-plugin-triangle`](https://github.com/axe312ger/sqip/tree/master/packages/sqip-plugin-triangle#readme) | Generate triangulated SVG art |
-| [`sqip-plugin-blurhash`](https://github.com/axe312ger/sqip/tree/master/packages/sqip-plugin-blurhash#readme) | Generate BlurHash previews |
+| [`sqip-plugin-blur`](https://github.com/axe312ger/sqip/tree/master/packages/sqip-plugin-blur#readme)           | Add CSS or SVG blur effects to images                                        |
+| [`sqip-plugin-svgo`](https://github.com/axe312ger/sqip/tree/master/packages/sqip-plugin-svgo#readme)           | Optimize SVG output with SVGO                                                |
+| [`sqip-plugin-data-uri`](https://github.com/axe312ger/sqip/tree/master/packages/sqip-plugin-data-uri#readme)   | Convert SVG output into embeddable Data URI strings                          |
+| [`sqip-plugin-pixels`](https://github.com/axe312ger/sqip/tree/master/packages/sqip-plugin-pixels#readme)       | Create pixelated SVG placeholders                                            |
+| [`sqip-plugin-potrace`](https://github.com/axe312ger/sqip/tree/master/packages/sqip-plugin-potrace#readme)     | Trace raster images into SVG vector paths                                    |
+| [`sqip-plugin-triangle`](https://github.com/axe312ger/sqip/tree/master/packages/sqip-plugin-triangle#readme)   | Generate triangulated SVG art                                                |
+| [`sqip-plugin-blurhash`](https://github.com/axe312ger/sqip/tree/master/packages/sqip-plugin-blurhash#readme)   | Generate BlurHash previews                                                   |
 
 ## Many previews on one page: `groupPreviews`
 
@@ -126,7 +129,10 @@ const { css, classFor } = groupPreviews(results)
 const html = `<style>${css}</style>
 ${results
   .map(
-    (r, i) => `<div class="${classFor(i)}" style="aspect-ratio:${r.metadata.width}/${r.metadata.height}">
+    (
+      r,
+      i
+    ) => `<div class="${classFor(i)}" style="aspect-ratio:${r.metadata.width}/${r.metadata.height}">
   <img src="images/${r.metadata.filename}.jpg" loading="lazy" alt="…">
 </div>`
   )

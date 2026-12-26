@@ -53,7 +53,7 @@ const result = await sqip({
 const logo = await sqip({
   input: 'photo.jpg',
   plugins: [
-    { name: 'sqip-plugin-primitive', options: { mode: 3 } },
+    { name: 'sqip-plugin-shapes', options: { shape: 'ellipse' } },
     {
       name: 'sqip-plugin-shape-transform',
       options: { shape: './osi-solid.svg', rotate: 15 }

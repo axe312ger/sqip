@@ -50,6 +50,7 @@ Front = no cheaper method of the same family is as similar. Plot: `curve.svg`.
 | 134.4 | 0.574 | SQIP | primitive6-blur-q16 | group-previews |  |
 | 135.4 | 0.555 | SQIP | pixels5 | group-previews |  |
 | 140.3 | 0.586 | SQIP | shapes-q16 | group-previews | yes |
+| 141.3 | 0.581 | SQIP | shapes8-blur-q16 | group-previews |  |
 | 142.3 | 0.570 | SQIP | primitive6 | group-previews |  |
 | 142.4 | 0.568 | SQIP | pixels5-blur | group-previews |  |
 | 146.7 | 0.574 | SQIP | primitive6-blur | group-previews |  |
@@ -119,6 +120,7 @@ Front = no cheaper method of the same family is as similar. Plot: `curve.svg`.
 | B | primitive6-q16 | inline-svg-vb | 120.6 (119.8–121.6) | 144.7 (144.0–145.3) (inline-svg-vb) | 111.0 | 564.9 | 0.570 | 0.570 | 23.9 |
 | A | primitive6-blur-q16 | inline-svg-vb | 125.0 (124.7–125.8) | 150.8 (150.1–151.0) (inline-svg-vb) | 114.5 | 655.9 | 0.539 | 0.574 | 29.0 |
 | B | shapes-q16 | inline-svg-vb | 129.4 (128.8–130.2) | 155.5 (155.0–156.0) (inline-svg-vb) | 120.0 | 648.8 | 0.587 | 0.586 | 20.3 |
+| A | shapes8-blur-q16 | inline-svg-vb | 130.2 (129.9–130.4) | 156.0 (155.6–156.5) (inline-svg-vb) | 119.6 | 704.8 | 0.567 | 0.581 | 24.5 |
 | B | primitive6 | inline-svg-vb | 134.6 (134.1–136.2) | 157.3 (157.1–157.7) (inline-svg-vb) | 126.0 | 585.9 | 0.570 | 0.570 | 23.8 |
 | B | pixels5 | inline-svg-vb | 135.7 (135.3–137.6) | 187.7 (187.2–188.8) (inline-svg-vb) | 117.7 | 1041.3 | 0.553 | 0.555 | 27.1 |
 | A | primitive6-blur | inline-svg-vb | 139.3 (138.8–140.6) | 163.7 (163.6–164.1) (inline-svg-vb) | 129.1 | 679.9 | 0.540 | 0.574 | 28.9 |
@@ -190,6 +192,7 @@ Front = no cheaper method of the same family is as similar. Plot: `curve.svg`.
 | A | primitive6-blur-q16 | group-previews | 134.4 (133.8–136.8) | 177.8 (177.5–178.2) (group-previews) | 116.8 | 972.2 | 0.539 | 0.574 | 29.0 |
 | B | pixels5 | group-previews | 135.4 (134.3–136.6) | 223.1 (221.6–223.1) (group-previews) | 106.6 | 1454.8 | 0.553 | 0.555 | 27.1 |
 | B | shapes-q16 | group-previews | 140.3 (139.2–142.6) | 186.3 (185.7–186.9) (group-previews) | 123.8 | 985.7 | 0.587 | 0.586 | 20.3 |
+| A | shapes8-blur-q16 | group-previews | 141.3 (140.7–143.1) | 188.1 (187.6–188.5) (group-previews) | 121.6 | 1073.7 | 0.567 | 0.581 | 24.5 |
 | B | primitive6 | group-previews | 142.3 (141.9–144.5) | 186.4 (186.1–187.0) (group-previews) | 125.9 | 857.4 | 0.570 | 0.570 | 23.8 |
 | A | pixels5-blur | group-previews | 142.4 (141.4–143.6) | 231.7 (230.6–232.1) (group-previews) | 110.3 | 1594.8 | 0.531 | 0.568 | 30.1 |
 | A | primitive6-blur | group-previews | 146.7 (146.3–148.0) | 193.6 (193.1–194.1) (group-previews) | 127.1 | 997.4 | 0.540 | 0.574 | 28.9 |
@@ -283,6 +286,7 @@ Front = no cheaper method of the same family is as similar. Plot: `curve.svg`.
 | pixels5-blur-q16 | 279.0 (258.0–292.0) | 157.1 (147.8–172.6) | 134.6 (119.3–139.7) | 107.4 (105.8–108.2) |
 | pixels5 | 288.5 (270.0–307.0) | 184.7 (172.2–204.0) | 164.5 (149.2–167.8) | 135.7 (135.3–137.6) |
 | pixels5-q16 | 240.0 (218.0–257.0) | 147.6 (136.2–162.2) | 127.7 (115.1–131.1) | 102.4 (100.8–103.3) |
+| shapes8-blur-q16 | 263.5 (261.0–286.0) | 165.6 (162.8–172.8) | 146.3 (143.1–148.4) | 130.2 (129.9–130.4) |
 
 ## Bytes per image by N, br5, adjacent, best embedding
 
@@ -353,6 +357,7 @@ Front = no cheaper method of the same family is as similar. Plot: `curve.svg`.
 | pixels5-blur-q16 | 300.0 (273.0–316.0) | 177.1 (163.6–191.8) | 154.5 (143.2–162.4) | 130.6 (128.2–132.3) |
 | pixels5 | 306.0 (293.0–323.0) | 205.6 (188.8–228.4) | 188.1 (172.2–191.3) | 160.6 (159.0–162.0) |
 | pixels5-q16 | 259.0 (233.0–278.0) | 165.7 (151.8–180.8) | 147.0 (135.1–154.8) | 124.8 (122.1–126.0) |
+| shapes8-blur-q16 | 291.5 (282.0–302.0) | 181.2 (177.8–186.8) | 166.9 (165.9–169.7) | 151.9 (151.4–152.6) |
 
 ## Bytes per image by N, gzip9, adjacent, best embedding
 
@@ -423,6 +428,7 @@ Front = no cheaper method of the same family is as similar. Plot: `curve.svg`.
 | pixels5-blur-q16 | 316.0 (289.0–332.0) | 197.4 (183.2–214.0) | 171.8 (158.6–181.6) | 146.4 (145.5–147.6) |
 | pixels5 | 333.5 (307.0–342.0) | 234.5 (214.4–252.2) | 213.2 (198.9–218.6) | 187.7 (187.2–188.8) |
 | pixels5-q16 | 275.0 (247.0–290.0) | 184.4 (169.8–200.8) | 162.9 (149.9–172.0) | 139.9 (139.2–140.8) |
+| shapes8-blur-q16 | 298.0 (286.0–320.0) | 192.8 (187.6–202.0) | 172.6 (170.0–176.5) | 156.0 (155.6–156.5) |
 
 ## Bytes per image by N, gzip6, adjacent, best embedding
 
@@ -493,6 +499,7 @@ Front = no cheaper method of the same family is as similar. Plot: `curve.svg`.
 | pixels5-blur-q16 | 316.0 (290.0–333.0) | 198.9 (185.0–214.4) | 173.6 (161.3–184.1) | 150.5 (149.0–152.0) |
 | pixels5 | 333.5 (307.0–343.0) | 236.8 (219.2–252.8) | 218.0 (204.9–223.3) | 195.8 (193.2–197.7) |
 | pixels5-q16 | 275.0 (248.0–291.0) | 185.6 (172.0–201.6) | 164.6 (152.4–174.0) | 143.6 (142.4–144.8) |
+| shapes8-blur-q16 | 298.0 (287.0–321.0) | 194.1 (188.2–205.4) | 175.5 (172.4–179.8) | 159.5 (159.2–160.1) |
 
 ## Bytes per image by N, raw, adjacent, best embedding
 
@@ -563,6 +570,7 @@ Front = no cheaper method of the same family is as similar. Plot: `curve.svg`.
 | pixels5-blur-q16 | 987.5 (957.0–1046.0) | 1024.2 (968.8–1077.6) | 997.1 (961.2–1040.2) | 1006.0 (1006.0–1006.0) |
 | pixels5 | 1046.5 (1015.0–1119.0) | 1046.8 (986.6–1099.8) | 1042.9 (1004.7–1064.8) | 1041.3 (1041.3–1041.3) |
 | pixels5-q16 | 896.5 (866.0–955.0) | 933.2 (877.8–986.6) | 908.1 (872.2–951.2) | 919.4 (919.4–919.4) |
+| shapes8-blur-q16 | 648.0 (600.0–801.0) | 685.5 (657.0–740.8) | 696.2 (684.1–714.5) | 701.8 (701.8–701.8) |
 
 ## Bytes per image by N, br11, spread, best embedding
 
@@ -633,6 +641,7 @@ Front = no cheaper method of the same family is as similar. Plot: `curve.svg`.
 | pixels5-blur-q16 | 290.0 (278.0–319.0) | 182.2 (165.0–198.2) | 152.1 (139.0–161.7) | 112.5 (112.1–113.5) |
 | pixels5 | 309.0 (284.0–332.0) | 203.7 (188.0–227.8) | 176.9 (162.0–180.0) | 135.4 (134.3–136.6) |
 | pixels5-q16 | 254.0 (239.0–284.0) | 167.1 (153.0–189.0) | 145.3 (130.5–151.1) | 107.9 (106.8–108.1) |
+| shapes8-blur-q16 | 285.5 (275.0–320.0) | 180.9 (175.2–186.8) | 162.1 (159.0–163.4) | 141.3 (140.7–143.1) |
 
 ## Bytes per image by N, br5, spread, best embedding
 
@@ -703,6 +712,7 @@ Front = no cheaper method of the same family is as similar. Plot: `curve.svg`.
 | pixels5-blur-q16 | 330.0 (297.0–347.0) | 210.5 (194.8–228.0) | 173.8 (160.5–182.7) | 143.2 (141.7–144.5) |
 | pixels5 | 334.0 (321.0–358.0) | 243.7 (226.0–268.4) | 201.5 (183.2–204.8) | 170.1 (169.7–171.6) |
 | pixels5-q16 | 286.0 (254.0–305.0) | 198.0 (181.2–215.8) | 165.0 (152.7–173.5) | 137.0 (135.6–139.1) |
+| shapes8-blur-q16 | 316.0 (305.0–337.0) | 211.3 (208.2–223.0) | 189.6 (187.8–200.5) | 169.2 (168.9–169.7) |
 
 ## Bytes per image by N, gzip9, spread, best embedding
 
@@ -773,6 +783,7 @@ Front = no cheaper method of the same family is as similar. Plot: `curve.svg`.
 | pixels5-blur-q16 | 327.0 (299.0–342.0) | 226.2 (209.8–244.6) | 205.2 (191.5–215.5) | 171.1 (170.2–172.4) |
 | pixels5 | 347.5 (318.0–357.0) | 272.3 (251.2–289.4) | 258.8 (244.8–262.8) | 223.1 (221.6–223.1) |
 | pixels5-q16 | 282.0 (253.0–296.0) | 210.6 (194.2–229.4) | 195.1 (177.6–208.1) | 162.8 (162.1–163.9) |
+| shapes8-blur-q16 | 318.0 (306.0–341.0) | 225.6 (220.4–235.8) | 210.6 (207.8–214.0) | 188.1 (187.6–188.5) |
 
 ## Bytes per image by N, gzip6, spread, best embedding
 
@@ -843,6 +854,7 @@ Front = no cheaper method of the same family is as similar. Plot: `curve.svg`.
 | pixels5-blur-q16 | 327.0 (300.0–343.0) | 227.4 (211.4–244.6) | 207.1 (190.4–220.0) | 176.7 (174.8–177.2) |
 | pixels5 | 347.5 (318.0–358.0) | 274.3 (255.4–289.4) | 262.5 (247.5–270.3) | 232.6 (228.9–233.6) |
 | pixels5-q16 | 282.0 (254.0–297.0) | 211.7 (196.2–229.2) | 195.9 (179.5–208.8) | 168.2 (166.5–169.0) |
+| shapes8-blur-q16 | 318.0 (307.0–340.0) | 226.8 (220.4–239.2) | 212.4 (210.0–216.8) | 193.6 (192.9–193.8) |
 
 ## Bytes per image by N, raw, spread, best embedding
 
@@ -913,6 +925,7 @@ Front = no cheaper method of the same family is as similar. Plot: `curve.svg`.
 | pixels5-blur-q16 | 987.5 (957.0–1046.0) | 1024.2 (968.8–1077.6) | 997.1 (961.2–1040.2) | 1006.0 (1006.0–1006.0) |
 | pixels5 | 1046.5 (1015.0–1119.0) | 1046.8 (986.6–1099.8) | 1042.9 (1004.7–1064.8) | 1041.3 (1041.3–1041.3) |
 | pixels5-q16 | 896.5 (866.0–955.0) | 933.2 (877.8–986.6) | 908.1 (872.2–951.2) | 919.4 (919.4–919.4) |
+| shapes8-blur-q16 | 648.0 (600.0–801.0) | 685.5 (657.0–740.8) | 696.2 (684.1–714.5) | 701.8 (701.8–701.8) |
 
 ## Every embedding, N = 25 (br11 / gzip9 bytes per image, median)
 
@@ -1143,6 +1156,10 @@ Front = no cheaper method of the same family is as similar. Plot: `curve.svg`.
 | pixels5-q16 | inline-svg-vb | 102.4 | 139.9 | 115.8 | 180.7 |
 | pixels5-q16 | group-previews | 106.7 | 149.2 | 107.9 | 162.8 |
 | pixels5-q16 | hoisted-vb | 102.4 | 139.9 | 115.8 | 180.7 |
+| shapes8-blur-q16 | mini-uri-img | 136.1 | 163.4 | 151.5 | 212.3 |
+| shapes8-blur-q16 | inline-svg-vb | 130.2 | 156.0 | 144.2 | 200.8 |
+| shapes8-blur-q16 | group-previews | 138.7 | 169.2 | 141.3 | 188.1 |
+| shapes8-blur-q16 | hoisted-vb | 131.7 | 157.3 | 145.6 | 201.9 |
 
 ## Methods
 
@@ -1213,3 +1230,4 @@ Front = no cheaper method of the same family is as similar. Plot: `curve.svg`.
 | pixels5-blur-q16 | A | pixels 5 + blur, colorLevels 16 |
 | pixels5 | B | pixels 5, no blur |
 | pixels5-q16 | B | pixels 5, no blur, colorLevels 16 |
+| shapes8-blur-q16 | A | SQIP default (shapes 8 + blur + svgo with 16 colour levels) |

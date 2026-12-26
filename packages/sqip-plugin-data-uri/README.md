@@ -23,10 +23,10 @@ This plugin has no configuration options.
 
 The plugin adds two fields to `result.metadata`:
 
-| Field           | Format                           | Description                                    |
-| --------------- | -------------------------------- | ---------------------------------------------- |
-| `dataURI`       | `data:image/svg+xml,...`         | Minified SVG data URI (smaller, URL-encoded)   |
-| `dataURIBase64` | `data:image/svg+xml;base64,...`  | Base64-encoded SVG data URI                    |
+| Field           | Format                          | Description                                  |
+| --------------- | ------------------------------- | -------------------------------------------- |
+| `dataURI`       | `data:image/svg+xml,...`        | Minified SVG data URI (smaller, URL-encoded) |
+| `dataURIBase64` | `data:image/svg+xml;base64,...` | Base64-encoded SVG data URI                  |
 
 ### Using in HTML
 
@@ -48,22 +48,22 @@ import { sqip } from 'sqip'
 const result = await sqip({
   input: 'photo.jpg',
   plugins: [
-    'sqip-plugin-primitive',
+    'sqip-plugin-shapes',
     'sqip-plugin-blur',
     'sqip-plugin-svgo',
-    'sqip-plugin-data-uri',
-  ],
+    'sqip-plugin-data-uri'
+  ]
 })
 
 // Use the data URIs
-console.log(result.metadata.dataURI)       // data:image/svg+xml,...
+console.log(result.metadata.dataURI) // data:image/svg+xml,...
 console.log(result.metadata.dataURIBase64) // data:image/svg+xml;base64,...
 ```
 
 ### CLI
 
 ```bash
-sqip -i photo.jpg -p primitive -p blur -p svgo -p data-uri
+sqip -i photo.jpg -p shapes -p blur -p svgo -p data-uri
 ```
 
 ## Part of SQIP

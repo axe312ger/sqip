@@ -35,10 +35,14 @@ describe('plugins e2e', () => {
     const result = await run()
     const { $, content } = expectSvg(result)
 
-    // primitive: 8 shapes
-    expect($('svg g > *:not(g):not(rect)')).toHaveLength(8)
+    // shapes: up to 8, plus one background
+    const shapes = $('svg g > *').length - 1
+    expect(shapes).toBeGreaterThan(4)
+    expect(shapes).toBeLessThanOrEqual(8)
     // blur
-    expect(content).toContain('blur(12px)')
+    expect(content).toContain('filter="blur(')
+    // svgo with 16 levels: only short colors
+    expect(content).not.toMatch(/#[0-9a-f]{6}/i)
     // svgo
     expect(content).not.toContain('\n')
     // data-uri

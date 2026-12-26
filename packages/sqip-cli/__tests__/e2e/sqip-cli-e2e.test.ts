@@ -13,6 +13,7 @@ import {
 import { load as cheerioLoad } from 'cheerio'
 import { vi } from 'vitest'
 import { execa } from 'execa'
+import { sqip, type SqipResult } from 'sqip'
 
 const inputFile = resolve(
   __dirname,
@@ -151,10 +152,10 @@ describe('cli api', () => {
     const content = (await readFile(tmpOutputFile)).toString()
     const $ = cheerioLoad(content, { xml: true })
     expect($('svg')).toHaveLength(1)
-    // primitive, blur and svgo were applied
-    expect($('svg g > *:not(g):not(rect)')).toHaveLength(8)
-    expect(content).toContain('blur(12px)')
-    expect(content).not.toContain('\n')
+    // Same result as the library
+    const result = await sqip({ input: inputFile, silent: true })
+    expect(content).toBe((result as SqipResult).content.toString())
+    expect(content).toContain('blur(')
 
     await remove(tmpOutputFile)
   })

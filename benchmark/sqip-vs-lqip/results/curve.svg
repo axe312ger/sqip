@@ -75,6 +75,7 @@
 <circle cx="420.2" cy="262.0" r="2.5" fill="#d62728" fill-opacity="0.4"><title>pixels5 135.4 B, SSIM 0.555</title></circle>
 <circle cx="430.6" cy="190.6" r="4" fill="#d62728" fill-opacity="1"><title>shapes-q16 140.3 B, SSIM 0.586</title></circle>
 <text x="435.6" y="204.6" fill="#d62728" transform="rotate(25 435.6 204.6)">shapes-q16</text>
+<circle cx="432.8" cy="202.0" r="2.5" fill="#d62728" fill-opacity="0.4"><title>shapes8-blur-q16 141.3 B, SSIM 0.581</title></circle>
 <circle cx="434.9" cy="227.8" r="2.5" fill="#d62728" fill-opacity="0.4"><title>primitive6 142.3 B, SSIM 0.570</title></circle>
 <circle cx="435.1" cy="231.7" r="2.5" fill="#d62728" fill-opacity="0.4"><title>pixels5-blur 142.4 B, SSIM 0.568</title></circle>
 <circle cx="443.8" cy="219.1" r="2.5" fill="#d62728" fill-opacity="0.4"><title>primitive6-blur 146.7 B, SSIM 0.574</title></circle>

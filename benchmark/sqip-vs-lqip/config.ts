@@ -82,8 +82,8 @@ export const FAMILIES: Family[] = [
       blur
     ],
     stages: [
-      { generator: 'sqip-default', from: 'final', q16: false, variant: 'A', label: 'SQIP default (primitive 8 + blur + svgo)' },
-      { generator: 'sqip-default-q16', from: 'final', q16: true, variant: 'A', label: 'SQIP default, colorLevels 16' },
+      { generator: 'sqip-default', from: 'final', q16: false, variant: 'A', label: 'primitive 8 + blur + svgo (default until beta.6)' },
+      { generator: 'sqip-default-q16', from: 'final', q16: true, variant: 'A', label: 'primitive 8 + blur, colorLevels 16' },
       { generator: 'primitive-noblur', from: 'raw', q16: false, variant: 'B', label: 'primitive 8, no blur' },
       { generator: 'primitive-noblur-q16', from: 'raw', q16: true, variant: 'B', label: 'primitive 8, no blur, colorLevels 16' }
     ]
@@ -152,7 +152,15 @@ export const FAMILIES: Family[] = [
       { generator: 'logo-shapes-q16', from: 'final', q16: true, variant: 'B', label: 'logo shapes, colorLevels 16' }
     ]
   },
-  ...SWEEP_FAMILIES
+  ...SWEEP_FAMILIES,
+  {
+    // Default of sqip since 1.0.0-beta.7
+    name: 'shapes8-blur',
+    plugins: [{ name: 'shapes', options: { numberOfShapes: 8 } }, { name: 'blur', options: {} }],
+    stages: [
+      { generator: 'shapes8-blur-q16', from: 'final', q16: true, variant: 'A', label: 'SQIP default (shapes 8 + blur + svgo with 16 colour levels)' }
+    ]
+  }
 ]
 
 export const lqipName = (w: number, f: LqipFormat) => `lqip-${w}-${f}`

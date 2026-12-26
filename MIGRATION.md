@@ -10,8 +10,24 @@ Most important notes:
 - The new plugin-based system requires a different configuration — pass `plugins` array instead of flat options
 - The result SVG is now a Buffer available as `result.content` (was `result.final_svg`)
 - All other metadata is now available within `result.metadata` (includes `originalWidth`, `originalHeight`, `palette`, `type`, `dataURI`, etc.)
-- Default plugins: `primitive` → `blur` → `svgo` → `data-uri`
-- Install plugins separately: `npm install sqip sqip-plugin-primitive sqip-plugin-blur sqip-plugin-svgo sqip-plugin-data-uri`
+- Default plugins: `shapes` → `blur` → `svgo` → `data-uri`. They look a bit different from v0. For the look of v0 see below.
+- `npm install sqip` also installs the default plugins (Yarn does not install peer dependencies, add them yourself: `sqip-plugin-shapes sqip-plugin-blur sqip-plugin-svgo sqip-plugin-data-uri`)
+
+**Keep the previews of v0** (and of v1 before `1.0.0-beta.7`): run `npm install sqip-plugin-primitive` and pass the plugins:
+
+```js
+await sqip({
+  input: 'photo.jpg',
+  plugins: [
+    { name: 'primitive', options: { numberOfPrimitives: 8, mode: 0 } },
+    'blur',
+    'svgo',
+    'data-uri'
+  ]
+})
+```
+
+On the command line, install it next to the CLI: `npm install -g sqip-plugin-primitive`, then `sqip -i photo.jpg -p primitive -p blur -p svgo`
 
 **old API**:
 

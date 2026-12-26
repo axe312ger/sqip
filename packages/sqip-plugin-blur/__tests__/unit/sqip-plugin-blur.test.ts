@@ -129,6 +129,43 @@ describe('blur options', () => {
     expect(result).not.toContain('style=')
   })
 
+  describe('automatic background', () => {
+    const preview = (rect: string) =>
+      Buffer.from(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200" viewBox="0 0 75 50">${rect}<circle r="5" fill="#00f"/></svg>`
+      )
+    const rects = (svg: string) =>
+      [...svg.matchAll(/<rect [^>]*fill="([^"]+)"/g)].map(([, fill]) => fill)
+
+    test.each([
+      '<rect width="75" height="50" fill="#abc"/>',
+      '<rect width="100%" height="100%" fill="#abc"/>',
+      '<rect x="-2" y="0" width="80" height="50" fill="#abc"/>'
+    ])('reuses the background of the preview once: %s', async (rect) => {
+      expect(rects(await applyBlur({}, preview(rect)))).toEqual(['#abc'])
+    })
+
+    test.each([
+      '<rect width="74" height="50" fill="#abc"/>',
+      '<rect x="1" width="75" height="50" fill="#abc"/>',
+      '<rect x="-10" width="75" height="50" fill="#abc"/>',
+      '<rect width="75" height="50" fill="#abc" fill-opacity=".5"/>',
+      '<rect width="75" height="50" fill="#abcd"/>'
+    ])('keeps anything else and uses Muted: %s', async (rect) => {
+      const fills = rects(await applyBlur({}, preview(rect)))
+      expect(fills).toHaveLength(2)
+      expect(fills[0]).toBe(mockedMetadata.palette.Muted?.hex.toLowerCase())
+    })
+
+    test('a given color wins and leaves the preview alone', async () => {
+      const svg = preview('<rect width="75" height="50" fill="#abc"/>')
+      expect(rects(await applyBlur({ backgroundColor: '#f00' }, svg))).toEqual([
+        '#f00',
+        '#abc'
+      ])
+    })
+  })
+
   test('scales the blur to the viewBox', async () => {
     const svg = Buffer.from(
       '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200" viewBox="0 0 75 50"><rect width="9" height="9"/></svg>'

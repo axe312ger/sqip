@@ -2,7 +2,7 @@
 
 > SQIP plugin to add CSS or SVG blur effects to images
 
-Adds a blur effect to SVG output using pure SVG/CSS generation — no external image processing dependencies. Supports modern CSS `filter: blur()` (default) or legacy SVG `feGaussianBlur`. Typically used after a shape-generating plugin (like `primitive` or `pixels`) to smooth the preview image.
+Adds a blur effect to SVG output using pure SVG/CSS generation — no external image processing dependencies. Supports modern CSS `filter: blur()` (default) or legacy SVG `feGaussianBlur`. Typically used after a shape-generating plugin (like `shapes` or `pixels`) to smooth the preview image.
 
 ## Examples
 
@@ -20,12 +20,12 @@ npm install sqip sqip-plugin-blur
 
 ## Options
 
-| Option            | Type          | Default   | CLI Flag                 | Description                                                                                                                                      |
-| ----------------- | ------------- | --------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `blur`            | Number/String | `12`      | `-b`, `--blur-blur`      | Blur radius: a number of px, a px string (`'12px'`) or another CSS length (`'1rem'`, CSS blur only). Negative values are clamped to 0 (no blur). |
-| `legacyBlur`      | Boolean       | `false`   | `--blur-legacyBlur`      | Use SVG `feGaussianBlur` filter instead of CSS `filter: blur()`. Needs a number or px value.                                                     |
-| `styleBlur`       | Boolean       | `false`   | `--blur-styleBlur`       | Put the CSS blur in the `style` attribute instead of the `filter` attribute.                                                                     |
-| `backgroundColor` | String        | `'Muted'` | `--blur-backgroundColor` | Background rectangle color to prevent transparent edges when blurring. Hex value or palette color name.                                          |
+| Option            | Type          | Default  | CLI Flag                 | Description                                                                                                                                                            |
+| ----------------- | ------------- | -------- | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `blur`            | Number/String | `12`     | `-b`, `--blur-blur`      | Blur radius: a number of px, a px string (`'12px'`) or another CSS length (`'1rem'`, CSS blur only). Negative values are clamped to 0 (no blur).                       |
+| `legacyBlur`      | Boolean       | `false`  | `--blur-legacyBlur`      | Use SVG `feGaussianBlur` filter instead of CSS `filter: blur()`. Needs a number or px value.                                                                           |
+| `styleBlur`       | Boolean       | `false`  | `--blur-styleBlur`       | Put the CSS blur in the `style` attribute instead of the `filter` attribute.                                                                                           |
+| `backgroundColor` | String        | `'auto'` | `--blur-backgroundColor` | Color behind the blurred image, so its edges do not fade out. `auto` reuses the background of the preview, or `Muted` if it has none. Hex value or palette color name. |
 
 ### CSS Blur vs Legacy SVG Blur
 
@@ -41,7 +41,7 @@ import { sqip } from 'sqip'
 const result = await sqip({
   input: 'photo.jpg',
   plugins: [
-    'sqip-plugin-primitive',
+    'sqip-plugin-shapes',
     // remove or comment out to disable blur
     { name: 'sqip-plugin-blur', options: { blur: 12 } },
     'sqip-plugin-svgo'
@@ -53,13 +53,13 @@ const result = await sqip({
 
 ```bash
 # Default blur
-sqip -i photo.jpg -p primitive -p blur -p svgo
+sqip -i photo.jpg -p shapes -p blur -p svgo
 
 # Custom blur value
-sqip -i photo.jpg -p primitive -p blur -p svgo -b 6
+sqip -i photo.jpg -p shapes -p blur -p svgo -b 6
 
 # No blur — just omit the blur plugin
-sqip -i photo.jpg -p primitive -p svgo
+sqip -i photo.jpg -p shapes -p svgo
 ```
 
 ## Part of SQIP

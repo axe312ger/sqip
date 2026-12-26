@@ -116,7 +116,7 @@
       {
         "variantName": "sqip-default",
         "category": "placeholder",
-        "title": "SQIP Default",
+        "title": "SQIP Primitive",
         "pluginChain": [
           "primitive",
           "svgo",
@@ -296,7 +296,7 @@
       {
         "variantName": "sqip-default-blur",
         "category": "placeholder-blur",
-        "title": "SQIP Default + Blur",
+        "title": "SQIP Primitive + Blur",
         "pluginChain": [
           "primitive",
           "blur",
@@ -306,9 +306,9 @@
         "fileName": "aaron-burden-151465-unsplash-sqip-default-blur.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 803,
-          "gzipBytes": 423,
-          "brotliBytes": 371
+          "originalBytes": 802,
+          "gzipBytes": 419,
+          "brotliBytes": 369
         },
         "dimensions": {
           "width": 300,
@@ -324,7 +324,7 @@
       {
         "variantName": "sqip-shapes-blur",
         "category": "placeholder-blur",
-        "title": "SQIP Shapes + Blur",
+        "title": "SQIP Default",
         "pluginChain": [
           "shapes",
           "blur",
@@ -334,16 +334,16 @@
         "fileName": "aaron-burden-151465-unsplash-sqip-shapes-blur.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 781,
-          "gzipBytes": 399,
-          "brotliBytes": 352
+          "originalBytes": 714,
+          "gzipBytes": 362,
+          "brotliBytes": 316
         },
         "dimensions": {
           "width": 300,
           "height": 225
         },
-        "processTimeMs": 468,
-        "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    'shapes',\n    'blur',\n    'svgo',\n    'data-uri',\n  ],\n})",
+        "processTimeMs": 241,
+        "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({ input: 'image.jpg' })",
         "dependencies": [
           "sharp"
         ]
@@ -415,9 +415,9 @@
         "fileName": "aaron-burden-151465-unsplash-sqip-triangle-blur.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 1498,
-          "gzipBytes": 538,
-          "brotliBytes": 487
+          "originalBytes": 1529,
+          "gzipBytes": 555,
+          "brotliBytes": 501
         },
         "dimensions": {
           "width": 300,
@@ -443,9 +443,9 @@
         "fileName": "aaron-burden-151465-unsplash-sqip-primitive-circles-blur.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 1717,
-          "gzipBytes": 591,
-          "brotliBytes": 504
+          "originalBytes": 1659,
+          "gzipBytes": 582,
+          "brotliBytes": 486
         },
         "dimensions": {
           "width": 300,
@@ -763,9 +763,9 @@
         "fileName": "aaron-burden-151465-unsplash-blur-none.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 905,
-          "gzipBytes": 377,
-          "brotliBytes": 335
+          "originalBytes": 781,
+          "gzipBytes": 391,
+          "brotliBytes": 350
         },
         "dimensions": {
           "width": 300,
@@ -791,9 +791,9 @@
         "fileName": "aaron-burden-151465-unsplash-blur-legacy.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 1112,
-          "gzipBytes": 514,
-          "brotliBytes": 450
+          "originalBytes": 988,
+          "gzipBytes": 520,
+          "brotliBytes": 459
         },
         "dimensions": {
           "width": 300,
@@ -819,9 +819,9 @@
         "fileName": "aaron-burden-151465-unsplash-blur-css.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 999,
-          "gzipBytes": 413,
-          "brotliBytes": 359
+          "originalBytes": 826,
+          "gzipBytes": 410,
+          "brotliBytes": 358
         },
         "dimensions": {
           "width": 300,
@@ -846,9 +846,9 @@
         "fileName": "aaron-burden-151465-unsplash-blur-browser.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 905,
-          "gzipBytes": 377,
-          "brotliBytes": 335
+          "originalBytes": 781,
+          "gzipBytes": 391,
+          "brotliBytes": 350
         },
         "dimensions": {
           "width": 300,
@@ -1004,7 +1004,7 @@
       {
         "variantName": "sqip-default",
         "category": "placeholder",
-        "title": "SQIP Default",
+        "title": "SQIP Primitive",
         "pluginChain": [
           "primitive",
           "svgo",
@@ -1184,7 +1184,7 @@
       {
         "variantName": "sqip-default-blur",
         "category": "placeholder-blur",
-        "title": "SQIP Default + Blur",
+        "title": "SQIP Primitive + Blur",
         "pluginChain": [
           "primitive",
           "blur",
@@ -1194,9 +1194,9 @@
         "fileName": "anthony-esau-173126-unsplash-sqip-default-blur.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 878,
-          "gzipBytes": 410,
-          "brotliBytes": 375
+          "originalBytes": 766,
+          "gzipBytes": 399,
+          "brotliBytes": 352
         },
         "dimensions": {
           "width": 300,
@@ -1212,7 +1212,7 @@
       {
         "variantName": "sqip-shapes-blur",
         "category": "placeholder-blur",
-        "title": "SQIP Shapes + Blur",
+        "title": "SQIP Default",
         "pluginChain": [
           "shapes",
           "blur",
@@ -1222,16 +1222,16 @@
         "fileName": "anthony-esau-173126-unsplash-sqip-shapes-blur.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 774,
-          "gzipBytes": 400,
-          "brotliBytes": 355
+          "originalBytes": 707,
+          "gzipBytes": 363,
+          "brotliBytes": 316
         },
         "dimensions": {
           "width": 300,
           "height": 225
         },
-        "processTimeMs": 262,
-        "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    'shapes',\n    'blur',\n    'svgo',\n    'data-uri',\n  ],\n})",
+        "processTimeMs": 291,
+        "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({ input: 'image.jpg' })",
         "dependencies": [
           "sharp"
         ]
@@ -1303,9 +1303,9 @@
         "fileName": "anthony-esau-173126-unsplash-sqip-triangle-blur.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 1527,
-          "gzipBytes": 542,
-          "brotliBytes": 488
+          "originalBytes": 1532,
+          "gzipBytes": 548,
+          "brotliBytes": 496
         },
         "dimensions": {
           "width": 300,
@@ -1331,9 +1331,9 @@
         "fileName": "anthony-esau-173126-unsplash-sqip-primitive-circles-blur.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 1702,
-          "gzipBytes": 563,
-          "brotliBytes": 469
+          "originalBytes": 1637,
+          "gzipBytes": 541,
+          "brotliBytes": 460
         },
         "dimensions": {
           "width": 300,
@@ -1651,9 +1651,9 @@
         "fileName": "anthony-esau-173126-unsplash-blur-none.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 808,
-          "gzipBytes": 382,
-          "brotliBytes": 340
+          "originalBytes": 776,
+          "gzipBytes": 410,
+          "brotliBytes": 368
         },
         "dimensions": {
           "width": 300,
@@ -1679,9 +1679,9 @@
         "fileName": "anthony-esau-173126-unsplash-blur-legacy.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 1015,
-          "gzipBytes": 509,
-          "brotliBytes": 446
+          "originalBytes": 983,
+          "gzipBytes": 538,
+          "brotliBytes": 469
         },
         "dimensions": {
           "width": 300,
@@ -1707,9 +1707,9 @@
         "fileName": "anthony-esau-173126-unsplash-blur-css.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 902,
-          "gzipBytes": 411,
-          "brotliBytes": 366
+          "originalBytes": 821,
+          "gzipBytes": 433,
+          "brotliBytes": 380
         },
         "dimensions": {
           "width": 300,
@@ -1734,9 +1734,9 @@
         "fileName": "anthony-esau-173126-unsplash-blur-browser.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 808,
-          "gzipBytes": 382,
-          "brotliBytes": 340
+          "originalBytes": 776,
+          "gzipBytes": 410,
+          "brotliBytes": 368
         },
         "dimensions": {
           "width": 300,
@@ -1892,7 +1892,7 @@
       {
         "variantName": "sqip-default",
         "category": "placeholder",
-        "title": "SQIP Default",
+        "title": "SQIP Primitive",
         "pluginChain": [
           "primitive",
           "svgo",
@@ -2072,7 +2072,7 @@
       {
         "variantName": "sqip-default-blur",
         "category": "placeholder-blur",
-        "title": "SQIP Default + Blur",
+        "title": "SQIP Primitive + Blur",
         "pluginChain": [
           "primitive",
           "blur",
@@ -2082,9 +2082,9 @@
         "fileName": "aron-visuals-974734-unsplash-sqip-default-blur.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 905,
-          "gzipBytes": 424,
-          "brotliBytes": 386
+          "originalBytes": 811,
+          "gzipBytes": 388,
+          "brotliBytes": 340
         },
         "dimensions": {
           "width": 298,
@@ -2100,7 +2100,7 @@
       {
         "variantName": "sqip-shapes-blur",
         "category": "placeholder-blur",
-        "title": "SQIP Shapes + Blur",
+        "title": "SQIP Default",
         "pluginChain": [
           "shapes",
           "blur",
@@ -2110,16 +2110,16 @@
         "fileName": "aron-visuals-974734-unsplash-sqip-shapes-blur.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 783,
-          "gzipBytes": 410,
-          "brotliBytes": 356
+          "originalBytes": 716,
+          "gzipBytes": 377,
+          "brotliBytes": 324
         },
         "dimensions": {
           "width": 300,
           "height": 375
         },
-        "processTimeMs": 400,
-        "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    'shapes',\n    'blur',\n    'svgo',\n    'data-uri',\n  ],\n})",
+        "processTimeMs": 333,
+        "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({ input: 'image.jpg' })",
         "dependencies": [
           "sharp"
         ]
@@ -2191,9 +2191,9 @@
         "fileName": "aron-visuals-974734-unsplash-sqip-triangle-blur.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 1482,
-          "gzipBytes": 545,
-          "brotliBytes": 489
+          "originalBytes": 1503,
+          "gzipBytes": 550,
+          "brotliBytes": 488
         },
         "dimensions": {
           "width": 300,
@@ -2219,9 +2219,9 @@
         "fileName": "aron-visuals-974734-unsplash-sqip-primitive-circles-blur.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 1681,
-          "gzipBytes": 581,
-          "brotliBytes": 483
+          "originalBytes": 1630,
+          "gzipBytes": 570,
+          "brotliBytes": 475
         },
         "dimensions": {
           "width": 298,
@@ -2539,9 +2539,9 @@
         "fileName": "aron-visuals-974734-unsplash-blur-none.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 746,
-          "gzipBytes": 391,
-          "brotliBytes": 355
+          "originalBytes": 773,
+          "gzipBytes": 374,
+          "brotliBytes": 331
         },
         "dimensions": {
           "width": 298,
@@ -2567,9 +2567,9 @@
         "fileName": "aron-visuals-974734-unsplash-blur-legacy.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 953,
-          "gzipBytes": 519,
-          "brotliBytes": 463
+          "originalBytes": 980,
+          "gzipBytes": 500,
+          "brotliBytes": 438
         },
         "dimensions": {
           "width": 298,
@@ -2595,9 +2595,9 @@
         "fileName": "aron-visuals-974734-unsplash-blur-css.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 840,
-          "gzipBytes": 420,
-          "brotliBytes": 383
+          "originalBytes": 818,
+          "gzipBytes": 396,
+          "brotliBytes": 351
         },
         "dimensions": {
           "width": 298,
@@ -2622,9 +2622,9 @@
         "fileName": "aron-visuals-974734-unsplash-blur-browser.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 746,
-          "gzipBytes": 391,
-          "brotliBytes": 355
+          "originalBytes": 773,
+          "gzipBytes": 374,
+          "brotliBytes": 331
         },
         "dimensions": {
           "width": 298,
@@ -2780,7 +2780,7 @@
       {
         "variantName": "sqip-default",
         "category": "placeholder",
-        "title": "SQIP Default",
+        "title": "SQIP Primitive",
         "pluginChain": [
           "primitive",
           "svgo",
@@ -2960,7 +2960,7 @@
       {
         "variantName": "sqip-default-blur",
         "category": "placeholder-blur",
-        "title": "SQIP Default + Blur",
+        "title": "SQIP Primitive + Blur",
         "pluginChain": [
           "primitive",
           "blur",
@@ -2970,9 +2970,9 @@
         "fileName": "beach-sqip-default-blur.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 810,
-          "gzipBytes": 429,
-          "brotliBytes": 388
+          "originalBytes": 775,
+          "gzipBytes": 426,
+          "brotliBytes": 383
         },
         "dimensions": {
           "width": 300,
@@ -2988,7 +2988,7 @@
       {
         "variantName": "sqip-shapes-blur",
         "category": "placeholder-blur",
-        "title": "SQIP Shapes + Blur",
+        "title": "SQIP Default",
         "pluginChain": [
           "shapes",
           "blur",
@@ -2998,16 +2998,16 @@
         "fileName": "beach-sqip-shapes-blur.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 789,
-          "gzipBytes": 416,
-          "brotliBytes": 365
+          "originalBytes": 722,
+          "gzipBytes": 385,
+          "brotliBytes": 327
         },
         "dimensions": {
           "width": 300,
           "height": 188
         },
-        "processTimeMs": 156,
-        "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    'shapes',\n    'blur',\n    'svgo',\n    'data-uri',\n  ],\n})",
+        "processTimeMs": 177,
+        "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({ input: 'image.jpg' })",
         "dependencies": [
           "sharp"
         ]
@@ -3080,8 +3080,8 @@
         "resultFileType": "svg",
         "sizes": {
           "originalBytes": 1542,
-          "gzipBytes": 554,
-          "brotliBytes": 496
+          "gzipBytes": 553,
+          "brotliBytes": 494
         },
         "dimensions": {
           "width": 300,
@@ -3107,9 +3107,9 @@
         "fileName": "beach-sqip-primitive-circles-blur.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 1703,
-          "gzipBytes": 576,
-          "brotliBytes": 465
+          "originalBytes": 1655,
+          "gzipBytes": 562,
+          "brotliBytes": 460
         },
         "dimensions": {
           "width": 300,
@@ -3427,9 +3427,9 @@
         "fileName": "beach-blur-none.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 806,
-          "gzipBytes": 391,
-          "brotliBytes": 354
+          "originalBytes": 744,
+          "gzipBytes": 402,
+          "brotliBytes": 360
         },
         "dimensions": {
           "width": 300,
@@ -3455,9 +3455,9 @@
         "fileName": "beach-blur-legacy.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 1013,
-          "gzipBytes": 521,
-          "brotliBytes": 458
+          "originalBytes": 951,
+          "gzipBytes": 531,
+          "brotliBytes": 464
         },
         "dimensions": {
           "width": 300,
@@ -3483,9 +3483,9 @@
         "fileName": "beach-blur-css.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 900,
-          "gzipBytes": 422,
-          "brotliBytes": 383
+          "originalBytes": 789,
+          "gzipBytes": 425,
+          "brotliBytes": 374
         },
         "dimensions": {
           "width": 300,
@@ -3510,9 +3510,9 @@
         "fileName": "beach-blur-browser.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 806,
-          "gzipBytes": 391,
-          "brotliBytes": 354
+          "originalBytes": 744,
+          "gzipBytes": 402,
+          "brotliBytes": 360
         },
         "dimensions": {
           "width": 300,
@@ -3668,7 +3668,7 @@
       {
         "variantName": "sqip-default",
         "category": "placeholder",
-        "title": "SQIP Default",
+        "title": "SQIP Primitive",
         "pluginChain": [
           "primitive",
           "svgo",
@@ -3848,7 +3848,7 @@
       {
         "variantName": "sqip-default-blur",
         "category": "placeholder-blur",
-        "title": "SQIP Default + Blur",
+        "title": "SQIP Primitive + Blur",
         "pluginChain": [
           "primitive",
           "blur",
@@ -3858,9 +3858,9 @@
         "fileName": "eric-marty-780304-unsplash-sqip-default-blur.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 751,
-          "gzipBytes": 415,
-          "brotliBytes": 368
+          "originalBytes": 761,
+          "gzipBytes": 405,
+          "brotliBytes": 365
         },
         "dimensions": {
           "width": 300,
@@ -3876,7 +3876,7 @@
       {
         "variantName": "sqip-shapes-blur",
         "category": "placeholder-blur",
-        "title": "SQIP Shapes + Blur",
+        "title": "SQIP Default",
         "pluginChain": [
           "shapes",
           "blur",
@@ -3886,16 +3886,16 @@
         "fileName": "eric-marty-780304-unsplash-sqip-shapes-blur.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 784,
-          "gzipBytes": 408,
-          "brotliBytes": 367
+          "originalBytes": 717,
+          "gzipBytes": 374,
+          "brotliBytes": 336
         },
         "dimensions": {
           "width": 300,
           "height": 300
         },
-        "processTimeMs": 307,
-        "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    'shapes',\n    'blur',\n    'svgo',\n    'data-uri',\n  ],\n})",
+        "processTimeMs": 321,
+        "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({ input: 'image.jpg' })",
         "dependencies": [
           "sharp"
         ]
@@ -3967,9 +3967,9 @@
         "fileName": "eric-marty-780304-unsplash-sqip-triangle-blur.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 1538,
-          "gzipBytes": 553,
-          "brotliBytes": 500
+          "originalBytes": 1528,
+          "gzipBytes": 548,
+          "brotliBytes": 492
         },
         "dimensions": {
           "width": 300,
@@ -3995,9 +3995,9 @@
         "fileName": "eric-marty-780304-unsplash-sqip-primitive-circles-blur.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 1711,
-          "gzipBytes": 600,
-          "brotliBytes": 495
+          "originalBytes": 1656,
+          "gzipBytes": 586,
+          "brotliBytes": 490
         },
         "dimensions": {
           "width": 300,
@@ -4315,9 +4315,9 @@
         "fileName": "eric-marty-780304-unsplash-blur-none.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 708,
-          "gzipBytes": 385,
-          "brotliBytes": 345
+          "originalBytes": 742,
+          "gzipBytes": 394,
+          "brotliBytes": 357
         },
         "dimensions": {
           "width": 300,
@@ -4343,9 +4343,9 @@
         "fileName": "eric-marty-780304-unsplash-blur-legacy.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 915,
-          "gzipBytes": 516,
-          "brotliBytes": 452
+          "originalBytes": 949,
+          "gzipBytes": 520,
+          "brotliBytes": 461
         },
         "dimensions": {
           "width": 300,
@@ -4371,9 +4371,9 @@
         "fileName": "eric-marty-780304-unsplash-blur-css.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 802,
-          "gzipBytes": 418,
-          "brotliBytes": 369
+          "originalBytes": 787,
+          "gzipBytes": 416,
+          "brotliBytes": 374
         },
         "dimensions": {
           "width": 300,
@@ -4398,9 +4398,9 @@
         "fileName": "eric-marty-780304-unsplash-blur-browser.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 708,
-          "gzipBytes": 385,
-          "brotliBytes": 345
+          "originalBytes": 742,
+          "gzipBytes": 394,
+          "brotliBytes": 357
         },
         "dimensions": {
           "width": 300,
@@ -4556,7 +4556,7 @@
       {
         "variantName": "sqip-default",
         "category": "placeholder",
-        "title": "SQIP Default",
+        "title": "SQIP Primitive",
         "pluginChain": [
           "primitive",
           "svgo",
@@ -4736,7 +4736,7 @@
       {
         "variantName": "sqip-default-blur",
         "category": "placeholder-blur",
-        "title": "SQIP Default + Blur",
+        "title": "SQIP Primitive + Blur",
         "pluginChain": [
           "primitive",
           "blur",
@@ -4746,9 +4746,9 @@
         "fileName": "hashbite-consent-manager-logo-sqip-default-blur.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 795,
-          "gzipBytes": 382,
-          "brotliBytes": 340
+          "originalBytes": 702,
+          "gzipBytes": 385,
+          "brotliBytes": 337
         },
         "dimensions": {
           "width": 300,
@@ -4764,7 +4764,7 @@
       {
         "variantName": "sqip-shapes-blur",
         "category": "placeholder-blur",
-        "title": "SQIP Shapes + Blur",
+        "title": "SQIP Default",
         "pluginChain": [
           "shapes",
           "blur",
@@ -4774,16 +4774,16 @@
         "fileName": "hashbite-consent-manager-logo-sqip-shapes-blur.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 774,
-          "gzipBytes": 393,
-          "brotliBytes": 347
+          "originalBytes": 707,
+          "gzipBytes": 358,
+          "brotliBytes": 307
         },
         "dimensions": {
           "width": 300,
           "height": 300
         },
-        "processTimeMs": 259,
-        "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    'shapes',\n    'blur',\n    'svgo',\n    'data-uri',\n  ],\n})",
+        "processTimeMs": 214,
+        "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({ input: 'image.jpg' })",
         "dependencies": [
           "sharp"
         ]
@@ -4855,9 +4855,9 @@
         "fileName": "hashbite-consent-manager-logo-sqip-triangle-blur.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 1471,
-          "gzipBytes": 450,
-          "brotliBytes": 411
+          "originalBytes": 1287,
+          "gzipBytes": 498,
+          "brotliBytes": 442
         },
         "dimensions": {
           "width": 300,
@@ -4883,9 +4883,9 @@
         "fileName": "hashbite-consent-manager-logo-sqip-primitive-circles-blur.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 1513,
-          "gzipBytes": 523,
-          "brotliBytes": 443
+          "originalBytes": 1479,
+          "gzipBytes": 519,
+          "brotliBytes": 437
         },
         "dimensions": {
           "width": 300,
@@ -5203,8 +5203,8 @@
         "fileName": "hashbite-consent-manager-logo-blur-none.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 707,
-          "gzipBytes": 357,
+          "originalBytes": 641,
+          "gzipBytes": 361,
           "brotliBytes": 319
         },
         "dimensions": {
@@ -5231,9 +5231,9 @@
         "fileName": "hashbite-consent-manager-logo-blur-legacy.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 914,
-          "gzipBytes": 482,
-          "brotliBytes": 419
+          "originalBytes": 848,
+          "gzipBytes": 489,
+          "brotliBytes": 433
         },
         "dimensions": {
           "width": 300,
@@ -5259,9 +5259,9 @@
         "fileName": "hashbite-consent-manager-logo-blur-css.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 801,
-          "gzipBytes": 386,
-          "brotliBytes": 339
+          "originalBytes": 686,
+          "gzipBytes": 382,
+          "brotliBytes": 330
         },
         "dimensions": {
           "width": 300,
@@ -5286,8 +5286,8 @@
         "fileName": "hashbite-consent-manager-logo-blur-browser.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 707,
-          "gzipBytes": 357,
+          "originalBytes": 641,
+          "gzipBytes": 361,
           "brotliBytes": 319
         },
         "dimensions": {
@@ -5444,7 +5444,7 @@
       {
         "variantName": "sqip-default",
         "category": "placeholder",
-        "title": "SQIP Default",
+        "title": "SQIP Primitive",
         "pluginChain": [
           "primitive",
           "svgo",
@@ -5624,7 +5624,7 @@
       {
         "variantName": "sqip-default-blur",
         "category": "placeholder-blur",
-        "title": "SQIP Default + Blur",
+        "title": "SQIP Primitive + Blur",
         "pluginChain": [
           "primitive",
           "blur",
@@ -5634,9 +5634,9 @@
         "fileName": "ian-dooley-298769-unsplash-sqip-default-blur.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 723,
-          "gzipBytes": 387,
-          "brotliBytes": 356
+          "originalBytes": 703,
+          "gzipBytes": 398,
+          "brotliBytes": 351
         },
         "dimensions": {
           "width": 298,
@@ -5652,7 +5652,7 @@
       {
         "variantName": "sqip-shapes-blur",
         "category": "placeholder-blur",
-        "title": "SQIP Shapes + Blur",
+        "title": "SQIP Default",
         "pluginChain": [
           "shapes",
           "blur",
@@ -5662,16 +5662,16 @@
         "fileName": "ian-dooley-298769-unsplash-sqip-shapes-blur.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 773,
-          "gzipBytes": 410,
-          "brotliBytes": 365
+          "originalBytes": 706,
+          "gzipBytes": 375,
+          "brotliBytes": 317
         },
         "dimensions": {
           "width": 300,
           "height": 450
         },
-        "processTimeMs": 1242,
-        "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    'shapes',\n    'blur',\n    'svgo',\n    'data-uri',\n  ],\n})",
+        "processTimeMs": 270,
+        "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({ input: 'image.jpg' })",
         "dependencies": [
           "sharp"
         ]
@@ -5743,9 +5743,9 @@
         "fileName": "ian-dooley-298769-unsplash-sqip-triangle-blur.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 1579,
-          "gzipBytes": 556,
-          "brotliBytes": 484
+          "originalBytes": 1578,
+          "gzipBytes": 528,
+          "brotliBytes": 468
         },
         "dimensions": {
           "width": 300,
@@ -5771,9 +5771,9 @@
         "fileName": "ian-dooley-298769-unsplash-sqip-primitive-circles-blur.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 1699,
-          "gzipBytes": 577,
-          "brotliBytes": 489
+          "originalBytes": 1633,
+          "gzipBytes": 568,
+          "brotliBytes": 463
         },
         "dimensions": {
           "width": 298,
@@ -6091,9 +6091,9 @@
         "fileName": "ian-dooley-298769-unsplash-blur-none.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 630,
-          "gzipBytes": 380,
-          "brotliBytes": 337
+          "originalBytes": 621,
+          "gzipBytes": 365,
+          "brotliBytes": 326
         },
         "dimensions": {
           "width": 298,
@@ -6119,9 +6119,9 @@
         "fileName": "ian-dooley-298769-unsplash-blur-legacy.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 837,
-          "gzipBytes": 506,
-          "brotliBytes": 443
+          "originalBytes": 828,
+          "gzipBytes": 494,
+          "brotliBytes": 438
         },
         "dimensions": {
           "width": 298,
@@ -6147,9 +6147,9 @@
         "fileName": "ian-dooley-298769-unsplash-blur-css.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 724,
-          "gzipBytes": 408,
-          "brotliBytes": 360
+          "originalBytes": 666,
+          "gzipBytes": 387,
+          "brotliBytes": 343
         },
         "dimensions": {
           "width": 298,
@@ -6174,9 +6174,9 @@
         "fileName": "ian-dooley-298769-unsplash-blur-browser.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 630,
-          "gzipBytes": 380,
-          "brotliBytes": 337
+          "originalBytes": 621,
+          "gzipBytes": 365,
+          "brotliBytes": 326
         },
         "dimensions": {
           "width": 298,
@@ -6332,7 +6332,7 @@
       {
         "variantName": "sqip-default",
         "category": "placeholder",
-        "title": "SQIP Default",
+        "title": "SQIP Primitive",
         "pluginChain": [
           "primitive",
           "svgo",
@@ -6512,7 +6512,7 @@
       {
         "variantName": "sqip-default-blur",
         "category": "placeholder-blur",
-        "title": "SQIP Default + Blur",
+        "title": "SQIP Primitive + Blur",
         "pluginChain": [
           "primitive",
           "blur",
@@ -6522,9 +6522,9 @@
         "fileName": "mona-lisa-sqip-default-blur.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 835,
-          "gzipBytes": 425,
-          "brotliBytes": 387
+          "originalBytes": 807,
+          "gzipBytes": 411,
+          "brotliBytes": 363
         },
         "dimensions": {
           "width": 300,
@@ -6540,7 +6540,7 @@
       {
         "variantName": "sqip-shapes-blur",
         "category": "placeholder-blur",
-        "title": "SQIP Shapes + Blur",
+        "title": "SQIP Default",
         "pluginChain": [
           "shapes",
           "blur",
@@ -6550,16 +6550,16 @@
         "fileName": "mona-lisa-sqip-shapes-blur.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 804,
-          "gzipBytes": 422,
-          "brotliBytes": 374
+          "originalBytes": 737,
+          "gzipBytes": 390,
+          "brotliBytes": 334
         },
         "dimensions": {
           "width": 300,
           "height": 447
         },
-        "processTimeMs": 961,
-        "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    'shapes',\n    'blur',\n    'svgo',\n    'data-uri',\n  ],\n})",
+        "processTimeMs": 278,
+        "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({ input: 'image.jpg' })",
         "dependencies": [
           "sharp"
         ]
@@ -6631,9 +6631,9 @@
         "fileName": "mona-lisa-sqip-triangle-blur.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 1520,
-          "gzipBytes": 562,
-          "brotliBytes": 515
+          "originalBytes": 1510,
+          "gzipBytes": 554,
+          "brotliBytes": 504
         },
         "dimensions": {
           "width": 300,
@@ -6659,9 +6659,9 @@
         "fileName": "mona-lisa-sqip-primitive-circles-blur.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 1685,
-          "gzipBytes": 580,
-          "brotliBytes": 485
+          "originalBytes": 1637,
+          "gzipBytes": 564,
+          "brotliBytes": 473
         },
         "dimensions": {
           "width": 300,
@@ -6979,9 +6979,9 @@
         "fileName": "mona-lisa-blur-none.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 738,
-          "gzipBytes": 383,
-          "brotliBytes": 342
+          "originalBytes": 705,
+          "gzipBytes": 385,
+          "brotliBytes": 345
         },
         "dimensions": {
           "width": 300,
@@ -7007,9 +7007,9 @@
         "fileName": "mona-lisa-blur-legacy.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 945,
+          "originalBytes": 912,
           "gzipBytes": 511,
-          "brotliBytes": 456
+          "brotliBytes": 451
         },
         "dimensions": {
           "width": 300,
@@ -7035,9 +7035,9 @@
         "fileName": "mona-lisa-blur-css.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 832,
-          "gzipBytes": 413,
-          "brotliBytes": 365
+          "originalBytes": 750,
+          "gzipBytes": 407,
+          "brotliBytes": 357
         },
         "dimensions": {
           "width": 300,
@@ -7062,9 +7062,9 @@
         "fileName": "mona-lisa-blur-browser.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 738,
-          "gzipBytes": 383,
-          "brotliBytes": 342
+          "originalBytes": 705,
+          "gzipBytes": 385,
+          "brotliBytes": 345
         },
         "dimensions": {
           "width": 300,
