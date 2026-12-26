@@ -65,15 +65,21 @@ function takeBackground(svg: Element): string | undefined {
     Number(svg.getAttribute('width')),
     Number(svg.getAttribute('height'))
   ]
-  const covers = (side: 'width' | 'height', size: number) => {
-    const value = rect.getAttribute(side) ?? ''
-    return value === '100%' || (size > 0 && Number(value) >= size)
+  // `size` is NaN or 0 when unknown, then only 100% counts
+  const covers = (
+    axis: 'x' | 'y',
+    side: 'width' | 'height',
+    start: number,
+    size: number
+  ) => {
+    const from = Number(rect.getAttribute(axis) ?? 0)
+    const length = rect.getAttribute(side) ?? ''
+    if (length === '100%') return from === start
+    return size > 0 && from <= start && from + Number(length) >= start + size
   }
   if (
-    Number(rect.getAttribute('x') ?? 0) > x ||
-    Number(rect.getAttribute('y') ?? 0) > y ||
-    !covers('width', viewWidth) ||
-    !covers('height', viewHeight)
+    !covers('x', 'width', x, viewWidth) ||
+    !covers('y', 'height', y, viewHeight)
   ) {
     return
   }

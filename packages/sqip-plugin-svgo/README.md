@@ -12,12 +12,12 @@ npm install sqip sqip-plugin-svgo
 
 ## Options
 
-| Option           | Type    | Default            | Description                                                          |
-| ---------------- | ------- | ------------------ | -------------------------------------------------------------------- |
-| `multipass`      | Boolean | `true`             | Run multiple optimization passes for better compression              |
-| `floatPrecision` | Number  | `1`                | Decimal precision for floating-point values (lower = smaller SVG)    |
-| `plugins`        | Array   | *(built-in preset)* | Array of SVGO plugin configurations (see [SVGO docs](https://github.com/svg/svgo#built-in-plugins)) |
-| `colorLevels`    | Number  | *(off)*            | Snap every colour to this many levels per channel (2–256). `16` gives the nearest `#rgb`. Not passed to SVGO. |
+| Option           | Type    | Default             | Description                                                                                                   |
+| ---------------- | ------- | ------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `multipass`      | Boolean | `true`              | Run multiple optimization passes for better compression                                                       |
+| `floatPrecision` | Number  | `1`                 | Decimal precision for floating-point values (lower = smaller SVG)                                             |
+| `plugins`        | Array   | _(built-in preset)_ | Array of SVGO plugin configurations (see [SVGO docs](https://github.com/svg/svgo#built-in-plugins))           |
+| `colorLevels`    | Number  | _(off)_             | Snap every colour to this many levels per channel (2–256). `16` gives the nearest `#rgb`. Not passed to SVGO. |
 
 The built-in plugin preset is tuned for maximum compression of SQIP-generated SVGs. You can override it by passing your own `plugins` array.
 
@@ -37,36 +37,32 @@ import { sqip } from 'sqip'
 // Default SVGO settings
 const result = await sqip({
   input: 'photo.jpg',
-  plugins: [
-    'sqip-plugin-primitive',
-    'sqip-plugin-blur',
-    'sqip-plugin-svgo',
-  ],
+  plugins: ['sqip-plugin-shapes', 'sqip-plugin-blur', 'sqip-plugin-svgo']
 })
 
 // Custom SVGO settings
 const custom = await sqip({
   input: 'photo.jpg',
   plugins: [
-    'sqip-plugin-primitive',
+    'sqip-plugin-shapes',
     {
       name: 'sqip-plugin-svgo',
       options: {
         multipass: true,
-        floatPrecision: 2,
-      },
-    },
-  ],
+        floatPrecision: 2
+      }
+    }
+  ]
 })
 ```
 
 ### CLI
 
 ```bash
-sqip -i photo.jpg -p primitive -p blur -p svgo
+sqip -i photo.jpg -p shapes -p blur -p svgo
 
 # with colour quantisation
-sqip -i photo.jpg -p primitive -p blur -p svgo --svgo-colorLevels 16
+sqip -i photo.jpg -p shapes -p blur -p svgo --svgo-colorLevels 16
 ```
 
 ## Part of SQIP

@@ -140,7 +140,7 @@ describe('blur options', () => {
     test.each([
       '<rect width="75" height="50" fill="#abc"/>',
       '<rect width="100%" height="100%" fill="#abc"/>',
-      '<rect x="0" y="0" width="80" height="50" fill="#abc"/>'
+      '<rect x="-2" y="0" width="80" height="50" fill="#abc"/>'
     ])('reuses the background of the preview once: %s', async (rect) => {
       expect(rects(await applyBlur({}, preview(rect)))).toEqual(['#abc'])
     })
@@ -148,6 +148,7 @@ describe('blur options', () => {
     test.each([
       '<rect width="74" height="50" fill="#abc"/>',
       '<rect x="1" width="75" height="50" fill="#abc"/>',
+      '<rect x="-10" width="75" height="50" fill="#abc"/>',
       '<rect width="75" height="50" fill="#abc" fill-opacity=".5"/>',
       '<rect width="75" height="50" fill="#abcd"/>'
     ])('keeps anything else and uses Muted: %s', async (rect) => {

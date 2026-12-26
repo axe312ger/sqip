@@ -49,7 +49,7 @@ Run: `node benchmark/sqip-vs-lqip/run.ts`, 2026-12-25, on beta.5 (origin/master 
 - **Photos (25):** the 11 photos in `demo/public/original` and 14 Unsplash photos picked to vary the subject (face, landscape, food, product, dark night city, bright beach, busy crowd, plain wall, forest, flower close-up, cat, architecture, desert, coffee).
   - Credits, provenance, licence and checksums: `CREDITS.md`, `photos.json`.
   - All methods start from the same committed ~1200 px WebP copies (`demo-app/public/compare-photos`). `download.ts` rebuilds them and checks the sha256 of every original and every Unsplash download.
-- **Methods (65, `config.ts`):**
+- **Methods (66, `config.ts`):**
   - **LQIP:** 8, 12, 16 and 32 px wide, in WebP, JPEG, AVIF and PNG (quality 50 for the lossy formats). They are made with sharp and embedded as `data:` URIs, with the base64 overhead included.
   - **blurhash:** 4×3 components. Decoding needs JavaScript: one inline script (the package's `decode` bundled with esbuild, `corpus/blurhash-decoder.js`) fills a 32 px `<canvas>` per image. The script is counted once per page.
   - **SQIP A (blurred):**

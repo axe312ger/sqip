@@ -27,7 +27,7 @@ await sqip({
 })
 ```
 
-On the command line: `sqip -i photo.jpg -p primitive -p blur -p svgo`
+On the command line, install it next to the CLI: `npm install -g sqip-plugin-primitive`, then `sqip -i photo.jpg -p primitive -p blur -p svgo`
 
 **old API**:
 

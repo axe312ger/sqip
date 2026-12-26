@@ -93,7 +93,7 @@ function showHelp({ optionList }: { optionList: SqipCliOptionDefinition[] }) {
 $ sqip --input /path/to/input.jpg
 
 Save input.jpg as result.svg with 25 shapes and no blur
-$ sqip -i input.jpg -n 25 -b 0 -o result.svg
+$ sqip -i input.jpg --shapes-numberOfShapes 25 -b 0 -o result.svg
 
 Process an image from stdin
 $ curl -s https://example.com/image.jpg | sqip -p pixels blur svgo

@@ -2,7 +2,7 @@
 
 > SQIP plugin to add CSS or SVG blur effects to images
 
-Adds a blur effect to SVG output using pure SVG/CSS generation — no external image processing dependencies. Supports modern CSS `filter: blur()` (default) or legacy SVG `feGaussianBlur`. Typically used after a shape-generating plugin (like `primitive` or `pixels`) to smooth the preview image.
+Adds a blur effect to SVG output using pure SVG/CSS generation — no external image processing dependencies. Supports modern CSS `filter: blur()` (default) or legacy SVG `feGaussianBlur`. Typically used after a shape-generating plugin (like `shapes` or `pixels`) to smooth the preview image.
 
 ## Examples
 
@@ -41,7 +41,7 @@ import { sqip } from 'sqip'
 const result = await sqip({
   input: 'photo.jpg',
   plugins: [
-    'sqip-plugin-primitive',
+    'sqip-plugin-shapes',
     // remove or comment out to disable blur
     { name: 'sqip-plugin-blur', options: { blur: 12 } },
     'sqip-plugin-svgo'
@@ -53,13 +53,13 @@ const result = await sqip({
 
 ```bash
 # Default blur
-sqip -i photo.jpg -p primitive -p blur -p svgo
+sqip -i photo.jpg -p shapes -p blur -p svgo
 
 # Custom blur value
-sqip -i photo.jpg -p primitive -p blur -p svgo -b 6
+sqip -i photo.jpg -p shapes -p blur -p svgo -b 6
 
 # No blur — just omit the blur plugin
-sqip -i photo.jpg -p primitive -p svgo
+sqip -i photo.jpg -p shapes -p svgo
 ```
 
 ## Part of SQIP
