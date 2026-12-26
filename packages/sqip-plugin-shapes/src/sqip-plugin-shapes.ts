@@ -5,6 +5,7 @@ import {
   SqipImageMetadata,
   SqipPlugin,
   SqipPluginOptions,
+  type ShapeSource,
   loadShape,
   parseColor
 } from 'sqip'
@@ -64,6 +65,8 @@ interface ShapesOptions extends PluginOptions {
   shape?: ShapeType
   /** Shape "custom": path to an .svg file, SVG markup or path data */
   path?: string
+  /** Shape "custom": never stretch it */
+  keepProportions?: boolean
   /** 0 = auto per shape, 1–255 = fixed */
   alpha?: number
   /** "auto" (mean colour), palette name or hex */
@@ -76,6 +79,7 @@ interface ShapesConfig extends PluginOptions {
   numberOfShapes: number
   shape: ShapeType
   path: string
+  keepProportions: boolean
   alpha: number
   background: string
   quality: Quality
@@ -90,6 +94,7 @@ const DEFAULTS: ShapesConfig = {
   numberOfShapes: 8,
   shape: 'combo',
   path: '',
+  keepProportions: false,
   alpha: 0,
   background: 'auto',
   quality: 'balanced',
@@ -142,6 +147,16 @@ function validate(options: ShapesConfig): void {
   }
 }
 
+/** The elements are normalised to a square, only the symbol knows the size. */
+function ratioOf({ symbol }: ShapeSource): number {
+  const viewBox = /viewBox="([^"]+)"/.exec(symbol)?.[1].split(/[\s,]+/) ?? []
+  const ratio = Number(viewBox[2]) / Number(viewBox[3])
+  if (!(ratio > 0 && Number.isFinite(ratio))) {
+    throw new Error('Could not read the proportions of the custom shape')
+  }
+  return ratio
+}
+
 export default class ShapesPlugin extends SqipPlugin {
   static get cliOptions(): SqipCliOptionDefinition[] {
     return [
@@ -163,6 +178,13 @@ export default class ShapesPlugin extends SqipPlugin {
         description:
           'Shape for "custom": a path to an .svg file, SVG markup or raw SVG path data',
         defaultValue: DEFAULTS.path
+      },
+      {
+        name: 'keepProportions',
+        type: Boolean,
+        description:
+          'Keep the proportions of a "custom" shape instead of stretching it to fit',
+        defaultValue: DEFAULTS.keepProportions
       },
       {
         name: 'alpha',
@@ -239,6 +261,7 @@ export default class ShapesPlugin extends SqipPlugin {
       kinds: shape === 'combo' ? COMBO : [shape],
       alphas: alpha ? [Math.round((alpha / 255) * 1000) / 1000] : AUTO_ALPHAS,
       custom: custom && custom.elements,
+      ratio: custom && this.options.keepProportions ? ratioOf(custom) : null,
       random: mulberry32(seed)
     })
     const shapes = search.place(levels, numberOfShapes, backgroundRgb, preset)

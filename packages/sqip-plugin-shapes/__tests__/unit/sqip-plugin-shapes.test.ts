@@ -81,6 +81,7 @@ describe('sqip-plugin-shapes options', () => {
       'numberOfShapes',
       'shape',
       'path',
+      'keepProportions',
       'alpha',
       'background',
       'quality',
@@ -194,6 +195,32 @@ describe('sqip-plugin-shapes output', () => {
       expect($('ellipse[transform]')).toHaveLength(0)
     }
   })
+
+  it.each(['fast', 'balanced'] as const)(
+    'keepProportions never stretches a custom shape (%s)',
+    async (quality) => {
+      const boxes = async (keepProportions: boolean) => {
+        const { $ } = await run({
+          shape: 'custom',
+          path: 'M0 0H60V20H0Z',
+          quality,
+          keepProportions
+        })
+        return $('use')
+          .get()
+          .map(({ attribs }) => [Number(attribs.width), Number(attribs.height)])
+      }
+      const kept = await boxes(true)
+      expect(kept.length).toBeGreaterThan(3)
+      for (const [width, height] of kept) {
+        // Sizes are rounded to tenths of half the side
+        expect(Math.abs(width - 3 * height)).toBeLessThan(0.5)
+      }
+      expect(
+        (await boxes(false)).some(([w, h]) => Math.abs(w - 3 * h) > 2)
+      ).toBe(true)
+    }
+  )
 
   it('draws a custom path once and reuses it', async () => {
     const { $, buffer } = await run({

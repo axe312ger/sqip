@@ -513,15 +513,16 @@ Runs after a plugin that generates shapes, like pixels, primitive, triangle or s
 <details>
 <summary><strong>sqip-plugin-shapes</strong> — Fitted shapes without external binaries</summary>
 
-| Option           | Type   | Default      | CLI Flag | Description                                                         |
-| ---------------- | ------ | ------------ | -------- | ------------------------------------------------------------------- |
-| `numberOfShapes` | Number | `8`          |          | The number of shapes to use                                         |
-| `shape`          | String | `'combo'`    |          | combo, triangle, rect, ellipse, rotatedellipse, polygon or custom   |
-| `path`           | String | `''`         |          | `.svg` file, SVG markup or path data for `shape: 'custom'`          |
-| `alpha`          | Number | `0`          |          | Shape alpha 1–255, or 0 to pick it per shape                        |
-| `background`     | String | `'auto'`     |          | `auto` (mean color), palette color name or hex (`#rrggbb00` = none) |
-| `quality`        | String | `'balanced'` |          | fast, balanced or best                                              |
-| `seed`           | Number | `1`          |          | Seed for deterministic output                                       |
+| Option            | Type    | Default      | CLI Flag | Description                                                         |
+| ----------------- | ------- | ------------ | -------- | ------------------------------------------------------------------- |
+| `numberOfShapes`  | Number  | `8`          |          | The number of shapes to use                                         |
+| `shape`           | String  | `'combo'`    |          | combo, triangle, rect, ellipse, rotatedellipse, polygon or custom   |
+| `path`            | String  | `''`         |          | `.svg` file, SVG markup or path data for `shape: 'custom'`          |
+| `keepProportions` | Boolean | `false`      |          | Never stretch a `shape: 'custom'`                                   |
+| `alpha`           | Number  | `0`          |          | Shape alpha 1–255, or 0 to pick it per shape                        |
+| `background`      | String  | `'auto'`     |          | `auto` (mean color), palette color name or hex (`#rrggbb00` = none) |
+| `quality`         | String  | `'balanced'` |          | fast, balanced or best                                              |
+| `seed`            | Number  | `1`          |          | Seed for deterministic output                                       |
 
 See the [plugin README](https://github.com/axe312ger/sqip/tree/master/packages/sqip-plugin-shapes#readme) for benchmark results against the other generators.
 
@@ -561,12 +562,12 @@ No configuration options. Converts the SVG output to a Data URI string, availabl
 <details>
 <summary><strong>sqip-plugin-pixels</strong> — Pixelated placeholder</summary>
 
-| Option            | Type    | Default    | Description                                                                    |
-| ----------------- | ------- | ---------- | ------------------------------------------------------------------------------ |
-| `pixels`          | Number  | `8`        | Number of pixels on the longer axis (integer, at least 1)                      |
-| `cellRatio`       | Number  | `1`        | Width to height ratio of a pixel, `0.125` to `8` (`2` wide, `0.5` tall)        |
-| `merge`           | Boolean | `true`     | Merge neighbouring pixels of the same color; `false` keeps one rect per pixel  |
-| `backgroundColor` | String  | `'DETECT'` | Transparent pixel color (hex with alpha or palette color name)                 |
+| Option            | Type    | Default    | Description                                                                   |
+| ----------------- | ------- | ---------- | ----------------------------------------------------------------------------- |
+| `pixels`          | Number  | `8`        | Number of pixels on the longer axis (integer, at least 1)                     |
+| `cellRatio`       | Number  | `1`        | Width to height ratio of a pixel, `0.125` to `8` (`2` wide, `0.5` tall)       |
+| `merge`           | Boolean | `true`     | Merge neighbouring pixels of the same color; `false` keeps one rect per pixel |
+| `backgroundColor` | String  | `'DETECT'` | Transparent pixel color (hex with alpha or palette color name)                |
 
 </details>
 

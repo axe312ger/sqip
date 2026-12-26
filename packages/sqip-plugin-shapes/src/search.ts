@@ -39,6 +39,8 @@ export interface SearchOptions {
   kinds: ShapeKind[]
   alphas: number[]
   custom: ShapeElement[] | null
+  /** Width to height ratio every custom shape keeps, null stretches freely */
+  ratio: number | null
   random: Random
 }
 
@@ -67,7 +69,9 @@ export class ShapeSearch {
     for (let n = 0; n < count; n++) {
       let found = this.search(levels[0], preset.ages[0], preset)
       for (let l = 1; l < levels.length && found; l++) {
-        const shape = scaleShape(found[0], levels[l].size / levels[l - 1].size)
+        const shape = this.keepRatio(
+          scaleShape(found[0], levels[l].size / levels[l - 1].size)
+        )
         const evaluation = this.score(levels[l], shape)
         found = evaluation
           ? this.climb(levels[l], shape, evaluation, preset.ages[l])
@@ -120,6 +124,19 @@ export class ShapeSearch {
     return result
   }
 
+  /** Same area, but with the proportions of the custom shape. */
+  private keepRatio(shape: Shape): Shape {
+    const { ratio } = this.options
+    if (ratio === null || shape.kind !== 'custom') return shape
+    const p = shape.p.slice()
+    const side = Math.sqrt(p[2] * p[3])
+    // Tenths: whole units would visibly distort small shapes
+    const tenths = (value: number) => Math.max(0.1, Math.round(value * 10) / 10)
+    p[2] = tenths(side * Math.sqrt(ratio))
+    p[3] = tenths(side / Math.sqrt(ratio))
+    return { ...shape, p }
+  }
+
   private paintShape(level: Level, shape: Shape, paintWith: PlacedShape) {
     rasterize(level, shape, this.options.custom, this.spans)
     paint(level, this.spans, paintWith.color, paintWith.alpha)
@@ -135,7 +152,8 @@ export class ShapeSearch {
     const total = this.buildErrorCdf(level)
     if (total <= 0) return null
     let best: Candidate | null = null
-    const consider = (shape: Shape) => {
+    const consider = (candidate: Shape) => {
+      const shape = this.keepRatio(candidate)
       const evaluation = this.score(level, shape)
       if (evaluation && (!best || evaluation.delta < best[1].delta)) {
         best = [shape, evaluation]
@@ -172,7 +190,7 @@ export class ShapeSearch {
     let current = shape
     let best = evaluation
     for (let fails = 0; fails < age;) {
-      const candidate = this.mutate(level, current)
+      const candidate = this.keepRatio(this.mutate(level, current))
       const next = this.score(level, candidate)
       if (next && next.delta < best.delta) {
         current = candidate

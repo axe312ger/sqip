@@ -52,7 +52,7 @@ function element(shape: PlacedShape, fill: string, id?: string): string {
         ? `<path${fill} d="M${rectCorners(p).join(' ')}z"/>`
         : `<rect${fill} x="${cx - a}" y="${cy - b}" width="${2 * a}" height="${2 * b}"/>`
     default:
-      return `<use${fill} href="#${id}" x="${cx - a}" y="${cy - b}" width="${2 * a}" height="${2 * b}"${
+      return `<use${fill} href="#${id}" x="${formatNumber(cx - a)}" y="${formatNumber(cy - b)}" width="${formatNumber(2 * a)}" height="${formatNumber(2 * b)}"${
         rotation ? ` transform="rotate(${rotation} ${cx} ${cy})"` : ''
       }/>`
   }
