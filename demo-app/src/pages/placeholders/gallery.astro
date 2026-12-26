@@ -1,7 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro'
 import PlaceholderViews from '../../components/PlaceholderViews.astro'
-import { css, frame, methods, photos } from '../../data/placeholders'
+import { css, frame, methods, photos, shared } from '../../data/placeholders'
 
 const [reference, ...compared] = methods
 const subject = (photo: string) => photo.match(/alt="([^"]*)"/)![1]
@@ -12,7 +12,7 @@ const upper = (text: string) => text[0].toUpperCase() + text.slice(1)
     <h1>Placeholder gallery</h1>
     <p class="subtitle">Every placeholder for all {photos} photos, without the photo on top. The original comes first, then the methods from the table.</p>
     <PlaceholderViews current="gallery" />
-    <Fragment set:html={`<style>${css}</style>` + compared.map(({ head }) => head).join('')} />
+    <Fragment set:html={`<style>${css}</style>` + shared(compared, 'head')} />
     {reference.frames.map((original, i) => (
       <section>
         <h2 set:html={upper(subject(original.photo))} />
@@ -30,7 +30,7 @@ const upper = (text: string) => text[0].toUpperCase() + text.slice(1)
         </div>
       </section>
     ))}
-    <Fragment set:html={compared.map(({ tail }) => tail).join('')} />
+    <Fragment set:html={shared(compared, 'tail')} />
   </main>
 </Layout>
 

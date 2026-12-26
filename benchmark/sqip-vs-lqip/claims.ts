@@ -1,6 +1,9 @@
 // The numeric parts of REPORT.md, generated from results.json and browser.json.
 // REPORT.md keeps them between <!-- claims:<name> --> and <!-- /claims --> markers;
 // run.ts rewrites them, and --check fails when they differ from the data.
+import { readFileSync } from 'node:fs'
+import path from 'node:path'
+
 import type { Layout, SizeKey } from '../multi-preview/types.ts'
 import { NS } from './config.ts'
 import { perImage, type Row, spread } from './measure.ts'
@@ -11,9 +14,16 @@ const KEYS: SizeKey[] = ['raw', 'gzip6', 'gzip9', 'br5', 'br11']
 const LAYOUTS: Layout[] = ['adjacent', 'spread']
 const KEY_LABEL: Record<SizeKey, string> = { raw: 'raw', gzip6: 'gzip 6', gzip9: 'gzip 9', br5: 'Brotli 5', br11: 'Brotli 11' }
 const f1 = (v: number) => v.toFixed(1)
-const f3 = (v: number) => v.toFixed(3)
+const f3 = (v: number) => v.toFixed(3).replace(/^-(0\.0+)$/, '$1')
 const pct = (v: number) => `${(v * 100).toFixed(1)} %`
 const code = (s: string) => `\`${s}\``
+
+interface SoftScore {
+  method: string
+  plain: { ssim: number; look: number }
+  soft: { ssim: number; look: number }
+}
+const SOFT = JSON.parse(readFileSync(path.join(import.meta.dirname, 'results/soft.json'), 'utf8')) as { browser: string; lookWidth: number; methods: SoftScore[] }
 
 export function claims(res: Results, browser?: BrowserTimings): Record<string, string> {
   const names = [...new Set(res.rows.map((r) => r.method))]
@@ -30,6 +40,22 @@ export function claims(res: Results, browser?: BrowserTimings): Record<string, s
   const L = pts.filter((p) => p.family === 'LQIP' && p.front)
   const S = pts.filter((p) => p.family === 'SQIP' && p.front)
   const out: Record<string, string> = {}
+
+  // soft
+  const shown = ['lqip-8-webp', 'lqip-12-webp', 'lqip-16-webp', 'blurhash', 'sqip-default', 'shapes2-q16', 'shapes4-q16', 'shapes6-q16', 'shapes-q16', 'pixels4-q16']
+  const f2 = (v: number) => v.toFixed(2)
+  const looks = SOFT.methods.map((m) => m.plain.look)
+  const sharp = SOFT.methods.filter((m) => /^shapes\d?-q16$/.test(m.method))
+  out.soft = [
+    `Scores in ${SOFT.browser}. Overall look: photo and placeholder shrunk to ${SOFT.lookWidth} px before SSIM.`,
+    '',
+    '| method | B/image | similarity | with blur | overall look | with blur |',
+    '|---|---:|---:|---:|---:|---:|',
+    ...shown.map((n) => { const m = SOFT.methods.find((x) => x.method === n) as SoftScore; return `| ${code(n)} | ${f1(pt(n).bytes)} | ${f3(m.plain.ssim)} | ${f3(m.soft.ssim)} | ${f2(m.plain.look)} | ${f2(m.soft.look)} |` }),
+    '',
+    `- The overall look separates the methods better: it ranges from ${f2(Math.min(...looks))} to ${f2(Math.max(...looks))}, similarity at 400 px from ${f3(Math.min(...SOFT.methods.map((m) => m.plain.ssim)))} to ${f3(Math.max(...SOFT.methods.map((m) => m.plain.ssim)))}.`,
+    `- The blur changes the similarity of the shapes with 16 colour levels by ${f3(Math.min(...sharp.map((m) => m.soft.ssim - m.plain.ssim)))} to ${f3(Math.max(...sharp.map((m) => m.soft.ssim - m.plain.ssim)))} and their overall look by ${f2(Math.min(...sharp.map((m) => m.soft.look - m.plain.look)))} to ${f2(Math.max(...sharp.map((m) => m.soft.look - m.plain.look)))}.`
+  ].join('\n')
 
   // answer
   const eq = equalBytes(pts)

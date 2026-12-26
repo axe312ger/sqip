@@ -1,14 +1,14 @@
 ---
 import Layout from '../../layouts/Layout.astro'
 import PlaceholderViews from '../../components/PlaceholderViews.astro'
-import { css, frame, methods, photos } from '../../data/placeholders'
+import { css, frame, methods, photos, shared } from '../../data/placeholders'
 
 // Beach, Mona Lisa and the busy forest: simple, portrait and hard
 const examples = methods[0].frames
   .map(({ photo }, index) => ({ photo, index }))
   .filter(({ photo }) => /\/(beach|mona-lisa|aaron-burden[^"]*)\.webp/.test(photo))
   .map(({ index }) => index)
-const columns = ['Method', 'Example', 'Embedding', 'Brotli B/photo', 'gzip B/photo', 'Raw B/photo', 'Similarity (SSIM)']
+const columns = ['Method', 'Example', 'Embedding', 'Brotli B/photo', 'gzip B/photo', 'Raw B/photo', 'Similarity', 'Overall look']
 const fmt = (v: number | null | undefined, digits = 0) => (v == null ? '–' : v.toFixed(digits))
 // Only the rules of the examples, the full stylesheet is on the method's own page
 const headFor = (head: string) =>
@@ -41,19 +41,21 @@ const headFor = (head: string) =>
             <tr data-page={m.slug}>
               <th scope="row" data-value={m.title}><a href={`/placeholders/${m.slug}/`}>{m.title}</a></th>
               <td class="pc-examples">
-                <Fragment set:html={headFor(m.head) + examples.map((i) => frame(m.frames[i], m.frames[i].placeholder || m.frames[i].photo)).join('') + m.tail} />
+                <Fragment set:html={headFor(m.head) + examples.map((i) => frame(m.frames[i], m.frames[i].placeholder || m.frames[i].photo)).join('')} />
               </td>
               <td data-value={m.strategy}>{m.strategy ?? '–'}</td>
               <td data-value={m.bytesPerImage?.br11}>{fmt(m.bytesPerImage?.br11)}</td>
               <td data-value={m.bytesPerImage?.gzip9}>{fmt(m.bytesPerImage?.gzip9)}</td>
               <td data-value={m.bytesPerImage?.raw}>{fmt(m.bytesPerImage?.raw)}</td>
               <td data-value={m.ssim}>{fmt(m.ssim, 3)}</td>
+              <td data-value={m.look}>{fmt(m.look, 2)}</td>
             </tr>
           ))}
         </tbody>
       </table>
     </div>
-    <p class="note">Bytes: what the placeholders add to the compressed gallery HTML of that page, per photo (Brotli quality 11, gzip level 9), including the shared CSS or script a method needs. The photo files are the same on every page and not counted. SSIM: similarity to the photo at 400 px in Chromium (1 = identical). It undervalues deliberate styles like the logo grid.</p>
+    <Fragment set:html={shared(methods, 'tail')} />
+    <p class="note">Bytes: what the placeholders add to the compressed gallery HTML of that page, per photo (Brotli quality 11, gzip level 9), including the shared CSS or script a method needs. The photo files are the same on every page and not counted. Similarity and overall look are SSIM scores in Chromium, 1 means identical. Both compare with the photo at the size shown on the page (400 px), not with the full-size file. For the overall look, both are first shrunk to 48 px, so only large areas and colours count. The scores undervalue deliberate styles like the logo grid.</p>
     <h2>Measure with PageSpeed Insights</h2>
     <ol>
       <li>Open <a href="https://pagespeed.web.dev/">pagespeed.web.dev</a> and test each page above with its full URL, starting with <a href="/placeholders/none/">No placeholder</a> as the reference.</li>

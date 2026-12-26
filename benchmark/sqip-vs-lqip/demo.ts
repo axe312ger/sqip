@@ -1,5 +1,6 @@
 // Data for the demo-app comparison pages (/placeholders/): for each curated method the exact
 // gallery HTML the page renders, and its preview bytes measured on that same HTML.
+import { readFileSync } from 'node:fs'
 import { writeFile } from 'node:fs/promises'
 import path from 'node:path'
 
@@ -11,8 +12,7 @@ import { groupPreviewsStrategy } from '../multi-preview/strategies/built.ts'
 import type { Strategy } from '../multi-preview/types.ts'
 import type { Method } from './corpus.ts'
 import { PHOTOS, photoPath, photoUrl, ROOT } from './photos.ts'
-import type { BrowserResults } from './report.ts'
-import { blurhashCanvas, hoistedScaled, inlineSvgScaled } from './strategies.ts'
+import { blurhashCanvas, hoistedScaled, inlineSvgScaled, SOFT_FILTER } from './strategies.ts'
 
 export const DEMO_DATA = path.join(ROOT, 'demo-app/src/data/placeholder-compare.json')
 
@@ -21,6 +21,8 @@ interface Curated {
   title: string
   method?: string
   strategy?: Strategy
+  /** One blur filter for the whole page on the placeholders. */
+  soft?: boolean
   summary: string
   snippet: string
 }
@@ -35,8 +37,9 @@ export const CURATED: Curated[] = [
   { slug: 'sqip-grouped', title: 'SQIP default, colorLevels 16 + groupPreviews', method: 'sqip-default-q16', strategy: groupPreviewsStrategy, summary: 'The default chain with 16 colour levels, all previews in one shared stylesheet. The optimised variant A.', snippet: "plugins: ['primitive', 'blur', { name: 'svgo', options: { colorLevels: 16 } }]\nconst { css, classFor } = groupPreviews(results)" },
   { slug: 'triangle', title: 'SQIP triangle (no blur)', method: 'triangle', strategy: miniUriImg, summary: 'Unblurred triangles as an SVG data URI. Variant B, an abstract style.', snippet: "plugins: ['triangle', 'svgo', 'data-uri']" },
   { slug: 'logo-grid', title: 'SQIP logo grid (shared symbol)', method: 'logo-grid', strategy: hoistedScaled, summary: 'A pixels grid where every cell is the same logo shape, inline SVG with the shape sent once per page as a shared symbol. Variant B, a brand style.', snippet: "plugins: [{ name: 'pixels', options: { pixels: 8 } }, { name: 'shape-transform', options: { shape: './osi-solid.svg' } }, 'svgo']" },
-  { slug: 'shapes-2', title: 'SQIP 2 shapes, colorLevels 16', method: 'shapes2-q16', strategy: inlineSvgScaled, summary: 'Two fitted shapes plus the background, 16 colour levels, inline SVG. With cards spread out the smallest SQIP in the benchmark, about as many bytes as an 8 px LQIP on a 25-photo page. Variant B, a flat style.', snippet: "plugins: [{ name: 'shapes', options: { numberOfShapes: 2 } }, { name: 'svgo', options: { colorLevels: 16 } }]" },
-  { slug: 'shapes-4', title: 'SQIP 4 shapes, colorLevels 16', method: 'shapes4-q16', strategy: inlineSvgScaled, summary: 'Four fitted shapes, 16 colour levels, inline SVG: below the 16 px LQIP in bytes, less similar to the photo. Variant B.', snippet: "plugins: [{ name: 'shapes', options: { numberOfShapes: 4 } }, { name: 'svgo', options: { colorLevels: 16 } }]" },
+  { slug: 'shapes-2', title: 'SQIP 2 shapes + blur', method: 'shapes2-q16', strategy: inlineSvgScaled, soft: true, summary: 'Two shapes plus the background, 16 colour levels, inline SVG. One SVG filter blurs all placeholders of the page, so the blur costs almost nothing per photo.', snippet: "plugins: [{ name: 'shapes', options: { numberOfShapes: 2 } }, { name: 'svgo', options: { colorLevels: 16 } }]\n\n<!-- once per page -->\n<svg width=\"0\" height=\"0\" style=\"position:absolute\" aria-hidden=\"true\">\n  <filter id=\"soft\" primitiveUnits=\"objectBoundingBox\" color-interpolation-filters=\"sRGB\">\n    <feGaussianBlur stdDeviation=\".04\"/>\n    <feComponentTransfer><feFuncA type=\"linear\" slope=\"99\"/></feComponentTransfer>\n  </filter>\n</svg>\n<style>.placeholder { filter: url(#soft); }</style>" },
+  { slug: 'shapes-4', title: 'SQIP 4 shapes + blur', method: 'shapes4-q16', strategy: inlineSvgScaled, soft: true, summary: 'Four shapes, 16 colour levels, inline SVG, softened by one SVG filter for the whole page.', snippet: "plugins: [{ name: 'shapes', options: { numberOfShapes: 4 } }, { name: 'svgo', options: { colorLevels: 16 } }]\n\n<!-- once per page -->\n<svg width=\"0\" height=\"0\" style=\"position:absolute\" aria-hidden=\"true\">\n  <filter id=\"soft\" primitiveUnits=\"objectBoundingBox\" color-interpolation-filters=\"sRGB\">\n    <feGaussianBlur stdDeviation=\".04\"/>\n    <feComponentTransfer><feFuncA type=\"linear\" slope=\"99\"/></feComponentTransfer>\n  </filter>\n</svg>\n<style>.placeholder { filter: url(#soft); }</style>" },
+  { slug: 'shapes-6', title: 'SQIP 6 shapes + blur', method: 'shapes6-q16', strategy: inlineSvgScaled, soft: true, summary: 'Six shapes, 16 colour levels, inline SVG, softened by one SVG filter for the whole page.', snippet: "plugins: [{ name: 'shapes', options: { numberOfShapes: 6 } }, { name: 'svgo', options: { colorLevels: 16 } }]\n\n<!-- once per page -->\n<svg width=\"0\" height=\"0\" style=\"position:absolute\" aria-hidden=\"true\">\n  <filter id=\"soft\" primitiveUnits=\"objectBoundingBox\" color-interpolation-filters=\"sRGB\">\n    <feGaussianBlur stdDeviation=\".04\"/>\n    <feComponentTransfer><feFuncA type=\"linear\" slope=\"99\"/></feComponentTransfer>\n  </filter>\n</svg>\n<style>.placeholder { filter: url(#soft); }</style>" },
   { slug: 'primitive-3-blur', title: 'SQIP 3 primitives + blur, colorLevels 16', method: 'primitive3-blur-q16', strategy: inlineSvgScaled, summary: 'The default blurred look with 3 instead of 8 primitives, inline SVG: less than half the bytes of the default. Variant A, reduced.', snippet: "plugins: [{ name: 'primitive', options: { numberOfPrimitives: 3 } }, 'blur', { name: 'svgo', options: { colorLevels: 16 } }]" }
 ]
 
@@ -49,8 +52,15 @@ export const GALLERY_CSS = `.pc-grid{columns:16rem;column-gap:1rem}
 .pc-photo{object-fit:cover}
 .pc-card figcaption{padding:.35rem .65rem;font-size:.85rem}`
 
+const SOFT_CSS = '<style>.pc-soft{filter:url(#soft)}</style>'
+
+interface SoftResults {
+  methods: { method: string; plain: { ssim: number; look: number }; soft: { ssim: number; look: number } }[]
+}
+const scores = JSON.parse(readFileSync(path.join(import.meta.dirname, 'results/soft.json'), 'utf8')) as SoftResults
+
 /** The JSON the demo pages import. */
-export async function demoData(methods: Method[], browser?: BrowserResults): Promise<string> {
+export async function demoData(methods: Method[]): Promise<string> {
   const dims = await Promise.all(PHOTOS.map((p) => sharp(photoPath(p.id)).metadata()))
   const card = (i: number, placeholder: string) => {
     const p = PHOTOS[i]
@@ -67,17 +77,17 @@ export async function demoData(methods: Method[], browser?: BrowserResults): Pro
     `${head}<div class="pc-grid">${PHOTOS.map((_, i) => card(i, placeholders[i] ?? '')).join('')}</div>${bodyEnd}`
   const without = measure(gallery('', [], ''))
   const pages = CURATED.map((c) => {
-    if (!c.method || !c.strategy) return { ...c, strategy: undefined, html: gallery('', [], ''), bytesPerImage: null, ssim: null }
+    if (!c.method || !c.strategy) return { ...c, strategy: undefined, html: gallery('', [], ''), bytesPerImage: null, ssim: null, look: null }
     const m = methods.find((x) => x.name === c.method) as Method
     const r = c.strategy.render(m.previews, { layout: 'spread', n: m.previews.length })
     const placeholders = r.perPreview.map((html) => {
-      const cls = 'class="pc-ph" aria-hidden="true"'
+      const cls = `class="pc-ph${c.soft ? ' pc-soft' : ''}" aria-hidden="true"`
       if (html.startsWith('<img')) return html.replace('<img ', `<img ${cls} `)
       if (html.startsWith('<canvas')) return html.replace('<canvas ', `<canvas ${cls} `)
       if (html.startsWith('<div class="')) return html.replace('<div class="', '<div aria-hidden="true" class="pc-ph ')
       return html.replace('<svg', `<svg ${cls}`)
     })
-    const html = gallery(r.head ?? '', placeholders, r.bodyEnd ?? '')
+    const html = gallery((c.soft ? SOFT_CSS : '') + (r.head ?? ''), placeholders, (c.soft ? SOFT_FILTER : '') + (r.bodyEnd ?? ''))
     const sizes = measure(html)
     const per = (k: 'br11' | 'gzip9' | 'raw') => Math.round(((sizes[k] - without[k]) / PHOTOS.length) * 10) / 10
     return {
@@ -85,11 +95,11 @@ export async function demoData(methods: Method[], browser?: BrowserResults): Pro
       strategy: c.strategy.name,
       html,
       bytesPerImage: { br11: per('br11'), gzip9: per('gzip9'), raw: per('raw') },
-      ssim: browser?.methods.find((x) => x.method === c.method)?.ssim.mean ?? null
+      ...scores.methods.find((x) => x.method === c.method)![c.soft ? 'soft' : 'plain']
     }
   })
   return JSON.stringify({ css: GALLERY_CSS, photos: PHOTOS.length, pages }, null, 1) + '\n'
 }
 
-export const writeDemoData = async (methods: Method[], browser?: BrowserResults) =>
-  writeFile(DEMO_DATA, await demoData(methods, browser))
+export const writeDemoData = async (methods: Method[]) =>
+  writeFile(DEMO_DATA, await demoData(methods))

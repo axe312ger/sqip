@@ -54,7 +54,7 @@ if (args[0] === '--md') {
   await writeFile(path.join(OUT, 'curve.svg'), curveSvg(curve(res, await readBrowser())))
   await writeFile(FACTS_PATH, factsMd(res, await readBrowser()))
   await writeReport(res, await readBrowser())
-  await writeDemoData(methods, await readBrowser())
+  await writeDemoData(methods)
   process.exit(0)
 }
 
@@ -126,7 +126,7 @@ if (args[0] === '--check') {
     console.error('results/facts.md is stale: run node benchmark/sqip-vs-lqip/run.ts --md')
     process.exit(1)
   }
-  if ((await demoData(methods, await readBrowser())) !== (await readFile(DEMO_DATA, 'utf8'))) {
+  if ((await demoData(methods)) !== (await readFile(DEMO_DATA, 'utf8'))) {
     console.error('demo-app/src/data/placeholder-compare.json is stale: run node benchmark/sqip-vs-lqip/run.ts --md')
     process.exit(1)
   }
@@ -165,5 +165,5 @@ await contactSheet(
   [0, 3, 6, 8, 11, 15, 19, 22].map((i) => ids[i]),
   path.join(OUT, 'contact-sheet.webp')
 )
-await writeDemoData(methods, await readBrowser())
+await writeDemoData(methods)
 console.log(`wrote results/ (${results.rows.length} rows)`)

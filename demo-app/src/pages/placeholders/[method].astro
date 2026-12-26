@@ -15,10 +15,15 @@ const others = data.pages.filter((p) => p.slug !== page.slug)
     <h1>{page.title}</h1>
     <p class="subtitle">{page.summary}</p>
     {page.bytesPerImage && (
-      <p class="pc-meta" data-bytes>Placeholders add <strong>{page.bytesPerImage.br11} B Brotli</strong> · {page.bytesPerImage.gzip9} B gzip per photo to this gallery ({data.photos} photos){page.ssim != null && <span> · SSIM {page.ssim.toFixed(3)}</span>}.</p>
+      <p class="pc-meta" data-bytes>Placeholders add <strong>{page.bytesPerImage.br11} B Brotli</strong> · {page.bytesPerImage.gzip9} B gzip per photo to this gallery ({data.photos} photos){page.ssim != null && <span> · similarity {page.ssim.toFixed(3)} · overall look {page.look.toFixed(2)}</span>}.</p>
     )}
     <pre><code>{page.snippet}</code></pre>
-    {page.bytesPerImage && <label class="pc-switch"><input type="checkbox" role="switch" checked /> Show original photos</label>}
+    {page.bytesPerImage && (
+      <div class="pc-switches">
+        <label class="pc-switch"><input type="checkbox" role="switch" checked data-photos /> Show original photos</label>
+        {page.soft && <label class="pc-switch"><input type="checkbox" role="switch" checked data-blur /> Blur</label>}
+      </div>
+    )}
     <Fragment set:html={`<style>${data.css}</style>`} />
     <Fragment set:html={page.html} />
     <nav class="pc-others" aria-label="Other placeholder pages">
@@ -30,13 +35,15 @@ const others = data.pages.filter((p) => p.slug !== page.slug)
 <style>
   .pc-page .pc-meta { color: var(--text-muted); }
   .pc-page pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: .75rem 1rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-card); }
-  .pc-switch { display: inline-flex; align-items: center; gap: .5rem; margin-bottom: .75rem; cursor: pointer; }
+  .pc-switches { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-bottom: .75rem; }
+  .pc-switch { display: inline-flex; align-items: center; gap: .5rem; cursor: pointer; }
   .pc-switch input { appearance: none; flex: none; width: 2.5rem; height: 1.5rem; margin: 0; padding: .1875rem; border: 0; border-radius: 1rem; background: var(--text-muted); cursor: pointer; transition: background .15s; }
   .pc-switch input::before { content: ''; display: block; width: 1.125rem; height: 1.125rem; border-radius: 50%; background: #fff; transition: transform .15s; }
   .pc-switch input:checked { background: var(--accent-hover); }
   .pc-switch input:checked::before { transform: translateX(1rem); }
   .pc-switch input:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
-  .pc-page:has(.pc-switch input:not(:checked)) :global(.pc-photo) { visibility: hidden; }
+  .pc-page:has([data-photos]:not(:checked)) :global(.pc-photo) { visibility: hidden; }
+  .pc-page:has([data-blur]:not(:checked)) :global(.pc-soft) { filter: none; }
   @media (prefers-reduced-motion: reduce) { .pc-switch input, .pc-switch input::before { transition: none; } }
   @media (forced-colors: active) { .pc-switch input { appearance: auto; } .pc-switch input::before { content: none; } }
   .pc-others { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-top: 1.5rem; }

@@ -102,7 +102,7 @@ test('placeholder comparison pages: index, nav link and 25 photos with one place
   assert.match(await readPage(''), /href="\/placeholders"/)
   assert.match(index, /pagespeed\.web\.dev/)
   const slugs = [...index.matchAll(/<tr data-page="([a-z0-9-]+)"/g)].map((m) => m[1])
-  assert.deepEqual(slugs, ['none', 'lqip-8-webp', 'lqip-16-webp', 'lqip-32-webp', 'blurhash', 'sqip-default', 'sqip-grouped', 'triangle', 'logo-grid', 'shapes-2', 'shapes-4', 'primitive-3-blur'])
+  assert.deepEqual(slugs, ['none', 'lqip-8-webp', 'lqip-16-webp', 'lqip-32-webp', 'blurhash', 'sqip-default', 'sqip-grouped', 'triangle', 'logo-grid', 'shapes-2', 'shapes-4', 'shapes-6', 'primitive-3-blur'])
   const photos = await readdir(new URL('../dist/compare-photos/', import.meta.url))
   for (const slug of slugs) {
     const html = await readPage(`placeholders/${slug}/`)
@@ -117,17 +117,17 @@ test('placeholder comparison pages: index, nav link and 25 photos with one place
   assert.match(blurhash, /<script>\(\(\)=>/)
   assert.equal((await readPage('placeholders/logo-grid/')).match(/<symbol/g)?.length, 1)
   // reduced variants are inline SVG that scales to the card: every one has a viewBox
-  for (const slug of ['shapes-2', 'shapes-4', 'primitive-3-blur'])
-    assert.equal((await readPage(`placeholders/${slug}/`)).match(/<svg class="pc-ph"[^>]*viewBox=/g)?.length, 25, slug)
+  for (const slug of ['shapes-2', 'shapes-4', 'shapes-6', 'primitive-3-blur'])
+    assert.equal((await readPage(`placeholders/${slug}/`)).match(/<svg class="pc-ph[^>]*viewBox=/g)?.length, 25, slug)
 })
 
 test('placeholder table shows examples and the gallery shows every method without photos', async () => {
   const index = await readPage('placeholders/')
   const rows = index.split('<tr data-page="').slice(1)
-  assert.equal(rows.length, 12)
+  assert.equal(rows.length, 13)
   for (const row of rows) assert.equal((row.match(/class="pc-frame"/g) ?? []).length, 3)
   const gallery = await readPage('placeholders/gallery/')
   assert.equal((gallery.match(/<img class="pc-photo"/g) ?? []).length, 25, 'only the originals')
-  assert.equal((gallery.match(/class="pc-ph[ "]/g) ?? []).length, 25 * 11)
+  assert.equal((gallery.match(/class="pc-ph[ "]/g) ?? []).length, 25 * 12)
   assert.match(await readPage('placeholders/shapes-4/'), /role="switch" checked[^>]*> Show original photos/)
 })

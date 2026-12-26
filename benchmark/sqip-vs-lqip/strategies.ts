@@ -27,6 +27,14 @@ export const BLURHASH_DECODER = (() => {
   }
 })()
 
+/**
+ * One SVG filter for the whole page softens every placeholder. The radius is a share of the
+ * placeholder's size. Raising the alpha afterwards keeps the edges filled, where a plain
+ * CSS blur() fades them. backdrop-filter did not render in Firefox and WebKit here.
+ */
+export const SOFT_FILTER =
+  '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="soft" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation=".04"/><feComponentTransfer><feFuncA type="linear" slope="99"/></feComponentTransfer></filter></svg>'
+
 export const blurhashCanvas: Strategy = {
   name: 'canvas-js',
   render: (previews) => {
