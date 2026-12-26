@@ -252,6 +252,14 @@ describe('groupPreviews', () => {
     expect(g.classFor(2)).toBe('sqip sqip-2')
   })
 
+  test('sqip results with a data uri: takes that one, it is smaller', () => {
+    const dataURI = "data:image/svg+xml,%3csvg id='a'/%3e"
+    const { css } = groupPreviews([
+      { content: Buffer.from('<svg id="s1a2b3c__a"/>'), metadata: { dataURI } }
+    ])
+    expect(css).toContain(`url("${dataURI}")`)
+  })
+
   test('long runs of inner spaces stay fast', () => {
     const svg = `<svg>${' '.repeat(200_000)}<rect/></svg>`
     const start = performance.now()

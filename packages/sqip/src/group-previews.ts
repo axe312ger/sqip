@@ -89,6 +89,11 @@ function toDataURI(preview: string | Buffer | GroupablePreview): string {
     throw new TypeError(`groupPreviews: invalid mime type ${mimeType}`)
   }
   if (mimeType === 'image/svg+xml') {
+    // sqip-plugin-data-uri already made a smaller one
+    const uri = metadata?.dataURI
+    if (typeof uri === 'string' && uri.startsWith('data:image/svg+xml')) {
+      return uri
+    }
     return typeof content === 'string'
       ? svgToCssDataURI(content)
       : svgBytesToDataURI(content)

@@ -1,0 +1,282 @@
+[
+ {
+  "shapes": 8,
+  "embedding": "data URI",
+  "page": "grid, 10",
+  "gzip": 180,
+  "brotli": 150
+ },
+ {
+  "shapes": 8,
+  "embedding": "data URI, base64",
+  "page": "grid, 10",
+  "gzip": 264,
+  "brotli": 232
+ },
+ {
+  "shapes": 8,
+  "embedding": "inline SVG",
+  "page": "grid, 10",
+  "gzip": 170,
+  "brotli": 142
+ },
+ {
+  "shapes": 8,
+  "embedding": "groupPreviews",
+  "page": "grid, 10",
+  "gzip": 187,
+  "brotli": 154
+ },
+ {
+  "shapes": 8,
+  "embedding": "data URI",
+  "page": "grid, 100",
+  "gzip": 143,
+  "brotli": 117
+ },
+ {
+  "shapes": 8,
+  "embedding": "data URI, base64",
+  "page": "grid, 100",
+  "gzip": 186,
+  "brotli": 156
+ },
+ {
+  "shapes": 8,
+  "embedding": "inline SVG",
+  "page": "grid, 100",
+  "gzip": 138,
+  "brotli": 114
+ },
+ {
+  "shapes": 8,
+  "embedding": "groupPreviews",
+  "page": "grid, 100",
+  "gzip": 141,
+  "brotli": 113
+ },
+ {
+  "shapes": 8,
+  "embedding": "data URI",
+  "page": "text between, 10",
+  "gzip": 221,
+  "brotli": 168
+ },
+ {
+  "shapes": 8,
+  "embedding": "data URI, base64",
+  "page": "text between, 10",
+  "gzip": 312,
+  "brotli": 251
+ },
+ {
+  "shapes": 8,
+  "embedding": "inline SVG",
+  "page": "text between, 10",
+  "gzip": 206,
+  "brotli": 161
+ },
+ {
+  "shapes": 8,
+  "embedding": "groupPreviews",
+  "page": "text between, 10",
+  "gzip": 209,
+  "brotli": 163
+ },
+ {
+  "shapes": 8,
+  "embedding": "data URI",
+  "page": "text between, 100",
+  "gzip": 203,
+  "brotli": 131
+ },
+ {
+  "shapes": 8,
+  "embedding": "data URI, base64",
+  "page": "text between, 100",
+  "gzip": 264,
+  "brotli": 175
+ },
+ {
+  "shapes": 8,
+  "embedding": "inline SVG",
+  "page": "text between, 100",
+  "gzip": 193,
+  "brotli": 127
+ },
+ {
+  "shapes": 8,
+  "embedding": "groupPreviews",
+  "page": "text between, 100",
+  "gzip": 145,
+  "brotli": 116
+ },
+ {
+  "shapes": 8,
+  "embedding": "data URI",
+  "page": "far apart, 50",
+  "gzip": 518,
+  "brotli": 151
+ },
+ {
+  "shapes": 8,
+  "embedding": "data URI, base64",
+  "page": "far apart, 50",
+  "gzip": 838,
+  "brotli": 202
+ },
+ {
+  "shapes": 8,
+  "embedding": "inline SVG",
+  "page": "far apart, 50",
+  "gzip": 436,
+  "brotli": 147
+ },
+ {
+  "shapes": 8,
+  "embedding": "groupPreviews",
+  "page": "far apart, 50",
+  "gzip": 171,
+  "brotli": 128
+ },
+ {
+  "shapes": 6,
+  "embedding": "data URI",
+  "page": "grid, 10",
+  "gzip": 150,
+  "brotli": 123
+ },
+ {
+  "shapes": 6,
+  "embedding": "data URI, base64",
+  "page": "grid, 10",
+  "gzip": 221,
+  "brotli": 192
+ },
+ {
+  "shapes": 6,
+  "embedding": "inline SVG",
+  "page": "grid, 10",
+  "gzip": 139,
+  "brotli": 118
+ },
+ {
+  "shapes": 6,
+  "embedding": "groupPreviews",
+  "page": "grid, 10",
+  "gzip": 156,
+  "brotli": 131
+ },
+ {
+  "shapes": 6,
+  "embedding": "data URI",
+  "page": "grid, 100",
+  "gzip": 113,
+  "brotli": 93
+ },
+ {
+  "shapes": 6,
+  "embedding": "data URI, base64",
+  "page": "grid, 100",
+  "gzip": 148,
+  "brotli": 125
+ },
+ {
+  "shapes": 6,
+  "embedding": "inline SVG",
+  "page": "grid, 100",
+  "gzip": 109,
+  "brotli": 91
+ },
+ {
+  "shapes": 6,
+  "embedding": "groupPreviews",
+  "page": "grid, 100",
+  "gzip": 112,
+  "brotli": 90
+ },
+ {
+  "shapes": 6,
+  "embedding": "data URI",
+  "page": "text between, 10",
+  "gzip": 184,
+  "brotli": 144
+ },
+ {
+  "shapes": 6,
+  "embedding": "data URI, base64",
+  "page": "text between, 10",
+  "gzip": 264,
+  "brotli": 209
+ },
+ {
+  "shapes": 6,
+  "embedding": "inline SVG",
+  "page": "text between, 10",
+  "gzip": 171,
+  "brotli": 133
+ },
+ {
+  "shapes": 6,
+  "embedding": "groupPreviews",
+  "page": "text between, 10",
+  "gzip": 178,
+  "brotli": 137
+ },
+ {
+  "shapes": 6,
+  "embedding": "data URI",
+  "page": "text between, 100",
+  "gzip": 164,
+  "brotli": 105
+ },
+ {
+  "shapes": 6,
+  "embedding": "data URI, base64",
+  "page": "text between, 100",
+  "gzip": 219,
+  "brotli": 140
+ },
+ {
+  "shapes": 6,
+  "embedding": "inline SVG",
+  "page": "text between, 100",
+  "gzip": 155,
+  "brotli": 101
+ },
+ {
+  "shapes": 6,
+  "embedding": "groupPreviews",
+  "page": "text between, 100",
+  "gzip": 118,
+  "brotli": 95
+ },
+ {
+  "shapes": 6,
+  "embedding": "data URI",
+  "page": "far apart, 50",
+  "gzip": 467,
+  "brotli": 122
+ },
+ {
+  "shapes": 6,
+  "embedding": "data URI, base64",
+  "page": "far apart, 50",
+  "gzip": 756,
+  "brotli": 159
+ },
+ {
+  "shapes": 6,
+  "embedding": "inline SVG",
+  "page": "far apart, 50",
+  "gzip": 385,
+  "brotli": 117
+ },
+ {
+  "shapes": 6,
+  "embedding": "groupPreviews",
+  "page": "far apart, 50",
+  "gzip": 142,
+  "brotli": 105
+ }
+]
