@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.0.0-beta.8](https://github.com/axe312ger/sqip/compare/sqip-plugin-data-uri%401.0.0-beta.7...sqip-plugin-data-uri%401.0.0-beta.8) (2026-12-27)
+
+### Bug Fixes
+
+* data URIs drop the per-image id prefix of `sqip-plugin-svgo`, so previews on one page compress better
+
 # [1.0.0-beta.7](https://github.com/axe312ger/sqip/compare/sqip-plugin-data-uri%401.0.0-beta.6...sqip-plugin-data-uri%401.0.0-beta.7) (2026-12-26)
 
 **Note:** Version bump only for package sqip-plugin-data-uri

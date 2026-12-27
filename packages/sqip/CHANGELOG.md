@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.0.0-beta.8](https://github.com/axe312ger/sqip/compare/sqip%401.0.0-beta.7...sqip%401.0.0-beta.8) (2026-12-27)
+
+### Bug Fixes
+
+* `groupPreviews` output is about 15 % smaller for sqip results before compression, same pixels
+
 # [1.0.0-beta.7](https://github.com/axe312ger/sqip/compare/sqip%401.0.0-beta.6...sqip%401.0.0-beta.7) (2026-12-26)
 
 ### ⚠ BREAKING CHANGES
