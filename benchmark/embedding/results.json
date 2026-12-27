@@ -3,28 +3,28 @@
   "shapes": 8,
   "embedding": "data URI",
   "page": "grid, 10",
-  "gzip": 180,
+  "gzip": 179,
   "brotli": 150
  },
  {
   "shapes": 8,
   "embedding": "data URI, base64",
   "page": "grid, 10",
-  "gzip": 264,
+  "gzip": 263,
   "brotli": 232
  },
  {
   "shapes": 8,
   "embedding": "inline SVG",
   "page": "grid, 10",
-  "gzip": 170,
-  "brotli": 142
+  "gzip": 169,
+  "brotli": 144
  },
  {
   "shapes": 8,
   "embedding": "groupPreviews",
   "page": "grid, 10",
-  "gzip": 187,
+  "gzip": 185,
   "brotli": 154
  },
  {
@@ -38,7 +38,7 @@
   "shapes": 8,
   "embedding": "data URI, base64",
   "page": "grid, 100",
-  "gzip": 186,
+  "gzip": 187,
   "brotli": 156
  },
  {
@@ -60,77 +60,77 @@
   "embedding": "data URI",
   "page": "text between, 10",
   "gzip": 221,
-  "brotli": 168
+  "brotli": 170
  },
  {
   "shapes": 8,
   "embedding": "data URI, base64",
   "page": "text between, 10",
   "gzip": 312,
-  "brotli": 251
+  "brotli": 250
  },
  {
   "shapes": 8,
   "embedding": "inline SVG",
   "page": "text between, 10",
-  "gzip": 206,
-  "brotli": 161
+  "gzip": 207,
+  "brotli": 162
  },
  {
   "shapes": 8,
   "embedding": "groupPreviews",
   "page": "text between, 10",
-  "gzip": 209,
-  "brotli": 163
+  "gzip": 210,
+  "brotli": 164
  },
  {
   "shapes": 8,
   "embedding": "data URI",
   "page": "text between, 100",
-  "gzip": 203,
-  "brotli": 131
+  "gzip": 205,
+  "brotli": 132
  },
  {
   "shapes": 8,
   "embedding": "data URI, base64",
   "page": "text between, 100",
-  "gzip": 264,
-  "brotli": 175
+  "gzip": 266,
+  "brotli": 174
  },
  {
   "shapes": 8,
   "embedding": "inline SVG",
   "page": "text between, 100",
-  "gzip": 193,
-  "brotli": 127
+  "gzip": 195,
+  "brotli": 128
  },
  {
   "shapes": 8,
   "embedding": "groupPreviews",
   "page": "text between, 100",
   "gzip": 145,
-  "brotli": 116
+  "brotli": 117
  },
  {
   "shapes": 8,
   "embedding": "data URI",
   "page": "far apart, 50",
-  "gzip": 518,
-  "brotli": 151
+  "gzip": 521,
+  "brotli": 158
  },
  {
   "shapes": 8,
   "embedding": "data URI, base64",
   "page": "far apart, 50",
-  "gzip": 838,
-  "brotli": 202
+  "gzip": 840,
+  "brotli": 200
  },
  {
   "shapes": 8,
   "embedding": "inline SVG",
   "page": "far apart, 50",
-  "gzip": 436,
-  "brotli": 147
+  "gzip": 440,
+  "brotli": 148
  },
  {
   "shapes": 8,
@@ -143,35 +143,35 @@
   "shapes": 6,
   "embedding": "data URI",
   "page": "grid, 10",
-  "gzip": 150,
-  "brotli": 123
+  "gzip": 148,
+  "brotli": 124
  },
  {
   "shapes": 6,
   "embedding": "data URI, base64",
   "page": "grid, 10",
   "gzip": 221,
-  "brotli": 192
+  "brotli": 194
  },
  {
   "shapes": 6,
   "embedding": "inline SVG",
   "page": "grid, 10",
-  "gzip": 139,
+  "gzip": 138,
   "brotli": 118
  },
  {
   "shapes": 6,
   "embedding": "groupPreviews",
   "page": "grid, 10",
-  "gzip": 156,
-  "brotli": 131
+  "gzip": 155,
+  "brotli": 130
  },
  {
   "shapes": 6,
   "embedding": "data URI",
   "page": "grid, 100",
-  "gzip": 113,
+  "gzip": 114,
   "brotli": 93
  },
  {
@@ -206,7 +206,7 @@
   "shapes": 6,
   "embedding": "data URI, base64",
   "page": "text between, 10",
-  "gzip": 264,
+  "gzip": 267,
   "brotli": 209
  },
  {
@@ -214,7 +214,7 @@
   "embedding": "inline SVG",
   "page": "text between, 10",
   "gzip": 171,
-  "brotli": 133
+  "brotli": 132
  },
  {
   "shapes": 6,
@@ -227,7 +227,7 @@
   "shapes": 6,
   "embedding": "data URI",
   "page": "text between, 100",
-  "gzip": 164,
+  "gzip": 166,
   "brotli": 105
  },
  {
@@ -235,48 +235,48 @@
   "embedding": "data URI, base64",
   "page": "text between, 100",
   "gzip": 219,
-  "brotli": 140
+  "brotli": 141
  },
  {
   "shapes": 6,
   "embedding": "inline SVG",
   "page": "text between, 100",
-  "gzip": 155,
-  "brotli": 101
+  "gzip": 157,
+  "brotli": 102
  },
  {
   "shapes": 6,
   "embedding": "groupPreviews",
   "page": "text between, 100",
   "gzip": 118,
-  "brotli": 95
+  "brotli": 93
  },
  {
   "shapes": 6,
   "embedding": "data URI",
   "page": "far apart, 50",
-  "gzip": 467,
+  "gzip": 468,
   "brotli": 122
  },
  {
   "shapes": 6,
   "embedding": "data URI, base64",
   "page": "far apart, 50",
-  "gzip": 756,
-  "brotli": 159
+  "gzip": 760,
+  "brotli": 160
  },
  {
   "shapes": 6,
   "embedding": "inline SVG",
   "page": "far apart, 50",
-  "gzip": 385,
-  "brotli": 117
+  "gzip": 387,
+  "brotli": 118
  },
  {
   "shapes": 6,
   "embedding": "groupPreviews",
   "page": "far apart, 50",
   "gzip": 142,
-  "brotli": 105
+  "brotli": 101
  }
 ]
