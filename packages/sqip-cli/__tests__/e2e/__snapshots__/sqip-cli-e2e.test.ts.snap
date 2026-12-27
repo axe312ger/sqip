@@ -30,6 +30,8 @@ Options
  --parseable-output Ensure the output is parseable. Will
  suppress the preview images and the table
  borders.
+ --copy Copy a single resulting SVG to the
+ clipboard.
  --print Print resulting svg to stdout. Defaults to
  true when reading from stdin without
  --output.

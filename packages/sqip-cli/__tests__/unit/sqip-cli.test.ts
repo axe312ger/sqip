@@ -1,9 +1,12 @@
 import { vi, type MockedFunction } from 'vitest'
+import clipboard from 'clipboardy'
 import { fstatSync } from 'fs'
 import { sqip, resolvePlugins } from 'sqip'
 import sqipCLI from '../../src/sqip-cli'
 
 import semver from 'semver'
+
+vi.mock('clipboardy', () => ({ default: { write: vi.fn() } }))
 
 vi.mock('fs', async (importOriginal) => {
   const actual = await importOriginal<typeof import('fs')>()
@@ -69,7 +72,10 @@ describe('sqip-plugin-cli', () => {
     mockStdinKind('tty')
   })
 
+  const previousExitCode = process.exitCode
   afterEach(() => {
+    process.exitCode = previousExitCode
+    vi.mocked(clipboard.write).mockClear()
     logSpy.mockClear()
     errorSpy.mockClear()
     proccessExitSpy.mockClear()
@@ -220,7 +226,95 @@ describe('sqip-plugin-cli', () => {
     await sqipCLI()
 
     expect(errorSpy).toHaveBeenCalled()
-    expect(proccessExitSpy).toHaveBeenCalledWith(1)
+    expect(process.exitCode).toBe(1)
+    expect(proccessExitSpy).not.toHaveBeenCalled()
+  })
+
+  describe('--copy', () => {
+    const content = Buffer.from('<svg><title>café</title></svg>')
+
+    beforeEach(() => {
+      process.argv = ['', '', '-i', 'input.jpg', '--copy']
+    })
+
+    async function svgResult() {
+      const { mockedMetadata } =
+        await vi.importActual<typeof import('sqip')>('sqip')
+      return { content, metadata: mockedMetadata }
+    }
+
+    it('copies the resulting SVG as text', async () => {
+      mockedSqip.mockResolvedValueOnce(await svgResult())
+      await sqipCLI()
+
+      expect(clipboard.write).toHaveBeenCalledExactlyOnceWith(
+        content.toString()
+      )
+    })
+
+    it.each([
+      Buffer.from('<?xml version="1.0" encoding="ISO-8859-1"?><svg/>'),
+      Buffer.from('<svg>café</svg>', 'latin1')
+    ])(
+      'rejects non-UTF-8 SVG without writing to the clipboard',
+      async (bytes) => {
+        mockedSqip.mockResolvedValueOnce({
+          ...(await svgResult()),
+          content: bytes
+        })
+        await sqipCLI()
+
+        expect(clipboard.write).not.toHaveBeenCalled()
+        expect(process.exitCode).toBe(1)
+      }
+    )
+
+    it('rejects unknown non-SVG content', async () => {
+      const result = await svgResult()
+      mockedSqip.mockResolvedValueOnce({
+        content: Buffer.from('not an image'),
+        metadata: { ...result.metadata, type: 'unknown' }
+      })
+      await sqipCLI()
+      expect(clipboard.write).not.toHaveBeenCalled()
+      expect(process.exitCode).toBe(1)
+    })
+
+    it('leaves the clipboard alone by default', async () => {
+      mockedSqip.mockResolvedValueOnce(await svgResult())
+      process.argv.pop()
+      await sqipCLI()
+
+      expect(clipboard.write).not.toHaveBeenCalled()
+    })
+
+    it('reports clipboard errors', async () => {
+      mockedSqip.mockResolvedValueOnce(await svgResult())
+      const error = new Error('Clipboard unavailable')
+      vi.mocked(clipboard.write).mockRejectedValueOnce(error)
+      await sqipCLI()
+
+      expect(errorSpy).toHaveBeenCalledWith(error)
+      expect(process.exitCode).toBe(1)
+      expect(proccessExitSpy).not.toHaveBeenCalled()
+    })
+
+    it.each(['multiple', 'raster'])('rejects %s results', async (kind) => {
+      const result = await svgResult()
+      mockedSqip.mockResolvedValueOnce(
+        kind === 'multiple'
+          ? [result, result]
+          : { content, metadata: { ...result.metadata, type: 'pixel' } }
+      )
+      await sqipCLI()
+
+      expect(clipboard.write).not.toHaveBeenCalled()
+      expect(errorSpy).toHaveBeenCalledWith(
+        new Error('--copy requires a single SVG result')
+      )
+      expect(process.exitCode).toBe(1)
+      expect(proccessExitSpy).not.toHaveBeenCalled()
+    })
   })
 
   describe('stdin support', () => {
@@ -423,7 +517,8 @@ describe('sqip-plugin-cli', () => {
       await sqipCLI()
 
       expect(errorSpy).toHaveBeenCalled()
-      expect(proccessExitSpy).toHaveBeenCalledWith(1)
+      expect(process.exitCode).toBe(1)
+      expect(proccessExitSpy).not.toHaveBeenCalled()
     })
   })
 })
