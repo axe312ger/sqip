@@ -15,6 +15,7 @@ export default class DataUriPlugin extends SqipPlugin {
       )
     }
     metadata.type = 'svg'
+    metadata.mimeType = 'image/svg+xml'
     metadata.dataURI = svgToMiniDataURI(imageBuffer.toString())
     metadata.dataURIBase64 = this.encodeBase64(imageBuffer)
     return imageBuffer

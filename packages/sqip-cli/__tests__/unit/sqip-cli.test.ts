@@ -252,6 +252,23 @@ describe('sqip-plugin-cli', () => {
       )
     })
 
+    it.each([
+      Buffer.from('<?xml version="1.0" encoding="ISO-8859-1"?><svg/>'),
+      Buffer.from('<svg>café</svg>', 'latin1')
+    ])(
+      'rejects non-UTF-8 SVG without writing to the clipboard',
+      async (bytes) => {
+        mockedSqip.mockResolvedValueOnce({
+          ...(await svgResult()),
+          content: bytes
+        })
+        await sqipCLI()
+
+        expect(clipboard.write).not.toHaveBeenCalled()
+        expect(process.exitCode).toBe(1)
+      }
+    )
+
     it('rejects unknown non-SVG content', async () => {
       const result = await svgResult()
       mockedSqip.mockResolvedValueOnce({

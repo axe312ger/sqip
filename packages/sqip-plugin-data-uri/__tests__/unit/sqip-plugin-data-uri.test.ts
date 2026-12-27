@@ -34,13 +34,18 @@ describe('sqip-plugin-data-uri', () => {
   })
 
   test('accepts an svg of unknown type, like an svg input file', () => {
-    const metadata = { ...mockedMetadata, type: 'unknown' }
+    const metadata = {
+      ...mockedMetadata,
+      type: 'unknown',
+      mimeType: 'image/png'
+    }
     new sqipPluginDataUri({
       pluginOptions: {},
       options: {},
       sqipConfig: mockedConfig
     }).apply(EXAMPLE_SVG, metadata)
     expect(metadata.type).toBe('svg')
+    expect(metadata.mimeType).toBe('image/svg+xml')
     expect(metadata.dataURI).toContain('data:image/svg+xml,')
   })
   it('encodes in mini-svg-data-uri and base64', () => {

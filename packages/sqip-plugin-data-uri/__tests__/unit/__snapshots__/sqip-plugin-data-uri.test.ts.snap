@@ -7,7 +7,7 @@ exports[`sqip-plugin-data-uri > encodes in mini-svg-data-uri and base64 1`] = `
   "dataURIBase64": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSI0MCIgZmlsbD0icmVkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMyIvPjwvc3ZnPg==",
   "filename": "mocked",
   "height": 640,
-  "mimeType": "image/mocked",
+  "mimeType": "image/svg+xml",
   "originalHeight": 1024,
   "originalWidth": 640,
   "palette": {

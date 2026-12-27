@@ -79,7 +79,7 @@ Use `--copy` to paste the generated SVG markup directly into an editor:
 sqip -i input.jpg --copy
 ```
 
-This also keeps the usual file and stdout output. Copying requires a working system clipboard and a single SVG result. If a glob produces multiple results or a plugin returns a raster image, the command reports an error and leaves the clipboard unchanged.
+This also keeps the usual file and stdout output. Copying requires a working system clipboard and a single UTF-8 encoded SVG result. If a glob produces multiple results or a plugin returns a raster image, the command reports an error and leaves the clipboard unchanged.
 
 ### Read from stdin
 
