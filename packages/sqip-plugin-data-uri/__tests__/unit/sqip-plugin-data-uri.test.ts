@@ -94,3 +94,23 @@ describe('data uris', () => {
     expect(dataURI.length).toBeLessThan(dataURIBase64.length)
   })
 })
+
+test('data uris drop the id prefix of the svgo plugin, the content keeps it', () => {
+  const svg = Buffer.from(
+    '<svg xmlns="http://www.w3.org/2000/svg"><symbol id="s1a2b3c__a"/><path id="keep"/><use href="#s1a2b3c__a"/></svg>'
+  )
+  const metadata = { ...mockedMetadata }
+  const result = new sqipPluginDataUri({
+    pluginOptions: {},
+    options: {},
+    sqipConfig: mockedConfig
+  }).apply(svg, metadata)
+  expect(result).toBe(svg)
+  expect(metadata.dataURI).not.toContain('s1a2b3c')
+  expect(
+    Buffer.from(
+      String(metadata.dataURIBase64).split(',')[1],
+      'base64'
+    ).toString()
+  ).toContain('<symbol id="a"/><path id="keep"/><use href="#a"/>')
+})

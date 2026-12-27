@@ -56,6 +56,7 @@ const headFor = (head: string) =>
     </div>
     <Fragment set:html={shared(methods, 'tail')} />
     <p class="note">Bytes: what the placeholders add to the compressed gallery HTML of that page, per photo (Brotli quality 11, gzip level 9), including the shared CSS or script a method needs. The photo files are the same on every page and not counted. Similarity and overall look are SSIM scores in Chromium, 1 means identical. Both compare with the photo at the size shown on the page (400 px), not with the full-size file. For the overall look, both are first shrunk to 48 px, so only large areas and colours count. The scores undervalue deliberate styles like the logo grid.</p>
+    <p>Want this on your site? <a href="https://github.com/axe312ger/sqip/blob/master/docs/embedding.md">How to embed previews</a> has examples to copy.</p>
     <h2>Measure with PageSpeed Insights</h2>
     <ol>
       <li>Open <a href="https://pagespeed.web.dev/">pagespeed.web.dev</a> and test each page above with its full URL, starting with <a href="/placeholders/none/">No placeholder</a> as the reference.</li>

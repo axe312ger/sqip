@@ -238,7 +238,7 @@ describe('groupPreviews', () => {
   test('accepts sqip results: SVG content is encoded, raster becomes base64', () => {
     const jpeg = Buffer.from([0xff, 0xd8, 0xff])
     const g = groupPreviews([
-      { content: Buffer.from(A), metadata: { dataURI: 'ignored' } },
+      { content: Buffer.from(A), metadata: {} },
       { content: Buffer.from(B), metadata: { mimeType: 'image/svg+xml' } },
       { content: jpeg, metadata: { mimeType: 'image/jpeg' } }
     ])
@@ -250,6 +250,24 @@ describe('groupPreviews', () => {
     )
     expect(cssUrl(g.css, 2)).toBe('data:image/jpeg;base64,/9j/')
     expect(g.classFor(2)).toBe('sqip sqip-2')
+  })
+
+  test('results with a data uri: compact, but always from the content', () => {
+    const uri = (content: string | Buffer) =>
+      cssUrl(groupPreviews([{ content, metadata: { dataURI: 'old' } }]).css, 0)
+    const svg = '<svg><path id="s1a2b3c__a"/><use href="#s1a2b3c__a"/></svg>'
+    const compact = svgToCssDataURI("<svg><path id='a'/><use href='#a'/></svg>")
+    expect(uri(svg)).toBe(compact)
+    expect(uri(Buffer.from(svg))).toBe(compact)
+    // quotes that are not only attribute delimiters stay
+    for (const same of [
+      `<svg><text font-family="'Courier New'"/></svg>`,
+      '<svg><text>a "b"</text></svg>',
+      '<svg><!-- a "b" --></svg>',
+      '<svg><a title="x>y"/></svg>'
+    ]) {
+      expect(uri(same)).toBe(svgToCssDataURI(same))
+    }
   })
 
   test('long runs of inner spaces stay fast', () => {

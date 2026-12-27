@@ -14,8 +14,11 @@ export default class DataUriPlugin extends SqipPlugin {
         'The data-uri plugin needs an SVG buffer as input. Check if you run a vector plugin before it.'
       )
     }
-    metadata.dataURI = svgToMiniDataURI(imageBuffer.toString())
-    metadata.dataURIBase64 = this.encodeBase64(imageBuffer)
+    // sqip-plugin-svgo prefixes ids per image for SVGs inlined on one page. A
+    // data uri is a document of its own, and equal ids compress better.
+    const svg = imageBuffer.toString().replace(/\bs[0-9a-f]{6}__/g, '')
+    metadata.dataURI = svgToMiniDataURI(svg)
+    metadata.dataURIBase64 = this.encodeBase64(Buffer.from(svg))
     return imageBuffer
   }
 }

@@ -34,6 +34,7 @@ exports[`runSVGO 1`] = `
       "removeStyleElement",
       "removeTitle",
       "reusePaths",
+      "removeUnusedNS",
       "sortAttrs",
     ],
   },

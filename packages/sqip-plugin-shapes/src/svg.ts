@@ -70,7 +70,12 @@ export function toSvg(input: SvgInput): string {
     svg += `<rect width="${viewWidth}" height="${viewHeight}" fill="${hexColor(background)}"/>`
   }
   if (input.custom && shapes.length) {
-    svg += `<defs>${input.custom.symbol}</defs>`
+    // Only matters for strokes, which are never drawn here
+    const symbol = input.custom.symbol.replaceAll(
+      ' vector-effect="non-scaling-stroke"',
+      ''
+    )
+    svg += `<defs>${symbol}</defs>`
   }
   const alphas = new Set(shapes.map((shape) => shape.alpha))
   const shared = alphas.size === 1 ? shapes[0].alpha : null

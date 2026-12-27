@@ -229,6 +229,7 @@ describe('sqip-plugin-shapes output', () => {
       numberOfShapes: 5
     })
     expect($('defs > symbol > path').attr('d')).toBe(HEART)
+    expect(buffer.toString()).not.toContain('vector-effect')
     expect($('use').length).toBeGreaterThan(2)
     $('use').each((_, el) => {
       expect($(el).attr('href')).toBe(`#${$('symbol').attr('id')}`)

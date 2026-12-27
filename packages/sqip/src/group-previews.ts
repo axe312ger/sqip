@@ -69,14 +69,21 @@ const UTF8 = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true })
  * (a BOM is kept) goes through the text encoder; anything else (e.g. an
  * ISO-8859-1 SVG with non-ASCII bytes) is base64-encoded as it is.
  */
-function svgBytesToDataURI(bytes: Buffer): string {
+function svgBytesToDataURI(bytes: Buffer, edit = (svg: string) => svg): string {
   let text: string
   try {
     text = UTF8.decode(bytes)
   } catch {
     return `data:image/svg+xml;base64,${bytes.toString('base64')}`
   }
-  return svgToCssDataURI(text)
+  return svgToCssDataURI(edit(text))
+}
+
+/** The savings of sqip-plugin-data-uri: no svgo id prefix, `'` needs no encoding. */
+function compact(svg: string): string {
+  const short = svg.replace(/\bs[0-9a-f]{6}__/g, '')
+  // Only swap quotes that can't be anything but attribute delimiters
+  return /'|<!|>[^<]*"/.test(short) ? short : short.replaceAll('"', "'")
 }
 
 function toDataURI(preview: string | Buffer | GroupablePreview): string {
@@ -89,9 +96,11 @@ function toDataURI(preview: string | Buffer | GroupablePreview): string {
     throw new TypeError(`groupPreviews: invalid mime type ${mimeType}`)
   }
   if (mimeType === 'image/svg+xml') {
+    // Only what went through sqip-plugin-data-uri, other markup stays as it is
+    const edit = typeof metadata?.dataURI === 'string' ? compact : undefined
     return typeof content === 'string'
-      ? svgToCssDataURI(content)
-      : svgBytesToDataURI(content)
+      ? svgToCssDataURI(edit ? edit(content) : content)
+      : svgBytesToDataURI(content, edit)
   }
   if (!Buffer.isBuffer(content)) {
     // a string has no defined bytes for binary formats

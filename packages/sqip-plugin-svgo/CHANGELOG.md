@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.0.0-beta.8](https://github.com/axe312ger/sqip/compare/sqip-plugin-svgo%401.0.0-beta.7...sqip-plugin-svgo%401.0.0-beta.8) (2026-12-27)
+
+### Bug Fixes
+
+* remove the unused `xmlns:xlink` that SVGO adds back
+* write rotated ellipses shorter: default previews are 5 to 6 % smaller after compression
+
 # [1.0.0-beta.7](https://github.com/axe312ger/sqip/compare/sqip-plugin-svgo%401.0.0-beta.6...sqip-plugin-svgo%401.0.0-beta.7) (2026-12-26)
 
 **Note:** Version bump only for package sqip-plugin-svgo
