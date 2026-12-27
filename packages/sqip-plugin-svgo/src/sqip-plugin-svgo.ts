@@ -18,6 +18,19 @@ interface SvgoPluginOptions extends SqipPluginOptions {
 }
 
 // SVGO with settings for maximum compression to optimize the Primitive-generated SVG
+/**
+ * `rotate(angle cx cy)` repeats the centre of the ellipse, `translate()rotate()`
+ * needs it once. Runs after svgo, which would merge the two again.
+ */
+export function shortenEllipses(svg: string): string {
+  // Gradients, filters, … and css can depend on the coordinates of the ellipse
+  if (/url\(|<style/i.test(svg)) return svg
+  return svg.replace(
+    /<ellipse cx="([^"]+)" cy="([^"]+)"([^<>]*) transform="rotate\((\S+) \1 \2\)"([^<>]*)\/>/g,
+    '<ellipse$3 transform="translate($1 $2)rotate($4)"$5/>'
+  )
+}
+
 export default class SVGOPlugin extends SqipPlugin {
   static get cliOptions(): SqipCliOptionDefinition[] {
     return [
@@ -100,6 +113,6 @@ export default class SVGOPlugin extends SqipPlugin {
     // same ids and mix up their shapes when inlined on one page.
     const result = optimize(source, { path: `s${hash}`, ...config })
 
-    return Buffer.from(result.data)
+    return Buffer.from(shortenEllipses(result.data))
   }
 }
