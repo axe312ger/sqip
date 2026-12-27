@@ -66,7 +66,9 @@ describe('sqip-plugin-cli', () => {
     mockStdinKind('tty')
   })
 
+  const previousExitCode = process.exitCode
   afterEach(() => {
+    process.exitCode = previousExitCode
     vi.mocked(clipboard.write).mockClear()
     logSpy.mockClear()
     errorSpy.mockClear()
@@ -218,7 +220,8 @@ describe('sqip-plugin-cli', () => {
     await sqipCLI()
 
     expect(errorSpy).toHaveBeenCalled()
-    expect(proccessExitSpy).toHaveBeenCalledWith(1)
+    expect(process.exitCode).toBe(1)
+    expect(proccessExitSpy).not.toHaveBeenCalled()
   })
 
   describe('--copy', () => {
@@ -243,6 +246,17 @@ describe('sqip-plugin-cli', () => {
       )
     })
 
+    it('rejects unknown non-SVG content', async () => {
+      const result = await svgResult()
+      mockedSqip.mockResolvedValueOnce({
+        content: Buffer.from('not an image'),
+        metadata: { ...result.metadata, type: 'unknown' }
+      })
+      await sqipCLI()
+      expect(clipboard.write).not.toHaveBeenCalled()
+      expect(process.exitCode).toBe(1)
+    })
+
     it('leaves the clipboard alone by default', async () => {
       mockedSqip.mockResolvedValueOnce(await svgResult())
       process.argv.pop()
@@ -258,7 +272,8 @@ describe('sqip-plugin-cli', () => {
       await sqipCLI()
 
       expect(errorSpy).toHaveBeenCalledWith(error)
-      expect(proccessExitSpy).toHaveBeenCalledWith(1)
+      expect(process.exitCode).toBe(1)
+      expect(proccessExitSpy).not.toHaveBeenCalled()
     })
 
     it.each(['multiple', 'raster'])('rejects %s results', async (kind) => {
@@ -274,7 +289,8 @@ describe('sqip-plugin-cli', () => {
       expect(errorSpy).toHaveBeenCalledWith(
         new Error('--copy requires a single SVG result')
       )
-      expect(proccessExitSpy).toHaveBeenCalledWith(1)
+      expect(process.exitCode).toBe(1)
+      expect(proccessExitSpy).not.toHaveBeenCalled()
     })
   })
 
@@ -478,7 +494,8 @@ describe('sqip-plugin-cli', () => {
       await sqipCLI()
 
       expect(errorSpy).toHaveBeenCalled()
-      expect(proccessExitSpy).toHaveBeenCalledWith(1)
+      expect(process.exitCode).toBe(1)
+      expect(proccessExitSpy).not.toHaveBeenCalled()
     })
   })
 })

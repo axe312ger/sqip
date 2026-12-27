@@ -14,6 +14,7 @@ export default class DataUriPlugin extends SqipPlugin {
         'The data-uri plugin needs an SVG buffer as input. Check if you run a vector plugin before it.'
       )
     }
+    metadata.type = 'svg'
     metadata.dataURI = svgToMiniDataURI(imageBuffer.toString())
     metadata.dataURIBase64 = this.encodeBase64(imageBuffer)
     return imageBuffer

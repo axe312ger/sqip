@@ -40,6 +40,7 @@ describe('sqip-plugin-data-uri', () => {
       options: {},
       sqipConfig: mockedConfig
     }).apply(EXAMPLE_SVG, metadata)
+    expect(metadata.type).toBe('svg')
     expect(metadata.dataURI).toContain('data:image/svg+xml,')
   })
   it('encodes in mini-svg-data-uri and base64', () => {
