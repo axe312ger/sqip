@@ -16,6 +16,8 @@ const KEY_LABEL: Record<SizeKey, string> = { raw: 'raw', gzip6: 'gzip 6', gzip9:
 const f1 = (v: number) => v.toFixed(1)
 const f3 = (v: number) => v.toFixed(3).replace(/^-(0\.0+)$/, '$1')
 const pct = (v: number) => `${(v * 100).toFixed(1)} %`
+/** Default of sqip since 1.0.0-beta.7; `sqip-default` is the one before. */
+const DEFAULT = 'shapes8-blur-q16'
 const code = (s: string) => `\`${s}\``
 
 interface SoftScore {
@@ -42,7 +44,7 @@ export function claims(res: Results, browser?: BrowserTimings): Record<string, s
   const out: Record<string, string> = {}
 
   // soft
-  const shown = ['lqip-8-webp', 'lqip-12-webp', 'lqip-16-webp', 'blurhash', 'sqip-default', 'shapes2-q16', 'shapes4-q16', 'shapes6-q16', 'shapes-q16', 'pixels4-q16']
+  const shown = ['lqip-8-webp', 'lqip-12-webp', 'lqip-16-webp', 'blurhash', 'sqip-default', DEFAULT, 'shapes2-q16', 'shapes4-q16', 'shapes6-q16', 'shapes-q16', 'pixels4-q16']
   const f2 = (v: number) => v.toFixed(2)
   const looks = SOFT.methods.map((m) => m.plain.look)
   const sharp = SOFT.methods.filter((m) => /^shapes\d?-q16$/.test(m.method))
@@ -78,7 +80,7 @@ export function claims(res: Results, browser?: BrowserTimings): Record<string, s
   out.summary = [
     `- **Bytes:** ${sqipWins.length ? `reduced SQIP settings (${[...new Set(sqipWins.map((c) => code(c.b.n)))].join(', ')}) are smaller than the smallest LQIP in ${sqipWins.length} of ${cells.length} cells, all at N ≥ ${minWinN}` : 'the smallest LQIP is smaller in every cell'}.`,
     `- **Equal similarity:** ${matched.every((m) => m.s.bytes > m.l.bytes) && matches.some((m) => !m.s) ? 'LQIP wins: SQIP needs more bytes for the same SSIM, and the most similar LQIPs are out of SQIP\'s reach' : 'mixed, see below'}.`,
-    `- **Default SQIP:** ${(pt('sqip-default').bytes / pt('lqip-16-webp').bytes).toFixed(1)}× the bytes of ${code('lqip-16-webp')}, at ${ssim('sqip-default') < ssim('lqip-16-webp') ? 'lower' : 'higher'} SSIM.`
+    `- **Default SQIP:** ${(pt(DEFAULT).bytes / pt('lqip-16-webp').bytes).toFixed(1)}× the bytes of ${code('lqip-16-webp')}, at ${ssim(DEFAULT) < ssim('lqip-16-webp') ? 'lower' : 'higher'} SSIM.`
   ].join('\n')
   out.answer = [
     `- **Equal bytes** (N=25, Brotli 11, spread layout). For each point on the SQIP front, the most similar LQIP that costs no more is closer to the photo in ${lqipCloser} of ${pairs.length} cases:`,
@@ -89,13 +91,13 @@ export function claims(res: Results, browser?: BrowserTimings): Record<string, s
     `  - no SQIP reaches ${matches.filter((m) => !m.s).map((m) => code(m.l.method)).join(', ')}. The highest SQIP SSIM is ${f3(Math.max(...sqipAll.map((p) => p.ssim)))}.`,
     `- **Smallest overall.** Across ${cells.length} cells (5 compressors × 2 layouts × N = ${NS.join(', ')}), the smallest LQIP (${lqipNames.map(code).join(', ')}) beats the smallest SQIP in ${cells.length - sqipWins.length}. ${sqipWins.length ? `SQIP is smaller in ${sqipWins.length}, all at N ≥ ${minWinN}:` : ''}`,
     ...sqipWins.map((c) => `  - ${KEY_LABEL[c.k]}, ${c.l}, N=${c.N}: ${code(c.b.n)} ${f1(c.b.b)} B vs ${code(c.a.n)} ${f1(c.a.b)} B;`),
-    `- **The default SQIP loses clearly:** ${code('sqip-default')} ${at('sqip-default')}, against ${code('lqip-16-webp')} ${at('lqip-16-webp')}.`,
-    `- **Compression favours SQIP.** With its best Brotli 11 embedding, ${code('sqip-default')} keeps ${pct(ratio('sqip-default', 'spread'))} of its raw bytes and ${code('lqip-16-webp')} ${pct(ratio('lqip-16-webp', 'spread'))} (spread; adjacent ${pct(ratio('sqip-default', 'adjacent'))} and ${pct(ratio('lqip-16-webp', 'adjacent'))}).`
+    `- **The default SQIP still needs more bytes:** ${code(DEFAULT)} ${at(DEFAULT)}, against ${code('lqip-16-webp')} ${at('lqip-16-webp')}. It replaced ${code('sqip-default')} (${at('sqip-default')}) in 1.0.0-beta.7.`,
+    `- **Compression favours SQIP.** With its best Brotli 11 embedding, ${code(DEFAULT)} keeps ${pct(ratio(DEFAULT, 'spread'))} of its raw bytes and ${code('lqip-16-webp')} ${pct(ratio('lqip-16-webp', 'spread'))} (spread; adjacent ${pct(ratio(DEFAULT, 'adjacent'))} and ${pct(ratio('lqip-16-webp', 'adjacent'))}).`
   ].join('\n')
 
   // fronts
   const below = ['pixels3-q16', 'pixels3-blur-q16', 'primitive3-q16', 'primitive3-blur-q16', 'blurhash']
-  const defaults = ['sqip-default', 'sqip-default-q16', 'logo-shapes-q16', 'logo-grid-q16']
+  const defaults = [DEFAULT, 'sqip-default', 'sqip-default-q16', 'logo-shapes-q16', 'logo-grid-q16']
   const rowsN = Math.max(L.length, S.length)
   out.fronts = [
     '| LQIP front | B/image | SSIM | | SQIP front | B/image | SSIM |',
@@ -108,7 +110,7 @@ export function claims(res: Results, browser?: BrowserTimings): Record<string, s
   ].join('\n')
 
   // by N
-  const BY_N = ['lqip-8-webp', 'lqip-12-webp', 'lqip-16-webp', 'shapes2-q16', 'shapes3-q16', 'shapes4-q16', 'pixels3-q16', 'primitive3-blur-q16', 'sqip-default']
+  const BY_N = ['lqip-8-webp', 'lqip-12-webp', 'lqip-16-webp', 'shapes2-q16', 'shapes3-q16', 'shapes4-q16', 'pixels3-q16', 'primitive3-blur-q16', 'sqip-default', DEFAULT]
   const cellN = (n: string, l: Layout, N: number) => spread(bestRow(n, l, N, 'br11').delta.br11.map((d) => d / N))
   const fmtCell = (s: { min: number; median: number; max: number }, wide: boolean) => (wide ? `${s.median.toFixed(0)} (${s.min.toFixed(0)}–${s.max.toFixed(0)})` : s.median.toFixed(0))
   const drop = (n: string) => pct(1 - cellN(n, 'spread', 25).median / cellN(n, 'spread', 1).median)
@@ -139,7 +141,7 @@ export function claims(res: Results, browser?: BrowserTimings): Record<string, s
   ].join('\n')
 
   // embeddings
-  const EMB = ['sqip-default', 'sqip-default-q16', 'primitive3-blur-q16', 'shapes2-q16', 'shapes4-q16', 'lqip-16-webp']
+  const EMB = [DEFAULT, 'sqip-default', 'sqip-default-q16', 'primitive3-blur-q16', 'shapes2-q16', 'shapes4-q16', 'lqip-16-webp']
   const strategies = (n: string) => [...new Set(res.rows.filter((r) => r.method === n).map((r) => r.strategy))]
   const win = (n: string, l: Layout, k: SizeKey) => {
     const all = strategies(n).map((s) => ({ s, b: perImage(row(n, s, l, 25), k).median })).sort((a, b) => a.b - b.b)
@@ -188,7 +190,7 @@ export function claims(res: Results, browser?: BrowserTimings): Record<string, s
   out.recommendation = [
     `1. **Default for photo grids: ${code('lqip-16-webp')}** (${at('lqip-16-webp')}, N=25, Brotli 11, spread). Smaller: ${code('lqip-12-webp')} (${at('lqip-12-webp')}) or ${code('lqip-8-webp')} (${at('lqip-8-webp')}); closer: ${code('lqip-32-avif')} (${at('lqip-32-avif')}).`,
     `2. **SQIP when its look is wanted:** sqip-plugin-shapes forms the whole SQIP front (${S.every((p) => p.method.startsWith('shapes')) ? 'every point' : 'not every point'}); its ${code('colorLevels: 16')} points: ${shapesFront.map((p) => `${p.method.match(/^shapes(\d*)/)?.[1] || '8'} shapes ${f1(p.bytes)} B / ${f3(p.ssim)}`).join(', ')}. SSIM ${f3(S.find((p) => p.method === 'shapes6-q16')?.ssim ?? NaN)} or more needs 6 shapes or more.`,
-    `   - For a blurred SQIP: ${code('primitive3-blur-q16')} ${at('primitive3-blur-q16')} against ${code('sqip-default')} ${at('sqip-default')}.`,
+    `   - For a blurred SQIP: ${code('primitive3-blur-q16')} ${at('primitive3-blur-q16')} against the default ${code(DEFAULT)} ${at(DEFAULT)}.`,
     `   - Cheapest embedding at N=25 (more in the embedding table): ${['sqip-default', 'primitive3-blur-q16', 'shapes2-q16'].map(embedNote).join('; ')}.`,
     `3. **blurhash** costs ${f1(blurInc)} B per extra image (N 10→25, Brotli 11, spread) once its script is on the page, and ${f1(pt('blurhash').bytes)} B on average at N=25, at SSIM ${f3(ssim('blurhash'))}. On that average, ${(['LQIP', 'SQIP'] as const).map((f) => { const d = pts.find((p) => p.family === f && p.bytes <= pt('blurhash').bytes && p.ssim >= ssim('blurhash')); return d ? `${code(d.method)} (${at(d.method)}) is cheaper and more similar` : `no ${f} is both cheaper and more similar` }).join(', and ')}.`,
     `4. **SQIP is smaller than the smallest LQIP in ${sqipWins.length} of ${cells.length} cells**, all at N ≥ ${minWinN}, by at most ${f1(Math.max(...sqipWins.map((c) => c.a.b - c.b.b)))} B per image. ${lqipCloser === pairs.length ? `Wherever an LQIP fits the same budget, it is closer to the photo (${pairs.length} of ${pairs.length} front points), so SQIP does not save bytes at equal likeness.` : `An LQIP in the same budget is closer to the photo in ${lqipCloser} of ${pairs.length} front points.`}`

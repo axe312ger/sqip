@@ -13,7 +13,7 @@ import {
   SqipResult
 } from '../../src/sqip'
 import pixels from 'sqip-plugin-pixels'
-import primitive from 'sqip-plugin-primitive'
+import shapes from 'sqip-plugin-shapes'
 import blur from 'sqip-plugin-blur'
 import svgo from 'sqip-plugin-svgo'
 import datauri from 'sqip-plugin-data-uri'
@@ -46,13 +46,13 @@ const EXAMPLE_SVG =
 const logSpy = vi.spyOn(global.console, 'log')
 const errorSpy = vi.spyOn(global.console, 'error')
 
-vi.mock('sqip-plugin-primitive')
+vi.mock('sqip-plugin-shapes')
 vi.mock('sqip-plugin-blur')
 vi.mock('sqip-plugin-svgo')
 vi.mock('sqip-plugin-data-uri')
 
-const mockedPrimitive = primitive as unknown as MockedClass<typeof primitive>
-mockedPrimitive.prototype.apply.mockImplementation(async () =>
+const mockedShapes = shapes as unknown as MockedClass<typeof shapes>
+mockedShapes.prototype.apply.mockImplementation(async () =>
   Buffer.from(EXAMPLE_SVG)
 )
 
@@ -308,7 +308,7 @@ describe('node api', () => {
 
     // The result is only printed when a plugin marks the result as SVG
     const markAsSvg = () =>
-      mockedPrimitive.prototype.apply.mockImplementationOnce(
+      mockedShapes.prototype.apply.mockImplementationOnce(
         async (_buffer: Buffer, metadata: SqipImageMetadata) => {
           metadata.type = 'svg'
           return Buffer.from(EXAMPLE_SVG)
@@ -394,7 +394,7 @@ describe('node api', () => {
 })
 
 describe('plugins', () => {
-  const allMocks = [mockedPrimitive, mockedBlur, mockedSVGO, mockedDatauri]
+  const allMocks = [mockedShapes, mockedBlur, mockedSVGO, mockedDatauri]
 
   beforeEach(() => {
     allMocks.forEach((mock) => {
@@ -403,23 +403,25 @@ describe('plugins', () => {
     })
   })
 
-  test('uses primitive, blur, svgo and data-uri by default', async () => {
+  test('uses shapes, blur, svgo and data-uri by default', async () => {
     await sqip({ input: FILE_DEMO_BEACH })
 
     allMocks.forEach((mock) => {
       expect(mock).toHaveBeenCalledTimes(1)
       expect(mock.prototype.apply).toHaveBeenCalledTimes(1)
     })
-    expect(mockedPrimitive.mock.calls[0][0].pluginOptions).toEqual({
-      numberOfPrimitives: 8,
-      mode: 0
+    expect(mockedShapes.mock.calls[0][0].pluginOptions).toEqual({
+      numberOfShapes: 8
+    })
+    expect(mockedSVGO.mock.calls[0][0].pluginOptions).toEqual({
+      colorLevels: 16
     })
   })
 
   test('only applies configured plugins', async () => {
-    await sqip({ input: FILE_DEMO_BEACH, plugins: ['primitive', 'svgo'] })
+    await sqip({ input: FILE_DEMO_BEACH, plugins: ['shapes', 'svgo'] })
 
-    expect(mockedPrimitive.prototype.apply).toHaveBeenCalledTimes(1)
+    expect(mockedShapes.prototype.apply).toHaveBeenCalledTimes(1)
     expect(mockedSVGO.prototype.apply).toHaveBeenCalledTimes(1)
     expect(mockedBlur.prototype.apply).not.toHaveBeenCalled()
     expect(mockedDatauri.prototype.apply).not.toHaveBeenCalled()
@@ -428,10 +430,10 @@ describe('plugins', () => {
   test('applies plugins in configured order', async () => {
     await sqip({
       input: FILE_DEMO_BEACH,
-      plugins: ['svgo', 'blur', 'primitive']
+      plugins: ['svgo', 'blur', 'shapes']
     })
 
-    const order = [mockedSVGO, mockedBlur, mockedPrimitive].map(
+    const order = [mockedSVGO, mockedBlur, mockedShapes].map(
       (mock) => mock.prototype.apply.mock.invocationCallOrder[0]
     )
     expect(order).toEqual([...order].sort((a, b) => a - b))
@@ -442,16 +444,16 @@ describe('plugins', () => {
       input: FILE_DEMO_BEACH,
       width: 123,
       plugins: [
-        { name: 'primitive', options: { numberOfPrimitives: 42 } },
+        { name: 'shapes', options: { numberOfShapes: 42 } },
         'blur',
         { name: 'sqip-plugin-svgo' }
       ]
     })
 
-    const primitiveArgs = mockedPrimitive.mock.calls[0][0]
-    expect(primitiveArgs.pluginOptions).toEqual({ numberOfPrimitives: 42 })
-    expect(primitiveArgs.sqipConfig.input).toBe(FILE_DEMO_BEACH)
-    expect(primitiveArgs.sqipConfig.width).toBe(123)
+    const shapesArgs = mockedShapes.mock.calls[0][0]
+    expect(shapesArgs.pluginOptions).toEqual({ numberOfShapes: 42 })
+    expect(shapesArgs.sqipConfig.input).toBe(FILE_DEMO_BEACH)
+    expect(shapesArgs.sqipConfig.width).toBe(123)
 
     // Plugins without options get an empty object
     expect(mockedBlur.mock.calls[0][0].pluginOptions).toEqual({})
@@ -460,31 +462,31 @@ describe('plugins', () => {
 
   test('hands result and metadata of a plugin over to the next one', async () => {
     const firstResult = Buffer.from('<svg id="first"/>')
-    mockedPrimitive.prototype.apply.mockImplementationOnce(
+    mockedShapes.prototype.apply.mockImplementationOnce(
       async (_buffer: Buffer, metadata: SqipImageMetadata) => {
         metadata.type = 'svg'
-        metadata.custom = 'from-primitive'
+        metadata.custom = 'from-shapes'
         return firstResult
       }
     )
 
     const result = (await sqip({
       input: FILE_DEMO_BEACH,
-      plugins: ['primitive', 'blur']
+      plugins: ['shapes', 'blur']
     })) as SqipResult
 
     const [buffer, metadata] = mockedBlur.prototype.apply.mock.calls[0]
     expect(buffer).toBe(firstResult)
-    expect(metadata.custom).toBe('from-primitive')
+    expect(metadata.custom).toBe('from-shapes')
     expect(result.content).toBe(firstResult)
     expect(result.metadata.type).toBe('svg')
-    expect(result.metadata.custom).toBe('from-primitive')
+    expect(result.metadata.custom).toBe('from-shapes')
   })
 
   test('passes resized image to the first plugin', async () => {
-    await sqip({ input: FILE_DEMO_BEACH, width: 64, plugins: ['primitive'] })
+    await sqip({ input: FILE_DEMO_BEACH, width: 64, plugins: ['shapes'] })
 
-    const [buffer, metadata] = mockedPrimitive.prototype.apply.mock.calls[0]
+    const [buffer, metadata] = mockedShapes.prototype.apply.mock.calls[0]
     const { default: sharp } = await import('sharp')
     const { width, height } = await sharp(buffer).metadata()
     expect(width).toBe(64)
@@ -498,15 +500,15 @@ describe('plugins', () => {
     const dirSpy = vi
       .spyOn(global.console, 'dir')
       .mockImplementation(() => null)
-    mockedPrimitive.prototype.apply.mockImplementationOnce(async () => {
+    mockedShapes.prototype.apply.mockImplementationOnce(async () => {
       throw new Error('plugin exploded')
     })
 
     await expect(
-      sqip({ input: FILE_DEMO_BEACH, plugins: ['primitive', 'blur'] })
+      sqip({ input: FILE_DEMO_BEACH, plugins: ['shapes', 'blur'] })
     ).rejects.toThrow('plugin exploded')
 
-    expect(logSpy).toHaveBeenCalledWith('Error thrown in plugin primitive.')
+    expect(logSpy).toHaveBeenCalledWith('Error thrown in plugin shapes.')
     expect(mockedBlur.prototype.apply).not.toHaveBeenCalled()
 
     dirSpy.mockRestore()
@@ -663,7 +665,7 @@ describe('exif orientation', () => {
   }
 
   beforeEach(() => {
-    mockedPrimitive.prototype.apply.mockClear()
+    mockedShapes.prototype.apply.mockClear()
   })
 
   test('reports original and resized geometry of the oriented image', async () => {
@@ -688,10 +690,10 @@ describe('exif orientation', () => {
       ...mockedConfig,
       input,
       outputFileName: 'exif',
-      plugins: ['primitive']
+      plugins: ['shapes']
     })
 
-    const [buffer, metadata] = mockedPrimitive.prototype.apply.mock.calls[0]
+    const [buffer, metadata] = mockedShapes.prototype.apply.mock.calls[0]
     expect(metadata.originalWidth).toBe(20)
     expect(metadata.originalHeight).toBe(40)
     expect(metadata.width).toBe(300)
@@ -713,10 +715,10 @@ describe('exif orientation', () => {
       input,
       outputFileName: 'plain',
       width: 0,
-      plugins: ['primitive']
+      plugins: ['shapes']
     })
 
-    const [buffer] = mockedPrimitive.prototype.apply.mock.calls[0]
+    const [buffer] = mockedShapes.prototype.apply.mock.calls[0]
     // No orientation: the original buffer must not be re-encoded
     expect(buffer.equals(input)).toBe(true)
   })
@@ -818,7 +820,7 @@ describe('output handling', () => {
   })
 
   test('names the file after the MIME type of the result', async () => {
-    mockedPrimitive.prototype.apply.mockImplementationOnce(
+    mockedShapes.prototype.apply.mockImplementationOnce(
       async (_buffer: Buffer, metadata: SqipImageMetadata) => {
         metadata.type = 'pixel'
         metadata.mimeType = 'image/jpeg'
@@ -845,7 +847,7 @@ describe('output handling', () => {
     const input = resolve(dir, 'beach.jpg')
     await fs.copyFile(FILE_DEMO_BEACH, input)
     const original = await fs.readFile(input)
-    mockedPrimitive.prototype.apply.mockImplementationOnce(
+    mockedShapes.prototype.apply.mockImplementationOnce(
       async (_buffer: Buffer, metadata: SqipImageMetadata) => {
         metadata.type = 'pixel'
         metadata.mimeType = 'image/jpeg'

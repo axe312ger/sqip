@@ -2,28 +2,35 @@
 // after generate-loading.mjs. Stored, so that building the demo needs no built packages.
 import { createHash } from 'node:crypto'
 import { readFile, writeFile } from 'node:fs/promises'
-import { groupPreviews } from 'sqip'
-import SvgoPlugin from 'sqip-plugin-svgo'
+import { fileURLToPath } from 'node:url'
+import { sqip } from 'sqip'
 
-const generated = new URL('../generated/', import.meta.url)
-const source = await readFile(new URL('loading.json', generated), 'utf8')
+const app = new URL('../', import.meta.url)
+const source = await readFile(new URL('generated/loading.json', app), 'utf8')
 const data = JSON.parse(source)
 // Lets the tests notice when loading.json changed and this file did not.
 const sourceSha256 = createHash('sha256').update(source).digest('hex')
-const svgo = new SvgoPlugin({
-  pluginOptions: { colorLevels: 16 },
-  options: {},
-  sqipConfig: { input: '-', plugins: [] },
-})
 
-// The same previews as on the default page, so the byte counts compare like with like.
-const optimize = (entries) => {
-  const { css, classNames } = groupPreviews(entries.map(({ previews: [uri] }) =>
-    svgo.apply(Buffer.from(decodeURIComponent(uri.slice(uri.indexOf(',') + 1))))
-  ))
-  return { css, classNames }
+// The default chain with 6 instead of 8 shapes
+const plugins = [
+  { name: 'shapes', options: { numberOfShapes: 6 } },
+  'blur',
+  { name: 'svgo', options: { colorLevels: 16 } },
+  'data-uri',
+]
+async function previews(entries, dir) {
+  const uris = []
+  for (const { name } of entries) {
+    const { metadata } = await sqip({ input: fileURLToPath(new URL(dir + name, app)), plugins, silent: true })
+    uris.push(metadata.dataURI)
+  }
+  return uris
 }
 await writeFile(
-  new URL('loading-optimized.json', generated),
-  JSON.stringify({ sourceSha256, photos: optimize(data.photos), crops: optimize(data.crops) }) + '\n'
+  new URL('generated/loading-optimized.json', app),
+  JSON.stringify({
+    sourceSha256,
+    photos: await previews(data.photos, '../demo/public/original/'),
+    crops: await previews(data.crops, 'public/loading-crops/'),
+  }) + '\n'
 )

@@ -52,7 +52,7 @@ Check out the [interactive demo](https://sqip.vercel.app/):
 <strong>Non-64bit operating systems requirements</strong>
 </summary>
 
-The most common plugin `sqip-plugin-primitive` is packed with a 64bit executable for all 3 major operating systems. Users with non 32-bit operating system or those who simply want to use the latest and greatest verison of primitive need:
+The default preview needs nothing else. The optional plugin `sqip-plugin-primitive` is packed with a 64bit executable for all 3 major operating systems. Users with non 32-bit operating system or those who simply want to use the latest and greatest verison of primitive need:
 
 - Golang (https://golang.org/doc/install)
 - Primitive (https://github.com/fogleman/primitive) (`go get -u github.com/fogleman/primitive`)
@@ -87,7 +87,7 @@ You need the core plugin `sqip` plus all the plugins you want to use like `sqip-
 For example:
 
 ```bash
-npm install sqip sqip-plugin-primitive sqip-plugin-svgo sqip-plugin-data-uri
+npm install sqip
 ```
 
 **Hint:** SQIP is plugin based, you might want to install more plugins later on. See [Plugins](#plugins-1) section.
@@ -266,7 +266,7 @@ Examples
   $ sqip --input /path/to/input.jpg
 
   Save input.jpg as result.svg with 25 shapes and no blur
-  $ sqip -i input.jpg -n 25 -b 0 -o result.svg
+  $ sqip -i input.jpg --shapes-numberOfShapes 25 -b 0 -o result.svg
 
   Process an image from stdin
   $ curl -s https://example.com/image.jpg | sqip -p pixels blur svgo
@@ -351,7 +351,7 @@ Set the width of the resulting image. Negative values and 0 will fall back to th
 
 ### `plugins`
 
-**Default:** `['primitive', 'blur', 'svgo', 'data-uri']`
+**Default:** `['shapes', 'blur', 'svgo', 'data-uri']`, with 8 shapes and 16 colour levels
 
 Array of plugins. Either as a string (default config will be applied) or as a config object.
 
@@ -453,7 +453,8 @@ A preview is shown in the box of the real image until the real image has loaded.
 
 Numbers: [`benchmark/multi-preview/REPORT.md`](benchmark/multi-preview/REPORT.md) (100 previews per page, gzip 9 and brotli 11).
 
-- **Fewer colours: `colorLevels`.** `{ name: 'svgo', options: { colorLevels: 16 } }` (CLI `--svgo-colorLevels 16`) snaps fill, stroke, stop and flood colours to the nearest `#rgb` (alpha kept; see the plugin README for the accepted colour forms). The preview bytes after compression shrink by about 5–10 % for default previews and 19–33 % for triangle/pixels previews, at any page size; the whole HTML page shrinks less (default previews: −4 % to −7 % on a page that is mostly previews, −0.2 % to −1.4 % on long text pages). The colour shift is small: on average 2.4–4.2 of 255 per channel, no pixel off by more than 16 in almost all cases. Works with every embedding.
+- **Fewer shapes.** `{ name: 'shapes', options: { numberOfShapes: 6 } }` instead of 8 makes the previews about 20 % smaller and a bit rougher.
+- **Fewer colours: `colorLevels`.** Part of the default previews since `1.0.0-beta.7`, the numbers below are from before. `{ name: 'svgo', options: { colorLevels: 16 } }` (CLI `--svgo-colorLevels 16`) snaps fill, stroke, stop and flood colours to the nearest `#rgb` (alpha kept; see the plugin README for the accepted colour forms). The preview bytes after compression shrink by about 5–10 % for default previews and 19–33 % for triangle/pixels previews, at any page size; the whole HTML page shrinks less (default previews: −4 % to −7 % on a page that is mostly previews, −0.2 % to −1.4 % on long text pages). The colour shift is small: on average 2.4–4.2 of 255 per channel, no pixel off by more than 16 in almost all cases. Works with every embedding.
 - **Group the previews: `groupPreviews`.** [`groupPreviews(results)`](packages/sqip#many-previews-on-one-page-grouppreviews) from `sqip` puts all previews of a page into one stylesheet with one class each. This helps when the previews are far apart in the HTML (long pages) and the page is served with **gzip**, whose 32 KiB window otherwise compresses distant previews alone. Preview bytes with gzip: −24 % (−30 % with `colorLevels: 16`) for 100 default previews 3.6–4.4 KB apart, −54 % for 50 previews more than 32 KiB apart; the whole page shrinks by 4.1 % (5.1 %) and 2.6 % (513,581 → 500,409 bytes). With **brotli 11** it is close to neutral (−5 % and −7 % of the preview bytes, at most 0.7 % of the page), and with few or adjacent previews it costs a little. These are `groupPreviews`' own numbers; it encodes `"` as `%22` to keep the markup byte for byte, which costs 0.5–4.3 % of the preview bytes against a `'`-swapping prototype. All previews must be known before `<head>` is sent; if they are not, put a small `<style>` before each card and give each `groupPreviews` call a unique `prefix` to guarantee separation. The default index class names (`sqip-0`, `sqip-1`, …) restart in every call. The optional `hashClassNames: true` uses abbreviated hashes that can collide across calls (about 12 B per preview, 1–6 % of the preview bytes).
 - **Unique ids for inline SVG.** Previews that use `id`s (filters, gradients, shared shapes) collide when inlined: every preview then uses the first preview's definition. sqip-plugin-svgo prevents this between different images by deriving the id prefix from the SVG content. If you change its `plugins`, or use the same preview twice and need unique ids, give each inlined preview its own prefix, e.g. `{ name: 'svgo', options: { plugins: [..., { name: 'prefixIds', params: { prefix: 'p' + index } }] } }` or by post-processing the markup.
 - **Shared shapes only work inline.** Previews whose shapes reference one shared shape (`<use href="#shape">`) can put that shape once into the page or into a same-origin sprite file. That only works for **inline** SVG. A data URI, an SVG file used as `<img src>` or a CSS background cannot see the page's definitions or load other files.
@@ -531,11 +532,11 @@ See the [plugin README](https://github.com/axe312ger/sqip/tree/master/packages/s
 <details>
 <summary><strong>sqip-plugin-blur</strong> — Add blur effect</summary>
 
-| Option            | Type    | Default   | CLI Flag | Description                                                     |
-| ----------------- | ------- | --------- | -------- | --------------------------------------------------------------- |
-| `blur`            | Number  | `12`      | `-b`     | Blur value in px for CSS blur / stdDeviation for SVG blur       |
-| `legacyBlur`      | Boolean | `false`   |          | Use SVG `feGaussianBlur` filter instead of CSS `filter: blur()` |
-| `backgroundColor` | String  | `'Muted'` |          | Background rectangle color to prevent transparent blur edges    |
+| Option            | Type    | Default  | CLI Flag | Description                                                             |
+| ----------------- | ------- | -------- | -------- | ----------------------------------------------------------------------- |
+| `blur`            | Number  | `12`     | `-b`     | Blur value in px for CSS blur / stdDeviation for SVG blur               |
+| `legacyBlur`      | Boolean | `false`  |          | Use SVG `feGaussianBlur` filter instead of CSS `filter: blur()`         |
+| `backgroundColor` | String  | `'auto'` |          | Color behind the blurred image: background of the preview, else `Muted` |
 
 </details>
 
@@ -652,7 +653,7 @@ SQIP integrates with **Webpack, Turbopack, Vite, and Rollup** and frameworks bui
 Webpack/Turbopack loader. Receives raw image buffers and emits JS modules with SQIP metadata.
 
 ```bash
-npm install sqip-webpack-loader sqip sqip-plugin-primitive sqip-plugin-blur sqip-plugin-svgo sqip-plugin-data-uri
+npm install sqip-webpack-loader sqip
 ```
 
 **webpack.config.js:**
@@ -669,11 +670,11 @@ module.exports = {
             options: {
               plugins: [
                 {
-                  name: 'primitive',
-                  options: { numberOfPrimitives: 8, mode: 0 }
+                  name: 'shapes',
+                  options: { numberOfShapes: 8 }
                 },
                 'blur',
-                'svgo',
+                { name: 'svgo', options: { colorLevels: 16 } },
                 'data-uri'
               ],
               width: 300
@@ -702,7 +703,7 @@ For a standalone **Webpack** reference, see [`integrations/__tests__/fixtures/we
 Vite/Rollup plugin. Uses the `?sqip` query parameter to opt-in per import, so it doesn't interfere with Vite's built-in asset handling.
 
 ```bash
-npm install vite-plugin-sqip sqip sqip-plugin-primitive sqip-plugin-blur sqip-plugin-svgo sqip-plugin-data-uri
+npm install vite-plugin-sqip sqip
 ```
 
 **vite.config.js:**
@@ -714,9 +715,9 @@ export default {
   plugins: [
     sqipPlugin({
       plugins: [
-        { name: 'primitive', options: { numberOfPrimitives: 8, mode: 0 } },
+        { name: 'shapes', options: { numberOfShapes: 8 } },
         'blur',
-        'svgo',
+        { name: 'svgo', options: { colorLevels: 16 } },
         'data-uri'
       ],
       width: 300

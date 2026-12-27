@@ -16,6 +16,12 @@ vi.mock('fs', async (importOriginal) => {
 const mockedFstatSync = fstatSync as MockedFunction<typeof fstatSync>
 
 vi.mock('sqip', () => ({
+  defaultPlugins: [
+    { name: 'shapes', options: { numberOfShapes: 8 } },
+    'blur',
+    { name: 'svgo', options: { colorLevels: 16 } },
+    'data-uri'
+  ],
   sqip: vi.fn(async () => []),
   resolvePlugins: vi.fn(() => [
     {
@@ -147,7 +153,7 @@ describe('sqip-plugin-cli', () => {
       '',
       '',
       '-p',
-      'primitive',
+      'shapes',
       'blur',
       'svgo',
       '-i',

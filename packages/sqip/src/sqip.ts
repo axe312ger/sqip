@@ -437,17 +437,20 @@ async function processImage({
   return { content: buffer, metadata }
 }
 
+/** Used when no plugins are given, also by sqip-cli and next-plugin-sqip. */
+export const defaultPlugins: PluginType[] = [
+  { name: 'shapes', options: { numberOfShapes: 8 } },
+  'blur',
+  { name: 'svgo', options: { colorLevels: 16 } },
+  'data-uri'
+]
+
 export async function sqip(
   options: SqipOptions
 ): Promise<SqipResult | SqipResult[]> {
   // Build configuration based on passed options and default options
   const defaultOptions = {
-    plugins: [
-      { name: 'primitive', options: { numberOfPrimitives: 8, mode: 0 } },
-      'blur',
-      'svgo',
-      'data-uri'
-    ],
+    plugins: defaultPlugins,
     width: 300,
     parseableOutput: false,
     silent: true,

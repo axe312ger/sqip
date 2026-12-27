@@ -29,10 +29,10 @@ export default withSqip({
 
 Pass options as the second argument: `withSqip(nextConfig, { width: 96 })`.
 
-| Option    | Default                                                    | Description                                                                              |
-| --------- | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| `width`   | `128`                                                      | Width in pixels used to generate the preview                                             |
-| `plugins` | 4 blurred shapes (`primitive`, `blur`, `svgo`, `data-uri`) | [SQIP plugins](https://github.com/axe312ger/sqip#plugins) to run, ending with `data-uri` |
+| Option    | Default                                                                   | Description                                                                              |
+| --------- | ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `width`   | `300`                                                                     | Width in pixels used to generate the preview                                             |
+| `plugins` | The sqip default: 8 blurred shapes (`shapes`, `blur`, `svgo`, `data-uri`) | [SQIP plugins](https://github.com/axe312ger/sqip#plugins) to run, ending with `data-uri` |
 
 For another look, install its SQIP plugin and list the whole chain:
 

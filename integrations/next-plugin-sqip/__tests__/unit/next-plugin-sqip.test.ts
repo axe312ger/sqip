@@ -1,5 +1,6 @@
 import { createRequire } from 'node:module'
 import { describe, expect, it, vi } from 'vitest'
+import { defaultPlugins } from 'sqip'
 import { withSqip } from '../../src/index.js'
 
 const imageGlob = '*.{jpg,jpeg,png,gif,webp}'
@@ -27,13 +28,8 @@ describe('withSqip', () => {
       {
         loader: require.resolve('sqip-webpack-loader'),
         options: {
-          width: 128,
-          plugins: [
-            { name: 'primitive', options: { numberOfPrimitives: 4, mode: 0 } },
-            'blur',
-            'svgo',
-            'data-uri'
-          ]
+          width: 300,
+          plugins: defaultPlugins
         }
       }
     ])
@@ -59,7 +55,7 @@ describe('withSqip', () => {
     const [rule] = wrapped.turbopack!.rules![imageGlob] as [
       { loaders: [{ options: unknown }] }
     ]
-    expect(rule.loaders[0].options).toEqual({ width: 128, plugins })
+    expect(rule.loaders[0].options).toEqual({ width: 300, plugins })
     const config = { module: { rules: [] as { use: unknown[] }[] } }
     wrapped.webpack!(config, {} as never)
     expect(config.module.rules[0].use).toEqual(rule.loaders)
