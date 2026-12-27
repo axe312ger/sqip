@@ -115,14 +115,14 @@ With **gzip**:
 
 | Preview  | Embedding        | grid, 10 | grid, 100 | text between, 10 | text between, 100 | far apart, 50 |
 | -------- | ---------------- | -------: | --------: | ---------------: | ----------------: | ------------: |
-| default  | data URI         |      179 |       143 |              221 |               205 |           521 |
-| default  | data URI, base64 |      263 |       187 |              312 |               266 |           840 |
-| default  | inline SVG       |  **169** |   **138** |          **207** |               195 |           440 |
-| default  | groupPreviews    |      185 |       141 |              210 |           **145** |       **171** |
-| 6 shapes | data URI         |      148 |       114 |              184 |               166 |           468 |
-| 6 shapes | data URI, base64 |      221 |       148 |              267 |               219 |           760 |
-| 6 shapes | inline SVG       |  **138** |   **109** |          **171** |               157 |           387 |
-| 6 shapes | groupPreviews    |      155 |       112 |              178 |           **118** |       **142** |
+| default  | data URI         |      167 |       134 |              209 |               193 |           504 |
+| default  | data URI, base64 |      249 |       176 |              297 |               252 |           823 |
+| default  | inline SVG       |  **159** |   **130** |          **195** |               185 |           423 |
+| default  | groupPreviews    |      174 |       132 |              199 |           **137** |       **161** |
+| 6 shapes | data URI         |      141 |       106 |              175 |               156 |           454 |
+| 6 shapes | data URI, base64 |      212 |       138 |              256 |               207 |           740 |
+| 6 shapes | inline SVG       |  **131** |   **102** |          **163** |               148 |           373 |
+| 6 shapes | groupPreviews    |      148 |       105 |              170 |           **111** |       **135** |
 
 <!-- /gzip -->
 
@@ -132,14 +132,14 @@ With **brotli**:
 
 | Preview  | Embedding        | grid, 10 | grid, 100 | text between, 10 | text between, 100 | far apart, 50 |
 | -------- | ---------------- | -------: | --------: | ---------------: | ----------------: | ------------: |
-| default  | data URI         |      150 |       117 |              170 |               132 |           158 |
-| default  | data URI, base64 |      232 |       156 |              250 |               174 |           200 |
-| default  | inline SVG       |  **144** |       114 |          **162** |               128 |           148 |
-| default  | groupPreviews    |      154 |   **113** |              164 |           **117** |       **128** |
-| 6 shapes | data URI         |      124 |        93 |              144 |               105 |           122 |
-| 6 shapes | data URI, base64 |      194 |       125 |              209 |               141 |           160 |
-| 6 shapes | inline SVG       |  **118** |        91 |          **132** |               102 |           118 |
-| 6 shapes | groupPreviews    |      130 |    **90** |              137 |            **93** |       **101** |
+| default  | data URI         |      143 |       110 |              163 |               124 |           142 |
+| default  | data URI, base64 |      219 |       148 |              241 |               166 |           188 |
+| default  | inline SVG       |  **137** |       108 |          **154** |               121 |           137 |
+| default  | groupPreviews    |      148 |   **107** |              155 |           **111** |       **122** |
+| 6 shapes | data URI         |      120 |        87 |              142 |               100 |           114 |
+| 6 shapes | data URI, base64 |      187 |       118 |              208 |               132 |           155 |
+| 6 shapes | inline SVG       |  **113** |    **85** |          **130** |                97 |           110 |
+| 6 shapes | groupPreviews    |      125 |    **85** |              132 |            **89** |        **97** |
 
 <!-- /brotli -->
 

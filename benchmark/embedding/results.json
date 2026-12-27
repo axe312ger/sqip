@@ -3,280 +3,280 @@
   "shapes": 8,
   "embedding": "data URI",
   "page": "grid, 10",
-  "gzip": 179,
-  "brotli": 150
+  "gzip": 167,
+  "brotli": 143
  },
  {
   "shapes": 8,
   "embedding": "data URI, base64",
   "page": "grid, 10",
-  "gzip": 263,
-  "brotli": 232
+  "gzip": 249,
+  "brotli": 219
  },
  {
   "shapes": 8,
   "embedding": "inline SVG",
   "page": "grid, 10",
-  "gzip": 169,
-  "brotli": 144
+  "gzip": 159,
+  "brotli": 137
  },
  {
   "shapes": 8,
   "embedding": "groupPreviews",
   "page": "grid, 10",
-  "gzip": 185,
-  "brotli": 154
- },
- {
-  "shapes": 8,
-  "embedding": "data URI",
-  "page": "grid, 100",
-  "gzip": 143,
-  "brotli": 117
- },
- {
-  "shapes": 8,
-  "embedding": "data URI, base64",
-  "page": "grid, 100",
-  "gzip": 187,
-  "brotli": 156
- },
- {
-  "shapes": 8,
-  "embedding": "inline SVG",
-  "page": "grid, 100",
-  "gzip": 138,
-  "brotli": 114
- },
- {
-  "shapes": 8,
-  "embedding": "groupPreviews",
-  "page": "grid, 100",
-  "gzip": 141,
-  "brotli": 113
- },
- {
-  "shapes": 8,
-  "embedding": "data URI",
-  "page": "text between, 10",
-  "gzip": 221,
-  "brotli": 170
- },
- {
-  "shapes": 8,
-  "embedding": "data URI, base64",
-  "page": "text between, 10",
-  "gzip": 312,
-  "brotli": 250
- },
- {
-  "shapes": 8,
-  "embedding": "inline SVG",
-  "page": "text between, 10",
-  "gzip": 207,
-  "brotli": 162
- },
- {
-  "shapes": 8,
-  "embedding": "groupPreviews",
-  "page": "text between, 10",
-  "gzip": 210,
-  "brotli": 164
- },
- {
-  "shapes": 8,
-  "embedding": "data URI",
-  "page": "text between, 100",
-  "gzip": 205,
-  "brotli": 132
- },
- {
-  "shapes": 8,
-  "embedding": "data URI, base64",
-  "page": "text between, 100",
-  "gzip": 266,
-  "brotli": 174
- },
- {
-  "shapes": 8,
-  "embedding": "inline SVG",
-  "page": "text between, 100",
-  "gzip": 195,
-  "brotli": 128
- },
- {
-  "shapes": 8,
-  "embedding": "groupPreviews",
-  "page": "text between, 100",
-  "gzip": 145,
-  "brotli": 117
- },
- {
-  "shapes": 8,
-  "embedding": "data URI",
-  "page": "far apart, 50",
-  "gzip": 521,
-  "brotli": 158
- },
- {
-  "shapes": 8,
-  "embedding": "data URI, base64",
-  "page": "far apart, 50",
-  "gzip": 840,
-  "brotli": 200
- },
- {
-  "shapes": 8,
-  "embedding": "inline SVG",
-  "page": "far apart, 50",
-  "gzip": 440,
+  "gzip": 174,
   "brotli": 148
  },
  {
   "shapes": 8,
+  "embedding": "data URI",
+  "page": "grid, 100",
+  "gzip": 134,
+  "brotli": 110
+ },
+ {
+  "shapes": 8,
+  "embedding": "data URI, base64",
+  "page": "grid, 100",
+  "gzip": 176,
+  "brotli": 148
+ },
+ {
+  "shapes": 8,
+  "embedding": "inline SVG",
+  "page": "grid, 100",
+  "gzip": 130,
+  "brotli": 108
+ },
+ {
+  "shapes": 8,
+  "embedding": "groupPreviews",
+  "page": "grid, 100",
+  "gzip": 132,
+  "brotli": 107
+ },
+ {
+  "shapes": 8,
+  "embedding": "data URI",
+  "page": "text between, 10",
+  "gzip": 209,
+  "brotli": 163
+ },
+ {
+  "shapes": 8,
+  "embedding": "data URI, base64",
+  "page": "text between, 10",
+  "gzip": 297,
+  "brotli": 241
+ },
+ {
+  "shapes": 8,
+  "embedding": "inline SVG",
+  "page": "text between, 10",
+  "gzip": 195,
+  "brotli": 154
+ },
+ {
+  "shapes": 8,
+  "embedding": "groupPreviews",
+  "page": "text between, 10",
+  "gzip": 199,
+  "brotli": 155
+ },
+ {
+  "shapes": 8,
+  "embedding": "data URI",
+  "page": "text between, 100",
+  "gzip": 193,
+  "brotli": 124
+ },
+ {
+  "shapes": 8,
+  "embedding": "data URI, base64",
+  "page": "text between, 100",
+  "gzip": 252,
+  "brotli": 166
+ },
+ {
+  "shapes": 8,
+  "embedding": "inline SVG",
+  "page": "text between, 100",
+  "gzip": 185,
+  "brotli": 121
+ },
+ {
+  "shapes": 8,
+  "embedding": "groupPreviews",
+  "page": "text between, 100",
+  "gzip": 137,
+  "brotli": 111
+ },
+ {
+  "shapes": 8,
+  "embedding": "data URI",
+  "page": "far apart, 50",
+  "gzip": 504,
+  "brotli": 142
+ },
+ {
+  "shapes": 8,
+  "embedding": "data URI, base64",
+  "page": "far apart, 50",
+  "gzip": 823,
+  "brotli": 188
+ },
+ {
+  "shapes": 8,
+  "embedding": "inline SVG",
+  "page": "far apart, 50",
+  "gzip": 423,
+  "brotli": 137
+ },
+ {
+  "shapes": 8,
   "embedding": "groupPreviews",
   "page": "far apart, 50",
-  "gzip": 171,
-  "brotli": 128
+  "gzip": 161,
+  "brotli": 122
  },
  {
   "shapes": 6,
   "embedding": "data URI",
   "page": "grid, 10",
-  "gzip": 148,
-  "brotli": 124
+  "gzip": 141,
+  "brotli": 120
  },
  {
   "shapes": 6,
   "embedding": "data URI, base64",
   "page": "grid, 10",
-  "gzip": 221,
-  "brotli": 194
+  "gzip": 212,
+  "brotli": 187
  },
  {
   "shapes": 6,
   "embedding": "inline SVG",
   "page": "grid, 10",
-  "gzip": 138,
-  "brotli": 118
+  "gzip": 131,
+  "brotli": 113
  },
  {
   "shapes": 6,
   "embedding": "groupPreviews",
   "page": "grid, 10",
-  "gzip": 155,
-  "brotli": 130
- },
- {
-  "shapes": 6,
-  "embedding": "data URI",
-  "page": "grid, 100",
-  "gzip": 114,
-  "brotli": 93
- },
- {
-  "shapes": 6,
-  "embedding": "data URI, base64",
-  "page": "grid, 100",
   "gzip": 148,
   "brotli": 125
  },
  {
   "shapes": 6,
-  "embedding": "inline SVG",
+  "embedding": "data URI",
   "page": "grid, 100",
-  "gzip": 109,
-  "brotli": 91
+  "gzip": 106,
+  "brotli": 87
  },
  {
   "shapes": 6,
-  "embedding": "groupPreviews",
+  "embedding": "data URI, base64",
   "page": "grid, 100",
-  "gzip": 112,
-  "brotli": 90
- },
- {
-  "shapes": 6,
-  "embedding": "data URI",
-  "page": "text between, 10",
-  "gzip": 184,
-  "brotli": 144
- },
- {
-  "shapes": 6,
-  "embedding": "data URI, base64",
-  "page": "text between, 10",
-  "gzip": 267,
-  "brotli": 209
- },
- {
-  "shapes": 6,
-  "embedding": "inline SVG",
-  "page": "text between, 10",
-  "gzip": 171,
-  "brotli": 132
- },
- {
-  "shapes": 6,
-  "embedding": "groupPreviews",
-  "page": "text between, 10",
-  "gzip": 178,
-  "brotli": 137
- },
- {
-  "shapes": 6,
-  "embedding": "data URI",
-  "page": "text between, 100",
-  "gzip": 166,
-  "brotli": 105
- },
- {
-  "shapes": 6,
-  "embedding": "data URI, base64",
-  "page": "text between, 100",
-  "gzip": 219,
-  "brotli": 141
- },
- {
-  "shapes": 6,
-  "embedding": "inline SVG",
-  "page": "text between, 100",
-  "gzip": 157,
-  "brotli": 102
- },
- {
-  "shapes": 6,
-  "embedding": "groupPreviews",
-  "page": "text between, 100",
-  "gzip": 118,
-  "brotli": 93
- },
- {
-  "shapes": 6,
-  "embedding": "data URI",
-  "page": "far apart, 50",
-  "gzip": 468,
-  "brotli": 122
- },
- {
-  "shapes": 6,
-  "embedding": "data URI, base64",
-  "page": "far apart, 50",
-  "gzip": 760,
-  "brotli": 160
- },
- {
-  "shapes": 6,
-  "embedding": "inline SVG",
-  "page": "far apart, 50",
-  "gzip": 387,
+  "gzip": 138,
   "brotli": 118
  },
  {
   "shapes": 6,
+  "embedding": "inline SVG",
+  "page": "grid, 100",
+  "gzip": 102,
+  "brotli": 85
+ },
+ {
+  "shapes": 6,
+  "embedding": "groupPreviews",
+  "page": "grid, 100",
+  "gzip": 105,
+  "brotli": 85
+ },
+ {
+  "shapes": 6,
+  "embedding": "data URI",
+  "page": "text between, 10",
+  "gzip": 175,
+  "brotli": 142
+ },
+ {
+  "shapes": 6,
+  "embedding": "data URI, base64",
+  "page": "text between, 10",
+  "gzip": 256,
+  "brotli": 208
+ },
+ {
+  "shapes": 6,
+  "embedding": "inline SVG",
+  "page": "text between, 10",
+  "gzip": 163,
+  "brotli": 130
+ },
+ {
+  "shapes": 6,
+  "embedding": "groupPreviews",
+  "page": "text between, 10",
+  "gzip": 170,
+  "brotli": 132
+ },
+ {
+  "shapes": 6,
+  "embedding": "data URI",
+  "page": "text between, 100",
+  "gzip": 156,
+  "brotli": 100
+ },
+ {
+  "shapes": 6,
+  "embedding": "data URI, base64",
+  "page": "text between, 100",
+  "gzip": 207,
+  "brotli": 132
+ },
+ {
+  "shapes": 6,
+  "embedding": "inline SVG",
+  "page": "text between, 100",
+  "gzip": 148,
+  "brotli": 97
+ },
+ {
+  "shapes": 6,
+  "embedding": "groupPreviews",
+  "page": "text between, 100",
+  "gzip": 111,
+  "brotli": 89
+ },
+ {
+  "shapes": 6,
+  "embedding": "data URI",
+  "page": "far apart, 50",
+  "gzip": 454,
+  "brotli": 114
+ },
+ {
+  "shapes": 6,
+  "embedding": "data URI, base64",
+  "page": "far apart, 50",
+  "gzip": 740,
+  "brotli": 155
+ },
+ {
+  "shapes": 6,
+  "embedding": "inline SVG",
+  "page": "far apart, 50",
+  "gzip": 373,
+  "brotli": 110
+ },
+ {
+  "shapes": 6,
   "embedding": "groupPreviews",
   "page": "far apart, 50",
-  "gzip": 142,
-  "brotli": 101
+  "gzip": 135,
+  "brotli": 97
  }
 ]
