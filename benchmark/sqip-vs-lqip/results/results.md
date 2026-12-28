@@ -8,214 +8,214 @@ Front = no cheaper method of the same family is as similar. Plot: `curve.svg`.
 
 | bytes/image | SSIM | family | method | embedding | front |
 |---:|---:|---|---|---|---|
-| 56.2 | 0.566 | SQIP | shapes2-q16 | inline-svg-vb | yes |
-| 57.3 | 0.575 | LQIP | lqip-8-webp | group-previews | yes |
-| 57.4 | 0.542 | SQIP | pixels3-q16 | group-previews |  |
-| 62.4 | 0.553 | SQIP | pixels3-blur-q16 | group-previews |  |
-| 63.3 | 0.565 | SQIP | shapes2 | inline-svg-vb |  |
-| 65.4 | 0.576 | LQIP | lqip-8-avif | group-previews | yes |
-| 67.8 | 0.542 | SQIP | pixels3 | group-previews |  |
+| 47.4 | 0.566 | SQIP | shapes2-q16 | inline-svg-vb | yes |
+| 50.1 | 0.543 | SQIP | pixels3-q16 | group-previews |  |
+| 54.9 | 0.565 | SQIP | shapes2 | inline-svg-vb |  |
+| 55.5 | 0.564 | SQIP | primitive3-q16 | inline-svg-vb |  |
+| 56.4 | 0.575 | LQIP | lqip-8-webp | group-previews | yes |
+| 60.8 | 0.570 | SQIP | shapes3-q16 | inline-svg-vb | yes |
+| 62.3 | 0.553 | SQIP | pixels3-blur-q16 | hoisted-vb |  |
+| 62.9 | 0.563 | SQIP | primitive3 | inline-svg-vb |  |
+| 64.3 | 0.576 | LQIP | lqip-8-avif | group-previews | yes |
+| 64.6 | 0.566 | SQIP | primitive3-blur-q16 | hoisted-vb |  |
+| 65.1 | 0.565 | SQIP | primitive4-q16 | inline-svg-vb |  |
+| 67.3 | 0.542 | SQIP | pixels3 | group-previews |  |
+| 67.3 | 0.549 | SQIP | pixels4-q16 | group-previews |  |
+| 68.0 | 0.541 | SQIP | pixels5-palette | group-previews |  |
 | 70.2 | 0.544 | blurhash | blurhash | canvas-js | yes |
-| 71.4 | 0.570 | SQIP | shapes3-q16 | group-previews | yes |
-| 71.9 | 0.570 | LQIP | lqip-8-jpeg | group-previews |  |
-| 72.1 | 0.541 | SQIP | pixels5-palette | group-previews |  |
-| 74.2 | 0.585 | LQIP | lqip-12-webp | group-previews | yes |
-| 74.2 | 0.554 | SQIP | pixels3-blur | group-previews |  |
-| 79.0 | 0.570 | SQIP | shapes3 | group-previews |  |
-| 79.1 | 0.561 | SQIP | primitive3-q16 | inline-svg-vb |  |
-| 81.8 | 0.548 | SQIP | pixels4-q16 | group-previews |  |
-| 83.9 | 0.564 | SQIP | primitive3-blur-q16 | group-previews |  |
-| 85.0 | 0.574 | SQIP | shapes4-q16 | group-previews | yes |
-| 85.6 | 0.562 | SQIP | pixels4-blur-q16 | group-previews |  |
-| 87.1 | 0.561 | SQIP | primitive3 | inline-svg-vb |  |
-| 90.6 | 0.596 | LQIP | lqip-16-webp | group-previews | yes |
-| 91.9 | 0.565 | SQIP | primitive3-blur | group-previews |  |
-| 94.4 | 0.574 | SQIP | shapes4 | group-previews | yes |
-| 95.7 | 0.588 | LQIP | lqip-12-avif | group-previews |  |
-| 95.8 | 0.576 | LQIP | lqip-12-jpeg | group-previews |  |
-| 97.6 | 0.565 | SQIP | primitive4-q16 | group-previews |  |
-| 98.5 | 0.549 | SQIP | pixels4 | group-previews |  |
-| 102.1 | 0.569 | SQIP | primitive4-blur-q16 | group-previews |  |
-| 105.0 | 0.562 | SQIP | pixels4-blur | group-previews |  |
-| 106.7 | 0.565 | SQIP | primitive4 | group-previews |  |
-| 107.9 | 0.555 | SQIP | pixels5-q16 | group-previews |  |
-| 109.1 | 0.580 | SQIP | shapes6-q16 | group-previews | yes |
-| 110.5 | 0.597 | LQIP | lqip-16-avif | group-previews | yes |
-| 111.6 | 0.569 | SQIP | primitive4-blur | group-previews |  |
-| 111.9 | 0.585 | LQIP | lqip-16-jpeg | group-previews |  |
-| 112.5 | 0.568 | SQIP | pixels5-blur-q16 | group-previews |  |
-| 121.6 | 0.580 | SQIP | shapes6 | group-previews | yes |
-| 122.2 | 0.537 | SQIP | pixels-palette | group-previews |  |
-| 130.7 | 0.570 | SQIP | primitive6-q16 | group-previews |  |
-| 133.0 | 0.586 | SQIP | shapes-q16 | group-previews | yes |
-| 134.0 | 0.581 | SQIP | shapes8-blur-q16 | group-previews |  |
-| 134.4 | 0.574 | SQIP | primitive6-blur-q16 | group-previews |  |
-| 135.4 | 0.555 | SQIP | pixels5 | group-previews |  |
-| 142.3 | 0.570 | SQIP | primitive6 | group-previews |  |
-| 142.4 | 0.568 | SQIP | pixels5-blur | group-previews |  |
-| 146.7 | 0.574 | SQIP | primitive6-blur | group-previews |  |
-| 150.5 | 0.586 | SQIP | shapes | group-previews |  |
-| 163.3 | 0.575 | SQIP | primitive-noblur-q16 | group-previews |  |
-| 167.7 | 0.578 | SQIP | sqip-default-q16 | group-previews |  |
-| 178.2 | 0.576 | SQIP | primitive-noblur | group-previews |  |
-| 179.9 | 0.571 | SQIP | logo-shapes-q16 | hoisted-vb |  |
-| 182.8 | 0.578 | SQIP | sqip-default | group-previews |  |
-| 197.4 | 0.571 | SQIP | logo-shapes | hoisted-vb |  |
-| 205.0 | 0.546 | SQIP | pixels-q16 | group-previews |  |
-| 208.9 | 0.639 | LQIP | lqip-32-avif | group-previews | yes |
-| 211.3 | 0.309 | SQIP | logo-grid-q16 | hoisted-vb |  |
-| 211.8 | 0.636 | LQIP | lqip-32-webp | group-previews |  |
-| 211.9 | 0.517 | SQIP | triangle-q16 | group-previews |  |
-| 214.4 | 0.614 | LQIP | lqip-32-jpeg | group-previews |  |
-| 241.2 | 0.577 | LQIP | lqip-8-png | group-previews |  |
-| 274.1 | 0.519 | SQIP | triangle | group-previews |  |
-| 280.9 | 0.548 | SQIP | pixels | group-previews |  |
-| 302.5 | 0.309 | SQIP | logo-grid | hoisted-vb |  |
-| 481.5 | 0.590 | LQIP | lqip-12-png | group-previews |  |
-| 753.8 | 0.602 | LQIP | lqip-16-png | group-previews |  |
-| 1545.3 | 0.651 | LQIP | lqip-32-png | group-previews | yes |
+| 70.2 | 0.570 | SQIP | shapes3 | inline-svg-vb |  |
+| 71.0 | 0.570 | LQIP | lqip-8-jpeg | group-previews |  |
+| 72.1 | 0.573 | SQIP | shapes4-q16 | inline-svg-vb | yes |
+| 73.4 | 0.585 | LQIP | lqip-12-webp | group-previews | yes |
+| 73.6 | 0.569 | SQIP | primitive4-blur-q16 | hoisted-vb |  |
+| 73.7 | 0.566 | SQIP | primitive3-blur | hoisted-vb |  |
+| 75.9 | 0.564 | SQIP | primitive4 | group-previews |  |
+| 79.7 | 0.554 | SQIP | pixels3-blur | hoisted-vb |  |
+| 81.1 | 0.562 | SQIP | pixels4-blur-q16 | group-previews |  |
+| 84.9 | 0.573 | SQIP | shapes4 | inline-svg-vb | yes |
+| 85.6 | 0.568 | SQIP | primitive4-blur | hoisted-vb |  |
+| 87.8 | 0.555 | SQIP | pixels5-q16 | group-previews |  |
+| 89.1 | 0.573 | SQIP | primitive6-q16 | group-previews |  |
+| 90.3 | 0.596 | LQIP | lqip-16-webp | group-previews | yes |
+| 95.3 | 0.588 | LQIP | lqip-12-avif | group-previews |  |
+| 95.6 | 0.576 | LQIP | lqip-12-jpeg | group-previews |  |
+| 95.9 | 0.579 | SQIP | shapes6-q16 | group-previews | yes |
+| 98.0 | 0.549 | SQIP | pixels4 | group-previews |  |
+| 99.3 | 0.575 | SQIP | primitive6-blur-q16 | hoisted-vb |  |
+| 101.8 | 0.572 | SQIP | primitive6 | group-previews |  |
+| 104.3 | 0.568 | SQIP | pixels5-blur-q16 | group-previews |  |
+| 109.7 | 0.597 | LQIP | lqip-16-avif | group-previews | yes |
+| 111.1 | 0.580 | SQIP | shapes6 | group-previews | yes |
+| 111.1 | 0.585 | LQIP | lqip-16-jpeg | group-previews |  |
+| 112.7 | 0.574 | SQIP | primitive6-blur | hoisted-vb |  |
+| 113.1 | 0.576 | SQIP | primitive-noblur-q16 | group-previews |  |
+| 113.9 | 0.562 | SQIP | pixels4-blur | group-previews |  |
+| 114.0 | 0.537 | SQIP | pixels-palette | group-previews |  |
+| 116.5 | 0.586 | SQIP | shapes-q16 | group-previews | yes |
+| 124.0 | 0.579 | SQIP | sqip-default-q16 | hoisted-vb |  |
+| 126.1 | 0.581 | SQIP | shapes8-blur-q16 | hoisted-vb |  |
+| 126.4 | 0.576 | SQIP | primitive-noblur | group-previews |  |
+| 132.6 | 0.555 | SQIP | pixels5 | group-previews |  |
+| 133.1 | 0.518 | SQIP | triangle-q16 | group-previews |  |
+| 135.5 | 0.585 | SQIP | shapes | group-previews |  |
+| 141.5 | 0.578 | SQIP | sqip-default | group-previews |  |
+| 150.6 | 0.570 | SQIP | logo-shapes-q16 | group-previews |  |
+| 150.7 | 0.568 | SQIP | pixels5-blur | group-previews |  |
+| 164.3 | 0.521 | SQIP | triangle | group-previews |  |
+| 166.5 | 0.546 | SQIP | pixels-q16 | group-previews |  |
+| 166.6 | 0.570 | SQIP | logo-shapes | group-previews |  |
+| 186.5 | 0.308 | SQIP | logo-grid-q16 | hoisted-vb |  |
+| 208.1 | 0.639 | LQIP | lqip-32-avif | group-previews | yes |
+| 212.1 | 0.636 | LQIP | lqip-32-webp | group-previews |  |
+| 213.0 | 0.614 | LQIP | lqip-32-jpeg | group-previews |  |
+| 240.8 | 0.577 | LQIP | lqip-8-png | group-previews |  |
+| 272.5 | 0.548 | SQIP | pixels | group-previews |  |
+| 292.8 | 0.308 | SQIP | logo-grid | hoisted-vb |  |
+| 481.2 | 0.590 | LQIP | lqip-12-png | group-previews |  |
+| 752.6 | 0.602 | LQIP | lqip-16-png | group-previews |  |
+| 1545.9 | 0.651 | LQIP | lqip-32-png | group-previews | yes |
 
 ## N = 25, adjacent, best embedding per method
 
 | group | method | embedding (br11) | br11 B/image | gzip9 B/image | +1 image at N 10→25, br11 | raw B/image | SSIM | SSIM Chromium | mean abs diff |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|
-| B | pixels3-q16 | inline-svg-vb | 48.6 (47.4–49.5) | 62.5 (61.6–63.6) (inline-svg-vb) | 38.6 | 409.5 | 0.543 | 0.542 | 32.7 |
-| B | shapes2-q16 | inline-svg-vb | 49.8 (48.8–50.6) | 59.4 (59.4–59.8) (inline-svg-vb) | 44.0 | 248.1 | 0.566 | 0.566 | 28.1 |
-| A | pixels3-blur-q16 | inline-svg-vb | 53.7 (52.4–54.5) | 68.5 (67.9–69.6) (inline-svg-vb) | 41.9 | 500.5 | 0.524 | 0.553 | 35.0 |
+| B | shapes2-q16 | inline-svg-vb | 40.9 (40.4–41.8) | 48.4 (48.1–48.6) (inline-svg-vb) | 36.5 | 206.3 | 0.566 | 0.566 | 28.1 |
+| B | pixels3-q16 | mini-uri-img | 44.8 (44.0–45.2) | 57.8 (57.2–58.2) (inline-svg-vb) | 34.3 | 549.6 | 0.543 | 0.543 | 32.7 |
+| B | shapes2 | inline-svg-vb | 48.5 (48.2–48.8) | 55.9 (55.6–56.4) (inline-svg-vb) | 43.5 | 232.0 | 0.565 | 0.565 | 27.8 |
+| B | primitive3-q16 | inline-svg-vb | 49.2 (48.7–49.7) | 59.1 (58.5–59.4) (inline-svg-vb) | 45.7 | 253.6 | 0.564 | 0.564 | 28.2 |
+| B | shapes3-q16 | inline-svg-vb | 53.2 (52.7–54.5) | 63.1 (63.0–63.5) (inline-svg-vb) | 48.4 | 243.9 | 0.570 | 0.570 | 25.8 |
+| A | pixels3-blur-q16 | hoisted-vb | 53.4 (52.2–54.2) | 67.0 (66.5–67.4) (hoisted-vb) | 40.0 | 468.0 | 0.524 | 0.553 | 35.0 |
 | LQIP | lqip-8-webp | native-img | 54.5 (54.2–54.8) | 60.0 (59.8–60.5) (native-img) | 48.9 | 167.8 | 0.580 | 0.575 | 23.8 |
-| B | shapes2 | inline-svg-vb | 56.5 (55.6–57.0) | 65.8 (65.5–66.0) (inline-svg-vb) | 50.9 | 257.5 | 0.565 | 0.565 | 27.8 |
-| B | pixels3 | inline-svg-vb | 61.6 (60.8–62.1) | 78.7 (78.1–79.0) (inline-svg-vb) | 51.3 | 449.8 | 0.542 | 0.542 | 32.3 |
-| B | pixels5-palette | inline-svg-vb | 62.5 (62.1–64.0) | 73.7 (73.2–74.8) (inline-svg-vb) | 51.5 | 477.5 | 0.539 | 0.541 | 38.7 |
-| B | shapes3-q16 | inline-svg-vb | 63.5 (63.1–64.6) | 76.6 (76.3–76.8) (inline-svg-vb) | 57.4 | 309.1 | 0.570 | 0.570 | 25.8 |
+| A | primitive3-blur-q16 | hoisted-vb | 56.3 (55.0–56.6) | 68.3 (67.8–68.8) (hoisted-vb) | 48.2 | 333.1 | 0.535 | 0.566 | 32.0 |
+| B | primitive3 | inline-svg-vb | 57.8 (57.1–58.6) | 68.3 (67.8–68.6) (inline-svg-vb) | 53.7 | 309.5 | 0.563 | 0.563 | 28.7 |
+| B | primitive4-q16 | inline-svg-vb | 58.5 (57.7–59.0) | 71.3 (70.3–71.4) (inline-svg-vb) | 53.4 | 302.1 | 0.565 | 0.565 | 26.4 |
+| B | pixels3 | inline-svg-vb | 61.5 (60.8–61.8) | 77.9 (77.6–78.5) (inline-svg-vb) | 50.8 | 440.2 | 0.542 | 0.542 | 32.3 |
+| B | shapes3 | inline-svg-vb | 63.6 (63.2–64.5) | 73.4 (73.2–73.9) (inline-svg-vb) | 57.9 | 290.2 | 0.570 | 0.570 | 25.4 |
 | LQIP | lqip-8-avif | native-img | 63.7 (63.3–64.0) | 70.1 (69.8–70.2) (native-img) | 52.0 | 477.7 | 0.581 | 0.576 | 22.2 |
+| B | pixels5-palette | inline-svg-vb | 64.0 (63.3–64.3) | 74.2 (73.8–74.5) (inline-svg-vb) | 52.1 | 468.4 | 0.539 | 0.541 | 38.7 |
+| B | shapes4-q16 | inline-svg-vb | 64.6 (64.1–65.2) | 75.7 (75.5–75.9) (inline-svg-vb) | 59.5 | 284.1 | 0.573 | 0.573 | 24.1 |
+| B | pixels4-q16 | mini-uri-img | 64.9 (64.1–66.1) | 90.6 (90.1–91.2) (inline-svg-vb) | 53.2 | 812.6 | 0.548 | 0.549 | 30.9 |
+| A | primitive4-blur-q16 | hoisted-vb | 65.4 (64.5–66.1) | 80.5 (79.5–80.6) (hoisted-vb) | 55.9 | 381.6 | 0.535 | 0.569 | 30.4 |
+| A | primitive3-blur | hoisted-vb | 65.5 (64.6–66.0) | 78.2 (77.7–78.5) (hoisted-vb) | 56.7 | 392.0 | 0.536 | 0.566 | 32.6 |
 | blurhash | blurhash | canvas-js | 67.5 (66.9–67.7) | 79.8 (79.6–79.9) (canvas-js) | 28.3 | 159.0 | 0.544 | 0.544 | 32.6 |
-| A | pixels3-blur | inline-svg-vb | 68.1 (67.7–68.5) | 87.4 (87.0–87.7) (inline-svg-vb) | 56.1 | 543.8 | 0.525 | 0.554 | 34.8 |
 | LQIP | lqip-8-jpeg | native-img | 68.6 (68.2–69.5) | 76.8 (76.5–77.3) (native-img) | 55.6 | 524.6 | 0.573 | 0.570 | 25.9 |
-| B | primitive3-q16 | inline-svg-vb | 69.5 (69.3–70.1) | 84.0 (83.7–84.5) (inline-svg-vb) | 61.7 | 361.4 | 0.561 | 0.561 | 29.0 |
+| B | primitive4 | inline-svg-vb | 68.9 (68.3–69.6) | 81.9 (81.5–82.5) (inline-svg-vb) | 63.9 | 377.8 | 0.564 | 0.564 | 26.7 |
 | LQIP | lqip-12-webp | native-img | 72.0 (71.8–72.3) | 78.6 (78.2–78.7) (native-img) | 67.1 | 190.5 | 0.590 | 0.585 | 20.7 |
-| B | shapes3 | mini-uri-img | 73.4 (72.9–75.2) | 84.9 (84.6–85.1) (inline-svg-vb) | 65.8 | 452.6 | 0.570 | 0.570 | 25.4 |
-| A | primitive3-blur-q16 | inline-svg-vb | 73.7 (73.2–74.5) | 89.4 (88.9–89.5) (inline-svg-vb) | 65.0 | 452.4 | 0.534 | 0.564 | 32.9 |
-| B | pixels4-q16 | inline-svg-vb | 73.8 (73.0–74.4) | 97.6 (96.7–98.6) (inline-svg-vb) | 60.5 | 619.4 | 0.548 | 0.548 | 30.9 |
-| B | primitive3 | inline-svg-vb | 77.6 (77.4–77.9) | 91.1 (90.8–91.6) (inline-svg-vb) | 70.2 | 373.0 | 0.562 | 0.561 | 28.8 |
-| B | shapes4-q16 | inline-svg-vb | 78.3 (77.7–79.0) | 93.3 (92.8–93.5) (inline-svg-vb) | 70.5 | 370.4 | 0.574 | 0.574 | 24.1 |
-| A | pixels4-blur-q16 | inline-svg-vb | 78.6 (77.8–79.8) | 103.6 (102.6–104.6) (inline-svg-vb) | 63.9 | 710.4 | 0.525 | 0.562 | 33.4 |
-| A | primitive3-blur | inline-svg-vb | 81.9 (81.5–82.6) | 97.1 (96.8–97.4) (inline-svg-vb) | 73.2 | 467.0 | 0.535 | 0.565 | 32.8 |
-| B | primitive4-q16 | inline-svg-vb | 87.4 (85.6–88.2) | 105.2 (104.0–105.5) (inline-svg-vb) | 79.1 | 438.8 | 0.565 | 0.565 | 26.6 |
-| B | shapes4 | inline-svg-vb | 88.9 (88.6–89.3) | 103.7 (102.8–103.8) (inline-svg-vb) | 81.2 | 386.9 | 0.574 | 0.574 | 23.7 |
+| A | pixels3-blur | hoisted-vb | 72.0 (70.9–72.7) | 90.0 (89.8–90.4) (hoisted-vb) | 57.2 | 522.6 | 0.525 | 0.554 | 34.8 |
+| A | primitive4-blur | hoisted-vb | 75.7 (75.6–76.6) | 91.5 (91.2–92.0) (hoisted-vb) | 65.8 | 460.3 | 0.537 | 0.568 | 30.9 |
+| B | shapes4 | inline-svg-vb | 77.7 (77.4–78.2) | 89.4 (89.0–89.7) (inline-svg-vb) | 71.8 | 347.6 | 0.573 | 0.573 | 23.7 |
+| A | pixels4-blur-q16 | hoisted-vb | 77.9 (77.0–79.1) | 100.4 (100.0–101.0) (hoisted-vb) | 61.0 | 661.2 | 0.527 | 0.562 | 33.2 |
+| B | primitive6-q16 | inline-svg-vb | 81.7 (81.3–81.9) | 97.9 (97.2–98.4) (inline-svg-vb) | 75.6 | 393.9 | 0.573 | 0.573 | 23.7 |
+| B | pixels5-q16 | group-previews | 86.6 (85.6–88.3) | 129.5 (129.2–130.2) (mini-uri-img) | 65.1 | 1370.2 | 0.553 | 0.555 | 27.7 |
+| B | shapes6-q16 | inline-svg-vb | 87.2 (86.6–87.9) | 102.2 (101.9–102.5) (inline-svg-vb) | 80.9 | 367.2 | 0.579 | 0.579 | 21.9 |
+| A | primitive6-blur-q16 | hoisted-vb | 88.3 (87.6–88.6) | 107.0 (106.3–107.4) (hoisted-vb) | 77.8 | 473.4 | 0.539 | 0.575 | 28.3 |
 | LQIP | lqip-16-webp | native-img | 89.4 (88.8–89.9) | 97.9 (97.6–98.7) (native-img) | 85.2 | 212.4 | 0.600 | 0.596 | 18.7 |
-| A | primitive4-blur-q16 | inline-svg-vb | 91.8 (89.9–92.8) | 111.1 (110.1–111.4) (inline-svg-vb) | 82.2 | 529.8 | 0.536 | 0.569 | 31.1 |
+| LQIP | lqip-12-jpeg | group-previews | 94.0 (93.6–94.5) | 104.1 (103.5–105.2) (native-img) | 79.5 | 575.5 | 0.578 | 0.576 | 22.7 |
 | LQIP | lqip-12-avif | native-img | 94.3 (93.8–94.9) | 103.7 (103.1–103.9) (native-img) | 83.1 | 513.7 | 0.593 | 0.588 | 18.8 |
-| LQIP | lqip-12-jpeg | native-img | 94.7 (94.4–94.8) | 104.1 (103.5–105.2) (native-img) | 82.1 | 549.4 | 0.578 | 0.576 | 22.7 |
-| B | pixels4 | inline-svg-vb | 95.3 (95.0–96.0) | 126.4 (125.5–127.1) (inline-svg-vb) | 81.5 | 703.2 | 0.548 | 0.549 | 30.4 |
-| B | primitive4 | inline-svg-vb | 97.1 (96.2–98.1) | 114.1 (113.2–114.2) (inline-svg-vb) | 88.9 | 453.0 | 0.565 | 0.565 | 26.5 |
-| A | pixels4-blur | inline-svg-vb | 101.3 (101.0–101.9) | 134.3 (133.3–134.9) (inline-svg-vb) | 85.0 | 797.2 | 0.527 | 0.562 | 33.1 |
-| A | primitive4-blur | inline-svg-vb | 102.2 (100.9–102.8) | 120.8 (120.2–121.1) (inline-svg-vb) | 93.1 | 547.0 | 0.537 | 0.569 | 31.0 |
-| B | pixels5-q16 | inline-svg-vb | 102.4 (100.8–103.3) | 139.9 (139.2–140.8) (inline-svg-vb) | 85.9 | 919.4 | 0.553 | 0.555 | 27.7 |
-| B | shapes6-q16 | inline-svg-vb | 103.1 (102.8–103.4) | 122.8 (122.2–123.6) (mini-uri-img) | 93.8 | 501.0 | 0.580 | 0.580 | 21.9 |
-| A | pixels5-blur-q16 | inline-svg-vb | 107.4 (105.8–108.2) | 146.4 (145.5–147.6) (inline-svg-vb) | 89.3 | 1010.4 | 0.529 | 0.568 | 30.3 |
+| B | pixels4 | group-previews | 96.0 (95.8–98.1) | 124.7 (124.2–125.2) (inline-svg-vb) | 78.2 | 1004.3 | 0.548 | 0.549 | 30.4 |
+| B | primitive6 | inline-svg-vb | 96.1 (95.5–96.6) | 113.1 (112.9–113.8) (inline-svg-vb) | 89.6 | 506.2 | 0.572 | 0.572 | 23.8 |
+| A | pixels5-blur-q16 | group-previews | 102.0 (101.8–103.6) | 140.5 (139.5–141.7) (hoisted-vb) | 80.0 | 1612.2 | 0.531 | 0.568 | 30.1 |
+| A | primitive6-blur | hoisted-vb | 103.8 (103.0–104.7) | 123.6 (123.2–124.2) (hoisted-vb) | 93.2 | 588.6 | 0.540 | 0.574 | 28.7 |
+| B | shapes6 | inline-svg-vb | 104.0 (103.6–104.6) | 119.9 (119.4–120.6) (inline-svg-vb) | 96.8 | 471.1 | 0.580 | 0.580 | 21.5 |
+| B | primitive-noblur-q16 | inline-svg-vb | 106.1 (105.0–106.5) | 128.7 (128.2–128.9) (inline-svg-vb) | 98.9 | 490.5 | 0.576 | 0.576 | 21.6 |
+| A | pixels4-blur | hoisted-vb | 107.1 (106.4–108.3) | 136.2 (135.5–136.8) (hoisted-vb) | 87.9 | 770.4 | 0.528 | 0.562 | 32.8 |
+| B | shapes-q16 | inline-svg-vb | 108.2 (108.0–108.9) | 127.1 (126.8–127.4) (inline-svg-vb) | 101.3 | 449.7 | 0.586 | 0.586 | 20.3 |
 | LQIP | lqip-16-avif | native-img | 109.5 (109.3–109.9) | 119.8 (119.5–120.1) (native-img) | 98.3 | 533.2 | 0.602 | 0.597 | 17.2 |
 | LQIP | lqip-16-jpeg | native-img | 110.7 (110.5–111.3) | 121.3 (120.9–122.2) (native-img) | 95.9 | 566.5 | 0.587 | 0.585 | 20.5 |
-| B | pixels-palette | inline-svg-vb | 116.2 (115.0–117.8) | 138.1 (136.9–138.5) (inline-svg-vb) | 98.7 | 826.7 | 0.536 | 0.537 | 37.0 |
-| B | shapes6 | mini-uri-img | 118.2 (117.8–119.0) | 136.7 (136.2–137.4) (mini-uri-img) | 107.6 | 672.6 | 0.580 | 0.580 | 21.4 |
-| B | primitive6-q16 | inline-svg-vb | 120.6 (119.8–121.6) | 144.7 (144.0–145.3) (inline-svg-vb) | 111.0 | 564.9 | 0.570 | 0.570 | 23.9 |
-| A | primitive6-blur-q16 | inline-svg-vb | 125.0 (124.7–125.8) | 150.8 (150.1–151.0) (inline-svg-vb) | 114.5 | 655.9 | 0.539 | 0.574 | 29.0 |
-| B | shapes-q16 | mini-uri-img | 129.2 (128.4–129.5) | 152.6 (152.0–153.3) (mini-uri-img) | 118.2 | 794.6 | 0.587 | 0.586 | 20.3 |
-| A | shapes8-blur-q16 | mini-uri-img | 130.1 (129.8–130.4) | 154.9 (153.9–155.0) (mini-uri-img) | 117.7 | 866.6 | 0.567 | 0.581 | 24.5 |
-| B | primitive6 | inline-svg-vb | 134.6 (134.1–136.2) | 157.3 (157.1–157.7) (inline-svg-vb) | 126.0 | 585.9 | 0.570 | 0.570 | 23.8 |
-| B | pixels5 | inline-svg-vb | 135.7 (135.3–137.6) | 187.7 (187.2–188.8) (inline-svg-vb) | 117.7 | 1041.3 | 0.553 | 0.555 | 27.1 |
-| A | primitive6-blur | inline-svg-vb | 139.3 (138.8–140.6) | 163.7 (163.6–164.1) (inline-svg-vb) | 129.1 | 679.9 | 0.540 | 0.574 | 28.9 |
-| A | pixels5-blur | group-previews | 142.4 (141.7–143.8) | 196.8 (195.4–197.5) (inline-svg-vb) | 115.7 | 1594.8 | 0.531 | 0.568 | 30.1 |
-| B | shapes | mini-uri-img | 147.8 (146.9–148.0) | 171.2 (170.3–171.4) (mini-uri-img) | 135.9 | 825.1 | 0.586 | 0.586 | 19.9 |
-| B | primitive-noblur-q16 | inline-svg-vb | 153.6 (153.1–154.0) | 184.7 (184.0–185.4) (inline-svg-vb) | 142.4 | 702.7 | 0.576 | 0.575 | 22.0 |
-| A | sqip-default-q16 | inline-svg-vb | 157.2 (157.0–157.9) | 190.3 (189.5–190.9) (inline-svg-vb) | 145.2 | 793.7 | 0.541 | 0.578 | 27.6 |
-| B | logo-shapes-q16 | hoisted-vb | 160.9 (159.9–161.8) | 200.1 (199.6–200.6) (hoisted-vb) | 123.0 | 1019.9 | 0.571 | 0.571 | 21.6 |
-| B | primitive-noblur | inline-svg-vb | 170.9 (170.4–171.4) | 200.6 (200.1–201.7) (inline-svg-vb) | 159.2 | 729.2 | 0.576 | 0.576 | 21.9 |
-| A | sqip-default | inline-svg-vb | 175.1 (174.6–175.4) | 207.1 (206.7–208.2) (inline-svg-vb) | 163.0 | 823.2 | 0.542 | 0.578 | 27.6 |
-| B | logo-shapes | hoisted-vb | 179.7 (178.9–180.2) | 219.3 (218.4–220.0) (hoisted-vb) | 140.4 | 1046.6 | 0.571 | 0.571 | 21.2 |
-| B | logo-grid-q16 | hoisted-vb | 191.5 (191.2–192.9) | 326.7 (323.8–329.9) (hoisted-vb) | 140.8 | 3543.8 | 0.309 | 0.309 | 72.6 |
-| B | triangle-q16 | inline-svg-vb | 199.8 (199.4–200.5) | 250.0 (249.0–250.2) (inline-svg-vb) | 190.0 | 940.2 | 0.516 | 0.517 | 37.5 |
-| B | pixels-q16 | inline-svg-vb | 201.8 (197.7–203.1) | 287.7 (284.4–291.9) (inline-svg-vb) | 177.4 | 2004.0 | 0.546 | 0.546 | 25.2 |
-| LQIP | lqip-32-avif | group-previews | 211.1 (210.1–211.8) | 227.8 (227.5–228.0) (native-img) | 195.2 | 690.1 | 0.646 | 0.639 | 13.1 |
+| A | sqip-default-q16 | hoisted-vb | 113.4 (112.8–113.9) | 138.6 (138.2–138.8) (hoisted-vb) | 102.1 | 570.0 | 0.542 | 0.579 | 26.8 |
+| B | pixels-palette | group-previews | 113.7 (113.2–114.1) | 137.3 (137.2–137.5) (group-previews) | 92.2 | 1268.4 | 0.536 | 0.537 | 37.0 |
+| A | shapes8-blur-q16 | hoisted-vb | 113.8 (113.4–115.3) | 133.9 (133.6–134.1) (hoisted-vb) | 102.7 | 494.8 | 0.570 | 0.581 | 24.0 |
+| B | primitive-noblur | group-previews | 125.3 (124.6–125.8) | 149.1 (148.4–149.5) (inline-svg-vb) | 113.6 | 928.1 | 0.576 | 0.576 | 21.8 |
+| B | triangle-q16 | mini-uri-img | 129.3 (128.6–129.8) | 153.3 (152.9–154.2) (mini-uri-img) | 119.7 | 996.7 | 0.518 | 0.518 | 36.7 |
+| B | pixels5 | group-previews | 131.5 (130.8–131.7) | 183.2 (182.2–184.4) (mini-uri-img) | 107.8 | 1447.3 | 0.553 | 0.555 | 27.1 |
+| B | shapes | inline-svg-vb | 131.7 (131.0–132.0) | 150.4 (150.2–150.9) (inline-svg-vb) | 124.3 | 582.8 | 0.585 | 0.585 | 20.0 |
+| A | sqip-default | hoisted-vb | 133.5 (132.7–133.7) | 159.1 (158.6–159.4) (hoisted-vb) | 122.1 | 721.7 | 0.543 | 0.578 | 27.4 |
+| B | logo-shapes-q16 | group-previews | 147.0 (146.5–148.4) | 186.2 (184.8–187.2) (mini-uri-img) | 118.2 | 1917.1 | 0.570 | 0.570 | 21.6 |
+| A | pixels5-blur | hoisted-vb | 148.2 (145.6–149.6) | 197.4 (196.8–198.5) (hoisted-vb) | 126.3 | 1099.3 | 0.532 | 0.568 | 29.9 |
+| B | triangle | group-previews | 158.4 (157.8–158.6) | 195.5 (195.3–195.7) (group-previews) | 144.2 | 1339.0 | 0.521 | 0.521 | 36.2 |
+| B | pixels-q16 | group-previews | 162.0 (160.4–162.6) | 270.8 (268.2–274.7) (inline-svg-vb) | 137.2 | 2939.4 | 0.546 | 0.546 | 25.2 |
+| B | logo-shapes | group-previews | 164.3 (163.2–165.8) | 203.8 (203.0–205.5) (mini-uri-img) | 136.6 | 1944.0 | 0.570 | 0.570 | 21.2 |
+| B | logo-grid-q16 | hoisted-vb | 166.4 (165.8–169.0) | 299.2 (296.6–304.8) (hoisted-vb) | 133.1 | 3580.2 | 0.307 | 0.308 | 73.0 |
+| LQIP | lqip-32-avif | group-previews | 210.3 (209.6–210.7) | 227.8 (227.5–228.0) (native-img) | 194.8 | 690.1 | 0.646 | 0.639 | 13.1 |
 | LQIP | lqip-32-webp | native-img | 213.8 (212.4–214.9) | 229.9 (229.3–230.1) (native-img) | 206.1 | 373.9 | 0.642 | 0.636 | 14.2 |
-| LQIP | lqip-32-jpeg | group-previews | 216.1 (215.6–216.6) | 232.1 (232.0–232.5) (native-img) | 200.9 | 723.2 | 0.616 | 0.614 | 15.5 |
+| LQIP | lqip-32-jpeg | group-previews | 214.7 (214.3–214.9) | 232.1 (232.0–232.5) (native-img) | 199.7 | 723.2 | 0.616 | 0.614 | 15.5 |
 | LQIP | lqip-8-png | native-img | 242.7 (241.6–243.2) | 257.6 (257.5–257.7) (native-img) | 232.8 | 472.4 | 0.583 | 0.577 | 21.1 |
-| B | triangle | inline-svg-vb | 265.9 (264.5–266.7) | 329.5 (328.9–331.0) (inline-svg-vb) | 255.7 | 1394.2 | 0.519 | 0.519 | 36.9 |
-| B | pixels | inline-svg-vb | 274.5 (271.6–279.2) | 410.6 (405.7–417.7) (inline-svg-vb) | 242.9 | 2354.2 | 0.548 | 0.548 | 24.4 |
-| B | logo-grid | hoisted-vb | 282.1 (279.2–286.5) | 431.8 (430.3–436.0) (hoisted-vb) | 230.2 | 3678.9 | 0.308 | 0.309 | 72.2 |
-| LQIP | lqip-12-png | group-previews | 484.5 (483.6–485.5) | 497.2 (496.7–497.5) (group-previews) | 472.8 | 817.9 | 0.596 | 0.590 | 17.6 |
-| LQIP | lqip-16-png | group-previews | 757.1 (755.5–757.6) | 785.8 (785.6–786.5) (native-img) | 754.7 | 1184.4 | 0.608 | 0.602 | 15.6 |
-| LQIP | lqip-32-png | group-previews | 1552.3 (1549.3–1553.7) | 1571.7 (1570.8–1573.7) (group-previews) | 1534.6 | 2234.7 | 0.661 | 0.651 | 11.5 |
+| B | pixels | group-previews | 267.5 (267.2–268.5) | 396.1 (395.9–396.4) (group-previews) | 233.8 | 3122.2 | 0.548 | 0.548 | 24.4 |
+| B | logo-grid | hoisted-vb | 273.9 (270.6–275.4) | 416.1 (414.4–421.4) (hoisted-vb) | 237.1 | 3769.1 | 0.307 | 0.308 | 72.6 |
+| LQIP | lqip-12-png | group-previews | 483.9 (482.8–484.6) | 496.6 (496.4–496.7) (group-previews) | 470.6 | 817.9 | 0.596 | 0.590 | 17.6 |
+| LQIP | lqip-16-png | group-previews | 756.7 (756.0–757.7) | 785.8 (785.6–786.5) (native-img) | 753.3 | 1184.4 | 0.608 | 0.602 | 15.6 |
+| LQIP | lqip-32-png | group-previews | 1549.0 (1548.0–1550.4) | 1570.8 (1570.6–1570.9) (group-previews) | 1531.3 | 2234.7 | 0.661 | 0.651 | 11.5 |
 
 ## N = 25, spread, best embedding per method
 
 | group | method | embedding (br11) | br11 B/image | gzip9 B/image | +1 image at N 10→25, br11 | raw B/image | SSIM | SSIM Chromium | mean abs diff |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|
-| B | shapes2-q16 | inline-svg-vb | 56.2 (54.9–58.1) | 78.4 (78.0–78.6) (group-previews) | 48.3 | 248.1 | 0.566 | 0.566 | 28.1 |
-| LQIP | lqip-8-webp | group-previews | 57.3 (57.1–57.8) | 77.2 (76.4–78.2) (native-img) | 49.3 | 193.9 | 0.580 | 0.575 | 23.8 |
-| B | pixels3-q16 | group-previews | 57.4 (55.9–58.8) | 80.8 (80.0–82.1) (group-previews) | 42.3 | 631.0 | 0.543 | 0.542 | 32.7 |
-| A | pixels3-blur-q16 | group-previews | 62.4 (61.1–64.6) | 87.5 (87.0–88.9) (group-previews) | 44.6 | 768.0 | 0.524 | 0.553 | 35.0 |
-| B | shapes2 | inline-svg-vb | 63.3 (63.2–65.2) | 86.3 (86.2–86.6) (group-previews) | 55.2 | 257.5 | 0.565 | 0.565 | 27.8 |
-| LQIP | lqip-8-avif | group-previews | 65.4 (64.8–67.6) | 87.7 (87.4–87.8) (group-previews) | 50.0 | 503.8 | 0.581 | 0.576 | 22.2 |
-| B | pixels3 | group-previews | 67.8 (66.8–69.0) | 101.9 (101.6–102.6) (group-previews) | 50.4 | 681.9 | 0.542 | 0.542 | 32.3 |
+| B | shapes2-q16 | inline-svg-vb | 47.4 (46.4–49.2) | 66.1 (65.6–66.6) (inline-svg-vb) | 41.2 | 206.3 | 0.566 | 0.566 | 28.1 |
+| B | pixels3-q16 | group-previews | 50.1 (48.6–50.6) | 73.7 (73.6–74.1) (group-previews) | 35.3 | 648.4 | 0.543 | 0.543 | 32.7 |
+| B | shapes2 | inline-svg-vb | 54.9 (54.0–58.5) | 75.9 (75.4–76.7) (inline-svg-vb) | 47.5 | 232.0 | 0.565 | 0.565 | 27.8 |
+| B | primitive3-q16 | inline-svg-vb | 55.5 (54.6–57.9) | 80.5 (79.8–81.2) (inline-svg-vb) | 49.1 | 253.6 | 0.564 | 0.564 | 28.2 |
+| LQIP | lqip-8-webp | group-previews | 56.4 (55.8–57.5) | 77.2 (76.4–78.2) (native-img) | 47.3 | 193.9 | 0.580 | 0.575 | 23.8 |
+| B | shapes3-q16 | inline-svg-vb | 60.8 (59.8–62.8) | 85.0 (84.3–85.4) (inline-svg-vb) | 53.9 | 243.9 | 0.570 | 0.570 | 25.8 |
+| A | pixels3-blur-q16 | hoisted-vb | 62.3 (61.1–63.7) | 89.1 (87.7–90.3) (hoisted-vb) | 45.4 | 468.0 | 0.524 | 0.553 | 35.0 |
+| B | primitive3 | inline-svg-vb | 62.9 (62.4–64.5) | 92.1 (92.0–92.5) (group-previews) | 55.9 | 309.5 | 0.563 | 0.563 | 28.7 |
+| LQIP | lqip-8-avif | group-previews | 64.3 (63.5–65.2) | 87.0 (86.8–87.3) (group-previews) | 48.6 | 503.8 | 0.581 | 0.576 | 22.2 |
+| A | primitive3-blur-q16 | hoisted-vb | 64.6 (64.1–66.6) | 92.6 (91.9–93.4) (hoisted-vb) | 53.3 | 333.1 | 0.535 | 0.566 | 32.0 |
+| B | primitive4-q16 | inline-svg-vb | 65.1 (62.3–66.6) | 94.3 (94.2–94.8) (group-previews) | 57.6 | 302.1 | 0.565 | 0.565 | 26.4 |
+| B | pixels3 | group-previews | 67.3 (66.4–68.9) | 99.7 (99.6–100.0) (group-previews) | 50.8 | 676.2 | 0.542 | 0.542 | 32.3 |
+| B | pixels4-q16 | group-previews | 67.3 (66.0–69.4) | 107.2 (107.0–107.5) (group-previews) | 46.5 | 954.7 | 0.548 | 0.549 | 30.9 |
+| B | pixels5-palette | group-previews | 68.0 (66.6–68.5) | 88.0 (87.9–88.4) (group-previews) | 50.9 | 755.4 | 0.539 | 0.541 | 38.7 |
 | blurhash | blurhash | canvas-js | 70.2 (69.1–71.7) | 90.7 (90.1–91.0) (canvas-js) | 29.4 | 159.0 | 0.544 | 0.544 | 32.6 |
-| B | shapes3-q16 | group-previews | 71.4 (70.1–73.0) | 96.7 (96.3–97.0) (group-previews) | 57.6 | 533.2 | 0.570 | 0.570 | 25.8 |
-| LQIP | lqip-8-jpeg | group-previews | 71.9 (70.5–72.5) | 90.9 (90.7–91.4) (group-previews) | 54.4 | 550.7 | 0.573 | 0.570 | 25.9 |
-| B | pixels5-palette | group-previews | 72.1 (71.0–74.1) | 91.7 (90.6–93.1) (group-previews) | 56.1 | 713.4 | 0.539 | 0.541 | 38.7 |
-| LQIP | lqip-12-webp | group-previews | 74.2 (72.4–75.5) | 99.4 (98.8–99.6) (group-previews) | 66.2 | 216.6 | 0.590 | 0.585 | 20.7 |
-| A | pixels3-blur | group-previews | 74.2 (73.6–75.6) | 111.3 (110.9–112.1) (group-previews) | 55.8 | 821.9 | 0.525 | 0.554 | 34.8 |
-| B | shapes3 | group-previews | 79.0 (78.0–80.7) | 107.2 (106.8–107.6) (group-previews) | 65.9 | 545.6 | 0.570 | 0.570 | 25.4 |
-| B | primitive3-q16 | inline-svg-vb | 79.1 (78.0–81.0) | 106.4 (105.8–107.0) (group-previews) | 69.2 | 361.4 | 0.561 | 0.561 | 29.0 |
-| B | pixels4-q16 | group-previews | 81.8 (80.3–83.8) | 117.8 (116.7–119.2) (group-previews) | 62.0 | 900.3 | 0.548 | 0.548 | 30.9 |
-| A | primitive3-blur-q16 | group-previews | 83.9 (82.9–85.6) | 112.5 (112.0–112.9) (group-previews) | 68.1 | 714.9 | 0.534 | 0.564 | 32.9 |
-| B | shapes4-q16 | group-previews | 85.0 (84.0–86.7) | 113.7 (113.5–114.2) (group-previews) | 70.3 | 612.9 | 0.574 | 0.574 | 24.1 |
-| A | pixels4-blur-q16 | group-previews | 85.6 (84.3–87.2) | 124.8 (123.7–126.0) (group-previews) | 63.6 | 1037.3 | 0.525 | 0.562 | 33.4 |
-| B | primitive3 | inline-svg-vb | 87.1 (85.6–88.6) | 115.0 (114.4–115.4) (group-previews) | 77.4 | 373.0 | 0.562 | 0.561 | 28.8 |
-| LQIP | lqip-16-webp | group-previews | 90.6 (89.6–92.3) | 122.5 (122.2–122.9) (group-previews) | 83.1 | 238.6 | 0.600 | 0.596 | 18.7 |
-| A | primitive3-blur | group-previews | 91.9 (90.4–92.7) | 122.0 (121.6–122.4) (group-previews) | 76.0 | 730.2 | 0.535 | 0.565 | 32.8 |
-| B | shapes4 | group-previews | 94.4 (94.2–95.0) | 126.5 (126.0–126.7) (group-previews) | 80.5 | 630.5 | 0.574 | 0.574 | 23.7 |
-| LQIP | lqip-12-avif | group-previews | 95.7 (94.5–96.4) | 127.9 (127.6–128.0) (group-previews) | 82.1 | 539.8 | 0.593 | 0.588 | 18.8 |
-| LQIP | lqip-12-jpeg | group-previews | 95.8 (94.7–97.1) | 121.5 (121.2–122.5) (group-previews) | 79.1 | 575.5 | 0.578 | 0.576 | 22.7 |
-| B | primitive4-q16 | group-previews | 97.6 (96.2–98.7) | 128.9 (127.9–129.3) (group-previews) | 82.5 | 673.4 | 0.565 | 0.565 | 26.6 |
-| B | pixels4 | group-previews | 98.5 (97.7–99.0) | 154.1 (153.0–154.9) (group-previews) | 75.8 | 1009.8 | 0.548 | 0.549 | 30.4 |
-| A | primitive4-blur-q16 | group-previews | 102.1 (99.0–103.9) | 135.2 (134.3–135.8) (group-previews) | 86.8 | 810.4 | 0.536 | 0.569 | 31.1 |
-| A | pixels4-blur | group-previews | 105.0 (104.6–105.5) | 163.9 (162.6–164.7) (group-previews) | 81.1 | 1149.8 | 0.527 | 0.562 | 33.1 |
-| B | primitive4 | group-previews | 106.7 (104.9–107.4) | 139.7 (139.0–140.3) (group-previews) | 91.8 | 688.2 | 0.565 | 0.565 | 26.5 |
-| B | pixels5-q16 | group-previews | 107.9 (106.8–108.1) | 162.8 (162.1–163.9) (group-previews) | 82.5 | 1297.8 | 0.553 | 0.555 | 27.7 |
-| B | shapes6-q16 | group-previews | 109.1 (107.2–109.7) | 144.3 (143.9–144.6) (group-previews) | 93.9 | 783.3 | 0.580 | 0.580 | 21.9 |
-| LQIP | lqip-16-avif | group-previews | 110.5 (109.2–111.5) | 146.1 (145.8–146.2) (group-previews) | 93.9 | 559.4 | 0.602 | 0.597 | 17.2 |
-| A | primitive4-blur | group-previews | 111.6 (110.7–113.0) | 146.9 (146.5–147.5) (group-previews) | 95.8 | 828.2 | 0.537 | 0.569 | 31.0 |
-| LQIP | lqip-16-jpeg | group-previews | 111.9 (110.6–112.4) | 141.0 (140.7–142.0) (group-previews) | 93.5 | 592.6 | 0.587 | 0.585 | 20.5 |
-| A | pixels5-blur-q16 | group-previews | 112.5 (112.1–113.5) | 171.1 (170.2–172.4) (group-previews) | 83.5 | 1434.8 | 0.529 | 0.568 | 30.3 |
-| B | shapes6 | group-previews | 121.6 (120.2–122.7) | 161.8 (161.5–162.1) (group-previews) | 104.9 | 805.2 | 0.580 | 0.580 | 21.4 |
-| B | pixels-palette | group-previews | 122.2 (121.6–124.5) | 158.4 (157.1–159.6) (group-previews) | 95.6 | 1150.1 | 0.536 | 0.537 | 37.0 |
-| B | primitive6-q16 | group-previews | 130.7 (129.8–131.6) | 171.6 (171.4–172.1) (group-previews) | 113.4 | 835.2 | 0.570 | 0.570 | 23.9 |
-| B | shapes-q16 | group-previews | 133.0 (131.9–134.7) | 176.4 (176.0–177.1) (group-previews) | 116.3 | 954.4 | 0.587 | 0.586 | 20.3 |
-| A | shapes8-blur-q16 | group-previews | 134.0 (133.5–137.0) | 178.4 (177.8–178.8) (group-previews) | 115.8 | 1042.4 | 0.567 | 0.581 | 24.5 |
-| A | primitive6-blur-q16 | group-previews | 134.4 (133.8–136.8) | 177.8 (177.5–178.2) (group-previews) | 116.8 | 972.2 | 0.539 | 0.574 | 29.0 |
-| B | pixels5 | group-previews | 135.4 (134.3–136.6) | 223.1 (221.6–223.1) (group-previews) | 106.6 | 1454.8 | 0.553 | 0.555 | 27.1 |
-| B | primitive6 | group-previews | 142.3 (141.9–144.5) | 186.4 (186.1–187.0) (group-previews) | 125.9 | 857.4 | 0.570 | 0.570 | 23.8 |
-| A | pixels5-blur | group-previews | 142.4 (141.4–143.6) | 231.7 (230.6–232.1) (group-previews) | 110.3 | 1594.8 | 0.531 | 0.568 | 30.1 |
-| A | primitive6-blur | group-previews | 146.7 (146.3–148.0) | 193.6 (193.1–194.1) (group-previews) | 127.1 | 997.4 | 0.540 | 0.574 | 28.9 |
-| B | shapes | group-previews | 150.5 (149.1–152.7) | 198.5 (197.8–199.2) (group-previews) | 133.3 | 985.9 | 0.586 | 0.586 | 19.9 |
-| B | primitive-noblur-q16 | group-previews | 163.3 (162.8–164.6) | 212.9 (212.3–213.6) (group-previews) | 144.5 | 1008.5 | 0.576 | 0.575 | 22.0 |
-| A | sqip-default-q16 | group-previews | 167.7 (167.2–169.8) | 219.8 (219.2–220.2) (group-previews) | 146.8 | 1145.5 | 0.541 | 0.578 | 27.6 |
-| B | primitive-noblur | group-previews | 178.2 (177.2–179.6) | 231.0 (230.5–232.0) (group-previews) | 157.3 | 1036.5 | 0.576 | 0.576 | 21.9 |
-| B | logo-shapes-q16 | hoisted-vb | 179.9 (178.4–182.1) | 246.2 (245.6–247.8) (hoisted-vb) | 140.1 | 1019.9 | 0.571 | 0.571 | 21.6 |
-| A | sqip-default | group-previews | 182.8 (182.3–184.8) | 238.7 (238.2–239.5) (group-previews) | 161.5 | 1176.5 | 0.542 | 0.578 | 27.6 |
-| B | logo-shapes | hoisted-vb | 197.4 (195.4–199.7) | 269.8 (269.4–271.6) (hoisted-vb) | 158.5 | 1046.6 | 0.571 | 0.571 | 21.2 |
-| B | pixels-q16 | group-previews | 205.0 (203.3–206.2) | 319.5 (315.3–323.3) (group-previews) | 170.0 | 2697.8 | 0.546 | 0.546 | 25.2 |
-| LQIP | lqip-32-avif | group-previews | 208.9 (207.4–209.8) | 260.8 (260.4–261.2) (group-previews) | 190.3 | 690.1 | 0.646 | 0.639 | 13.1 |
-| B | logo-grid-q16 | hoisted-vb | 211.3 (207.9–213.7) | 406.1 (403.0–408.1) (hoisted-vb) | 155.6 | 3543.8 | 0.309 | 0.309 | 72.6 |
-| LQIP | lqip-32-webp | group-previews | 211.8 (210.6–213.0) | 262.8 (262.3–263.3) (group-previews) | 200.2 | 400.0 | 0.642 | 0.636 | 14.2 |
-| B | triangle-q16 | group-previews | 211.9 (210.8–212.6) | 283.5 (281.7–284.3) (group-previews) | 192.1 | 1370.3 | 0.516 | 0.517 | 37.5 |
-| LQIP | lqip-32-jpeg | group-previews | 214.4 (212.6–216.1) | 260.2 (260.0–260.3) (group-previews) | 196.3 | 723.2 | 0.616 | 0.614 | 15.5 |
-| LQIP | lqip-8-png | group-previews | 241.2 (239.6–243.2) | 292.3 (291.9–292.5) (group-previews) | 226.0 | 498.5 | 0.583 | 0.577 | 21.1 |
-| B | triangle | group-previews | 274.1 (272.6–275.2) | 363.9 (363.1–365.2) (group-previews) | 255.3 | 1778.3 | 0.519 | 0.519 | 36.9 |
-| B | pixels | group-previews | 280.9 (276.5–281.6) | 446.8 (443.0–454.6) (group-previews) | 241.4 | 3161.3 | 0.548 | 0.548 | 24.4 |
-| B | logo-grid | hoisted-vb | 302.5 (299.8–304.6) | 533.8 (531.9–537.0) (hoisted-vb) | 248.7 | 3678.9 | 0.308 | 0.309 | 72.2 |
-| LQIP | lqip-12-png | group-previews | 481.5 (479.2–482.8) | 488.4 (487.8–488.6) (group-previews) | 467.1 | 817.9 | 0.596 | 0.590 | 17.6 |
-| LQIP | lqip-16-png | group-previews | 753.8 (753.0–756.1) | 815.4 (814.3–815.9) (group-previews) | 746.1 | 1184.4 | 0.608 | 0.602 | 15.6 |
-| LQIP | lqip-32-png | group-previews | 1545.3 (1544.1–1546.6) | 1582.6 (1581.3–1585.9) (group-previews) | 1523.1 | 2234.7 | 0.661 | 0.651 | 11.5 |
+| B | shapes3 | inline-svg-vb | 70.2 (69.4–71.6) | 98.7 (97.9–99.3) (inline-svg-vb) | 62.5 | 290.2 | 0.570 | 0.570 | 25.4 |
+| LQIP | lqip-8-jpeg | group-previews | 71.0 (70.3–72.2) | 91.0 (90.9–91.3) (group-previews) | 53.5 | 550.7 | 0.573 | 0.570 | 25.9 |
+| B | shapes4-q16 | inline-svg-vb | 72.1 (71.2–73.6) | 100.3 (99.6–101.5) (inline-svg-vb) | 64.6 | 284.1 | 0.573 | 0.573 | 24.1 |
+| LQIP | lqip-12-webp | group-previews | 73.4 (72.8–75.5) | 99.2 (99.1–99.5) (group-previews) | 66.8 | 216.6 | 0.590 | 0.585 | 20.7 |
+| A | primitive4-blur-q16 | hoisted-vb | 73.6 (72.2–77.1) | 107.8 (106.7–108.4) (hoisted-vb) | 61.6 | 381.6 | 0.535 | 0.569 | 30.4 |
+| A | primitive3-blur | hoisted-vb | 73.7 (70.0–75.9) | 105.4 (104.6–106.2) (hoisted-vb) | 62.7 | 392.0 | 0.536 | 0.566 | 32.6 |
+| B | primitive4 | group-previews | 75.9 (74.8–76.6) | 107.1 (107.0–107.6) (group-previews) | 65.0 | 592.0 | 0.564 | 0.564 | 26.7 |
+| A | pixels3-blur | hoisted-vb | 79.7 (78.8–80.3) | 119.3 (117.7–120.3) (hoisted-vb) | 59.0 | 522.6 | 0.525 | 0.554 | 34.8 |
+| A | pixels4-blur-q16 | group-previews | 81.1 (79.8–81.7) | 129.4 (129.1–129.6) (group-previews) | 58.1 | 1196.7 | 0.527 | 0.562 | 33.2 |
+| B | shapes4 | inline-svg-vb | 84.9 (84.0–86.5) | 116.7 (116.4–117.0) (group-previews) | 77.0 | 347.6 | 0.573 | 0.573 | 23.7 |
+| A | primitive4-blur | hoisted-vb | 85.6 (83.6–86.9) | 123.5 (122.0–124.2) (hoisted-vb) | 73.9 | 460.3 | 0.537 | 0.568 | 30.9 |
+| B | pixels5-q16 | group-previews | 87.8 (86.7–88.8) | 148.1 (148.0–148.5) (group-previews) | 61.6 | 1370.2 | 0.553 | 0.555 | 27.7 |
+| B | primitive6-q16 | group-previews | 89.1 (88.4–90.9) | 122.7 (122.6–123.2) (group-previews) | 77.0 | 627.5 | 0.573 | 0.573 | 23.7 |
+| LQIP | lqip-16-webp | group-previews | 90.3 (88.8–91.3) | 122.1 (122.0–122.2) (group-previews) | 82.6 | 238.6 | 0.600 | 0.596 | 18.7 |
+| LQIP | lqip-12-avif | group-previews | 95.3 (93.6–96.1) | 127.5 (127.5–127.7) (group-previews) | 78.7 | 539.8 | 0.593 | 0.588 | 18.8 |
+| LQIP | lqip-12-jpeg | group-previews | 95.6 (93.6–97.4) | 120.4 (120.4–120.8) (group-previews) | 78.0 | 575.5 | 0.578 | 0.576 | 22.7 |
+| B | shapes6-q16 | group-previews | 95.9 (95.2–97.2) | 128.9 (128.8–129.2) (group-previews) | 82.2 | 617.8 | 0.579 | 0.579 | 21.9 |
+| B | pixels4 | group-previews | 98.0 (97.0–99.7) | 147.4 (147.3–147.9) (group-previews) | 75.9 | 1004.3 | 0.548 | 0.549 | 30.4 |
+| A | primitive6-blur-q16 | hoisted-vb | 99.3 (98.2–100.2) | 141.8 (140.4–142.7) (hoisted-vb) | 87.3 | 473.4 | 0.539 | 0.575 | 28.3 |
+| B | primitive6 | group-previews | 101.8 (101.0–103.1) | 141.5 (141.4–141.9) (group-previews) | 90.0 | 760.8 | 0.572 | 0.572 | 23.8 |
+| A | pixels5-blur-q16 | group-previews | 104.3 (102.5–104.8) | 170.9 (170.6–171.3) (group-previews) | 77.2 | 1612.2 | 0.531 | 0.568 | 30.1 |
+| LQIP | lqip-16-avif | group-previews | 109.7 (109.3–110.5) | 145.6 (145.5–146.0) (group-previews) | 92.6 | 559.4 | 0.602 | 0.597 | 17.2 |
+| B | shapes6 | group-previews | 111.1 (109.8–111.5) | 150.1 (150.0–150.4) (group-previews) | 97.0 | 740.4 | 0.580 | 0.580 | 21.5 |
+| LQIP | lqip-16-jpeg | group-previews | 111.1 (109.8–112.7) | 140.4 (140.3–140.8) (group-previews) | 91.1 | 592.6 | 0.587 | 0.585 | 20.5 |
+| A | primitive6-blur | hoisted-vb | 112.7 (111.8–114.0) | 161.7 (161.6–162.0) (group-previews) | 98.1 | 588.6 | 0.540 | 0.574 | 28.7 |
+| B | primitive-noblur-q16 | group-previews | 113.1 (111.2–114.2) | 155.2 (155.0–155.6) (group-previews) | 99.8 | 751.7 | 0.576 | 0.576 | 21.6 |
+| A | pixels4-blur | group-previews | 113.9 (112.0–114.4) | 172.3 (172.2–172.6) (group-previews) | 86.2 | 1249.3 | 0.528 | 0.562 | 32.8 |
+| B | pixels-palette | group-previews | 114.0 (112.6–114.8) | 150.6 (150.5–151.0) (group-previews) | 86.8 | 1268.4 | 0.536 | 0.537 | 37.0 |
+| B | shapes-q16 | group-previews | 116.5 (115.5–117.8) | 154.5 (154.3–154.9) (group-previews) | 102.0 | 730.6 | 0.586 | 0.586 | 20.3 |
+| A | sqip-default-q16 | hoisted-vb | 124.0 (122.8–126.0) | 175.2 (175.0–175.6) (group-previews) | 111.1 | 570.0 | 0.542 | 0.579 | 26.8 |
+| A | shapes8-blur-q16 | hoisted-vb | 126.1 (124.2–129.1) | 171.9 (171.8–172.2) (group-previews) | 112.5 | 494.8 | 0.570 | 0.581 | 24.0 |
+| B | primitive-noblur | group-previews | 126.4 (126.0–127.4) | 178.9 (178.8–179.3) (group-previews) | 112.4 | 928.1 | 0.576 | 0.576 | 21.8 |
+| B | pixels5 | group-previews | 132.6 (132.2–134.2) | 211.3 (211.1–211.8) (group-previews) | 105.6 | 1447.3 | 0.553 | 0.555 | 27.1 |
+| B | triangle-q16 | group-previews | 133.1 (132.3–135.8) | 172.6 (172.6–173.1) (group-previews) | 118.1 | 1166.4 | 0.518 | 0.518 | 36.7 |
+| B | shapes | group-previews | 135.5 (134.1–136.8) | 181.5 (181.3–181.8) (group-previews) | 121.4 | 886.7 | 0.585 | 0.585 | 20.0 |
+| A | sqip-default | group-previews | 141.5 (141.1–142.4) | 199.4 (199.3–199.9) (group-previews) | 123.2 | 1173.1 | 0.543 | 0.578 | 27.4 |
+| B | logo-shapes-q16 | group-previews | 150.6 (149.5–151.2) | 204.8 (204.6–205.2) (group-previews) | 116.1 | 1917.1 | 0.570 | 0.570 | 21.6 |
+| A | pixels5-blur | group-previews | 150.7 (150.5–152.0) | 234.0 (233.8–234.4) (group-previews) | 119.0 | 1692.3 | 0.532 | 0.568 | 29.9 |
+| B | triangle | group-previews | 164.3 (163.5–165.2) | 213.1 (213.0–213.6) (group-previews) | 147.6 | 1339.0 | 0.521 | 0.521 | 36.2 |
+| B | pixels-q16 | group-previews | 166.5 (165.2–167.4) | 298.4 (298.1–298.7) (group-previews) | 133.9 | 2939.4 | 0.546 | 0.546 | 25.2 |
+| B | logo-shapes | group-previews | 166.6 (164.8–167.6) | 227.5 (227.4–227.9) (group-previews) | 131.0 | 1944.0 | 0.570 | 0.570 | 21.2 |
+| B | logo-grid-q16 | hoisted-vb | 186.5 (184.9–188.2) | 372.2 (372.0–372.6) (group-previews) | 151.3 | 3580.2 | 0.307 | 0.308 | 73.0 |
+| LQIP | lqip-32-avif | group-previews | 208.1 (206.6–210.0) | 260.4 (260.1–260.7) (group-previews) | 189.6 | 690.1 | 0.646 | 0.639 | 13.1 |
+| LQIP | lqip-32-webp | group-previews | 212.1 (211.1–212.7) | 262.9 (262.6–263.2) (group-previews) | 201.1 | 400.0 | 0.642 | 0.636 | 14.2 |
+| LQIP | lqip-32-jpeg | group-previews | 213.0 (211.9–213.8) | 259.6 (259.3–260.0) (group-previews) | 193.8 | 723.2 | 0.616 | 0.614 | 15.5 |
+| LQIP | lqip-8-png | group-previews | 240.8 (240.1–242.2) | 291.5 (291.3–291.9) (group-previews) | 225.9 | 498.5 | 0.583 | 0.577 | 21.1 |
+| B | pixels | group-previews | 272.5 (270.0–274.6) | 424.0 (423.8–424.4) (group-previews) | 233.1 | 3122.2 | 0.548 | 0.548 | 24.4 |
+| B | logo-grid | hoisted-vb | 292.8 (290.8–294.7) | 505.9 (505.4–506.2) (group-previews) | 255.7 | 3769.1 | 0.307 | 0.308 | 72.6 |
+| LQIP | lqip-12-png | group-previews | 481.2 (480.6–482.0) | 487.5 (487.4–487.9) (group-previews) | 465.5 | 817.9 | 0.596 | 0.590 | 17.6 |
+| LQIP | lqip-16-png | group-previews | 752.6 (750.4–756.1) | 815.4 (815.2–815.6) (group-previews) | 743.5 | 1184.4 | 0.608 | 0.602 | 15.6 |
+| LQIP | lqip-32-png | group-previews | 1545.9 (1543.9–1547.8) | 1581.8 (1581.7–1582.3) (group-previews) | 1528.0 | 2234.7 | 0.661 | 0.651 | 11.5 |
 
 ## Bytes per image by N, br11, adjacent, best embedding
 
@@ -226,67 +226,67 @@ Front = no cheaper method of the same family is as similar. Plot: `curve.svg`.
 | lqip-8-avif | 273.0 (262.0–322.0) | 106.1 (101.6–111.4) | 81.1 (76.1–86.0) | 63.7 (63.3–64.0) |
 | lqip-8-png | 365.5 (304.0–556.0) | 275.9 (223.4–307.4) | 257.0 (235.4–290.8) | 242.7 (241.6–243.2) |
 | lqip-12-webp | 152.0 (103.0–209.0) | 90.6 (81.2–97.4) | 79.3 (75.7–88.0) | 72.0 (71.8–72.3) |
-| lqip-12-jpeg | 272.5 (255.0–360.0) | 144.4 (133.6–153.8) | 113.8 (105.8–125.6) | 94.7 (94.4–94.8) |
+| lqip-12-jpeg | 272.5 (255.0–360.0) | 144.4 (133.6–153.8) | 113.8 (105.8–125.6) | 94.0 (93.6–94.5) |
 | lqip-12-avif | 299.0 (268.0–397.0) | 137.4 (127.0–146.4) | 110.7 (106.5–119.9) | 94.3 (93.8–94.9) |
-| lqip-12-png | 589.5 (415.0–1050.0) | 511.3 (404.4–577.8) | 499.9 (450.3–565.9) | 484.5 (483.6–485.5) |
+| lqip-12-png | 589.5 (415.0–1050.0) | 511.3 (404.4–577.8) | 499.9 (450.3–565.9) | 483.9 (482.8–484.6) |
 | lqip-16-webp | 157.0 (121.0–254.0) | 110.4 (96.2–115.0) | 95.9 (93.8–106.6) | 89.4 (88.8–89.9) |
 | lqip-16-jpeg | 272.5 (252.0–362.0) | 158.4 (151.6–167.0) | 134.2 (125.5–139.8) | 110.7 (110.5–111.3) |
 | lqip-16-avif | 312.0 (280.0–403.0) | 156.1 (143.8–162.6) | 127.0 (122.4–135.1) | 109.5 (109.3–109.9) |
-| lqip-16-png | 764.5 (532.0–1356.0) | 763.7 (640.2–835.2) | 758.3 (692.7–840.2) | 757.1 (755.5–757.6) |
+| lqip-16-png | 764.5 (532.0–1356.0) | 763.7 (640.2–835.2) | 758.3 (692.7–840.2) | 756.7 (756.0–757.7) |
 | lqip-32-webp | 202.0 (166.0–526.0) | 235.8 (192.0–245.4) | 223.2 (198.3–232.2) | 213.8 (212.4–214.9) |
-| lqip-32-jpeg | 343.0 (288.0–612.0) | 268.1 (242.4–274.6) | 235.6 (229.9–251.8) | 216.1 (215.6–216.6) |
-| lqip-32-avif | 395.0 (329.0–560.0) | 253.9 (231.0–271.2) | 231.9 (208.8–239.9) | 211.1 (210.1–211.8) |
-| lqip-32-png | 1721.0 (1090.0–2272.0) | 1569.3 (1315.0–1686.4) | 1577.7 (1430.9–1664.0) | 1552.3 (1549.3–1553.7) |
+| lqip-32-jpeg | 343.0 (288.0–612.0) | 268.1 (242.4–274.6) | 235.6 (229.9–251.8) | 214.7 (214.3–214.9) |
+| lqip-32-avif | 395.0 (329.0–560.0) | 253.9 (231.0–271.2) | 231.9 (208.8–239.9) | 210.3 (209.6–210.7) |
+| lqip-32-png | 1721.0 (1090.0–2272.0) | 1569.3 (1315.0–1686.4) | 1575.3 (1430.7–1664.8) | 1549.0 (1548.0–1550.4) |
 | blurhash | 979.0 (976.0–982.0) | 224.6 (223.2–224.8) | 126.2 (124.9–127.3) | 67.5 (66.9–67.7) |
-| sqip-default | 344.5 (306.0–352.0) | 218.8 (207.2–220.2) | 193.2 (190.2–197.2) | 175.1 (174.6–175.4) |
-| sqip-default-q16 | 319.5 (294.0–331.0) | 200.7 (191.0–204.2) | 175.8 (170.2–178.6) | 157.2 (157.0–157.9) |
-| primitive-noblur | 315.5 (280.0–322.0) | 210.5 (198.0–213.0) | 188.4 (184.3–192.5) | 170.9 (170.4–171.4) |
-| primitive-noblur-q16 | 292.5 (266.0–302.0) | 191.6 (182.2–195.4) | 170.4 (165.3–174.6) | 153.6 (153.1–154.0) |
-| triangle | 400.0 (365.0–419.0) | 297.2 (294.8–306.0) | 280.4 (276.6–287.4) | 265.9 (264.5–266.7) |
-| triangle-q16 | 321.0 (305.0–341.0) | 231.9 (227.4–236.2) | 214.0 (211.1–220.5) | 199.8 (199.4–200.5) |
-| shapes | 271.0 (245.0–291.0) | 181.9 (176.6–192.4) | 165.1 (162.4–169.7) | 147.8 (146.9–148.0) |
-| shapes-q16 | 249.5 (233.0–266.0) | 161.1 (157.0–170.8) | 145.9 (142.5–149.1) | 129.2 (128.4–129.5) |
-| logo-grid | 1166.0 (1144.0–1224.0) | 467.6 (435.4–514.2) | 362.2 (338.3–380.5) | 282.1 (279.2–286.5) |
-| logo-grid-q16 | 1058.5 (1028.0–1082.0) | 371.3 (349.6–391.2) | 269.5 (246.5–283.4) | 191.5 (191.2–192.9) |
-| pixels | 486.0 (423.0–500.0) | 350.8 (310.4–383.0) | 321.9 (288.6–329.6) | 274.5 (271.6–279.2) |
-| pixels-q16 | 361.0 (353.0–394.0) | 262.2 (230.4–294.2) | 233.8 (206.3–257.6) | 201.8 (197.7–203.1) |
-| pixels-palette | 229.0 (78.0–285.0) | 161.2 (154.4–179.6) | 142.6 (127.2–155.8) | 116.2 (115.0–117.8) |
-| pixels5-palette | 185.5 (80.0–202.0) | 98.8 (86.6–107.6) | 79.7 (73.3–91.3) | 62.5 (62.1–64.0) |
-| logo-shapes | 972.0 (961.0–993.0) | 327.9 (322.0–331.2) | 238.7 (235.6–240.6) | 179.7 (178.9–180.2) |
-| logo-shapes-q16 | 951.0 (946.0–958.0) | 307.6 (304.4–312.2) | 218.5 (215.9–219.5) | 160.9 (159.9–161.8) |
-| shapes2 | 156.0 (146.0–165.0) | 81.3 (76.0–83.6) | 65.6 (63.5–68.0) | 56.5 (55.6–57.0) |
-| shapes2-q16 | 153.0 (150.0–160.0) | 72.5 (68.0–76.0) | 58.2 (55.8–60.0) | 49.8 (48.8–50.6) |
-| shapes3 | 164.5 (148.0–174.0) | 97.3 (93.4–100.8) | 82.8 (80.2–84.6) | 73.4 (72.9–75.2) |
-| shapes3-q16 | 158.0 (145.0–168.0) | 87.8 (83.0–89.8) | 72.7 (71.1–75.6) | 63.5 (63.1–64.6) |
-| shapes4 | 195.0 (181.0–201.0) | 115.1 (110.8–121.2) | 100.2 (95.6–102.8) | 88.9 (88.6–89.3) |
-| shapes4-q16 | 187.5 (175.0–190.0) | 104.7 (97.8–107.4) | 90.3 (85.1–91.8) | 78.3 (77.7–79.0) |
-| shapes6 | 238.5 (218.0–248.0) | 149.0 (142.4–152.2) | 131.1 (128.9–136.5) | 118.2 (117.8–119.0) |
-| shapes6-q16 | 219.5 (201.0–225.0) | 132.6 (126.8–137.0) | 116.5 (112.4–120.2) | 103.1 (102.8–103.4) |
-| primitive3-blur | 202.5 (186.0–215.0) | 112.0 (103.8–115.2) | 95.2 (93.4–97.2) | 81.9 (81.5–82.6) |
-| primitive3-blur-q16 | 191.0 (183.0–204.0) | 104.3 (96.0–108.8) | 86.8 (84.8–88.7) | 73.7 (73.2–74.5) |
-| primitive3 | 173.0 (161.0–182.0) | 101.7 (94.6–108.6) | 89.3 (87.7–91.0) | 77.6 (77.4–77.9) |
-| primitive3-q16 | 164.0 (155.0–183.0) | 94.1 (88.4–100.8) | 81.5 (78.8–84.8) | 69.5 (69.3–70.1) |
-| primitive4-blur | 240.0 (225.0–253.0) | 134.2 (123.0–141.4) | 114.6 (113.6–117.2) | 102.2 (100.9–102.8) |
-| primitive4-blur-q16 | 227.0 (215.0–247.0) | 123.7 (114.4–129.2) | 105.0 (103.4–106.9) | 91.8 (89.9–92.8) |
-| primitive4 | 211.5 (199.0–226.0) | 127.2 (114.0–134.6) | 109.6 (106.5–110.9) | 97.1 (96.2–98.1) |
-| primitive4-q16 | 192.0 (182.0–218.0) | 116.3 (107.0–121.0) | 98.6 (96.8–101.2) | 87.4 (85.6–88.2) |
-| primitive6-blur | 285.0 (271.0–288.0) | 171.8 (166.0–184.8) | 154.6 (147.1–161.0) | 139.3 (138.8–140.6) |
-| primitive6-blur-q16 | 267.0 (262.0–270.0) | 160.1 (151.2–171.6) | 141.3 (134.3–146.2) | 125.0 (124.7–125.8) |
-| primitive6 | 254.5 (240.0–265.0) | 161.8 (155.4–177.4) | 146.9 (141.7–154.5) | 134.6 (134.1–136.2) |
-| primitive6-q16 | 241.5 (234.0–248.0) | 148.0 (141.8–161.4) | 135.1 (127.6–140.6) | 120.6 (119.8–121.6) |
-| pixels3-blur | 191.5 (184.0–238.0) | 100.4 (86.0–116.2) | 86.4 (71.0–89.5) | 68.1 (67.7–68.5) |
-| pixels3-blur-q16 | 185.0 (168.0–231.0) | 85.0 (74.0–95.6) | 71.8 (58.3–77.7) | 53.7 (52.4–54.5) |
-| pixels3 | 171.0 (156.0–191.0) | 86.9 (73.6–100.2) | 76.0 (62.0–80.2) | 61.6 (60.8–62.1) |
-| pixels3-q16 | 160.0 (130.0–172.0) | 73.6 (62.2–84.6) | 63.6 (49.6–66.4) | 48.6 (47.4–49.5) |
-| pixels4-blur | 259.5 (244.0–274.0) | 148.0 (134.6–160.0) | 125.4 (112.8–133.8) | 101.3 (101.0–101.9) |
-| pixels4-blur-q16 | 231.0 (220.0–254.0) | 122.4 (113.0–132.2) | 101.6 (86.6–107.5) | 78.6 (77.8–79.8) |
-| pixels4 | 222.5 (208.0–227.0) | 135.7 (121.4–147.2) | 116.6 (104.3–126.2) | 95.3 (95.0–96.0) |
-| pixels4-q16 | 197.0 (180.0–229.0) | 110.8 (101.4–119.6) | 94.3 (79.5–99.5) | 73.8 (73.0–74.4) |
-| pixels5-blur | 331.5 (307.0–344.0) | 196.0 (185.2–218.8) | 173.5 (158.0–175.9) | 142.4 (141.7–143.8) |
-| pixels5-blur-q16 | 279.0 (258.0–292.0) | 157.1 (147.8–172.6) | 134.6 (119.3–139.7) | 107.4 (105.8–108.2) |
-| pixels5 | 288.5 (270.0–307.0) | 184.7 (172.2–204.0) | 164.5 (149.2–167.8) | 135.7 (135.3–137.6) |
-| pixels5-q16 | 240.0 (218.0–257.0) | 147.6 (136.2–162.2) | 127.7 (115.1–131.1) | 102.4 (100.8–103.3) |
-| shapes8-blur-q16 | 269.0 (260.0–293.0) | 167.3 (164.4–173.8) | 148.0 (145.7–151.0) | 130.1 (129.8–130.4) |
+| sqip-default | 298.0 (274.0–312.0) | 175.6 (166.8–176.6) | 150.1 (146.5–154.9) | 133.5 (132.7–133.7) |
+| sqip-default-q16 | 270.0 (252.0–280.0) | 152.3 (149.0–156.2) | 129.7 (127.4–133.8) | 113.4 (112.8–113.9) |
+| primitive-noblur | 223.0 (206.0–226.0) | 152.8 (144.8–154.4) | 137.3 (133.0–142.6) | 125.3 (124.6–125.8) |
+| primitive-noblur-q16 | 192.0 (176.0–196.0) | 130.2 (126.8–133.0) | 116.1 (114.0–122.0) | 106.1 (105.0–106.5) |
+| triangle | 297.0 (287.0–319.0) | 198.9 (194.6–205.0) | 178.0 (176.1–180.6) | 158.4 (157.8–158.6) |
+| triangle-q16 | 246.0 (237.0–253.0) | 176.7 (143.6–180.0) | 144.1 (127.5–156.3) | 129.3 (128.6–129.8) |
+| shapes | 229.0 (214.0–242.0) | 157.7 (154.2–164.6) | 142.8 (142.0–144.7) | 131.7 (131.0–132.0) |
+| shapes-q16 | 198.0 (177.0–207.0) | 133.8 (127.4–136.8) | 119.5 (117.7–121.1) | 108.2 (108.0–108.9) |
+| logo-grid | 782.0 (756.0–824.0) | 404.6 (358.6–431.6) | 329.7 (304.0–352.2) | 273.9 (270.6–275.4) |
+| logo-grid-q16 | 650.5 (625.0–683.0) | 280.2 (249.0–294.4) | 215.7 (195.0–238.0) | 166.4 (165.8–169.0) |
+| pixels | 480.0 (427.0–503.0) | 347.5 (306.4–382.6) | 317.3 (278.2–327.8) | 267.5 (267.2–268.5) |
+| pixels-q16 | 352.5 (338.0–388.0) | 223.9 (205.2–238.8) | 196.0 (178.9–215.7) | 162.0 (160.4–162.6) |
+| pixels-palette | 224.5 (78.0–274.0) | 163.0 (153.8–183.8) | 141.6 (127.2–155.9) | 113.7 (113.2–114.1) |
+| pixels5-palette | 191.0 (79.0–208.0) | 98.9 (87.8–107.8) | 80.9 (75.3–91.5) | 64.0 (63.3–64.3) |
+| logo-shapes | 601.0 (565.0–612.0) | 257.8 (253.6–259.6) | 202.3 (200.7–204.7) | 164.3 (163.2–165.8) |
+| logo-shapes-q16 | 581.0 (559.0–591.0) | 238.1 (234.6–241.8) | 185.3 (184.3–186.1) | 147.0 (146.5–148.4) |
+| shapes2 | 127.0 (115.0–132.0) | 70.7 (66.0–72.2) | 56.5 (54.2–59.3) | 48.5 (48.2–48.8) |
+| shapes2-q16 | 111.0 (92.0–122.0) | 61.6 (55.4–63.8) | 48.8 (45.4–50.7) | 40.9 (40.4–41.8) |
+| shapes3 | 144.0 (134.0–147.0) | 86.3 (82.6–88.8) | 72.3 (71.8–73.0) | 63.6 (63.2–64.5) |
+| shapes3-q16 | 124.5 (115.0–134.0) | 73.9 (71.8–75.0) | 61.4 (60.1–62.6) | 53.2 (52.7–54.5) |
+| shapes4 | 161.5 (153.0–185.0) | 101.0 (93.8–103.6) | 86.4 (84.4–89.3) | 77.7 (77.4–78.2) |
+| shapes4-q16 | 136.0 (131.0–147.0) | 83.8 (78.6–90.4) | 72.2 (70.7–74.4) | 64.6 (64.1–65.2) |
+| shapes6 | 196.0 (182.0–204.0) | 128.6 (125.8–133.6) | 115.1 (112.6–116.3) | 104.0 (103.6–104.6) |
+| shapes6-q16 | 169.5 (146.0–184.0) | 110.3 (108.2–115.0) | 97.0 (95.8–98.5) | 87.2 (86.6–87.9) |
+| primitive3-blur | 201.5 (189.0–209.0) | 96.1 (94.4–102.2) | 78.0 (75.8–83.2) | 65.5 (64.6–66.0) |
+| primitive3-blur-q16 | 183.5 (179.0–193.0) | 86.4 (84.8–91.8) | 68.2 (65.4–72.5) | 56.3 (55.0–56.6) |
+| primitive3 | 136.0 (117.0–151.0) | 73.6 (72.0–79.8) | 64.2 (60.3–67.6) | 57.8 (57.1–58.6) |
+| primitive3-q16 | 107.0 (103.0–120.0) | 65.4 (62.2–70.2) | 54.7 (51.7–59.1) | 49.2 (48.7–49.7) |
+| primitive4-blur | 220.0 (208.0–223.0) | 109.3 (106.6–112.8) | 91.2 (89.3–92.5) | 75.7 (75.6–76.6) |
+| primitive4-blur-q16 | 200.0 (195.0–210.0) | 97.2 (96.4–102.2) | 79.7 (75.9–82.3) | 65.4 (64.5–66.1) |
+| primitive4 | 148.0 (129.0–149.0) | 86.3 (86.0–89.2) | 76.2 (74.1–79.4) | 68.9 (68.3–69.6) |
+| primitive4-q16 | 128.0 (124.0–143.0) | 75.5 (74.0–78.8) | 65.0 (64.1–68.2) | 58.5 (57.7–59.0) |
+| primitive6-blur | 260.5 (236.0–263.0) | 141.5 (137.0–143.8) | 119.8 (117.5–126.1) | 103.8 (103.0–104.7) |
+| primitive6-blur-q16 | 239.0 (226.0–242.0) | 124.9 (122.4–126.8) | 103.7 (101.8–109.2) | 88.3 (87.6–88.6) |
+| primitive6 | 187.0 (172.0–191.0) | 119.0 (114.4–122.8) | 105.9 (104.1–112.4) | 96.1 (95.5–96.6) |
+| primitive6-q16 | 165.5 (147.0–167.0) | 102.8 (101.0–105.0) | 90.6 (88.8–95.2) | 81.7 (81.3–81.9) |
+| pixels3-blur | 239.5 (233.0–265.0) | 114.1 (98.4–129.6) | 94.3 (79.1–97.7) | 72.0 (70.9–72.7) |
+| pixels3-blur-q16 | 217.0 (212.0–236.0) | 89.8 (78.8–104.4) | 73.3 (60.3–80.3) | 53.4 (52.2–54.2) |
+| pixels3 | 174.0 (162.0–200.0) | 88.7 (71.8–101.2) | 76.6 (62.3–81.5) | 61.5 (60.8–61.8) |
+| pixels3-q16 | 125.5 (122.0–156.0) | 65.6 (53.2–79.8) | 57.7 (45.6–64.3) | 44.8 (44.0–45.2) |
+| pixels4-blur | 316.0 (295.0–329.0) | 164.6 (148.6–182.0) | 135.2 (121.7–144.5) | 107.1 (106.4–108.3) |
+| pixels4-blur-q16 | 265.0 (262.0–276.0) | 125.8 (114.2–139.4) | 103.9 (90.1–110.4) | 77.9 (77.0–79.1) |
+| pixels4 | 231.0 (213.0–235.0) | 138.7 (121.8–151.4) | 118.7 (103.7–129.5) | 96.0 (95.8–98.1) |
+| pixels4-q16 | 177.5 (175.0–209.0) | 101.1 (88.0–115.2) | 83.6 (74.8–93.6) | 64.9 (64.1–66.1) |
+| pixels5-blur | 380.0 (368.0–401.0) | 215.2 (201.6–232.8) | 183.0 (168.2–187.1) | 148.2 (145.6–149.6) |
+| pixels5-blur-q16 | 314.0 (305.0–323.0) | 164.4 (147.0–172.4) | 133.3 (122.5–138.4) | 102.0 (101.8–103.6) |
+| pixels5 | 288.5 (274.0–312.0) | 187.8 (173.8–205.4) | 165.0 (150.4–167.2) | 131.5 (130.8–131.7) |
+| pixels5-q16 | 232.5 (217.0–237.0) | 133.7 (116.8–141.8) | 112.3 (102.2–116.5) | 86.6 (85.6–88.3) |
+| shapes8-blur-q16 | 273.0 (261.0–281.0) | 153.5 (150.6–158.4) | 131.9 (129.5–133.3) | 113.8 (113.4–115.3) |
 
 ## Bytes per image by N, br5, adjacent, best embedding
 
@@ -309,55 +309,55 @@ Front = no cheaper method of the same family is as similar. Plot: `curve.svg`.
 | lqip-32-avif | 420.0 (352.0–575.0) | 263.3 (240.4–282.8) | 242.6 (217.4–250.1) | 219.0 (218.4–220.2) |
 | lqip-32-png | 1792.5 (1127.0–2367.0) | 1603.9 (1349.2–1721.8) | 1599.4 (1459.6–1692.4) | 1574.1 (1572.6–1578.2) |
 | blurhash | 1080.0 (1078.0–1082.0) | 244.1 (243.4–244.4) | 139.1 (138.8–139.6) | 75.0 (74.7–75.0) |
-| sqip-default | 372.5 (334.0–374.0) | 238.9 (224.4–242.2) | 218.2 (214.0–222.5) | 201.0 (199.8–201.5) |
-| sqip-default-q16 | 351.0 (326.0–356.0) | 222.5 (210.4–225.8) | 201.4 (197.7–206.6) | 184.5 (183.3–185.2) |
-| primitive-noblur | 342.0 (304.0–345.0) | 230.0 (215.8–232.6) | 212.1 (208.0–215.9) | 195.9 (194.7–196.6) |
-| primitive-noblur-q16 | 321.0 (293.0–326.0) | 214.2 (202.0–217.4) | 195.8 (192.3–200.6) | 179.9 (178.8–180.9) |
-| triangle | 431.0 (391.0–453.0) | 344.3 (335.4–350.8) | 332.0 (325.4–339.7) | 320.2 (319.2–321.2) |
-| triangle-q16 | 340.0 (310.0–370.0) | 260.5 (257.4–268.2) | 249.8 (247.5–257.4) | 239.9 (238.7–241.3) |
-| shapes | 287.0 (258.0–302.0) | 194.5 (190.2–203.2) | 183.2 (181.4–184.5) | 166.7 (165.8–167.4) |
-| shapes-q16 | 263.0 (245.0–276.0) | 177.0 (171.8–184.4) | 165.0 (164.0–168.7) | 148.2 (147.8–149.6) |
-| logo-grid | 1326.0 (1293.0–1361.0) | 559.2 (502.4–603.6) | 447.6 (421.2–476.5) | 371.5 (369.6–375.4) |
-| logo-grid-q16 | 1211.5 (1183.0–1234.0) | 447.8 (430.6–486.4) | 348.6 (330.3–372.9) | 273.4 (271.9–277.4) |
-| pixels | 536.0 (459.0–545.0) | 405.4 (356.8–447.2) | 385.7 (347.5–393.4) | 349.0 (348.4–349.8) |
-| pixels-q16 | 394.5 (373.0–433.0) | 304.3 (273.4–340.4) | 285.1 (255.5–305.4) | 255.9 (255.3–258.3) |
-| pixels-palette | 241.0 (78.0–301.0) | 175.2 (168.2–199.2) | 162.8 (144.5–178.4) | 133.7 (131.9–134.0) |
-| pixels5-palette | 184.0 (78.0–206.0) | 105.8 (94.0–117.6) | 89.9 (81.0–102.1) | 70.6 (69.6–71.6) |
-| logo-shapes | 1092.0 (1080.0–1096.0) | 373.1 (368.8–375.2) | 277.3 (273.4–278.1) | 211.3 (210.6–212.2) |
-| logo-shapes-q16 | 1076.0 (1071.0–1079.0) | 353.8 (351.4–358.6) | 255.9 (253.9–258.1) | 193.6 (192.3–194.2) |
-| shapes2 | 162.0 (144.0–168.0) | 85.5 (78.4–87.4) | 72.0 (69.1–73.8) | 62.0 (61.2–62.8) |
-| shapes2-q16 | 154.0 (142.0–163.0) | 78.6 (71.2–81.6) | 65.9 (63.2–67.5) | 55.7 (55.0–56.3) |
-| shapes3 | 171.5 (150.0–190.0) | 102.3 (96.6–105.0) | 89.8 (88.7–93.3) | 81.1 (80.6–81.4) |
-| shapes3-q16 | 163.0 (140.0–181.0) | 93.5 (88.2–96.0) | 81.9 (80.3–84.0) | 72.6 (72.1–72.9) |
-| shapes4 | 209.0 (191.0–212.0) | 123.3 (113.6–128.0) | 110.7 (106.7–112.8) | 99.4 (98.2–99.8) |
-| shapes4-q16 | 197.5 (182.0–202.0) | 111.7 (105.6–116.8) | 100.9 (96.2–102.5) | 89.1 (88.4–89.4) |
-| shapes6 | 246.0 (226.0–260.0) | 156.6 (150.2–163.2) | 143.7 (140.7–150.5) | 132.6 (131.6–134.0) |
-| shapes6-q16 | 230.0 (210.0–239.0) | 142.3 (136.2–150.4) | 130.2 (125.0–135.0) | 118.7 (117.8–119.6) |
-| primitive3-blur | 217.0 (204.0–225.0) | 122.9 (115.0–126.4) | 106.3 (105.3–108.2) | 91.9 (91.5–92.2) |
-| primitive3-blur-q16 | 207.5 (198.0–216.0) | 115.7 (107.6–119.4) | 98.6 (96.7–101.1) | 84.4 (83.9–84.8) |
-| primitive3 | 183.5 (165.0–199.0) | 113.5 (105.8–116.8) | 100.0 (98.5–101.6) | 87.1 (86.6–87.3) |
-| primitive3-q16 | 177.0 (163.0–190.0) | 106.9 (99.0–110.0) | 93.0 (90.1–94.7) | 80.0 (79.4–80.2) |
-| primitive4-blur | 255.0 (245.0–272.0) | 147.5 (136.0–153.2) | 129.0 (125.3–131.5) | 115.7 (115.0–116.1) |
-| primitive4-blur-q16 | 242.5 (233.0–271.0) | 138.5 (126.6–143.6) | 118.7 (114.6–121.0) | 106.0 (104.5–106.2) |
-| primitive4 | 221.5 (209.0–243.0) | 137.7 (127.8–144.2) | 122.0 (117.9–124.7) | 110.2 (109.5–110.6) |
-| primitive4-q16 | 210.5 (200.0–244.0) | 129.3 (118.2–134.4) | 112.2 (107.9–114.4) | 101.1 (99.6–101.3) |
-| primitive6-blur | 302.0 (293.0–313.0) | 186.1 (180.6–197.6) | 173.5 (165.8–179.8) | 158.0 (157.2–158.4) |
-| primitive6-blur-q16 | 287.5 (283.0–299.0) | 173.0 (167.4–186.2) | 160.5 (154.6–167.4) | 145.0 (144.7–145.2) |
-| primitive6 | 275.0 (267.0–282.0) | 176.3 (170.4–190.2) | 166.5 (157.9–173.6) | 152.9 (151.8–153.4) |
-| primitive6-q16 | 262.0 (255.0–273.0) | 163.2 (159.0–177.2) | 153.8 (146.5–160.6) | 140.1 (139.8–140.4) |
-| pixels3-blur | 201.0 (191.0–243.0) | 107.0 (89.6–122.4) | 94.3 (80.2–99.9) | 76.5 (76.2–77.2) |
-| pixels3-blur-q16 | 193.0 (176.0–228.0) | 91.1 (78.4–104.8) | 79.6 (65.3–83.9) | 61.9 (61.2–62.9) |
-| pixels3 | 159.0 (145.0–201.0) | 93.8 (76.6–109.6) | 84.8 (70.6–90.1) | 69.1 (68.7–69.5) |
-| pixels3-q16 | 153.0 (134.0–189.0) | 78.9 (66.8–94.8) | 72.2 (57.6–75.9) | 56.4 (55.9–56.9) |
-| pixels4-blur | 276.0 (259.0–278.0) | 158.7 (142.2–174.8) | 139.5 (122.8–148.8) | 116.4 (115.3–116.5) |
-| pixels4-blur-q16 | 242.0 (228.0–259.0) | 131.3 (121.2–146.2) | 115.7 (98.7–123.3) | 93.1 (92.2–94.0) |
-| pixels4 | 232.5 (220.0–241.0) | 146.2 (129.6–162.0) | 131.2 (114.3–139.8) | 109.6 (108.4–109.8) |
-| pixels4-q16 | 202.0 (188.0–221.0) | 121.0 (110.8–135.0) | 108.9 (90.5–116.1) | 87.8 (86.6–88.0) |
-| pixels5-blur | 350.5 (330.0–364.0) | 219.1 (202.2–239.8) | 197.3 (182.0–201.5) | 168.4 (166.6–169.4) |
-| pixels5-blur-q16 | 300.0 (273.0–316.0) | 177.1 (163.6–191.8) | 154.5 (143.2–162.4) | 130.6 (128.2–132.3) |
-| pixels5 | 306.0 (293.0–323.0) | 205.6 (188.8–228.4) | 188.1 (172.2–191.3) | 160.6 (159.0–162.0) |
-| pixels5-q16 | 259.0 (233.0–278.0) | 165.7 (151.8–180.8) | 147.0 (135.1–154.8) | 124.8 (122.1–126.0) |
-| shapes8-blur-q16 | 288.0 (276.0–298.0) | 182.6 (179.0–189.4) | 168.0 (164.5–170.3) | 149.9 (148.6–150.7) |
+| sqip-default | 315.5 (284.0–320.0) | 187.1 (178.6–191.0) | 171.4 (168.0–177.5) | 155.1 (154.3–155.9) |
+| sqip-default-q16 | 286.5 (265.0–294.0) | 168.1 (162.2–170.8) | 150.5 (149.1–156.2) | 135.0 (134.0–135.8) |
+| primitive-noblur | 232.5 (209.0–241.0) | 164.0 (154.6–167.6) | 155.2 (152.1–161.4) | 146.4 (145.5–147.2) |
+| primitive-noblur-q16 | 207.0 (186.0–210.0) | 142.8 (137.2–147.8) | 135.1 (131.9–140.3) | 126.6 (125.8–127.1) |
+| triangle | 323.0 (304.0–343.0) | 220.6 (219.8–224.4) | 206.3 (202.6–207.4) | 186.0 (185.7–186.3) |
+| triangle-q16 | 261.0 (248.0–268.0) | 190.2 (156.2–197.2) | 162.8 (141.8–175.5) | 147.3 (146.4–148.2) |
+| shapes | 243.0 (220.0–247.0) | 167.8 (164.2–172.4) | 158.4 (155.8–159.8) | 147.5 (146.9–148.0) |
+| shapes-q16 | 208.0 (190.0–212.0) | 143.5 (137.6–148.8) | 134.2 (130.6–135.1) | 124.8 (124.2–125.8) |
+| logo-grid | 850.5 (812.0–875.0) | 469.3 (409.8–507.8) | 396.2 (371.4–427.9) | 352.7 (349.4–354.5) |
+| logo-grid-q16 | 706.5 (693.0–759.0) | 338.4 (309.0–364.4) | 282.5 (270.1–307.3) | 245.1 (243.8–246.1) |
+| pixels | 521.0 (467.0–545.0) | 398.4 (359.2–443.4) | 378.2 (343.5–388.3) | 344.0 (343.6–344.6) |
+| pixels-q16 | 374.0 (367.0–434.0) | 266.9 (246.0–293.8) | 251.1 (230.1–264.9) | 226.5 (225.6–226.9) |
+| pixels-palette | 238.5 (77.0–299.0) | 176.9 (169.0–202.8) | 159.9 (144.8–178.2) | 134.0 (133.5–134.3) |
+| pixels5-palette | 182.0 (77.0–204.0) | 106.7 (93.2–117.4) | 91.0 (82.2–102.2) | 71.6 (70.4–72.0) |
+| logo-shapes | 641.0 (612.0–656.0) | 278.8 (276.0–283.4) | 226.4 (224.4–227.4) | 189.6 (189.2–190.2) |
+| logo-shapes-q16 | 621.0 (600.0–631.0) | 263.3 (259.6–267.0) | 208.7 (208.1–211.4) | 172.8 (172.1–173.4) |
+| shapes2 | 127.5 (111.0–133.0) | 72.0 (65.8–73.6) | 61.5 (57.8–64.0) | 53.0 (52.3–53.2) |
+| shapes2-q16 | 116.0 (93.0–126.0) | 64.2 (56.4–65.4) | 53.6 (51.2–57.0) | 45.6 (45.0–45.9) |
+| shapes3 | 148.0 (130.0–152.0) | 88.9 (82.6–91.2) | 78.8 (77.4–79.7) | 70.3 (69.7–70.8) |
+| shapes3-q16 | 128.5 (109.0–137.0) | 77.5 (72.2–78.8) | 67.8 (66.7–69.7) | 60.2 (59.8–60.7) |
+| shapes4 | 165.5 (149.0–172.0) | 104.9 (97.0–108.4) | 94.7 (93.4–96.1) | 86.4 (85.4–86.9) |
+| shapes4-q16 | 139.5 (131.0–146.0) | 89.1 (84.0–94.0) | 81.4 (78.9–82.5) | 73.0 (72.7–73.3) |
+| shapes6 | 201.5 (188.0–207.0) | 135.4 (132.2–139.4) | 126.4 (124.7–127.6) | 116.9 (116.2–118.2) |
+| shapes6-q16 | 172.0 (156.0–178.0) | 117.1 (114.6–120.0) | 108.8 (106.5–109.5) | 99.5 (99.0–100.1) |
+| primitive3-blur | 210.5 (197.0–216.0) | 102.0 (101.2–108.0) | 86.5 (83.7–90.8) | 74.1 (73.7–74.4) |
+| primitive3-blur-q16 | 196.5 (188.0–204.0) | 93.3 (92.2–99.2) | 77.1 (76.2–82.5) | 64.7 (64.1–65.3) |
+| primitive3 | 130.5 (117.0–135.0) | 78.2 (77.4–85.4) | 71.4 (69.3–75.3) | 65.4 (65.1–66.0) |
+| primitive3-q16 | 111.5 (106.0–120.0) | 69.3 (68.6–76.0) | 62.2 (60.7–67.3) | 56.3 (56.0–56.9) |
+| primitive4-blur | 227.5 (214.0–235.0) | 117.0 (114.8–121.6) | 101.9 (98.8–105.0) | 87.7 (87.4–88.7) |
+| primitive4-blur-q16 | 210.0 (203.0–222.0) | 106.0 (104.6–110.8) | 90.9 (88.9–93.7) | 76.9 (76.7–77.4) |
+| primitive4 | 147.0 (135.0–152.0) | 93.8 (91.2–98.6) | 86.7 (83.5–89.9) | 79.2 (78.9–79.9) |
+| primitive4-q16 | 127.5 (125.0–135.0) | 82.9 (81.8–87.2) | 76.0 (74.1–78.8) | 68.9 (68.7–69.1) |
+| primitive6-blur | 266.5 (250.0–279.0) | 151.3 (144.8–155.4) | 133.5 (132.4–138.8) | 119.0 (118.8–120.4) |
+| primitive6-blur-q16 | 251.0 (235.0–253.0) | 136.2 (132.0–138.6) | 117.8 (117.1–122.8) | 103.3 (102.1–104.5) |
+| primitive6 | 186.0 (168.0–195.0) | 127.1 (120.2–129.4) | 117.5 (116.8–123.1) | 109.8 (109.8–110.9) |
+| primitive6-q16 | 168.0 (158.0–170.0) | 112.7 (108.0–115.0) | 103.0 (102.4–107.4) | 95.4 (94.1–96.7) |
+| pixels3-blur | 246.0 (237.0–286.0) | 120.4 (102.6–134.4) | 104.1 (89.0–108.6) | 80.6 (79.9–81.0) |
+| pixels3-blur-q16 | 220.5 (218.0–247.0) | 96.7 (84.8–112.6) | 81.9 (68.3–87.9) | 61.2 (60.7–61.6) |
+| pixels3 | 154.0 (145.0–198.0) | 93.3 (75.0–108.2) | 85.0 (70.0–88.6) | 68.8 (68.2–69.2) |
+| pixels3-q16 | 130.0 (125.0–162.0) | 70.5 (58.8–86.6) | 65.2 (51.3–71.1) | 52.0 (51.6–52.4) |
+| pixels4-blur | 326.5 (316.0–336.0) | 174.9 (157.6–190.6) | 150.5 (134.1–160.8) | 120.9 (120.3–121.3) |
+| pixels4-blur-q16 | 275.5 (275.0–292.0) | 136.4 (123.4–151.4) | 116.7 (103.0–125.7) | 91.5 (91.0–92.5) |
+| pixels4 | 237.5 (226.0–245.0) | 148.5 (131.4–164.6) | 132.2 (115.5–143.3) | 109.7 (109.1–110.2) |
+| pixels4-q16 | 189.0 (186.0–201.0) | 111.2 (97.6–125.8) | 96.9 (86.6–105.3) | 79.8 (79.6–80.4) |
+| pixels5-blur | 391.5 (382.0–411.0) | 235.3 (217.2–254.2) | 208.0 (191.0–211.5) | 173.9 (173.1–174.6) |
+| pixels5-blur-q16 | 326.0 (321.0–337.0) | 181.7 (163.0–191.4) | 155.5 (142.6–163.0) | 128.4 (127.2–130.3) |
+| pixels5 | 302.5 (296.0–319.0) | 207.4 (190.0–227.8) | 187.4 (173.5–193.0) | 159.5 (158.8–160.0) |
+| pixels5-q16 | 238.0 (231.0–251.0) | 152.8 (133.2–160.6) | 133.0 (122.9–137.7) | 112.7 (111.8–113.7) |
+| shapes8-blur-q16 | 287.0 (266.0–289.0) | 165.0 (160.4–168.6) | 148.3 (144.4–149.4) | 131.3 (130.6–132.1) |
 
 ## Bytes per image by N, gzip9, adjacent, best embedding
 
@@ -370,7 +370,7 @@ Front = no cheaper method of the same family is as similar. Plot: `curve.svg`.
 | lqip-12-webp | 139.5 (113.0–241.0) | 98.2 (88.0–106.6) | 86.2 (83.0–94.5) | 78.6 (78.2–78.7) |
 | lqip-12-jpeg | 305.0 (280.0–395.0) | 156.1 (146.0–165.4) | 124.8 (117.6–137.8) | 104.1 (103.5–105.2) |
 | lqip-12-avif | 317.5 (293.0–424.0) | 146.8 (135.8–156.0) | 120.6 (116.4–130.9) | 103.7 (103.1–103.9) |
-| lqip-12-png | 643.0 (458.0–1148.0) | 543.6 (430.6–610.6) | 524.0 (478.7–594.9) | 497.2 (496.7–497.5) |
+| lqip-12-png | 643.0 (458.0–1148.0) | 543.6 (430.6–610.6) | 524.0 (478.7–594.9) | 496.6 (496.4–496.7) |
 | lqip-16-webp | 152.0 (117.0–286.0) | 119.5 (107.6–124.2) | 104.3 (103.6–116.7) | 97.9 (97.6–98.7) |
 | lqip-16-jpeg | 302.0 (275.0–391.0) | 169.9 (162.8–179.0) | 145.4 (138.5–151.0) | 121.3 (120.9–122.2) |
 | lqip-16-avif | 337.5 (303.0–438.0) | 168.5 (154.8–176.2) | 137.6 (135.3–146.4) | 119.8 (119.5–120.1) |
@@ -378,57 +378,57 @@ Front = no cheaper method of the same family is as similar. Plot: `curve.svg`.
 | lqip-32-webp | 235.5 (190.0–572.0) | 254.5 (210.0–266.0) | 241.5 (214.9–250.6) | 229.9 (229.3–230.1) |
 | lqip-32-jpeg | 386.5 (320.0–656.0) | 286.2 (261.6–295.4) | 252.6 (247.9–270.8) | 232.1 (232.0–232.5) |
 | lqip-32-avif | 434.0 (363.0–602.0) | 272.0 (250.4–290.4) | 250.3 (225.5–258.6) | 227.8 (227.5–228.0) |
-| lqip-32-png | 1852.5 (1171.0–2435.0) | 1618.1 (1360.4–1738.0) | 1614.2 (1466.9–1704.0) | 1571.7 (1570.8–1573.7) |
+| lqip-32-png | 1852.5 (1171.0–2435.0) | 1618.1 (1360.4–1738.0) | 1614.2 (1466.9–1704.0) | 1570.8 (1570.6–1570.9) |
 | blurhash | 1204.0 (1203.0–1205.0) | 267.9 (267.4–269.0) | 151.0 (150.2–151.8) | 79.8 (79.6–79.9) |
-| sqip-default | 385.5 (345.0–391.0) | 252.8 (236.4–257.0) | 227.4 (222.3–231.3) | 207.1 (206.7–208.2) |
-| sqip-default-q16 | 365.5 (339.0–367.0) | 237.1 (224.4–241.0) | 211.0 (206.2–215.0) | 190.3 (189.5–190.9) |
-| primitive-noblur | 352.0 (312.0–356.0) | 242.3 (225.6–246.4) | 218.9 (213.9–223.1) | 200.6 (200.1–201.7) |
-| primitive-noblur-q16 | 334.0 (306.0–336.0) | 227.0 (213.4–231.2) | 203.3 (198.5–207.1) | 184.7 (184.0–185.4) |
-| triangle | 454.5 (414.0–469.0) | 359.0 (350.2–369.8) | 343.4 (337.4–352.7) | 329.5 (328.9–331.0) |
-| triangle-q16 | 352.0 (327.0–384.0) | 276.9 (271.6–287.4) | 263.3 (258.7–272.2) | 250.0 (249.0–250.2) |
-| shapes | 286.5 (260.0–313.0) | 204.5 (199.2–213.6) | 188.9 (187.6–194.4) | 171.2 (170.3–171.4) |
-| shapes-q16 | 265.0 (252.0–289.0) | 186.2 (182.2–197.2) | 170.9 (169.2–176.2) | 152.6 (152.0–153.3) |
-| logo-grid | 1398.5 (1348.0–1428.0) | 616.0 (556.8–657.0) | 500.3 (481.6–537.3) | 431.8 (430.3–436.0) |
-| logo-grid-q16 | 1270.5 (1243.0–1299.0) | 505.9 (477.6–531.4) | 395.0 (383.8–425.9) | 326.7 (323.8–329.9) |
-| pixels | 595.0 (497.0–620.0) | 464.9 (413.8–509.6) | 440.0 (410.6–453.0) | 410.6 (405.7–417.7) |
-| pixels-q16 | 426.5 (408.0–499.0) | 337.3 (316.0–376.8) | 316.7 (289.7–342.5) | 287.7 (284.4–291.9) |
-| pixels-palette | 246.0 (81.0–318.0) | 189.0 (178.4–211.0) | 171.0 (151.4–186.1) | 138.1 (136.9–138.5) |
-| pixels5-palette | 188.0 (79.0–213.0) | 113.4 (100.2–127.2) | 94.1 (85.8–107.4) | 73.7 (73.2–74.8) |
-| logo-shapes | 1131.5 (1115.0–1148.0) | 391.9 (384.6–396.0) | 289.1 (284.0–291.4) | 219.3 (218.4–220.0) |
-| logo-shapes-q16 | 1112.5 (1110.0–1127.0) | 373.0 (368.6–378.0) | 269.3 (267.4–271.4) | 200.1 (199.6–200.6) |
-| shapes2 | 164.5 (148.0–174.0) | 90.4 (83.2–93.6) | 75.7 (73.1–79.4) | 65.8 (65.5–66.0) |
-| shapes2-q16 | 157.0 (144.0–167.0) | 84.3 (78.8–88.4) | 69.7 (66.9–73.3) | 59.4 (59.4–59.8) |
-| shapes3 | 177.0 (156.0–191.0) | 108.3 (102.2–111.6) | 94.2 (92.3–98.3) | 84.9 (84.6–85.1) |
-| shapes3-q16 | 171.5 (148.0–183.0) | 100.1 (95.2–103.4) | 85.9 (84.3–89.8) | 76.6 (76.3–76.8) |
-| shapes4 | 209.0 (188.0–217.0) | 129.4 (120.4–134.4) | 115.8 (110.9–118.8) | 103.7 (102.8–103.8) |
-| shapes4-q16 | 199.5 (185.0–207.0) | 118.7 (112.0–123.6) | 105.5 (100.5–107.7) | 93.3 (92.8–93.5) |
-| shapes6 | 252.0 (231.0–270.0) | 163.2 (157.8–171.6) | 148.5 (145.9–155.4) | 136.7 (136.2–137.4) |
-| shapes6-q16 | 238.0 (215.0–252.0) | 149.2 (144.8–158.0) | 135.3 (130.5–140.1) | 122.8 (122.2–123.6) |
-| primitive3-blur | 220.5 (208.0–228.0) | 130.8 (121.2–134.4) | 112.3 (111.3–114.6) | 97.1 (96.8–97.4) |
-| primitive3-blur-q16 | 212.0 (196.0–217.0) | 123.9 (114.6–127.6) | 104.9 (102.6–107.2) | 89.4 (88.9–89.5) |
-| primitive3 | 186.0 (168.0–192.0) | 120.1 (110.4–123.4) | 104.3 (103.1–106.4) | 91.1 (90.8–91.6) |
-| primitive3-q16 | 179.0 (165.0–189.0) | 113.1 (104.2–118.0) | 97.4 (94.8–99.4) | 84.0 (83.7–84.5) |
-| primitive4-blur | 265.0 (246.0–280.0) | 156.0 (143.8–163.6) | 135.0 (131.5–138.4) | 120.8 (120.2–121.1) |
-| primitive4-blur-q16 | 252.5 (238.0–277.0) | 147.6 (135.2–154.0) | 125.6 (122.0–128.8) | 111.1 (110.1–111.4) |
-| primitive4 | 228.5 (211.0–244.0) | 144.3 (133.2–152.2) | 126.2 (123.7–129.8) | 114.1 (113.2–114.2) |
-| primitive4-q16 | 216.5 (203.0–243.0) | 136.4 (124.6–143.0) | 117.5 (114.4–120.7) | 105.2 (104.0–105.5) |
-| primitive6-blur | 311.5 (305.0–323.0) | 197.8 (191.2–209.4) | 181.4 (174.2–188.6) | 163.7 (163.6–164.1) |
-| primitive6-blur-q16 | 302.5 (292.0–306.0) | 185.3 (179.6–196.8) | 169.1 (161.6–174.8) | 150.8 (150.1–151.0) |
-| primitive6 | 278.5 (274.0–290.0) | 186.2 (179.8–198.4) | 172.9 (164.7–180.0) | 157.3 (157.1–157.7) |
-| primitive6-q16 | 271.5 (261.0–274.0) | 174.0 (168.0–185.8) | 161.0 (153.4–166.5) | 144.7 (144.0–145.3) |
-| pixels3-blur | 207.0 (197.0–250.0) | 117.3 (97.4–136.4) | 104.4 (88.1–113.5) | 87.4 (87.0–87.7) |
-| pixels3-blur-q16 | 193.0 (180.0–235.0) | 101.2 (84.2–117.0) | 87.0 (72.0–95.0) | 68.5 (67.9–69.6) |
-| pixels3 | 162.0 (152.0–208.0) | 102.2 (82.4–121.2) | 93.0 (77.0–102.2) | 78.7 (78.1–79.0) |
-| pixels3-q16 | 148.0 (136.0–191.0) | 87.9 (71.2–103.6) | 78.8 (63.2–85.6) | 62.5 (61.6–63.6) |
-| pixels4-blur | 290.0 (278.0–295.0) | 179.3 (162.0–198.4) | 157.8 (142.3–172.1) | 134.3 (133.3–134.9) |
-| pixels4-blur-q16 | 253.0 (242.0–273.0) | 147.1 (135.0–163.0) | 127.3 (112.2–135.8) | 103.6 (102.6–104.6) |
-| pixels4 | 245.5 (234.0–251.0) | 164.8 (147.4–184.8) | 147.2 (132.0–161.5) | 126.4 (125.5–127.1) |
-| pixels4-q16 | 212.0 (199.0–232.0) | 134.7 (121.2–150.4) | 118.6 (103.5–127.0) | 97.6 (96.7–98.6) |
-| pixels5-blur | 378.0 (351.0–387.0) | 249.9 (230.4–267.0) | 224.8 (211.1–230.3) | 196.8 (195.4–197.5) |
-| pixels5-blur-q16 | 316.0 (289.0–332.0) | 197.4 (183.2–214.0) | 171.8 (158.6–181.6) | 146.4 (145.5–147.6) |
-| pixels5 | 333.5 (307.0–342.0) | 234.5 (214.4–252.2) | 213.2 (198.9–218.6) | 187.7 (187.2–188.8) |
-| pixels5-q16 | 275.0 (247.0–290.0) | 184.4 (169.8–200.8) | 162.9 (149.9–172.0) | 139.9 (139.2–140.8) |
-| shapes8-blur-q16 | 294.0 (282.0–318.0) | 192.1 (187.6–200.8) | 173.3 (171.5–177.9) | 154.9 (153.9–155.0) |
+| sqip-default | 317.0 (285.0–327.0) | 196.1 (188.0–201.4) | 176.0 (171.1–181.6) | 159.1 (158.6–159.4) |
+| sqip-default-q16 | 290.5 (265.0–295.0) | 177.0 (171.6–182.4) | 155.4 (152.1–160.6) | 138.6 (138.2–138.8) |
+| primitive-noblur | 237.0 (207.0–245.0) | 169.9 (161.6–175.0) | 159.0 (154.3–164.5) | 149.1 (148.4–149.5) |
+| primitive-noblur-q16 | 212.0 (186.0–217.0) | 149.8 (144.6–156.0) | 138.6 (135.1–143.5) | 128.7 (128.2–128.9) |
+| triangle | 341.0 (311.0–358.0) | 234.9 (231.2–238.0) | 215.8 (211.9–219.1) | 195.5 (195.3–195.7) |
+| triangle-q16 | 264.5 (260.0–278.0) | 204.2 (166.6–209.0) | 170.5 (150.2–186.4) | 153.3 (152.9–154.2) |
+| shapes | 246.0 (225.0–251.0) | 173.2 (171.0–178.8) | 161.2 (159.5–163.3) | 150.4 (150.2–150.9) |
+| shapes-q16 | 206.0 (185.0–214.0) | 148.6 (145.0–155.8) | 137.3 (135.0–139.4) | 127.1 (126.8–127.4) |
+| logo-grid | 905.5 (855.0–930.0) | 522.5 (467.0–563.6) | 455.4 (437.1–491.1) | 416.1 (414.4–421.4) |
+| logo-grid-q16 | 752.5 (725.0–808.0) | 389.4 (359.4–417.4) | 335.8 (323.1–372.1) | 299.2 (296.6–304.8) |
+| pixels | 579.0 (502.0–608.0) | 458.6 (419.0–497.0) | 433.0 (406.2–446.3) | 396.1 (395.9–396.4) |
+| pixels-q16 | 402.0 (394.0–480.0) | 308.1 (292.2–352.2) | 292.4 (271.9–325.1) | 270.8 (268.2–274.7) |
+| pixels-palette | 242.5 (80.0–307.0) | 187.4 (178.6–211.8) | 168.8 (151.8–185.6) | 137.3 (137.2–137.5) |
+| pixels5-palette | 184.0 (78.0–212.0) | 113.2 (98.6–125.6) | 94.1 (85.8–104.8) | 74.2 (73.8–74.5) |
+| logo-shapes | 667.5 (626.0–676.0) | 299.5 (297.2–307.2) | 243.4 (240.7–247.7) | 203.8 (203.0–205.5) |
+| logo-shapes-q16 | 647.0 (620.0–655.0) | 283.6 (280.6–291.2) | 225.9 (222.9–228.2) | 186.2 (184.8–187.2) |
+| shapes2 | 131.0 (115.0–139.0) | 75.9 (69.2–78.2) | 64.8 (61.0–68.3) | 55.9 (55.6–56.4) |
+| shapes2-q16 | 119.5 (96.0–133.0) | 67.9 (60.4–70.8) | 56.7 (53.8–60.8) | 48.4 (48.1–48.6) |
+| shapes3 | 152.0 (133.0–154.0) | 93.9 (87.8–95.2) | 81.8 (81.4–83.8) | 73.4 (73.2–73.9) |
+| shapes3-q16 | 130.0 (109.0–144.0) | 82.2 (77.4–83.2) | 70.7 (69.7–72.7) | 63.1 (63.0–63.5) |
+| shapes4 | 167.0 (156.0–175.0) | 110.1 (102.2–114.4) | 97.6 (96.8–101.3) | 89.4 (89.0–89.7) |
+| shapes4-q16 | 145.0 (132.0–153.0) | 94.0 (87.6–99.6) | 84.0 (82.2–86.5) | 75.7 (75.5–75.9) |
+| shapes6 | 204.0 (189.0–209.0) | 141.1 (137.4–146.4) | 129.6 (128.8–132.2) | 119.9 (119.4–120.6) |
+| shapes6-q16 | 175.5 (153.0–180.0) | 122.8 (119.2–126.6) | 111.9 (109.8–113.2) | 102.2 (101.9–102.5) |
+| primitive3-blur | 213.5 (201.0–218.0) | 108.9 (106.2–115.6) | 90.3 (88.9–95.0) | 78.2 (77.7–78.5) |
+| primitive3-blur-q16 | 193.0 (188.0–204.0) | 99.6 (98.0–106.4) | 80.7 (80.1–86.2) | 68.3 (67.8–68.8) |
+| primitive3 | 131.5 (122.0–137.0) | 82.6 (80.4–89.6) | 73.6 (72.1–78.2) | 68.3 (67.8–68.6) |
+| primitive3-q16 | 115.0 (111.0–127.0) | 74.4 (72.4–80.6) | 64.7 (64.0–69.9) | 59.1 (58.5–59.4) |
+| primitive4-blur | 229.0 (217.0–237.0) | 122.7 (121.0–129.0) | 104.2 (101.7–108.6) | 91.5 (91.2–92.0) |
+| primitive4-blur-q16 | 208.0 (200.0–223.0) | 113.3 (112.0–117.6) | 93.7 (92.4–98.0) | 80.5 (79.5–80.6) |
+| primitive4 | 149.0 (137.0–154.0) | 97.0 (95.0–102.8) | 88.1 (85.3–92.4) | 81.9 (81.5–82.5) |
+| primitive4-q16 | 128.0 (125.0–145.0) | 87.6 (86.2–91.4) | 77.8 (76.1–81.5) | 71.3 (70.3–71.4) |
+| primitive6-blur | 273.5 (253.0–280.0) | 159.7 (152.4–163.8) | 138.0 (136.7–144.2) | 123.6 (123.2–124.2) |
+| primitive6-blur-q16 | 251.5 (240.0–257.0) | 144.7 (140.8–147.0) | 122.2 (121.2–128.2) | 107.0 (106.3–107.4) |
+| primitive6 | 193.0 (176.0–200.0) | 132.2 (125.0–136.0) | 121.2 (119.3–126.8) | 113.1 (112.9–113.8) |
+| primitive6-q16 | 171.0 (160.0–176.0) | 118.3 (114.6–121.0) | 106.2 (105.5–112.4) | 97.9 (97.2–98.4) |
+| pixels3-blur | 250.0 (239.0–290.0) | 131.0 (111.8–147.6) | 111.6 (95.2–119.3) | 90.0 (89.8–90.4) |
+| pixels3-blur-q16 | 221.5 (219.0–249.0) | 106.4 (91.6–125.6) | 87.2 (73.1–96.9) | 67.0 (66.5–67.4) |
+| pixels3 | 157.5 (147.0–201.0) | 100.8 (81.4–116.6) | 92.4 (75.9–99.7) | 77.9 (77.6–78.5) |
+| pixels3-q16 | 132.0 (129.0–160.0) | 78.2 (63.0–97.0) | 70.7 (56.6–79.3) | 57.8 (57.2–58.2) |
+| pixels4-blur | 334.0 (324.0–346.0) | 193.5 (176.2–207.6) | 164.3 (150.6–176.5) | 136.2 (135.5–136.8) |
+| pixels4-blur-q16 | 279.5 (275.0–298.0) | 150.2 (139.4–164.2) | 125.2 (113.6–134.6) | 100.4 (100.0–101.0) |
+| pixels4 | 243.0 (235.0–254.0) | 164.2 (147.2–178.2) | 145.1 (131.7–157.3) | 124.7 (124.2–125.2) |
+| pixels4-q16 | 191.5 (187.0–209.0) | 122.1 (110.4–136.0) | 107.4 (96.0–117.0) | 90.6 (90.1–91.2) |
+| pixels5-blur | 410.0 (393.0–427.0) | 260.6 (240.2–275.4) | 228.1 (216.0–234.0) | 197.4 (196.8–198.5) |
+| pixels5-blur-q16 | 336.5 (328.0–352.0) | 198.7 (175.0–205.2) | 164.9 (155.3–175.7) | 140.5 (139.5–141.7) |
+| pixels5 | 318.5 (305.0–335.0) | 229.5 (209.8–245.6) | 207.7 (195.5–214.3) | 183.2 (182.2–184.4) |
+| pixels5-q16 | 247.0 (240.0–264.0) | 170.2 (147.4–177.6) | 148.1 (138.0–157.4) | 129.5 (129.2–130.2) |
+| shapes8-blur-q16 | 288.0 (266.0–294.0) | 172.1 (169.4–179.6) | 152.1 (148.9–154.0) | 133.9 (133.6–134.1) |
 
 ## Bytes per image by N, gzip6, adjacent, best embedding
 
@@ -441,7 +441,7 @@ Front = no cheaper method of the same family is as similar. Plot: `curve.svg`.
 | lqip-12-webp | 139.5 (113.0–241.0) | 98.1 (88.0–106.6) | 86.4 (82.9–94.6) | 79.0 (78.4–79.2) |
 | lqip-12-jpeg | 305.0 (281.0–395.0) | 156.3 (146.4–166.2) | 125.5 (118.2–138.2) | 105.0 (104.5–105.7) |
 | lqip-12-avif | 317.5 (293.0–424.0) | 147.7 (135.6–156.8) | 121.7 (116.7–131.5) | 105.0 (104.1–105.4) |
-| lqip-12-png | 643.0 (458.0–1148.0) | 543.7 (431.2–610.4) | 524.6 (479.3–594.8) | 498.4 (497.7–498.6) |
+| lqip-12-png | 643.0 (458.0–1148.0) | 543.7 (431.2–610.4) | 524.6 (479.3–594.8) | 497.4 (497.3–497.6) |
 | lqip-16-webp | 152.0 (117.0–286.0) | 119.5 (107.6–124.0) | 104.3 (103.6–116.8) | 98.0 (97.6–98.9) |
 | lqip-16-jpeg | 302.0 (277.0–391.0) | 170.3 (163.0–179.4) | 146.1 (139.0–151.2) | 121.9 (121.2–122.9) |
 | lqip-16-avif | 337.5 (303.0–438.0) | 169.6 (155.4–177.0) | 138.8 (136.6–148.3) | 121.3 (121.0–121.8) |
@@ -449,57 +449,57 @@ Front = no cheaper method of the same family is as similar. Plot: `curve.svg`.
 | lqip-32-webp | 235.5 (190.0–572.0) | 254.6 (210.0–266.0) | 241.8 (214.9–250.8) | 229.9 (229.2–230.3) |
 | lqip-32-jpeg | 387.0 (322.0–656.0) | 286.2 (262.2–295.6) | 253.3 (248.8–271.5) | 232.8 (232.7–233.1) |
 | lqip-32-avif | 434.0 (363.0–602.0) | 272.8 (250.4–290.4) | 251.4 (227.1–259.7) | 229.1 (228.5–229.7) |
-| lqip-32-png | 1852.5 (1171.0–2435.0) | 1618.0 (1360.6–1737.8) | 1614.4 (1467.1–1703.9) | 1572.7 (1571.8–1574.6) |
+| lqip-32-png | 1852.5 (1171.0–2435.0) | 1618.0 (1360.6–1737.8) | 1614.4 (1467.1–1703.9) | 1571.6 (1571.1–1571.9) |
 | blurhash | 1204.0 (1203.0–1205.0) | 267.9 (267.4–269.0) | 151.0 (150.1–151.5) | 80.0 (79.8–80.1) |
-| sqip-default | 385.5 (345.0–391.0) | 253.0 (237.2–257.0) | 228.1 (222.9–231.6) | 208.5 (208.1–209.3) |
-| sqip-default-q16 | 365.5 (339.0–367.0) | 237.6 (224.8–241.2) | 212.3 (206.7–215.7) | 192.3 (191.1–192.8) |
-| primitive-noblur | 352.0 (312.0–356.0) | 242.4 (226.2–246.6) | 219.7 (214.4–223.6) | 202.2 (201.7–203.0) |
-| primitive-noblur-q16 | 334.0 (306.0–336.0) | 227.2 (213.6–231.6) | 204.7 (199.0–208.0) | 186.9 (185.6–187.3) |
-| triangle | 454.0 (414.0–469.0) | 359.1 (350.4–368.4) | 343.5 (337.9–352.6) | 330.0 (329.5–331.0) |
-| triangle-q16 | 353.0 (329.0–384.0) | 279.2 (275.0–289.8) | 266.3 (262.9–275.5) | 253.9 (252.9–254.2) |
-| shapes | 286.5 (260.0–313.0) | 206.7 (201.2–217.2) | 192.4 (191.2–198.5) | 176.7 (175.8–176.9) |
-| shapes-q16 | 265.0 (252.0–289.0) | 187.7 (182.6–199.6) | 173.9 (171.8–179.4) | 156.9 (156.4–158.0) |
-| logo-grid | 1422.5 (1351.0–1459.0) | 653.5 (601.4–697.8) | 546.2 (536.1–577.5) | 481.7 (477.2–483.2) |
-| logo-grid-q16 | 1281.5 (1251.0–1328.0) | 522.7 (498.8–549.6) | 413.9 (403.0–446.4) | 344.4 (342.9–348.1) |
-| pixels | 595.0 (497.0–620.0) | 473.8 (423.8–510.2) | 451.1 (433.7–468.4) | 430.7 (427.4–435.1) |
-| pixels-q16 | 426.5 (408.0–499.0) | 339.1 (319.2–378.2) | 319.6 (294.9–347.5) | 294.1 (291.2–297.3) |
-| pixels-palette | 246.0 (81.0–318.0) | 189.8 (179.6–213.0) | 172.1 (152.3–187.6) | 140.0 (138.7–140.7) |
-| pixels5-palette | 188.0 (79.0–215.0) | 114.0 (101.0–128.4) | 95.3 (86.7–108.5) | 75.3 (74.8–76.2) |
-| logo-shapes | 1132.5 (1115.0–1148.0) | 395.0 (387.2–400.0) | 294.3 (289.0–298.0) | 225.6 (224.4–226.5) |
-| logo-shapes-q16 | 1112.5 (1110.0–1127.0) | 377.3 (373.0–379.4) | 274.2 (272.3–277.4) | 205.6 (204.8–206.0) |
-| shapes2 | 164.5 (148.0–174.0) | 90.5 (83.0–93.4) | 75.8 (73.1–79.5) | 66.2 (66.0–66.5) |
-| shapes2-q16 | 157.0 (144.0–167.0) | 84.2 (78.8–88.4) | 69.7 (67.0–73.3) | 60.0 (59.8–60.4) |
-| shapes3 | 177.0 (156.0–191.0) | 108.6 (102.4–111.6) | 94.8 (92.6–99.2) | 86.0 (85.8–86.1) |
-| shapes3-q16 | 171.5 (148.0–183.0) | 100.3 (95.2–104.0) | 86.8 (84.7–90.5) | 77.6 (77.6–77.8) |
-| shapes4 | 209.0 (188.0–217.0) | 129.7 (120.8–135.0) | 116.3 (112.3–120.1) | 105.7 (105.0–106.2) |
-| shapes4-q16 | 199.5 (185.0–207.0) | 119.4 (112.4–124.6) | 106.2 (102.2–108.4) | 95.1 (94.8–95.2) |
-| shapes6 | 252.0 (231.0–270.0) | 164.1 (158.4–173.0) | 150.5 (148.3–158.3) | 140.4 (139.8–141.1) |
-| shapes6-q16 | 238.0 (215.0–252.0) | 150.0 (145.8–159.0) | 137.1 (132.3–143.3) | 125.7 (125.5–126.2) |
-| primitive3-blur | 220.5 (208.0–228.0) | 130.7 (121.2–134.6) | 112.6 (111.5–115.3) | 97.8 (97.3–98.0) |
-| primitive3-blur-q16 | 212.0 (196.0–217.0) | 124.1 (114.6–127.8) | 105.3 (103.5–107.4) | 90.2 (89.3–90.4) |
-| primitive3 | 186.0 (168.0–192.0) | 120.0 (110.2–123.8) | 104.8 (103.5–107.1) | 92.2 (91.7–92.3) |
-| primitive3-q16 | 179.0 (165.0–189.0) | 113.3 (104.2–118.2) | 97.9 (95.8–99.9) | 85.0 (84.3–85.3) |
-| primitive4-blur | 265.0 (246.0–280.0) | 156.1 (143.8–164.4) | 135.3 (132.1–139.2) | 121.5 (121.0–122.0) |
-| primitive4-blur-q16 | 252.5 (238.0–277.0) | 147.9 (135.4–154.4) | 126.0 (122.3–129.7) | 111.9 (111.3–112.6) |
-| primitive4 | 228.5 (211.0–244.0) | 144.5 (133.4–153.0) | 126.6 (124.0–130.7) | 114.8 (114.3–115.4) |
-| primitive4-q16 | 216.5 (203.0–243.0) | 136.8 (124.6–143.0) | 118.3 (115.0–121.2) | 106.0 (105.1–106.7) |
-| primitive6-blur | 311.5 (305.0–323.0) | 197.9 (191.8–209.8) | 181.9 (174.6–189.1) | 164.7 (164.4–165.1) |
-| primitive6-blur-q16 | 302.5 (292.0–306.0) | 185.8 (180.4–197.6) | 169.9 (162.4–176.2) | 152.3 (151.8–152.6) |
-| primitive6 | 278.5 (274.0–290.0) | 186.2 (180.2–198.8) | 173.7 (165.5–180.3) | 158.9 (158.1–159.0) |
-| primitive6-q16 | 271.5 (261.0–274.0) | 174.6 (168.4–186.6) | 162.0 (154.2–167.5) | 146.5 (146.1–146.8) |
-| pixels3-blur | 207.0 (197.0–250.0) | 117.4 (97.6–137.4) | 105.1 (88.6–113.8) | 89.1 (88.1–89.8) |
-| pixels3-blur-q16 | 193.0 (180.0–235.0) | 101.0 (84.2–117.2) | 87.3 (72.1–94.9) | 69.6 (68.9–70.5) |
-| pixels3 | 162.0 (152.0–208.0) | 102.3 (82.6–122.0) | 93.7 (77.5–102.4) | 80.1 (79.3–81.1) |
-| pixels3-q16 | 148.0 (136.0–191.0) | 87.8 (71.4–103.6) | 79.2 (63.4–85.4) | 63.5 (62.5–64.3) |
-| pixels4-blur | 291.0 (278.0–297.0) | 180.1 (163.0–199.0) | 160.0 (144.2–173.3) | 138.4 (136.4–139.6) |
-| pixels4-blur-q16 | 253.0 (242.0–273.0) | 147.3 (135.2–163.0) | 127.9 (113.3–136.1) | 105.1 (104.1–106.3) |
-| pixels4 | 246.5 (234.0–252.0) | 165.6 (148.4–185.0) | 149.4 (134.0–162.6) | 130.3 (128.6–131.6) |
-| pixels4-q16 | 212.0 (199.0–232.0) | 135.0 (121.4–150.0) | 119.1 (104.4–127.4) | 99.0 (98.0–100.0) |
-| pixels5-blur | 378.0 (351.0–388.0) | 252.4 (235.2–267.6) | 229.8 (217.2–235.2) | 205.0 (201.6–206.8) |
-| pixels5-blur-q16 | 316.0 (290.0–333.0) | 198.9 (185.0–214.4) | 173.6 (161.3–184.1) | 150.5 (149.0–152.0) |
-| pixels5 | 333.5 (307.0–343.0) | 236.8 (219.2–252.8) | 218.0 (204.9–223.3) | 195.8 (193.2–197.7) |
-| pixels5-q16 | 275.0 (248.0–291.0) | 185.6 (172.0–201.6) | 164.6 (152.4–174.0) | 143.6 (142.4–144.8) |
-| shapes8-blur-q16 | 294.0 (283.0–318.0) | 193.5 (188.2–204.4) | 176.2 (174.1–181.4) | 159.2 (158.6–160.0) |
+| sqip-default | 318.0 (285.0–328.0) | 197.7 (187.8–202.4) | 177.9 (172.0–183.0) | 161.2 (160.3–161.4) |
+| sqip-default-q16 | 290.5 (267.0–295.0) | 177.7 (171.8–183.2) | 156.6 (152.8–161.4) | 140.6 (139.7–140.7) |
+| primitive-noblur | 238.0 (207.0–246.0) | 171.5 (161.6–176.2) | 161.1 (155.4–166.2) | 151.5 (150.3–151.6) |
+| primitive-noblur-q16 | 212.0 (187.0–217.0) | 150.3 (145.0–156.6) | 140.1 (135.7–145.0) | 130.8 (129.9–131.0) |
+| triangle | 342.0 (311.0–358.0) | 236.8 (233.4–239.8) | 218.4 (215.0–221.6) | 201.8 (201.2–201.9) |
+| triangle-q16 | 264.5 (260.0–278.0) | 204.7 (168.0–209.6) | 171.8 (151.4–188.2) | 155.7 (154.9–156.4) |
+| shapes | 246.0 (225.0–251.0) | 175.6 (172.8–181.6) | 164.7 (163.6–166.5) | 154.6 (154.2–155.1) |
+| shapes-q16 | 206.0 (185.0–214.0) | 149.1 (145.6–155.8) | 138.4 (135.7–139.7) | 128.3 (128.0–128.7) |
+| logo-grid | 923.5 (857.0–963.0) | 560.3 (508.8–608.6) | 501.9 (493.5–537.3) | 467.8 (463.0–470.2) |
+| logo-grid-q16 | 762.5 (737.0–831.0) | 408.4 (379.4–438.8) | 354.7 (343.7–393.9) | 319.1 (317.3–325.1) |
+| pixels | 579.0 (502.0–608.0) | 463.7 (426.2–498.0) | 438.9 (423.3–456.9) | 414.0 (413.5–414.1) |
+| pixels-q16 | 402.0 (395.0–480.0) | 310.7 (296.4–352.8) | 294.2 (278.1–328.9) | 276.7 (273.9–280.2) |
+| pixels-palette | 242.5 (80.0–307.0) | 189.1 (180.2–213.2) | 169.5 (152.1–188.0) | 139.3 (138.9–139.5) |
+| pixels5-palette | 184.0 (78.0–213.0) | 113.8 (99.4–126.6) | 95.2 (86.7–106.4) | 75.6 (74.8–75.9) |
+| logo-shapes | 667.5 (626.0–676.0) | 300.7 (298.4–309.8) | 245.2 (242.7–250.4) | 206.1 (205.6–207.8) |
+| logo-shapes-q16 | 647.0 (620.0–655.0) | 285.9 (282.0–292.0) | 227.8 (225.4–230.3) | 188.7 (187.6–189.6) |
+| shapes2 | 131.0 (115.0–139.0) | 75.7 (69.0–78.2) | 64.7 (61.2–68.2) | 56.2 (55.8–56.6) |
+| shapes2-q16 | 119.5 (96.0–133.0) | 67.8 (60.4–70.6) | 56.8 (54.1–60.7) | 48.6 (48.4–48.8) |
+| shapes3 | 152.0 (133.0–154.0) | 94.0 (87.8–95.6) | 82.2 (81.8–84.4) | 74.4 (74.2–74.7) |
+| shapes3-q16 | 130.0 (109.0–144.0) | 82.1 (77.2–83.2) | 71.0 (69.9–72.6) | 63.6 (63.5–63.7) |
+| shapes4 | 167.0 (156.0–175.0) | 110.4 (102.6–114.8) | 98.3 (97.4–103.2) | 91.4 (91.1–92.0) |
+| shapes4-q16 | 145.0 (132.0–153.0) | 94.1 (87.8–99.6) | 84.4 (82.4–86.7) | 76.3 (76.1–76.4) |
+| shapes6 | 204.0 (189.0–209.0) | 142.7 (139.0–147.8) | 131.8 (130.7–134.3) | 122.6 (122.3–123.1) |
+| shapes6-q16 | 175.5 (153.0–180.0) | 123.0 (119.4–127.2) | 112.6 (110.4–113.5) | 103.1 (102.8–103.6) |
+| primitive3-blur | 213.5 (201.0–218.0) | 109.0 (106.2–116.2) | 90.4 (88.7–95.6) | 78.6 (78.1–79.0) |
+| primitive3-blur-q16 | 193.0 (188.0–204.0) | 99.8 (98.0–106.6) | 80.8 (80.4–86.6) | 68.8 (68.4–69.4) |
+| primitive3 | 131.5 (122.0–137.0) | 82.7 (80.4–90.0) | 73.9 (71.9–78.9) | 68.8 (68.3–69.2) |
+| primitive3-q16 | 115.0 (111.0–127.0) | 74.6 (72.4–81.0) | 65.0 (63.9–70.3) | 59.6 (59.0–60.0) |
+| primitive4-blur | 229.0 (217.0–237.0) | 123.0 (121.2–129.8) | 105.0 (102.1–109.6) | 92.6 (92.4–93.2) |
+| primitive4-blur-q16 | 208.0 (200.0–223.0) | 113.7 (111.8–117.8) | 94.4 (92.6–98.2) | 81.3 (80.7–81.8) |
+| primitive4 | 149.0 (137.0–154.0) | 97.2 (95.4–103.6) | 88.9 (85.8–93.4) | 83.1 (82.8–83.7) |
+| primitive4-q16 | 128.0 (125.0–145.0) | 88.0 (85.8–92.0) | 78.5 (76.2–81.8) | 72.0 (71.4–72.5) |
+| primitive6-blur | 273.5 (253.0–280.0) | 160.2 (152.8–164.2) | 138.8 (137.5–145.4) | 125.2 (124.8–125.4) |
+| primitive6-blur-q16 | 251.5 (240.0–257.0) | 145.5 (141.2–147.8) | 123.1 (122.3–128.8) | 108.5 (108.0–108.8) |
+| primitive6 | 193.0 (176.0–200.0) | 132.6 (125.2–136.6) | 122.1 (120.2–127.8) | 114.9 (114.6–115.2) |
+| primitive6-q16 | 171.0 (160.0–176.0) | 119.5 (115.0–121.6) | 107.2 (106.5–112.5) | 99.4 (98.9–99.9) |
+| pixels3-blur | 250.0 (239.0–290.0) | 131.0 (112.0–148.0) | 112.0 (95.6–119.4) | 91.5 (90.8–92.7) |
+| pixels3-blur-q16 | 221.5 (219.0–249.0) | 106.1 (91.6–125.6) | 87.4 (73.2–97.1) | 67.8 (67.3–68.6) |
+| pixels3 | 157.5 (147.0–201.0) | 100.8 (81.4–116.8) | 92.9 (76.5–99.8) | 79.3 (78.9–80.7) |
+| pixels3-q16 | 132.0 (129.0–160.0) | 78.1 (62.8–97.0) | 71.0 (56.7–79.5) | 58.5 (57.9–59.1) |
+| pixels4-blur | 335.0 (324.0–346.0) | 195.1 (176.2–207.6) | 166.3 (153.6–177.4) | 140.2 (138.8–141.2) |
+| pixels4-blur-q16 | 280.0 (275.0–298.0) | 150.4 (139.2–164.4) | 125.5 (114.2–134.5) | 102.3 (101.2–102.8) |
+| pixels4 | 243.0 (235.0–254.0) | 165.6 (147.2–178.2) | 147.0 (134.7–158.0) | 128.8 (127.3–129.6) |
+| pixels4-q16 | 192.0 (187.0–209.0) | 122.4 (110.4–135.8) | 107.8 (96.5–117.1) | 92.2 (91.3–92.8) |
+| pixels5-blur | 410.0 (393.0–427.0) | 263.4 (247.0–275.6) | 234.1 (222.5–238.3) | 205.5 (202.6–207.5) |
+| pixels5-blur-q16 | 337.5 (328.0–352.0) | 199.4 (176.4–205.6) | 166.5 (157.9–177.7) | 143.6 (142.7–145.0) |
+| pixels5 | 318.5 (305.0–335.0) | 232.2 (216.0–246.0) | 211.2 (203.5–217.6) | 189.6 (189.0–189.7) |
+| pixels5-q16 | 248.0 (240.0–264.0) | 170.8 (149.2–177.8) | 149.6 (140.5–159.1) | 132.9 (131.8–133.8) |
+| shapes8-blur-q16 | 288.0 (266.0–294.0) | 172.3 (169.8–179.6) | 153.1 (149.8–154.4) | 135.0 (134.8–135.3) |
 
 ## Bytes per image by N, raw, adjacent, best embedding
 
@@ -522,339 +522,339 @@ Front = no cheaper method of the same family is as similar. Plot: `curve.svg`.
 | lqip-32-avif | 631.0 (543.0–823.0) | 662.6 (632.6–680.6) | 668.4 (639.8–678.2) | 664.0 (664.0–664.0) |
 | lqip-32-png | 2292.0 (1422.0–3014.0) | 2189.6 (1855.6–2350.0) | 2217.4 (2025.2–2337.2) | 2208.6 (2208.6–2208.6) |
 | blurhash | 2078.0 (2078.0–2078.0) | 478.8 (478.8–478.8) | 278.9 (278.9–278.9) | 159.0 (159.0–159.0) |
-| sqip-default | 819.0 (782.0–830.0) | 816.2 (790.6–854.6) | 816.5 (800.2–833.2) | 818.8 (818.8–818.8) |
-| sqip-default-q16 | 787.0 (755.0–814.0) | 787.1 (760.6–830.0) | 787.4 (770.8–805.9) | 789.3 (789.3–789.3) |
-| primitive-noblur | 725.0 (688.0–736.0) | 722.2 (696.6–760.6) | 724.5 (708.2–741.2) | 729.2 (729.2–729.2) |
-| primitive-noblur-q16 | 696.0 (664.0–723.0) | 696.1 (669.6–739.0) | 698.4 (681.8–716.9) | 702.7 (702.7–702.7) |
-| triangle | 1407.5 (1373.0–1446.0) | 1389.7 (1379.4–1409.8) | 1396.6 (1382.1–1406.1) | 1394.2 (1394.2–1394.2) |
-| triangle-q16 | 906.0 (879.0–958.0) | 927.4 (910.4–932.0) | 932.2 (920.0–937.6) | 940.2 (940.2–940.2) |
-| shapes | 610.0 (562.0–733.0) | 640.3 (624.2–691.0) | 653.3 (645.5–669.1) | 661.8 (661.8–661.8) |
-| shapes-q16 | 583.0 (538.0–706.0) | 614.2 (588.4–665.2) | 624.9 (615.0–640.4) | 632.0 (632.0–632.0) |
-| logo-grid | 5108.0 (4981.0–5153.0) | 3836.3 (3751.2–4141.6) | 3696.7 (3639.4–3883.0) | 3678.9 (3678.9–3678.9) |
-| logo-grid-q16 | 4976.0 (4873.0–5024.0) | 3710.9 (3631.2–4005.4) | 3571.5 (3509.2–3744.1) | 3543.8 (3543.8–3543.8) |
-| pixels | 2291.5 (2271.0–2350.0) | 2275.1 (2233.0–2480.4) | 2318.2 (2250.5–2435.0) | 2354.2 (2354.2–2354.2) |
-| pixels-q16 | 1858.0 (1635.0–2103.0) | 1954.1 (1843.6–2108.6) | 1942.7 (1868.4–2105.2) | 2004.0 (2004.0–2004.0) |
-| pixels-palette | 667.5 (136.0–1036.0) | 922.7 (776.6–999.6) | 871.2 (692.7–1104.8) | 826.7 (826.7–826.7) |
-| pixels5-palette | 448.5 (136.0–578.0) | 523.2 (402.4–575.0) | 514.5 (398.1–564.4) | 477.5 (477.5–477.5) |
-| logo-shapes | 2534.0 (2492.0–2540.0) | 1307.5 (1298.4–1313.2) | 1145.1 (1142.1–1146.8) | 1046.6 (1046.6–1046.6) |
-| logo-shapes-q16 | 2507.0 (2468.0–2513.0) | 1281.4 (1270.4–1286.4) | 1118.2 (1115.1–1120.4) | 1019.9 (1019.9–1019.9) |
-| shapes2 | 282.0 (258.0–304.0) | 262.1 (254.0–276.8) | 260.4 (251.4–267.3) | 257.5 (257.5–257.5) |
-| shapes2-q16 | 273.0 (252.0–295.0) | 252.3 (243.2–267.8) | 251.1 (241.2–258.3) | 248.1 (248.1–248.1) |
-| shapes3 | 332.5 (285.0–384.0) | 316.5 (304.6–334.6) | 322.2 (303.8–337.4) | 321.4 (321.4–321.4) |
-| shapes3-q16 | 322.0 (273.0–372.0) | 303.6 (291.4–322.6) | 309.9 (291.2–325.7) | 309.1 (309.1–309.1) |
-| shapes4 | 402.0 (335.0–420.0) | 381.6 (357.4–396.4) | 383.5 (372.8–396.7) | 386.9 (386.9–386.9) |
-| shapes4-q16 | 387.0 (326.0–405.0) | 363.6 (334.6–381.4) | 367.2 (353.9–381.7) | 370.4 (370.4–370.4) |
-| shapes6 | 520.5 (466.0–603.0) | 506.8 (490.6–538.6) | 514.5 (503.4–537.8) | 522.4 (522.4–522.4) |
-| shapes6-q16 | 501.0 (448.0–582.0) | 481.6 (466.4–518.2) | 492.0 (480.6–517.4) | 501.0 (501.0–501.0) |
-| primitive3-blur | 451.0 (425.0–498.0) | 464.3 (454.2–477.0) | 465.5 (456.9–473.6) | 462.6 (462.6–462.6) |
-| primitive3-blur-q16 | 439.0 (410.0–489.0) | 449.0 (439.6–462.8) | 450.9 (442.4–458.0) | 448.0 (448.0–448.0) |
-| primitive3 | 357.0 (331.0–404.0) | 370.3 (360.2–383.0) | 373.5 (364.9–381.6) | 373.0 (373.0–373.0) |
-| primitive3-q16 | 348.0 (319.0–398.0) | 358.0 (348.6–371.8) | 361.9 (353.4–369.0) | 361.4 (361.4–361.4) |
-| primitive4-blur | 538.0 (523.0–585.0) | 542.7 (520.8–546.6) | 536.8 (529.3–544.7) | 542.6 (542.6–542.6) |
-| primitive4-blur-q16 | 526.0 (508.0–567.0) | 524.1 (503.8–530.6) | 519.5 (511.5–529.3) | 525.4 (525.4–525.4) |
-| primitive4 | 444.0 (429.0–491.0) | 448.7 (426.8–452.6) | 444.8 (437.3–452.7) | 453.0 (453.0–453.0) |
-| primitive4-q16 | 435.0 (417.0–476.0) | 433.1 (412.8–439.6) | 430.5 (422.5–440.3) | 438.8 (438.8–438.8) |
-| primitive6-blur | 660.5 (630.0–702.0) | 663.0 (653.8–705.0) | 682.3 (651.9–691.9) | 675.5 (675.5–675.5) |
-| primitive6-blur-q16 | 639.5 (609.0–690.0) | 635.2 (631.6–680.4) | 658.2 (626.7–669.3) | 651.5 (651.5–651.5) |
-| primitive6 | 566.5 (536.0–608.0) | 569.0 (559.8–611.0) | 590.3 (559.9–599.9) | 585.9 (585.9–585.9) |
-| primitive6-q16 | 548.5 (518.0–599.0) | 544.2 (540.6–589.4) | 569.2 (537.7–580.3) | 564.9 (564.9–564.9) |
-| pixels3-blur | 497.0 (482.0–685.0) | 541.3 (491.6–583.2) | 544.3 (501.1–553.2) | 539.4 (539.4–539.4) |
-| pixels3-blur-q16 | 467.5 (453.0–638.0) | 497.2 (436.0–540.0) | 496.5 (465.3–513.8) | 496.1 (496.1–496.1) |
-| pixels3 | 403.0 (388.0–591.0) | 447.3 (397.6–489.2) | 452.3 (409.1–461.2) | 449.8 (449.8–449.8) |
-| pixels3-q16 | 376.5 (362.0–547.0) | 406.2 (345.0–449.0) | 407.5 (376.3–424.8) | 409.5 (409.5–409.5) |
-| pixels4-blur | 798.5 (733.0–830.0) | 802.4 (778.8–832.0) | 798.2 (776.7–820.0) | 792.8 (792.8–792.8) |
-| pixels4-blur-q16 | 728.0 (670.0–761.0) | 721.4 (701.0–750.4) | 707.6 (680.1–734.5) | 706.0 (706.0–706.0) |
-| pixels4 | 704.5 (639.0–736.0) | 708.4 (684.8–738.0) | 706.2 (684.7–728.0) | 703.2 (703.2–703.2) |
-| pixels4-q16 | 637.0 (579.0–670.0) | 630.4 (610.0–659.4) | 618.6 (591.1–645.5) | 619.4 (619.4–619.4) |
-| pixels5-blur | 1140.5 (1109.0–1213.0) | 1140.8 (1080.6–1193.8) | 1134.9 (1096.7–1156.8) | 1130.9 (1130.9–1130.9) |
-| pixels5-blur-q16 | 987.5 (957.0–1046.0) | 1024.2 (968.8–1077.6) | 997.1 (961.2–1040.2) | 1006.0 (1006.0–1006.0) |
-| pixels5 | 1046.5 (1015.0–1119.0) | 1046.8 (986.6–1099.8) | 1042.9 (1004.7–1064.8) | 1041.3 (1041.3–1041.3) |
-| pixels5-q16 | 896.5 (866.0–955.0) | 933.2 (877.8–986.6) | 908.1 (872.2–951.2) | 919.4 (919.4–919.4) |
-| shapes8-blur-q16 | 639.0 (594.0–762.0) | 670.2 (644.4–721.2) | 680.9 (671.0–696.4) | 685.0 (685.0–685.0) |
+| sqip-default | 817.5 (809.0–833.0) | 746.0 (718.0–763.0) | 732.5 (717.4–738.7) | 721.7 (721.7–721.7) |
+| sqip-default-q16 | 666.5 (656.0–675.0) | 597.4 (585.0–603.4) | 581.1 (571.4–584.6) | 570.0 (570.0–570.0) |
+| primitive-noblur | 646.5 (638.0–662.0) | 633.6 (605.6–650.6) | 638.8 (623.7–645.0) | 639.2 (639.2–639.2) |
+| primitive-noblur-q16 | 498.5 (488.0–507.0) | 488.0 (475.6–494.0) | 490.4 (480.7–493.9) | 490.5 (490.5–490.5) |
+| triangle | 972.0 (962.0–982.0) | 972.0 (968.6–982.8) | 974.0 (972.2–980.2) | 974.1 (974.1–974.1) |
+| triangle-q16 | 750.5 (741.0–768.0) | 767.8 (738.8–779.4) | 755.3 (737.1–774.7) | 754.0 (754.0–754.0) |
+| shapes | 560.5 (523.0–593.0) | 569.3 (556.6–604.8) | 578.9 (574.7–586.4) | 582.8 (582.8–582.8) |
+| shapes-q16 | 441.0 (431.0–464.0) | 447.1 (439.0–456.6) | 449.5 (448.1–452.0) | 449.7 (449.7–449.7) |
+| logo-grid | 4336.0 (4130.0–4398.0) | 3790.2 (3662.0–4071.0) | 3713.9 (3654.2–3934.7) | 3769.1 (3769.1–3769.1) |
+| logo-grid-q16 | 4143.0 (3900.0–4254.0) | 3581.6 (3448.6–3840.6) | 3506.3 (3473.3–3736.5) | 3580.2 (3580.2–3580.2) |
+| pixels | 2241.5 (2220.0–2298.0) | 2224.9 (2183.6–2426.0) | 2267.4 (2199.9–2380.9) | 2301.6 (2301.6–2301.6) |
+| pixels-q16 | 1657.0 (1521.0–2052.0) | 1815.8 (1682.4–1943.2) | 1820.5 (1757.6–1981.2) | 1884.3 (1884.3–1884.3) |
+| pixels-palette | 652.5 (135.0–1016.0) | 903.7 (761.0–979.6) | 852.6 (678.5–1082.1) | 809.5 (809.5–809.5) |
+| pixels5-palette | 440.0 (135.0–573.0) | 513.5 (395.0–564.4) | 504.7 (391.1–554.1) | 468.4 (468.4–468.4) |
+| logo-shapes | 1502.5 (1462.0–1510.0) | 1012.7 (1000.4–1016.2) | 940.2 (934.0–941.7) | 897.8 (897.8–897.8) |
+| logo-shapes-q16 | 1475.5 (1443.0–1483.0) | 986.1 (971.6–989.2) | 914.0 (907.0–915.0) | 871.1 (871.1–871.1) |
+| shapes2 | 237.0 (224.0–248.0) | 235.1 (227.8–239.4) | 233.3 (232.4–237.8) | 232.0 (232.0–232.0) |
+| shapes2-q16 | 219.5 (184.0–239.0) | 211.7 (196.6–221.0) | 210.6 (202.3–216.9) | 206.3 (206.3–206.3) |
+| shapes3 | 294.0 (274.0–302.0) | 290.6 (282.0–297.4) | 292.3 (284.0–297.8) | 290.2 (290.2–290.2) |
+| shapes3-q16 | 252.0 (231.0–263.0) | 243.8 (238.2–253.6) | 245.6 (242.5–250.7) | 243.9 (243.9–243.9) |
+| shapes4 | 352.5 (301.0–373.0) | 346.6 (328.0–355.2) | 349.3 (337.5–353.3) | 347.6 (347.6–347.6) |
+| shapes4-q16 | 288.5 (269.0–304.0) | 285.2 (271.2–289.2) | 283.7 (280.4–291.1) | 284.1 (284.1–284.1) |
+| shapes6 | 453.5 (436.0–476.0) | 459.8 (448.0–476.0) | 468.1 (462.8–477.0) | 471.1 (471.1–471.1) |
+| shapes6-q16 | 363.0 (344.0–382.0) | 364.9 (356.2–370.4) | 367.3 (364.4–371.6) | 367.2 (367.2–367.2) |
+| primitive3-blur | 485.5 (474.0–488.0) | 420.8 (413.8–424.4) | 402.1 (401.0–403.5) | 392.0 (392.0–392.0) |
+| primitive3-blur-q16 | 422.5 (422.0–428.0) | 363.2 (360.8–367.4) | 344.1 (342.8–346.4) | 333.1 (333.1–333.1) |
+| primitive3 | 314.5 (303.0–317.0) | 308.4 (301.4–312.0) | 308.4 (307.3–309.8) | 309.5 (309.5–309.5) |
+| primitive3-q16 | 254.5 (254.0–260.0) | 253.8 (251.4–258.0) | 253.4 (252.1–255.7) | 253.6 (253.6–253.6) |
+| primitive4-blur | 554.5 (540.0–556.0) | 487.9 (481.4–493.0) | 470.1 (469.2–473.8) | 460.3 (460.3–460.3) |
+| primitive4-blur-q16 | 471.5 (469.0–477.0) | 413.8 (407.4–418.4) | 393.0 (390.8–396.6) | 381.6 (381.6–381.6) |
+| primitive4 | 383.5 (369.0–385.0) | 375.5 (369.0–380.6) | 376.4 (375.5–380.1) | 377.8 (377.8–377.8) |
+| primitive4-q16 | 303.5 (301.0–309.0) | 304.4 (298.0–309.0) | 302.3 (300.1–305.9) | 302.1 (302.1–302.1) |
+| primitive6-blur | 692.0 (680.0–694.0) | 616.8 (590.6–626.6) | 599.5 (585.4–605.2) | 588.6 (588.6–588.6) |
+| primitive6-blur-q16 | 571.5 (568.0–574.0) | 504.8 (498.2–510.8) | 483.3 (480.0–490.3) | 473.4 (473.4–473.4) |
+| primitive6 | 521.0 (509.0–523.0) | 504.4 (478.2–514.2) | 505.8 (491.7–511.5) | 506.2 (506.2–506.2) |
+| primitive6-q16 | 403.5 (400.0–406.0) | 395.4 (388.8–401.4) | 392.5 (389.3–399.6) | 393.9 (393.9–393.9) |
+| pixels3-blur | 565.0 (550.0–750.0) | 550.2 (501.8–590.8) | 536.3 (494.3–544.5) | 522.6 (522.6–522.6) |
+| pixels3-blur-q16 | 528.5 (503.0–624.0) | 482.0 (434.2–537.2) | 473.6 (450.5–488.3) | 468.0 (468.0–468.0) |
+| pixels3 | 394.0 (379.0–579.0) | 437.8 (389.4–478.4) | 442.6 (400.6–450.8) | 440.2 (440.2–440.2) |
+| pixels3-q16 | 360.5 (335.0–456.0) | 372.6 (324.8–427.8) | 382.9 (359.8–397.6) | 388.6 (388.6–388.6) |
+| pixels4-blur | 859.0 (794.0–887.0) | 805.0 (783.6–833.8) | 785.0 (763.7–805.1) | 770.4 (770.4–770.4) |
+| pixels4-blur-q16 | 735.5 (685.0–818.0) | 684.0 (660.2–720.0) | 667.0 (640.9–691.1) | 661.2 (661.2–661.2) |
+| pixels4 | 688.0 (623.0–716.0) | 692.6 (671.2–721.4) | 691.3 (670.0–711.4) | 687.9 (687.9–687.9) |
+| pixels4-q16 | 567.5 (517.0–650.0) | 574.6 (550.8–610.6) | 576.3 (550.2–600.4) | 581.7 (581.7–581.7) |
+| pixels5-blur | 1191.0 (1157.0–1269.0) | 1134.3 (1077.4–1185.8) | 1111.8 (1074.7–1133.1) | 1099.3 (1099.3–1099.3) |
+| pixels5-blur-q16 | 965.5 (948.0–1094.0) | 961.7 (906.8–1003.0) | 937.1 (915.7–977.2) | 946.9 (946.9–946.9) |
+| pixels5 | 1020.0 (986.0–1098.0) | 1021.9 (965.0–1073.4) | 1018.1 (981.0–1039.4) | 1016.8 (1016.8–1016.8) |
+| pixels5-q16 | 797.5 (780.0–926.0) | 852.3 (797.4–893.6) | 846.4 (825.0–886.5) | 867.4 (867.4–867.4) |
+| shapes8-blur-q16 | 564.0 (554.0–587.0) | 530.1 (505.6–539.2) | 513.1 (503.9–521.8) | 494.8 (494.8–494.8) |
 
 ## Bytes per image by N, br11, spread, best embedding
 
 | method | N=1 | N=5 | N=10 | N=25 |
 |---|---:|---:|---:|---:|
-| lqip-8-webp | 98.0 (88.0–140.0) | 76.8 (68.2–80.8) | 67.6 (63.1–73.6) | 57.3 (57.1–57.8) |
-| lqip-8-jpeg | 254.0 (231.0–267.0) | 125.3 (118.4–130.8) | 97.6 (88.4–99.5) | 71.9 (70.5–72.5) |
-| lqip-8-avif | 276.0 (264.0–304.0) | 118.2 (109.2–119.4) | 88.3 (84.9–92.5) | 65.4 (64.8–67.6) |
-| lqip-8-png | 361.0 (302.0–543.0) | 278.6 (222.6–314.6) | 264.0 (243.5–296.0) | 241.2 (239.6–243.2) |
-| lqip-12-webp | 126.0 (107.0–193.0) | 97.5 (86.4–103.6) | 84.6 (81.3–92.6) | 74.2 (72.4–75.5) |
-| lqip-12-jpeg | 268.5 (259.0–351.0) | 155.7 (144.0–164.4) | 119.7 (114.3–132.3) | 95.8 (94.7–97.1) |
-| lqip-12-avif | 320.5 (276.0–389.0) | 146.4 (135.8–156.4) | 116.1 (113.2–126.1) | 95.7 (94.5–96.4) |
-| lqip-12-png | 597.0 (416.0–1015.0) | 520.7 (412.4–588.8) | 502.8 (455.0–572.9) | 481.5 (479.2–482.8) |
-| lqip-16-webp | 147.0 (132.0–247.0) | 115.6 (100.4–122.0) | 102.3 (98.8–117.6) | 90.6 (89.6–92.3) |
-| lqip-16-jpeg | 280.0 (254.0–355.0) | 172.1 (163.4–181.6) | 139.8 (134.2–145.9) | 111.9 (110.6–112.4) |
-| lqip-16-avif | 317.0 (283.0–399.0) | 167.5 (152.4–172.2) | 133.1 (130.1–140.8) | 110.5 (109.2–111.5) |
-| lqip-16-png | 765.0 (542.0–1336.0) | 774.2 (647.0–845.6) | 765.4 (697.6–846.5) | 753.8 (753.0–756.1) |
-| lqip-32-webp | 202.0 (161.0–522.0) | 236.1 (195.0–252.0) | 227.7 (204.2–239.1) | 211.8 (210.6–213.0) |
-| lqip-32-jpeg | 354.5 (292.0–607.0) | 278.4 (256.8–285.6) | 240.6 (236.1–260.0) | 214.4 (212.6–216.1) |
-| lqip-32-avif | 404.0 (350.0–543.0) | 259.2 (242.0–281.4) | 236.9 (217.0–245.4) | 208.9 (207.4–209.8) |
-| lqip-32-png | 1729.0 (1116.0–2276.0) | 1582.7 (1328.2–1699.2) | 1576.7 (1432.6–1667.0) | 1545.3 (1544.1–1546.6) |
+| lqip-8-webp | 98.0 (88.0–140.0) | 76.8 (68.2–80.8) | 67.6 (63.1–73.6) | 56.4 (55.8–57.5) |
+| lqip-8-jpeg | 254.0 (231.0–267.0) | 125.3 (118.4–130.8) | 96.1 (88.0–100.8) | 71.0 (70.3–72.2) |
+| lqip-8-avif | 276.0 (264.0–304.0) | 118.2 (109.2–119.4) | 87.5 (83.8–91.9) | 64.3 (63.5–65.2) |
+| lqip-8-png | 361.0 (302.0–543.0) | 278.6 (222.6–314.6) | 262.9 (243.7–298.8) | 240.8 (240.1–242.2) |
+| lqip-12-webp | 126.0 (107.0–193.0) | 97.5 (86.4–103.6) | 85.7 (81.8–94.2) | 73.4 (72.8–75.5) |
+| lqip-12-jpeg | 268.5 (259.0–351.0) | 155.7 (144.0–164.4) | 119.7 (113.2–132.1) | 95.6 (93.6–97.4) |
+| lqip-12-avif | 320.5 (276.0–389.0) | 146.4 (135.8–156.4) | 118.0 (114.2–127.6) | 95.3 (93.6–96.1) |
+| lqip-12-png | 597.0 (416.0–1015.0) | 520.7 (412.4–588.8) | 503.6 (455.4–573.1) | 481.2 (480.6–482.0) |
+| lqip-16-webp | 147.0 (132.0–247.0) | 115.6 (100.4–122.0) | 101.9 (99.8–114.2) | 90.3 (88.8–91.3) |
+| lqip-16-jpeg | 280.0 (254.0–355.0) | 172.1 (163.4–181.6) | 140.0 (133.0–145.7) | 111.1 (109.8–112.7) |
+| lqip-16-avif | 317.0 (283.0–399.0) | 167.5 (152.4–172.2) | 135.9 (129.3–141.1) | 109.7 (109.3–110.5) |
+| lqip-16-png | 765.0 (542.0–1336.0) | 774.7 (647.2–853.4) | 765.5 (702.9–845.2) | 752.6 (750.4–756.1) |
+| lqip-32-webp | 202.0 (161.0–522.0) | 236.1 (195.0–252.0) | 227.7 (204.2–239.1) | 212.1 (211.1–212.7) |
+| lqip-32-jpeg | 354.5 (292.0–607.0) | 280.0 (257.8–285.6) | 241.1 (234.0–259.0) | 213.0 (211.9–213.8) |
+| lqip-32-avif | 404.0 (350.0–543.0) | 259.2 (242.0–281.4) | 235.8 (214.1–245.1) | 208.1 (206.6–210.0) |
+| lqip-32-png | 1729.0 (1116.0–2276.0) | 1583.4 (1331.2–1700.6) | 1574.2 (1435.4–1665.9) | 1545.9 (1543.9–1547.8) |
 | blurhash | 999.5 (985.0–1023.0) | 229.4 (224.6–233.0) | 131.1 (129.8–134.9) | 70.2 (69.1–71.7) |
-| sqip-default | 350.5 (326.0–376.0) | 237.8 (226.0–241.4) | 209.7 (205.4–216.5) | 182.8 (182.3–184.8) |
-| sqip-default-q16 | 329.5 (317.0–352.0) | 220.2 (207.8–224.6) | 194.1 (190.4–196.1) | 167.7 (167.2–169.8) |
-| primitive-noblur | 325.0 (295.0–345.0) | 229.6 (216.0–232.8) | 204.9 (196.8–208.9) | 178.2 (177.2–179.6) |
-| primitive-noblur-q16 | 302.0 (293.0–322.0) | 209.0 (199.6–215.2) | 185.6 (180.6–190.7) | 163.3 (162.8–164.6) |
-| triangle | 418.0 (390.0–439.0) | 322.8 (315.0–333.0) | 300.9 (295.5–306.9) | 274.1 (272.6–275.2) |
-| triangle-q16 | 330.5 (311.0–374.0) | 253.1 (250.0–268.0) | 235.6 (232.6–239.0) | 211.9 (210.8–212.6) |
-| shapes | 283.5 (259.0–320.0) | 196.9 (189.6–206.6) | 176.6 (175.9–179.9) | 150.5 (149.1–152.7) |
-| shapes-q16 | 255.0 (248.0–282.0) | 176.4 (168.0–187.2) | 157.7 (156.3–163.0) | 133.0 (131.9–134.7) |
-| logo-grid | 1221.0 (1203.0–1246.0) | 492.6 (448.6–527.0) | 382.4 (360.3–404.4) | 302.5 (299.8–304.6) |
-| logo-grid-q16 | 1106.5 (1094.0–1124.0) | 389.9 (372.8–420.4) | 293.5 (266.8–308.2) | 211.3 (207.9–213.7) |
-| pixels | 512.0 (468.0–539.0) | 366.0 (323.2–396.2) | 336.2 (307.0–344.9) | 280.9 (276.5–281.6) |
-| pixels-q16 | 397.0 (365.0–416.0) | 291.0 (261.4–317.6) | 254.1 (228.0–278.4) | 205.0 (203.3–206.2) |
-| pixels-palette | 238.5 (92.0–293.0) | 185.1 (179.2–203.2) | 163.1 (149.4–180.5) | 122.2 (121.6–124.5) |
-| pixels5-palette | 181.0 (97.0–206.0) | 114.6 (105.0–128.0) | 97.7 (88.6–108.1) | 72.1 (71.0–74.1) |
-| logo-shapes | 1011.5 (1008.0–1022.0) | 347.9 (342.0–351.0) | 255.7 (253.4–262.3) | 197.4 (195.4–199.7) |
-| logo-shapes-q16 | 991.0 (983.0–1007.0) | 330.2 (324.6–334.8) | 238.9 (238.1–240.6) | 179.9 (178.4–182.1) |
-| shapes2 | 160.0 (140.0–180.0) | 91.2 (81.6–95.0) | 76.8 (72.5–79.2) | 63.3 (63.2–65.2) |
-| shapes2-q16 | 153.5 (140.0–162.0) | 80.5 (73.6–87.4) | 68.9 (64.7–70.4) | 56.2 (54.9–58.1) |
-| shapes3 | 174.5 (155.0–195.0) | 106.3 (102.2–113.6) | 93.1 (89.7–94.7) | 79.0 (78.0–80.7) |
-| shapes3-q16 | 165.5 (143.0–174.0) | 97.0 (90.0–102.8) | 84.0 (80.8–88.6) | 71.4 (70.1–73.0) |
-| shapes4 | 202.0 (191.0–215.0) | 128.5 (117.6–133.8) | 111.7 (109.9–116.2) | 94.4 (94.2–95.0) |
-| shapes4-q16 | 191.0 (182.0–206.0) | 116.1 (105.6–122.2) | 100.4 (93.1–104.7) | 85.0 (84.0–86.7) |
-| shapes6 | 249.0 (218.0–262.0) | 161.1 (153.2–175.0) | 144.0 (139.4–151.8) | 121.6 (120.2–122.7) |
-| shapes6-q16 | 226.5 (207.0–248.0) | 143.0 (136.8–156.0) | 128.2 (122.7–130.1) | 109.1 (107.2–109.7) |
-| primitive3-blur | 215.0 (192.0–219.0) | 126.9 (116.0–132.8) | 109.0 (106.7–110.6) | 91.9 (90.4–92.7) |
-| primitive3-blur-q16 | 208.5 (188.0–229.0) | 118.1 (109.8–123.4) | 101.8 (97.2–102.1) | 83.9 (82.9–85.6) |
-| primitive3 | 183.0 (163.0–194.0) | 114.1 (106.6–122.8) | 102.9 (98.5–106.0) | 87.1 (85.6–88.6) |
-| primitive3-q16 | 167.0 (156.0–183.0) | 106.1 (98.0–117.0) | 93.2 (91.7–96.3) | 79.1 (78.0–81.0) |
-| primitive4-blur | 247.0 (228.0–282.0) | 145.5 (138.6–164.0) | 130.8 (127.4–135.4) | 111.6 (110.7–113.0) |
-| primitive4-blur-q16 | 232.5 (222.0–255.0) | 137.5 (128.0–145.8) | 118.0 (115.8–123.0) | 102.1 (99.0–103.9) |
-| primitive4 | 208.0 (190.0–240.0) | 137.6 (127.8–150.6) | 122.6 (117.9–125.0) | 106.7 (104.9–107.4) |
-| primitive4-q16 | 203.5 (184.0–226.0) | 130.2 (119.6–138.4) | 112.5 (107.3–115.2) | 97.6 (96.2–98.7) |
-| primitive6-blur | 294.5 (287.0–312.0) | 188.4 (183.4–205.4) | 169.0 (163.9–178.4) | 146.7 (146.3–148.0) |
-| primitive6-blur-q16 | 282.0 (264.0–289.0) | 172.4 (165.8–190.4) | 155.4 (150.5–160.6) | 134.4 (133.8–136.8) |
-| primitive6 | 260.5 (256.0–277.0) | 178.3 (168.0–193.8) | 161.4 (156.2–167.9) | 142.3 (141.9–144.5) |
-| primitive6-q16 | 246.0 (234.0–266.0) | 164.8 (155.2–178.4) | 148.6 (141.6–155.9) | 130.7 (129.8–131.6) |
-| pixels3-blur | 199.5 (193.0–244.0) | 112.6 (99.6–135.6) | 96.7 (84.3–104.6) | 74.2 (73.6–75.6) |
-| pixels3-blur-q16 | 184.0 (173.0–222.0) | 95.7 (82.4–114.4) | 85.4 (72.1–89.4) | 62.4 (61.1–64.6) |
-| pixels3 | 160.0 (142.0–201.0) | 101.3 (85.0–118.8) | 88.7 (75.2–94.5) | 67.8 (66.8–69.0) |
-| pixels3-q16 | 144.5 (130.0–185.0) | 83.3 (70.4–103.8) | 77.4 (60.9–81.0) | 57.4 (55.9–58.8) |
-| pixels4-blur | 275.5 (254.0–287.0) | 165.2 (151.6–187.4) | 138.4 (123.1–147.2) | 105.0 (104.6–105.5) |
-| pixels4-blur-q16 | 234.0 (226.0–256.0) | 139.2 (123.6–153.4) | 117.5 (104.2–124.9) | 85.6 (84.3–87.2) |
-| pixels4 | 231.0 (212.0–249.0) | 156.0 (138.2–173.6) | 130.0 (115.9–138.6) | 98.5 (97.7–99.0) |
-| pixels4-q16 | 192.5 (184.0–219.0) | 129.1 (113.4–143.0) | 109.7 (93.8–116.2) | 81.8 (80.3–83.8) |
-| pixels5-blur | 348.5 (337.0–376.0) | 218.1 (194.2–242.6) | 187.6 (172.5–195.0) | 142.4 (141.4–143.6) |
-| pixels5-blur-q16 | 290.0 (278.0–319.0) | 182.2 (165.0–198.2) | 152.1 (139.0–161.7) | 112.5 (112.1–113.5) |
-| pixels5 | 309.0 (284.0–332.0) | 203.7 (188.0–227.8) | 176.9 (162.0–180.0) | 135.4 (134.3–136.6) |
-| pixels5-q16 | 254.0 (239.0–284.0) | 167.1 (153.0–189.0) | 145.3 (130.5–151.1) | 107.9 (106.8–108.1) |
-| shapes8-blur-q16 | 281.5 (276.0–303.0) | 185.1 (174.8–189.2) | 162.9 (158.8–168.0) | 134.0 (133.5–137.0) |
+| sqip-default | 313.0 (291.0–327.0) | 189.7 (183.6–197.6) | 164.2 (161.8–169.1) | 141.5 (141.1–142.4) |
+| sqip-default-q16 | 288.0 (270.0–300.0) | 167.0 (160.2–171.0) | 145.2 (140.9–148.8) | 124.0 (122.8–126.0) |
+| primitive-noblur | 229.0 (211.0–256.0) | 163.7 (152.2–170.0) | 146.5 (144.3–154.4) | 126.4 (126.0–127.4) |
+| primitive-noblur-q16 | 197.0 (184.0–215.0) | 140.1 (134.0–147.0) | 128.2 (124.8–133.6) | 113.1 (111.2–114.2) |
+| triangle | 303.5 (292.0–329.0) | 213.8 (212.0–224.0) | 189.1 (185.1–192.9) | 164.3 (163.5–165.2) |
+| triangle-q16 | 251.0 (245.0–272.0) | 195.5 (167.6–209.6) | 159.9 (141.1–171.5) | 133.1 (132.3–135.8) |
+| shapes | 241.0 (226.0–263.0) | 171.5 (167.2–177.6) | 155.3 (152.9–159.4) | 135.5 (134.1–136.8) |
+| shapes-q16 | 200.5 (195.0–227.0) | 146.1 (139.8–152.2) | 132.0 (129.9–134.4) | 116.5 (115.5–117.8) |
+| logo-grid | 805.0 (794.0–858.0) | 419.3 (372.6–450.8) | 347.2 (329.9–379.4) | 292.8 (290.8–294.7) |
+| logo-grid-q16 | 696.5 (677.0–719.0) | 293.9 (262.0–312.2) | 238.4 (219.0–257.5) | 186.5 (184.9–188.2) |
+| pixels | 511.0 (449.0–543.0) | 366.5 (315.8–392.0) | 331.1 (299.0–346.9) | 272.5 (270.0–274.6) |
+| pixels-q16 | 383.0 (365.0–413.0) | 240.5 (215.2–265.6) | 216.8 (197.4–230.8) | 166.5 (165.2–167.4) |
+| pixels-palette | 231.5 (85.0–293.0) | 185.6 (176.6–206.2) | 152.9 (140.0–169.0) | 114.0 (112.6–114.8) |
+| pixels5-palette | 175.0 (97.0–206.0) | 112.8 (107.6–126.6) | 93.8 (88.9–100.9) | 68.0 (66.6–68.5) |
+| logo-shapes | 625.5 (595.0–646.0) | 281.3 (277.8–287.6) | 218.9 (214.1–221.0) | 166.6 (164.8–167.6) |
+| logo-shapes-q16 | 602.0 (587.0–611.0) | 263.6 (257.0–270.2) | 202.1 (199.4–204.2) | 150.6 (149.5–151.2) |
+| shapes2 | 123.5 (116.0–146.0) | 79.0 (72.0–83.6) | 65.9 (64.5–70.0) | 54.9 (54.0–58.5) |
+| shapes2-q16 | 111.5 (102.0–126.0) | 68.7 (59.8–75.2) | 57.6 (56.1–61.5) | 47.4 (46.4–49.2) |
+| shapes3 | 151.5 (141.0–168.0) | 95.8 (87.4–99.0) | 83.7 (79.8–84.8) | 70.2 (69.4–71.6) |
+| shapes3-q16 | 122.0 (117.0–141.0) | 82.4 (76.0–85.6) | 71.2 (69.1–72.8) | 60.8 (59.8–62.8) |
+| shapes4 | 172.0 (162.0–186.0) | 109.6 (102.0–117.8) | 96.6 (94.9–100.5) | 84.9 (84.0–86.5) |
+| shapes4-q16 | 144.0 (139.0–161.0) | 90.3 (84.6–102.4) | 83.4 (79.2–86.3) | 72.1 (71.2–73.6) |
+| shapes6 | 206.5 (200.0–217.0) | 143.2 (140.4–148.2) | 127.9 (125.5–129.4) | 111.1 (109.8–111.5) |
+| shapes6-q16 | 172.0 (165.0–190.0) | 119.5 (114.4–126.4) | 108.8 (105.6–109.6) | 95.9 (95.2–97.2) |
+| primitive3-blur | 209.0 (206.0–234.0) | 108.1 (105.4–114.8) | 90.5 (87.9–95.3) | 73.7 (70.0–75.9) |
+| primitive3-blur-q16 | 188.0 (186.0–217.0) | 98.5 (97.0–105.2) | 81.2 (80.0–83.6) | 64.6 (64.1–66.6) |
+| primitive3 | 126.5 (122.0–149.0) | 85.2 (79.4–88.6) | 74.9 (70.0–76.9) | 62.9 (62.4–64.5) |
+| primitive3-q16 | 111.5 (109.0–130.0) | 73.8 (70.8–79.8) | 65.9 (63.0–68.1) | 55.5 (54.6–57.9) |
+| primitive4-blur | 229.0 (219.0–249.0) | 125.6 (115.4–131.2) | 102.2 (100.9–106.4) | 85.6 (83.6–86.9) |
+| primitive4-blur-q16 | 208.0 (197.0–238.0) | 111.5 (107.2–120.8) | 91.9 (90.0–94.6) | 73.6 (72.2–77.1) |
+| primitive4 | 148.5 (136.0–166.0) | 95.6 (88.4–101.4) | 87.2 (85.5–88.4) | 75.9 (74.8–76.6) |
+| primitive4-q16 | 129.0 (124.0–158.0) | 84.8 (83.2–94.4) | 76.4 (72.5–78.6) | 65.1 (62.3–66.6) |
+| primitive6-blur | 277.0 (257.0–284.0) | 157.6 (148.8–158.4) | 134.2 (128.4–139.0) | 112.7 (111.8–114.0) |
+| primitive6-blur-q16 | 245.5 (235.0–265.0) | 139.4 (131.8–143.2) | 117.3 (115.4–121.1) | 99.3 (98.2–100.2) |
+| primitive6 | 195.0 (167.0–199.0) | 130.5 (122.4–134.4) | 117.1 (113.5–120.0) | 101.8 (101.0–103.1) |
+| primitive6-q16 | 164.5 (154.0–179.0) | 113.5 (107.4–116.0) | 102.0 (99.7–104.6) | 89.1 (88.4–90.9) |
+| pixels3-blur | 252.5 (242.0–307.0) | 129.4 (114.0–145.4) | 109.6 (94.1–114.5) | 79.7 (78.8–80.3) |
+| pixels3-blur-q16 | 227.0 (217.0–261.0) | 104.1 (90.0–125.4) | 87.9 (75.2–91.8) | 62.3 (61.1–63.7) |
+| pixels3 | 157.5 (151.0–203.0) | 101.8 (84.0–119.8) | 92.0 (76.6–95.7) | 67.3 (66.4–68.9) |
+| pixels3-q16 | 130.5 (121.0–164.0) | 74.1 (59.8–96.4) | 69.5 (53.9–74.7) | 50.1 (48.6–50.6) |
+| pixels4-blur | 335.5 (312.0–347.0) | 183.0 (166.0–206.8) | 148.9 (134.8–161.4) | 113.9 (112.0–114.4) |
+| pixels4-blur-q16 | 285.5 (277.0–301.0) | 146.0 (127.2–169.0) | 116.3 (108.6–124.5) | 81.1 (79.8–81.7) |
+| pixels4 | 241.0 (217.0–246.0) | 158.7 (138.2–173.8) | 130.9 (114.8–146.1) | 98.0 (97.0–99.7) |
+| pixels4-q16 | 191.0 (184.0–201.0) | 117.0 (98.4–138.2) | 96.8 (87.6–105.0) | 67.3 (66.0–69.4) |
+| pixels5-blur | 394.0 (383.0–431.0) | 233.9 (221.4–260.6) | 196.9 (183.3–202.5) | 150.7 (150.5–152.0) |
+| pixels5-blur-q16 | 335.5 (320.0–358.0) | 186.8 (172.2–195.2) | 145.7 (133.0–151.2) | 104.3 (102.5–104.8) |
+| pixels5 | 302.5 (289.0–333.0) | 208.1 (191.4–228.6) | 173.3 (156.9–177.3) | 132.6 (132.2–134.2) |
+| pixels5-q16 | 236.0 (231.0–257.0) | 156.9 (143.2–165.6) | 125.7 (111.2–128.9) | 87.8 (86.7–88.8) |
+| shapes8-blur-q16 | 286.5 (279.0–304.0) | 170.1 (163.2–174.6) | 146.3 (144.0–148.5) | 126.1 (124.2–129.1) |
 
 ## Bytes per image by N, br5, spread, best embedding
 
 | method | N=1 | N=5 | N=10 | N=25 |
 |---|---:|---:|---:|---:|
-| lqip-8-webp | 113.0 (103.0–163.0) | 76.9 (71.8–80.6) | 68.7 (65.3–73.0) | 63.1 (62.8–63.6) |
-| lqip-8-jpeg | 270.0 (260.0–307.0) | 134.1 (129.0–142.2) | 107.4 (102.9–110.0) | 81.3 (80.9–81.6) |
-| lqip-8-avif | 302.0 (287.0–343.0) | 120.5 (115.0–127.4) | 94.5 (92.3–100.1) | 73.5 (73.1–74.1) |
-| lqip-8-png | 404.5 (331.0–588.0) | 308.4 (249.6–340.6) | 284.1 (264.0–316.1) | 264.7 (263.0–269.8) |
-| lqip-12-webp | 144.5 (107.0–229.0) | 100.4 (90.0–109.0) | 88.9 (84.3–98.6) | 82.7 (81.2–83.4) |
-| lqip-12-jpeg | 305.5 (280.0–399.0) | 169.5 (158.8–177.2) | 132.6 (125.5–146.4) | 103.7 (103.1–104.0) |
-| lqip-12-avif | 328.5 (299.0–433.0) | 155.9 (145.0–164.8) | 128.6 (124.2–134.7) | 105.2 (104.9–106.6) |
-| lqip-12-png | 618.0 (459.0–1093.0) | 550.8 (447.4–622.6) | 528.3 (482.0–604.8) | 511.1 (509.8–512.8) |
-| lqip-16-webp | 147.0 (109.0–268.0) | 122.7 (111.0–126.4) | 108.4 (106.4–119.9) | 100.2 (100.0–101.4) |
-| lqip-16-jpeg | 304.5 (279.0–396.0) | 183.7 (174.0–192.4) | 153.5 (147.9–160.5) | 118.3 (117.8–118.7) |
-| lqip-16-avif | 350.5 (307.0–445.0) | 177.4 (163.4–183.8) | 145.0 (143.1–157.1) | 125.3 (124.7–126.4) |
-| lqip-16-png | 833.0 (579.0–1448.0) | 822.5 (686.8–908.0) | 795.3 (729.1–884.0) | 791.3 (788.5–796.9) |
-| lqip-32-webp | 221.0 (184.0–554.0) | 258.2 (211.8–272.8) | 245.9 (217.3–258.7) | 230.1 (228.8–230.9) |
-| lqip-32-jpeg | 394.5 (318.0–641.0) | 297.4 (271.4–304.8) | 256.8 (251.9–277.5) | 227.9 (227.2–228.3) |
-| lqip-32-avif | 438.0 (363.0–595.0) | 279.3 (258.0–302.4) | 257.5 (231.2–263.6) | 228.5 (227.3–229.5) |
-| lqip-32-png | 1805.5 (1132.0–2425.0) | 1639.3 (1356.0–1748.6) | 1616.2 (1473.5–1712.7) | 1591.3 (1575.6–1595.6) |
+| lqip-8-webp | 113.0 (103.0–163.0) | 76.9 (71.8–80.6) | 68.7 (65.3–73.0) | 62.8 (62.4–63.0) |
+| lqip-8-jpeg | 270.0 (260.0–307.0) | 134.1 (129.0–142.2) | 107.6 (101.9–112.3) | 80.9 (80.6–81.3) |
+| lqip-8-avif | 302.0 (287.0–343.0) | 120.5 (115.0–127.4) | 93.9 (93.2–100.2) | 72.8 (72.6–72.8) |
+| lqip-8-png | 404.5 (331.0–588.0) | 308.4 (249.6–340.6) | 284.5 (262.2–315.0) | 267.4 (267.0–267.8) |
+| lqip-12-webp | 144.5 (107.0–229.0) | 100.4 (90.0–109.0) | 88.9 (84.3–98.6) | 82.3 (81.7–82.6) |
+| lqip-12-jpeg | 305.5 (280.0–399.0) | 169.5 (158.8–177.2) | 131.9 (124.9–145.0) | 102.4 (102.2–102.5) |
+| lqip-12-avif | 328.5 (299.0–433.0) | 155.9 (145.0–164.8) | 128.0 (123.4–134.8) | 104.8 (104.4–105.4) |
+| lqip-12-png | 618.0 (459.0–1093.0) | 550.8 (447.4–622.6) | 526.3 (480.6–603.8) | 510.4 (510.1–511.0) |
+| lqip-16-webp | 147.0 (109.0–268.0) | 122.7 (111.0–126.4) | 108.4 (106.4–119.9) | 99.1 (98.6–99.4) |
+| lqip-16-jpeg | 304.5 (279.0–396.0) | 183.7 (174.0–192.4) | 153.1 (147.2–160.2) | 117.6 (117.2–117.8) |
+| lqip-16-avif | 350.5 (307.0–445.0) | 177.4 (163.4–183.8) | 146.0 (140.9–154.5) | 124.4 (124.1–125.1) |
+| lqip-16-png | 833.0 (579.0–1448.0) | 814.7 (684.2–893.2) | 795.0 (730.6–881.2) | 790.3 (789.6–790.8) |
+| lqip-32-webp | 221.0 (184.0–554.0) | 258.2 (211.8–272.8) | 247.3 (214.9–257.3) | 231.3 (230.7–231.4) |
+| lqip-32-jpeg | 394.5 (318.0–641.0) | 295.9 (271.0–304.8) | 255.7 (251.7–278.0) | 227.9 (227.6–228.1) |
+| lqip-32-avif | 438.0 (363.0–595.0) | 279.3 (258.0–302.4) | 255.6 (229.9–265.6) | 228.5 (227.7–229.2) |
+| lqip-32-png | 1805.5 (1132.0–2425.0) | 1635.2 (1358.0–1751.0) | 1616.2 (1475.9–1707.8) | 1591.7 (1591.1–1593.0) |
 | blurhash | 1159.0 (1155.0–1160.0) | 263.7 (262.0–265.0) | 155.8 (154.1–156.0) | 81.8 (81.4–82.1) |
-| sqip-default | 404.5 (365.0–409.0) | 277.0 (260.6–280.6) | 240.5 (232.0–244.5) | 215.6 (214.9–216.5) |
-| sqip-default-q16 | 383.5 (356.0–390.0) | 259.4 (244.8–263.0) | 218.4 (212.6–223.0) | 194.7 (192.9–195.8) |
-| primitive-noblur | 372.0 (329.0–379.0) | 266.6 (251.0–269.8) | 233.0 (224.4–236.7) | 209.5 (208.6–210.8) |
-| primitive-noblur-q16 | 353.0 (322.0–358.0) | 249.5 (234.2–253.0) | 211.1 (205.6–215.3) | 188.9 (187.3–189.3) |
-| triangle | 475.5 (418.0–504.0) | 388.7 (377.4–392.4) | 357.2 (350.0–368.7) | 331.7 (329.6–332.1) |
-| triangle-q16 | 371.5 (337.0–406.0) | 303.0 (298.6–312.0) | 271.5 (268.0–279.3) | 249.9 (249.1–252.1) |
-| shapes | 306.0 (280.0–331.0) | 226.7 (222.2–239.2) | 194.3 (191.6–195.7) | 173.2 (173.0–175.2) |
-| shapes-q16 | 280.0 (265.0–303.0) | 206.4 (201.0–219.0) | 185.0 (176.1–188.1) | 157.3 (156.5–157.8) |
-| logo-grid | 1393.0 (1352.0–1435.0) | 633.6 (576.2–683.4) | 520.3 (504.0–534.6) | 450.8 (448.4–454.6) |
-| logo-grid-q16 | 1249.5 (1217.0–1282.0) | 520.6 (510.2–548.6) | 403.9 (392.0–422.6) | 328.5 (327.7–332.3) |
-| pixels | 593.0 (509.0–620.0) | 440.0 (393.2–482.8) | 406.4 (364.1–412.9) | 355.1 (353.4–358.7) |
-| pixels-q16 | 439.5 (420.0–470.0) | 344.9 (315.8–379.4) | 305.8 (273.5–329.9) | 265.4 (264.0–269.0) |
-| pixels-palette | 265.5 (84.0–318.0) | 207.2 (196.2–233.4) | 183.5 (167.7–198.9) | 143.6 (141.6–145.5) |
-| pixels5-palette | 200.5 (83.0–226.0) | 126.7 (112.4–141.4) | 108.3 (97.8–122.8) | 80.8 (79.3–81.1) |
-| logo-shapes | 1174.5 (1136.0–1182.0) | 416.2 (404.4–421.8) | 316.3 (314.0–318.6) | 247.6 (246.6–248.0) |
-| logo-shapes-q16 | 1128.5 (1124.0–1165.0) | 397.4 (393.6–400.8) | 293.8 (292.9–297.8) | 227.5 (226.5–228.2) |
-| shapes2 | 175.5 (158.0–184.0) | 99.1 (91.6–101.4) | 84.1 (81.9–88.5) | 75.2 (74.4–75.6) |
-| shapes2-q16 | 168.0 (156.0–177.0) | 92.5 (85.0–95.8) | 77.8 (74.6–81.6) | 68.1 (67.9–68.8) |
-| shapes3 | 188.5 (166.0–205.0) | 119.5 (113.4–124.2) | 105.7 (103.5–110.4) | 87.3 (86.8–87.6) |
-| shapes3-q16 | 180.5 (158.0–196.0) | 110.2 (104.4–113.6) | 97.0 (93.7–100.2) | 78.9 (78.6–79.7) |
-| shapes4 | 226.5 (204.0–234.0) | 143.3 (134.0–148.6) | 129.6 (125.9–133.3) | 107.2 (106.5–108.1) |
-| shapes4-q16 | 214.0 (204.0–221.0) | 131.1 (123.2–136.6) | 118.0 (114.6–121.2) | 94.5 (93.5–95.0) |
-| shapes6 | 264.0 (244.0–285.0) | 184.9 (176.2–190.8) | 169.0 (165.8–170.8) | 137.9 (137.1–138.4) |
-| shapes6-q16 | 250.5 (230.0–263.0) | 167.4 (162.0–178.4) | 152.6 (149.8–155.1) | 124.8 (124.4–125.1) |
-| primitive3-blur | 235.0 (225.0–243.0) | 144.8 (135.4–149.0) | 127.4 (125.0–129.3) | 102.0 (101.2–102.4) |
-| primitive3-blur-q16 | 227.0 (211.0–235.0) | 136.6 (127.8–140.2) | 118.5 (115.3–120.9) | 92.9 (91.5–93.3) |
-| primitive3 | 202.5 (185.0–213.0) | 131.9 (123.4–136.2) | 117.8 (116.0–119.8) | 96.5 (95.4–96.9) |
-| primitive3-q16 | 193.0 (181.0–206.0) | 124.2 (115.0–127.8) | 110.0 (106.7–112.1) | 87.9 (86.2–88.8) |
-| primitive4-blur | 278.5 (264.0–296.0) | 172.7 (158.6–182.0) | 153.5 (149.7–155.5) | 127.2 (126.6–127.8) |
-| primitive4-blur-q16 | 265.5 (252.0–294.0) | 163.1 (148.4–169.6) | 142.1 (138.7–144.4) | 115.9 (114.7–117.2) |
-| primitive4 | 243.0 (230.0–267.0) | 161.5 (147.2–168.6) | 145.3 (140.6–147.2) | 121.8 (120.4–122.3) |
-| primitive4-q16 | 231.5 (219.0–263.0) | 150.8 (137.0–157.2) | 133.6 (130.6–136.4) | 110.5 (109.0–111.4) |
-| primitive6-blur | 327.5 (300.0–341.0) | 215.3 (208.4–231.4) | 196.7 (190.7–202.0) | 167.3 (166.4–168.4) |
-| primitive6-blur-q16 | 313.5 (301.0–327.0) | 201.9 (195.4–217.0) | 185.9 (180.4–192.4) | 156.4 (155.5–157.2) |
-| primitive6 | 295.5 (270.0–311.0) | 205.2 (197.8–220.6) | 189.4 (183.0–196.2) | 161.1 (159.8–162.1) |
-| primitive6-q16 | 282.0 (265.0–298.0) | 190.9 (184.8–205.4) | 178.3 (173.3–184.7) | 150.7 (150.0–152.2) |
-| pixels3-blur | 216.0 (205.0–260.0) | 127.0 (105.2–145.4) | 114.7 (94.9–120.7) | 82.8 (82.0–83.2) |
-| pixels3-blur-q16 | 204.0 (191.0–241.0) | 108.3 (92.0–126.0) | 96.9 (78.4–102.4) | 71.3 (70.2–72.8) |
-| pixels3 | 169.0 (158.0–214.0) | 110.2 (90.2–131.2) | 102.0 (82.8–109.5) | 76.1 (75.6–76.8) |
-| pixels3-q16 | 161.0 (145.0–196.0) | 94.2 (78.2–112.8) | 86.5 (68.5–92.1) | 66.0 (65.0–67.0) |
-| pixels4-blur | 299.5 (288.0–309.0) | 189.0 (169.6–207.4) | 162.6 (152.5–172.2) | 123.2 (123.0–124.8) |
-| pixels4-blur-q16 | 266.0 (245.0–276.0) | 156.0 (142.8–174.0) | 139.6 (119.8–146.7) | 101.5 (100.4–102.8) |
-| pixels4 | 254.5 (239.0–263.0) | 173.8 (153.4–193.6) | 150.7 (138.4–167.7) | 116.4 (116.0–117.4) |
-| pixels4-q16 | 222.0 (203.0–235.0) | 144.1 (131.8–160.6) | 130.4 (110.2–136.5) | 95.4 (93.6–95.8) |
-| pixels5-blur | 373.5 (346.0–385.0) | 257.6 (240.8–279.8) | 210.6 (194.4–214.6) | 180.7 (179.3–181.8) |
-| pixels5-blur-q16 | 330.0 (297.0–347.0) | 210.5 (194.8–228.0) | 173.8 (160.5–182.7) | 143.2 (141.7–144.5) |
-| pixels5 | 334.0 (321.0–358.0) | 243.7 (226.0–268.4) | 201.5 (183.2–204.8) | 170.1 (169.7–171.6) |
-| pixels5-q16 | 286.0 (254.0–305.0) | 198.0 (181.2–215.8) | 165.0 (152.7–173.5) | 137.0 (135.6–139.1) |
-| shapes8-blur-q16 | 312.0 (300.0–335.0) | 212.2 (207.8–225.0) | 187.7 (182.1–192.1) | 158.9 (158.4–159.4) |
+| sqip-default | 340.0 (307.0–346.0) | 220.9 (209.8–226.0) | 188.5 (184.6–193.0) | 168.5 (168.1–169.0) |
+| sqip-default-q16 | 311.0 (284.0–314.0) | 196.8 (190.6–202.2) | 178.5 (175.3–184.4) | 150.9 (150.5–151.2) |
+| primitive-noblur | 250.5 (228.0–260.0) | 193.8 (184.4–200.0) | 173.0 (168.0–176.4) | 147.1 (146.8–147.6) |
+| primitive-noblur-q16 | 231.0 (206.0–234.0) | 170.1 (163.8–176.2) | 160.3 (156.9–164.3) | 134.2 (133.8–134.5) |
+| triangle | 346.0 (333.0–378.0) | 246.1 (244.2–251.6) | 205.8 (202.1–206.6) | 185.4 (185.2–185.7) |
+| triangle-q16 | 277.0 (269.0–289.0) | 221.2 (187.2–225.2) | 179.9 (160.0–194.4) | 151.5 (151.1–151.7) |
+| shapes | 266.0 (241.0–270.0) | 197.9 (194.8–205.6) | 182.0 (176.9–185.8) | 152.2 (151.6–152.4) |
+| shapes-q16 | 229.0 (210.0–231.0) | 169.7 (163.0–177.0) | 160.4 (156.1–162.0) | 136.3 (135.7–136.6) |
+| logo-grid | 922.5 (891.0–936.0) | 526.2 (482.2–572.6) | 459.4 (446.7–476.8) | 415.1 (414.6–415.6) |
+| logo-grid-q16 | 784.0 (768.0–829.0) | 388.2 (377.2–420.6) | 329.3 (322.5–360.0) | 273.6 (273.3–273.8) |
+| pixels | 587.0 (513.0–612.0) | 425.1 (394.0–469.8) | 395.1 (347.4–405.9) | 344.6 (344.4–345.0) |
+| pixels-q16 | 417.0 (408.0–469.0) | 306.3 (284.4–333.6) | 256.0 (235.5–279.6) | 231.1 (230.6–231.5) |
+| pixels-palette | 260.0 (83.0–327.0) | 207.6 (197.6–236.4) | 173.4 (157.3–187.4) | 136.0 (135.8–136.6) |
+| pixels5-palette | 199.0 (82.0–223.0) | 125.4 (111.8–140.4) | 108.5 (98.3–120.4) | 76.4 (75.9–76.5) |
+| logo-shapes | 699.0 (674.0–710.0) | 315.8 (307.8–321.6) | 233.6 (230.9–234.9) | 191.0 (190.7–191.3) |
+| logo-shapes-q16 | 680.0 (665.0–690.0) | 292.6 (288.4–295.2) | 220.2 (217.3–221.4) | 178.1 (177.7–178.5) |
+| shapes2 | 141.0 (124.0–146.0) | 83.9 (77.0–88.0) | 72.7 (67.6–76.1) | 65.3 (64.8–65.7) |
+| shapes2-q16 | 128.5 (102.0–140.0) | 74.5 (66.6–79.0) | 63.7 (60.0–68.3) | 56.6 (56.0–56.9) |
+| shapes3 | 162.5 (147.0–164.0) | 104.1 (98.6–108.2) | 92.9 (90.9–95.1) | 79.3 (79.2–79.6) |
+| shapes3-q16 | 142.0 (123.0–153.0) | 91.0 (84.8–92.4) | 80.4 (78.7–82.1) | 74.2 (73.8–74.5) |
+| shapes4 | 179.0 (166.0–188.0) | 123.5 (114.0–127.6) | 111.5 (110.1–114.2) | 95.6 (95.2–95.7) |
+| shapes4-q16 | 155.5 (146.0–164.0) | 106.0 (98.4–112.8) | 96.1 (94.1–99.2) | 81.7 (81.6–81.9) |
+| shapes6 | 221.5 (205.0–228.0) | 161.3 (157.6–165.6) | 151.2 (148.0–152.6) | 126.0 (125.8–126.2) |
+| shapes6-q16 | 189.0 (170.0–195.0) | 136.7 (135.4–140.8) | 128.7 (127.9–130.6) | 109.3 (109.1–109.4) |
+| primitive3-blur | 224.5 (211.0–227.0) | 120.2 (119.6–129.6) | 102.3 (99.5–107.5) | 89.4 (88.7–89.5) |
+| primitive3-blur-q16 | 206.0 (200.0–219.0) | 109.0 (108.4–117.2) | 90.7 (89.5–97.1) | 79.7 (79.3–80.3) |
+| primitive3 | 145.0 (133.0–149.0) | 92.7 (92.0–101.6) | 85.4 (82.5–90.7) | 71.0 (71.0–71.4) |
+| primitive3-q16 | 125.0 (119.0–136.0) | 81.9 (80.6–90.4) | 74.0 (72.4–80.0) | 70.0 (69.6–70.2) |
+| primitive4-blur | 241.5 (228.0–245.0) | 138.1 (135.6–144.4) | 121.6 (116.5–124.8) | 105.0 (104.4–105.3) |
+| primitive4-blur-q16 | 224.5 (218.0–235.0) | 125.1 (124.2–129.8) | 107.3 (104.4–110.2) | 92.9 (92.6–93.5) |
+| primitive4 | 164.0 (152.0–167.0) | 110.1 (108.8–116.6) | 104.2 (99.8–108.0) | 86.0 (85.6–86.2) |
+| primitive4-q16 | 140.0 (136.0–154.0) | 98.6 (96.6–102.2) | 90.8 (88.2–93.2) | 76.4 (76.1–76.6) |
+| primitive6-blur | 286.5 (265.0–298.0) | 177.9 (170.6–182.2) | 159.6 (157.2–165.3) | 133.1 (132.8–133.6) |
+| primitive6-blur-q16 | 267.5 (251.0–270.0) | 160.3 (156.2–162.8) | 141.1 (139.2–146.3) | 122.4 (122.2–122.9) |
+| primitive6 | 206.0 (187.0–220.0) | 151.8 (144.2–156.0) | 143.1 (140.5–149.0) | 116.9 (116.7–117.2) |
+| primitive6-q16 | 186.5 (174.0–190.0) | 133.4 (128.0–135.8) | 123.8 (122.9–126.5) | 103.3 (102.7–103.4) |
+| pixels3-blur | 263.0 (251.0–305.0) | 141.4 (120.2–159.8) | 123.8 (104.1–129.1) | 94.0 (93.7–94.2) |
+| pixels3-blur-q16 | 235.0 (233.0–264.0) | 114.0 (99.2–133.8) | 97.2 (81.2–106.0) | 75.4 (75.0–75.6) |
+| pixels3 | 167.5 (157.0–211.0) | 110.2 (88.2–129.0) | 101.8 (82.6–107.4) | 75.3 (75.0–75.6) |
+| pixels3-q16 | 141.0 (136.0–168.0) | 83.6 (68.2–105.4) | 77.6 (62.1–86.7) | 65.3 (58.2–65.5) |
+| pixels4-blur | 353.0 (341.0–363.0) | 206.2 (186.0–224.4) | 178.4 (163.4–184.4) | 133.8 (133.6–134.6) |
+| pixels4-blur-q16 | 296.0 (293.0–315.0) | 158.9 (145.6–177.0) | 138.8 (122.0–149.5) | 100.8 (100.6–101.2) |
+| pixels4 | 255.5 (245.0–266.0) | 175.3 (154.8–193.2) | 149.5 (136.7–158.1) | 114.4 (114.0–114.8) |
+| pixels4-q16 | 201.5 (199.0–220.0) | 131.0 (116.6–149.8) | 117.3 (109.3–125.9) | 83.0 (82.8–83.2) |
+| pixels5-blur | 425.0 (419.0–449.0) | 275.6 (259.8–290.6) | 221.8 (203.8–223.7) | 188.1 (187.8–188.5) |
+| pixels5-blur-q16 | 346.5 (343.0–364.0) | 214.2 (192.4–223.4) | 169.7 (157.9–174.0) | 137.5 (137.3–137.6) |
+| pixels5 | 332.0 (310.0–351.0) | 240.3 (228.8–259.4) | 197.0 (178.8–200.8) | 163.1 (162.2–163.6) |
+| pixels5-q16 | 254.5 (250.0–273.0) | 184.1 (163.0–193.8) | 146.4 (135.9–149.4) | 114.7 (114.4–115.0) |
+| shapes8-blur-q16 | 309.0 (283.0–313.0) | 193.4 (187.8–199.2) | 175.4 (170.5–176.9) | 149.7 (149.2–150.1) |
 
 ## Bytes per image by N, gzip9, spread, best embedding
 
 | method | N=1 | N=5 | N=10 | N=25 |
 |---|---:|---:|---:|---:|
 | lqip-8-webp | 114.0 (105.0–164.0) | 84.4 (78.6–88.8) | 80.2 (76.1–85.4) | 77.2 (76.4–78.2) |
-| lqip-8-jpeg | 273.5 (262.0–315.0) | 143.0 (137.6–151.6) | 117.4 (111.1–122.9) | 90.9 (90.7–91.4) |
-| lqip-8-avif | 300.5 (283.0–338.0) | 129.3 (124.2–137.4) | 107.8 (104.8–113.9) | 87.7 (87.4–87.8) |
-| lqip-8-png | 416.0 (347.0–633.0) | 339.4 (273.0–378.4) | 326.6 (303.6–368.0) | 292.3 (291.9–292.5) |
-| lqip-12-webp | 140.0 (110.0–242.0) | 110.9 (100.6–119.4) | 104.6 (99.9–115.8) | 99.4 (98.8–99.6) |
-| lqip-12-jpeg | 312.0 (288.0–409.0) | 178.0 (166.6–188.6) | 147.2 (140.2–162.0) | 121.5 (121.2–122.5) |
-| lqip-12-avif | 325.5 (298.0–434.0) | 168.6 (156.0–180.0) | 148.0 (143.6–160.4) | 127.9 (127.6–128.0) |
-| lqip-12-png | 671.0 (476.0–1204.0) | 619.2 (494.2–696.4) | 607.4 (556.8–688.3) | 488.4 (487.8–488.6) |
-| lqip-16-webp | 149.0 (114.0–287.0) | 135.4 (121.4–141.0) | 126.8 (124.8–140.7) | 122.5 (122.2–122.9) |
-| lqip-16-jpeg | 310.5 (281.0–403.0) | 194.8 (186.0–202.8) | 170.1 (164.1–177.3) | 141.0 (140.7–142.0) |
-| lqip-16-avif | 346.0 (310.0–447.0) | 193.1 (177.6–202.0) | 168.4 (165.7–178.7) | 146.1 (145.8–146.2) |
-| lqip-16-png | 875.0 (617.0–1533.0) | 900.7 (759.2–991.0) | 881.3 (825.8–949.6) | 815.4 (814.3–815.9) |
-| lqip-32-webp | 236.0 (192.0–591.0) | 290.9 (239.6–303.0) | 288.8 (256.2–299.4) | 262.8 (262.3–263.3) |
-| lqip-32-jpeg | 399.5 (327.0–686.0) | 327.3 (298.2–336.6) | 292.4 (287.7–313.6) | 260.2 (260.0–260.3) |
-| lqip-32-avif | 449.0 (372.0–618.0) | 312.3 (286.8–333.2) | 298.4 (270.7–306.8) | 260.8 (260.4–261.2) |
-| lqip-32-png | 1945.0 (1230.0–2564.0) | 1775.9 (1501.0–1904.2) | 1672.7 (1502.3–1776.5) | 1582.6 (1581.3–1585.9) |
+| lqip-8-jpeg | 273.5 (262.0–315.0) | 143.0 (137.6–151.6) | 117.9 (110.5–122.4) | 91.0 (90.9–91.3) |
+| lqip-8-avif | 300.5 (283.0–338.0) | 129.3 (124.2–137.4) | 107.8 (104.8–113.9) | 87.0 (86.8–87.3) |
+| lqip-8-png | 416.0 (347.0–633.0) | 339.4 (273.0–378.4) | 326.6 (303.6–368.0) | 291.5 (291.3–291.9) |
+| lqip-12-webp | 140.0 (110.0–242.0) | 110.9 (100.6–119.4) | 104.6 (99.9–115.8) | 99.2 (99.1–99.5) |
+| lqip-12-jpeg | 312.0 (288.0–409.0) | 178.0 (166.6–188.6) | 146.2 (139.6–160.5) | 120.4 (120.4–120.8) |
+| lqip-12-avif | 325.5 (298.0–434.0) | 168.6 (156.0–180.0) | 147.9 (143.4–160.5) | 127.5 (127.5–127.7) |
+| lqip-12-png | 671.0 (476.0–1204.0) | 619.2 (494.2–696.4) | 607.0 (555.9–687.8) | 487.5 (487.4–487.9) |
+| lqip-16-webp | 149.0 (114.0–287.0) | 135.4 (121.4–141.0) | 126.8 (124.8–140.7) | 122.1 (122.0–122.2) |
+| lqip-16-jpeg | 310.5 (281.0–403.0) | 194.8 (186.0–202.8) | 169.6 (163.7–177.9) | 140.4 (140.3–140.8) |
+| lqip-16-avif | 346.0 (310.0–447.0) | 193.1 (177.6–202.0) | 168.4 (165.7–178.7) | 145.6 (145.5–146.0) |
+| lqip-16-png | 875.0 (617.0–1533.0) | 900.7 (759.2–991.0) | 881.4 (825.5–949.7) | 815.4 (815.2–815.6) |
+| lqip-32-webp | 236.0 (192.0–591.0) | 290.9 (239.6–303.0) | 288.8 (256.2–299.4) | 262.9 (262.6–263.2) |
+| lqip-32-jpeg | 399.5 (327.0–686.0) | 327.3 (298.2–336.6) | 292.6 (287.7–312.6) | 259.6 (259.3–260.0) |
+| lqip-32-avif | 449.0 (372.0–618.0) | 312.3 (286.8–333.2) | 298.0 (270.8–306.9) | 260.4 (260.1–260.7) |
+| lqip-32-png | 1945.0 (1230.0–2564.0) | 1775.1 (1501.2–1904.4) | 1674.6 (1500.1–1776.7) | 1581.8 (1581.7–1582.3) |
 | blurhash | 1242.0 (1242.0–1243.0) | 296.3 (295.4–298.4) | 175.7 (175.0–176.2) | 90.7 (90.1–91.0) |
-| sqip-default | 409.0 (367.0–415.0) | 294.1 (275.4–298.0) | 273.3 (268.4–280.7) | 238.7 (238.2–239.5) |
-| sqip-default-q16 | 387.0 (360.0–390.0) | 275.0 (260.4–278.4) | 253.9 (249.5–259.4) | 219.8 (219.2–220.2) |
-| primitive-noblur | 375.5 (333.0–380.0) | 281.4 (262.4–285.2) | 262.9 (257.6–268.2) | 231.0 (230.5–232.0) |
-| primitive-noblur-q16 | 354.0 (327.0–357.0) | 262.9 (246.8–267.0) | 243.5 (239.0–249.1) | 212.9 (212.3–213.6) |
-| triangle | 487.0 (441.0–502.0) | 414.7 (404.4–428.2) | 399.1 (392.3–409.0) | 363.9 (363.1–365.2) |
-| triangle-q16 | 373.0 (343.0–405.0) | 316.9 (311.2–329.8) | 310.8 (306.3–319.7) | 283.5 (281.7–284.3) |
-| shapes | 307.0 (279.0–333.0) | 242.1 (234.8–252.8) | 225.7 (225.3–228.8) | 198.5 (197.8–199.2) |
-| shapes-q16 | 283.0 (269.0–308.0) | 219.6 (214.6–232.2) | 203.6 (201.5–206.5) | 176.4 (176.0–177.1) |
-| logo-grid | 1471.5 (1413.0–1500.0) | 704.6 (652.4–748.8) | 589.8 (579.7–626.6) | 533.8 (531.9–537.0) |
-| logo-grid-q16 | 1331.0 (1306.0–1364.0) | 578.5 (555.4–607.6) | 467.9 (455.4–499.8) | 406.1 (403.0–408.1) |
-| pixels | 625.5 (519.0–653.0) | 534.3 (481.2–583.0) | 506.3 (480.0–523.1) | 446.8 (443.0–454.6) |
-| pixels-q16 | 440.5 (426.0–522.0) | 383.8 (363.0–429.8) | 360.2 (332.6–388.4) | 319.5 (315.3–323.3) |
-| pixels-palette | 259.0 (82.0–334.0) | 216.0 (206.8–243.6) | 202.6 (181.2–219.4) | 158.4 (157.1–159.6) |
-| pixels5-palette | 196.0 (82.0–224.0) | 129.7 (117.0–146.0) | 113.9 (102.5–128.7) | 91.7 (90.6–93.1) |
-| logo-shapes | 1188.0 (1172.0–1202.0) | 443.0 (434.4–446.2) | 338.5 (333.3–342.7) | 269.8 (269.4–271.6) |
-| logo-shapes-q16 | 1168.0 (1166.0–1181.0) | 421.5 (415.6–425.2) | 315.7 (313.0–318.7) | 246.2 (245.6–247.8) |
-| shapes2 | 173.5 (157.0–184.0) | 108.1 (98.0–109.4) | 96.0 (92.2–100.2) | 86.3 (86.2–86.6) |
-| shapes2-q16 | 165.5 (154.0–176.0) | 100.7 (92.4–103.4) | 88.5 (84.4–92.1) | 78.4 (78.0–78.6) |
-| shapes3 | 190.5 (165.0–202.0) | 129.0 (121.0–132.0) | 118.4 (116.3–124.4) | 107.2 (106.8–107.6) |
-| shapes3-q16 | 183.5 (156.0–192.0) | 119.0 (112.2–122.0) | 108.2 (105.4–113.7) | 96.7 (96.3–97.0) |
-| shapes4 | 225.5 (202.0–231.0) | 154.9 (143.0–159.6) | 146.0 (139.7–149.0) | 126.5 (126.0–126.7) |
-| shapes4-q16 | 213.5 (197.0–219.0) | 141.6 (132.4–146.6) | 132.4 (127.0–135.2) | 113.7 (113.5–114.2) |
-| shapes6 | 270.0 (243.0–287.0) | 194.7 (187.8–202.8) | 185.6 (181.4–193.3) | 161.8 (161.5–162.1) |
-| shapes6-q16 | 253.5 (227.0–267.0) | 177.8 (172.2–187.2) | 169.0 (162.4–175.0) | 144.3 (143.9–144.6) |
-| primitive3-blur | 233.0 (218.0–240.0) | 153.6 (141.0–157.6) | 140.1 (138.5–141.5) | 122.0 (121.6–122.4) |
-| primitive3-blur-q16 | 224.5 (206.0–234.0) | 145.7 (133.4–149.4) | 130.9 (127.6–132.9) | 112.5 (112.0–112.9) |
-| primitive3 | 198.5 (182.0–205.0) | 140.9 (128.4–144.2) | 129.9 (128.8–131.8) | 115.0 (114.4–115.4) |
-| primitive3-q16 | 188.5 (173.0–199.0) | 133.2 (120.8–137.6) | 121.2 (118.1–123.0) | 106.4 (105.8–107.0) |
-| primitive4-blur | 282.0 (259.0–294.0) | 182.7 (167.6–192.4) | 166.6 (162.2–170.0) | 146.9 (146.5–147.5) |
-| primitive4-blur-q16 | 268.5 (249.0–292.0) | 172.9 (157.0–181.0) | 156.0 (150.7–159.1) | 135.2 (134.3–135.8) |
-| primitive4 | 244.0 (225.0–261.0) | 170.1 (155.0–179.4) | 156.6 (152.4–159.7) | 139.7 (139.0–140.3) |
-| primitive4-q16 | 230.5 (215.0–259.0) | 160.7 (145.0–168.2) | 146.3 (141.3–148.6) | 128.9 (127.9–129.3) |
-| primitive6-blur | 331.0 (321.0–342.0) | 229.1 (221.4–243.8) | 219.8 (210.4–227.6) | 193.6 (193.1–194.1) |
-| primitive6-blur-q16 | 319.5 (307.0–328.0) | 214.6 (207.0–228.6) | 204.4 (197.0–210.0) | 177.8 (177.5–178.2) |
-| primitive6 | 297.0 (288.0–308.0) | 216.4 (208.6–231.2) | 210.3 (201.0–217.3) | 186.4 (186.1–187.0) |
-| primitive6-q16 | 285.0 (274.0–293.0) | 202.4 (194.6–216.2) | 195.9 (188.0–200.7) | 171.6 (171.4–172.1) |
-| pixels3-blur | 215.0 (203.0–255.0) | 137.4 (116.0–158.8) | 129.1 (111.1–137.8) | 111.3 (110.9–112.1) |
-| pixels3-blur-q16 | 197.0 (184.0–240.0) | 117.9 (98.2–134.4) | 105.6 (88.4–113.0) | 87.5 (87.0–88.9) |
-| pixels3 | 166.0 (154.0–211.0) | 120.0 (98.2–142.0) | 115.5 (96.8–123.7) | 101.9 (101.6–102.6) |
-| pixels3-q16 | 155.0 (140.0–196.0) | 102.1 (82.4–119.6) | 94.7 (77.2–101.1) | 80.8 (80.0–82.1) |
-| pixels4-blur | 301.5 (287.0–310.0) | 208.6 (190.6–229.6) | 194.3 (175.7–207.1) | 163.9 (162.6–164.7) |
-| pixels4-blur-q16 | 264.0 (248.0–279.0) | 168.9 (155.2–187.8) | 151.5 (134.8–166.8) | 124.8 (123.7–126.0) |
-| pixels4 | 254.5 (245.0–265.0) | 190.9 (173.0–212.6) | 178.2 (162.3–192.5) | 154.1 (153.0–154.9) |
-| pixels4-q16 | 220.0 (203.0–235.0) | 154.4 (140.6–172.4) | 140.6 (124.0–155.1) | 117.8 (116.7–119.2) |
-| pixels5-blur | 394.5 (362.0–404.0) | 289.5 (268.4–306.4) | 271.2 (257.6–275.3) | 231.7 (230.6–232.1) |
-| pixels5-blur-q16 | 327.0 (299.0–342.0) | 226.2 (209.8–244.6) | 205.2 (191.5–215.5) | 171.1 (170.2–172.4) |
-| pixels5 | 347.5 (318.0–357.0) | 272.3 (251.2–289.4) | 258.8 (244.8–262.8) | 223.1 (221.6–223.1) |
-| pixels5-q16 | 282.0 (253.0–296.0) | 210.6 (194.2–229.4) | 195.1 (177.6–208.1) | 162.8 (162.1–163.9) |
-| shapes8-blur-q16 | 313.5 (302.0–340.0) | 226.6 (221.0–237.2) | 207.2 (205.0–209.3) | 178.4 (177.8–178.8) |
+| sqip-default | 336.0 (300.0–350.0) | 235.5 (224.0–240.0) | 218.8 (213.1–224.3) | 199.4 (199.3–199.9) |
+| sqip-default-q16 | 306.5 (279.0–311.0) | 208.8 (201.8–213.6) | 191.0 (188.2–196.3) | 175.2 (175.0–175.6) |
+| primitive-noblur | 256.0 (222.0–269.0) | 205.3 (194.4–210.0) | 199.3 (193.4–205.0) | 178.9 (178.8–179.3) |
+| primitive-noblur-q16 | 229.5 (200.0–234.0) | 179.2 (172.2–184.8) | 172.1 (168.7–177.7) | 155.2 (155.0–155.6) |
+| triangle | 358.5 (322.0–378.0) | 263.3 (260.2–265.8) | 239.8 (234.0–240.8) | 213.1 (213.0–213.6) |
+| triangle-q16 | 275.0 (268.0–290.0) | 235.4 (192.8–239.2) | 198.1 (174.8–215.4) | 172.6 (172.6–173.1) |
+| shapes | 264.0 (244.0–271.0) | 206.2 (204.0–214.0) | 200.4 (198.9–202.0) | 181.5 (181.3–181.8) |
+| shapes-q16 | 222.5 (201.0–229.0) | 176.7 (171.2–184.8) | 169.4 (166.1–171.6) | 154.5 (154.3–154.9) |
+| logo-grid | 966.0 (908.0–995.0) | 611.9 (556.0–659.2) | 549.2 (539.0–588.2) | 505.9 (505.4–506.2) |
+| logo-grid-q16 | 799.0 (768.0–861.0) | 461.9 (432.8–493.8) | 409.0 (397.9–448.9) | 372.2 (372.0–372.6) |
+| pixels | 603.0 (522.0–636.0) | 515.2 (471.8–560.2) | 480.5 (459.7–502.2) | 424.0 (423.8–424.4) |
+| pixels-q16 | 416.0 (406.0–504.0) | 350.1 (332.8–400.0) | 330.3 (315.5–353.1) | 298.4 (298.1–298.7) |
+| pixels-palette | 256.5 (81.0–323.0) | 214.9 (207.0–245.0) | 190.6 (173.8–206.2) | 150.6 (150.5–151.0) |
+| pixels5-palette | 192.0 (80.0–219.0) | 129.5 (115.2–144.8) | 114.0 (103.7–126.0) | 88.0 (87.9–88.4) |
+| logo-shapes | 702.5 (663.0–713.0) | 339.9 (335.8–346.8) | 276.3 (273.2–280.4) | 227.5 (227.4–227.9) |
+| logo-shapes-q16 | 681.0 (657.0–691.0) | 320.4 (315.8–325.4) | 253.9 (251.5–256.9) | 204.8 (204.6–205.2) |
+| shapes2 | 137.5 (121.0–147.0) | 91.0 (83.2–94.4) | 82.8 (78.2–87.2) | 75.9 (75.4–76.7) |
+| shapes2-q16 | 124.5 (102.0–140.0) | 81.5 (72.4–85.6) | 72.4 (68.8–77.0) | 66.1 (65.6–66.6) |
+| shapes3 | 160.5 (144.0–161.0) | 113.0 (105.4–115.0) | 104.2 (102.9–106.6) | 98.7 (97.9–99.3) |
+| shapes3-q16 | 138.0 (117.0–151.0) | 98.7 (92.4–99.8) | 89.7 (88.6–93.1) | 85.0 (84.3–85.4) |
+| shapes4 | 178.0 (167.0–188.0) | 132.7 (122.0–137.4) | 123.4 (123.1–127.7) | 116.7 (116.4–117.0) |
+| shapes4-q16 | 154.5 (141.0–162.0) | 112.6 (104.2–119.2) | 106.1 (103.0–108.0) | 100.3 (99.6–101.5) |
+| shapes6 | 219.0 (203.0–224.0) | 170.2 (165.4–175.8) | 163.5 (162.1–166.4) | 150.1 (150.0–150.4) |
+| shapes6-q16 | 188.0 (163.0–191.0) | 146.2 (141.0–150.2) | 139.4 (136.3–140.0) | 128.9 (128.8–129.2) |
+| primitive3-blur | 220.0 (207.0–228.0) | 130.0 (126.8–139.4) | 115.4 (113.6–120.9) | 105.4 (104.6–106.2) |
+| primitive3-blur-q16 | 200.5 (196.0–212.0) | 118.2 (115.8–126.6) | 102.2 (101.1–108.4) | 92.6 (91.9–93.4) |
+| primitive3 | 140.0 (129.0–147.0) | 100.6 (97.0–110.2) | 95.6 (93.5–101.4) | 92.1 (92.0–92.5) |
+| primitive3-q16 | 119.0 (116.0–133.0) | 89.1 (86.8–97.4) | 83.1 (82.1–89.2) | 80.5 (79.8–81.2) |
+| primitive4-blur | 239.5 (225.0–249.0) | 148.2 (145.6–156.6) | 133.5 (131.2–138.5) | 123.5 (122.0–124.2) |
+| primitive4-blur-q16 | 217.0 (213.0–231.0) | 134.3 (132.4–139.4) | 118.0 (117.2–122.1) | 107.8 (106.7–108.4) |
+| primitive4 | 159.5 (147.0–169.0) | 118.6 (116.4–126.8) | 114.2 (111.5–118.8) | 107.1 (107.0–107.6) |
+| primitive4-q16 | 136.5 (133.0–152.0) | 105.4 (103.0–110.0) | 98.9 (97.9–102.5) | 94.3 (94.2–94.8) |
+| primitive6-blur | 289.5 (265.0–294.0) | 191.4 (181.6–195.0) | 174.0 (171.5–180.5) | 161.7 (161.6–162.0) |
+| primitive6-blur-q16 | 262.0 (253.0–266.0) | 171.8 (167.4–174.4) | 153.4 (151.7–158.7) | 141.8 (140.4–142.7) |
+| primitive6 | 209.5 (188.0–215.0) | 162.2 (152.2–165.8) | 155.0 (152.3–161.3) | 141.5 (141.4–141.9) |
+| primitive6-q16 | 182.5 (172.0–187.0) | 142.5 (138.0–145.0) | 134.0 (132.8–139.6) | 122.7 (122.6–123.2) |
+| pixels3-blur | 255.0 (244.0–296.0) | 152.3 (131.4–171.2) | 137.3 (119.2–143.9) | 119.3 (117.7–120.3) |
+| pixels3-blur-q16 | 223.5 (222.0–254.0) | 122.8 (106.0–143.4) | 106.2 (90.9–115.4) | 89.1 (87.7–90.3) |
+| pixels3 | 162.0 (152.0–207.0) | 117.8 (96.4–136.8) | 113.6 (95.3–120.3) | 99.7 (99.6–100.0) |
+| pixels3-q16 | 133.5 (132.0–164.0) | 90.9 (73.0–111.6) | 85.4 (69.9–93.7) | 73.7 (73.6–74.1) |
+| pixels4-blur | 346.0 (330.0–360.0) | 224.8 (204.6–241.6) | 199.2 (185.0–212.5) | 172.3 (172.2–172.6) |
+| pixels4-blur-q16 | 284.5 (282.0–307.0) | 172.0 (160.2–189.0) | 148.6 (136.3–163.5) | 129.4 (129.1–129.6) |
+| pixels4 | 254.5 (239.0–268.0) | 190.0 (170.6–206.4) | 175.6 (161.7–188.2) | 147.4 (147.3–147.9) |
+| pixels4-q16 | 195.5 (193.0–218.0) | 140.5 (127.8–157.2) | 128.4 (116.1–142.6) | 107.2 (107.0–107.5) |
+| pixels5-blur | 426.0 (405.0–441.0) | 301.9 (280.8–316.0) | 272.7 (262.4–276.2) | 234.0 (233.8–234.4) |
+| pixels5-blur-q16 | 342.0 (332.0–359.0) | 227.5 (201.4–234.4) | 200.4 (186.5–212.6) | 170.9 (170.6–171.3) |
+| pixels5 | 331.0 (315.0–349.0) | 267.1 (246.4–281.4) | 242.6 (232.2–245.6) | 211.3 (211.1–211.8) |
+| pixels5-q16 | 251.5 (242.0–270.0) | 195.0 (169.6–202.0) | 174.3 (166.5–179.7) | 148.1 (148.0–148.5) |
+| shapes8-blur-q16 | 303.0 (281.0–308.0) | 202.7 (198.0–211.2) | 186.6 (182.1–188.9) | 171.9 (171.8–172.2) |
 
 ## Bytes per image by N, gzip6, spread, best embedding
 
 | method | N=1 | N=5 | N=10 | N=25 |
 |---|---:|---:|---:|---:|
 | lqip-8-webp | 114.0 (105.0–164.0) | 84.6 (78.4–88.4) | 80.0 (76.0–85.5) | 77.3 (76.8–78.5) |
-| lqip-8-jpeg | 273.5 (262.0–315.0) | 143.4 (138.0–152.2) | 118.2 (111.9–123.4) | 91.9 (91.5–92.2) |
-| lqip-8-avif | 300.5 (283.0–338.0) | 130.4 (124.2–138.6) | 109.3 (105.1–115.7) | 89.0 (88.9–89.4) |
-| lqip-8-png | 416.0 (347.0–633.0) | 339.6 (273.0–378.0) | 326.5 (303.4–368.1) | 293.4 (292.8–293.8) |
-| lqip-12-webp | 140.0 (110.0–242.0) | 110.7 (100.6–119.4) | 104.4 (99.5–115.9) | 100.0 (99.5–100.2) |
-| lqip-12-jpeg | 312.0 (289.0–409.0) | 178.5 (167.2–189.6) | 147.6 (140.9–162.9) | 122.5 (122.0–123.3) |
-| lqip-12-avif | 325.5 (298.0–434.0) | 169.6 (156.0–179.6) | 148.9 (143.2–161.6) | 129.2 (128.6–129.5) |
-| lqip-12-png | 671.0 (476.0–1204.0) | 619.1 (494.6–695.8) | 607.5 (556.9–688.2) | 489.5 (488.7–490.0) |
-| lqip-16-webp | 149.0 (114.0–287.0) | 135.4 (121.4–140.8) | 126.7 (124.8–140.7) | 122.9 (122.6–123.2) |
-| lqip-16-jpeg | 310.5 (283.0–403.0) | 195.1 (186.0–203.0) | 171.1 (165.2–178.2) | 142.0 (141.6–143.3) |
-| lqip-16-avif | 346.0 (310.0–447.0) | 194.2 (178.4–203.2) | 169.4 (166.9–180.5) | 147.3 (147.1–147.8) |
-| lqip-16-png | 875.0 (617.0–1533.0) | 900.8 (759.4–991.2) | 881.4 (825.7–949.5) | 816.5 (815.3–817.2) |
-| lqip-32-webp | 236.0 (192.0–591.0) | 291.1 (239.6–303.0) | 288.6 (256.0–299.4) | 262.9 (262.5–263.6) |
-| lqip-32-jpeg | 400.5 (329.0–686.0) | 327.4 (298.8–336.8) | 293.7 (288.7–314.4) | 261.5 (261.2–261.9) |
-| lqip-32-avif | 449.0 (372.0–618.0) | 313.0 (286.8–333.2) | 299.6 (272.4–308.1) | 261.9 (261.6–262.7) |
-| lqip-32-png | 1945.0 (1230.0–2564.0) | 1775.8 (1500.8–1904.0) | 1672.7 (1502.2–1776.4) | 1583.6 (1582.1–1586.9) |
+| lqip-8-jpeg | 273.5 (262.0–315.0) | 143.4 (138.0–152.2) | 118.4 (110.8–122.8) | 91.5 (91.4–92.0) |
+| lqip-8-avif | 300.5 (283.0–338.0) | 130.4 (124.2–138.6) | 109.2 (106.4–115.8) | 87.8 (87.6–88.2) |
+| lqip-8-png | 416.0 (347.0–633.0) | 339.6 (273.0–378.0) | 326.5 (303.4–368.1) | 292.1 (291.6–292.6) |
+| lqip-12-webp | 140.0 (110.0–242.0) | 110.7 (100.6–119.4) | 104.4 (99.5–115.9) | 99.5 (99.4–99.9) |
+| lqip-12-jpeg | 312.0 (289.0–409.0) | 178.5 (167.2–189.6) | 146.9 (140.2–160.8) | 121.3 (121.3–121.8) |
+| lqip-12-avif | 325.5 (298.0–434.0) | 169.6 (156.0–179.6) | 148.6 (143.7–161.3) | 128.6 (128.4–128.9) |
+| lqip-12-png | 671.0 (476.0–1204.0) | 619.1 (494.6–695.8) | 607.0 (556.0–687.7) | 488.4 (488.2–489.0) |
+| lqip-16-webp | 149.0 (114.0–287.0) | 135.4 (121.4–140.8) | 126.7 (124.8–140.7) | 122.4 (122.2–122.6) |
+| lqip-16-jpeg | 310.5 (283.0–403.0) | 195.1 (186.0–203.0) | 169.9 (164.1–178.3) | 141.3 (141.1–141.8) |
+| lqip-16-avif | 346.0 (310.0–447.0) | 194.2 (178.4–203.2) | 169.3 (166.1–179.2) | 146.6 (146.4–147.1) |
+| lqip-16-png | 875.0 (617.0–1533.0) | 900.8 (759.4–991.2) | 881.4 (825.5–949.7) | 816.2 (815.8–816.7) |
+| lqip-32-webp | 236.0 (192.0–591.0) | 291.1 (239.6–303.0) | 288.6 (256.0–299.4) | 263.0 (262.6–263.6) |
+| lqip-32-jpeg | 400.5 (329.0–686.0) | 327.4 (298.8–336.8) | 293.5 (287.7–313.3) | 260.5 (260.0–261.1) |
+| lqip-32-avif | 449.0 (372.0–618.0) | 313.0 (286.8–333.2) | 298.4 (271.8–307.6) | 261.3 (260.9–261.7) |
+| lqip-32-png | 1945.0 (1230.0–2564.0) | 1775.0 (1501.0–1904.2) | 1674.6 (1500.1–1776.6) | 1582.5 (1582.2–1583.2) |
 | blurhash | 1242.0 (1242.0–1243.0) | 296.3 (295.2–298.4) | 175.7 (175.1–176.3) | 90.7 (90.2–91.0) |
-| sqip-default | 409.0 (367.0–415.0) | 294.6 (275.4–298.2) | 273.8 (268.8–280.6) | 242.4 (242.0–243.4) |
-| sqip-default-q16 | 387.0 (360.0–390.0) | 275.4 (260.0–279.4) | 255.2 (249.6–260.0) | 223.6 (223.3–224.4) |
-| primitive-noblur | 375.5 (333.0–380.0) | 281.7 (262.4–285.4) | 263.4 (257.9–268.2) | 234.7 (234.3–236.0) |
-| primitive-noblur-q16 | 354.0 (327.0–357.0) | 263.1 (247.2–267.4) | 244.7 (239.1–249.6) | 216.7 (216.5–217.6) |
-| triangle | 486.5 (441.0–503.0) | 415.0 (404.4–427.2) | 399.3 (393.0–409.6) | 365.6 (364.7–366.9) |
-| triangle-q16 | 374.5 (344.0–405.0) | 319.3 (314.8–332.8) | 313.6 (309.5–322.8) | 288.1 (286.7–290.0) |
-| shapes | 307.0 (279.0–333.0) | 243.8 (236.4–255.6) | 230.0 (228.5–233.6) | 204.4 (203.4–205.5) |
-| shapes-q16 | 283.0 (270.0–308.0) | 220.9 (215.2–234.6) | 206.8 (205.2–209.9) | 181.5 (181.0–182.3) |
-| logo-grid | 1491.5 (1416.0–1526.0) | 741.9 (694.6–787.8) | 636.3 (626.5–666.7) | 581.6 (577.9–583.0) |
-| logo-grid-q16 | 1340.5 (1314.0–1391.0) | 594.6 (575.2–624.4) | 483.9 (474.1–518.4) | 421.5 (419.9–423.5) |
-| pixels | 625.5 (519.0–653.0) | 542.8 (489.6–583.2) | 517.2 (503.9–536.9) | 469.1 (466.7–472.7) |
-| pixels-q16 | 440.5 (426.0–522.0) | 385.1 (364.8–430.2) | 364.5 (338.6–392.5) | 327.9 (323.4–330.6) |
-| pixels-palette | 259.0 (82.0–335.0) | 216.9 (207.8–244.8) | 203.8 (182.5–221.1) | 160.7 (159.6–162.1) |
-| pixels5-palette | 196.5 (82.0–226.0) | 130.6 (117.8–147.2) | 114.3 (103.3–129.5) | 93.7 (92.8–95.1) |
-| logo-shapes | 1188.5 (1172.0–1202.0) | 446.0 (437.2–450.2) | 343.6 (338.0–348.0) | 276.1 (275.9–278.0) |
-| logo-shapes-q16 | 1168.0 (1166.0–1181.0) | 425.6 (420.0–428.0) | 320.2 (317.5–323.1) | 251.6 (250.3–252.5) |
-| shapes2 | 173.5 (157.0–184.0) | 108.1 (98.2–109.6) | 95.9 (92.1–99.9) | 88.0 (87.7–88.5) |
-| shapes2-q16 | 165.5 (154.0–176.0) | 100.6 (92.6–103.4) | 88.3 (84.2–91.8) | 79.8 (79.5–80.5) |
-| shapes3 | 190.5 (165.0–202.0) | 128.8 (121.0–132.4) | 118.5 (116.4–124.8) | 109.2 (108.9–109.8) |
-| shapes3-q16 | 183.5 (156.0–192.0) | 119.0 (112.2–122.6) | 108.4 (105.5–113.8) | 98.6 (98.3–99.3) |
-| shapes4 | 225.5 (202.0–231.0) | 155.0 (143.8–160.2) | 146.1 (140.6–149.8) | 129.5 (129.4–130.6) |
-| shapes4-q16 | 213.5 (197.0–219.0) | 142.0 (133.0–147.4) | 132.7 (127.5–135.7) | 116.4 (116.2–117.2) |
-| shapes6 | 270.0 (243.0–287.0) | 195.6 (188.2–203.8) | 186.8 (182.9–195.2) | 166.0 (165.7–166.8) |
-| shapes6-q16 | 253.5 (227.0–267.0) | 178.4 (172.6–188.0) | 170.1 (163.6–177.0) | 148.2 (147.8–148.7) |
-| primitive3-blur | 233.0 (218.0–240.0) | 153.6 (140.8–158.0) | 140.2 (138.5–141.8) | 123.6 (123.1–124.5) |
-| primitive3-blur-q16 | 224.5 (206.0–234.0) | 145.8 (133.4–150.0) | 130.9 (128.3–133.0) | 114.3 (113.7–115.0) |
-| primitive3 | 198.5 (182.0–205.0) | 140.6 (128.2–144.8) | 130.0 (128.7–132.1) | 116.8 (115.8–118.0) |
-| primitive3-q16 | 188.5 (173.0–199.0) | 133.2 (120.8–138.0) | 121.3 (119.0–123.3) | 108.1 (107.4–108.8) |
-| primitive4-blur | 282.0 (259.0–294.0) | 182.9 (167.8–193.2) | 166.8 (162.4–170.7) | 149.0 (148.3–150.1) |
-| primitive4-blur-q16 | 268.5 (249.0–292.0) | 173.2 (157.2–181.4) | 156.3 (150.8–159.5) | 137.4 (136.6–138.5) |
-| primitive4 | 244.0 (225.0–261.0) | 170.4 (155.2–180.2) | 156.6 (152.7–160.5) | 141.7 (141.2–143.2) |
-| primitive4-q16 | 230.5 (215.0–259.0) | 161.3 (145.0–168.4) | 146.7 (141.8–149.1) | 130.9 (130.2–131.8) |
-| primitive6-blur | 331.0 (321.0–342.0) | 229.2 (221.6–244.2) | 220.1 (210.6–227.7) | 196.1 (195.6–197.0) |
-| primitive6-blur-q16 | 319.5 (307.0–328.0) | 214.9 (207.4–229.0) | 205.0 (197.1–210.9) | 180.7 (180.3–181.2) |
-| primitive6 | 297.0 (288.0–308.0) | 216.4 (208.8–231.6) | 210.8 (201.4–217.6) | 189.2 (188.9–190.2) |
-| primitive6-q16 | 285.0 (274.0–293.0) | 203.2 (195.0–216.6) | 196.7 (188.3–201.6) | 174.5 (173.8–174.7) |
-| pixels3-blur | 215.0 (203.0–255.0) | 137.4 (115.8–159.8) | 129.4 (111.3–138.2) | 114.6 (113.3–116.4) |
-| pixels3-blur-q16 | 197.0 (184.0–240.0) | 117.8 (98.0–134.6) | 105.6 (88.4–112.7) | 89.6 (88.8–91.0) |
-| pixels3 | 166.0 (154.0–211.0) | 119.8 (98.2–142.6) | 115.7 (97.0–123.8) | 104.8 (103.8–106.6) |
-| pixels3-q16 | 155.0 (140.0–196.0) | 101.8 (82.2–119.4) | 94.7 (77.0–100.8) | 82.3 (81.8–84.0) |
-| pixels4-blur | 303.0 (287.0–310.0) | 209.5 (190.8–230.2) | 195.8 (177.4–207.6) | 170.9 (167.7–172.9) |
-| pixels4-blur-q16 | 264.0 (248.0–279.0) | 169.1 (155.4–187.4) | 152.0 (135.5–166.8) | 127.9 (126.4–129.4) |
-| pixels4 | 256.0 (245.0–265.0) | 191.8 (173.4–212.8) | 180.3 (164.0–193.0) | 159.2 (157.2–160.8) |
-| pixels4-q16 | 220.0 (203.0–235.0) | 154.5 (140.6–171.8) | 141.0 (124.7–155.2) | 120.2 (119.0–122.2) |
-| pixels5-blur | 394.5 (362.0–405.0) | 291.9 (273.0–306.8) | 276.0 (261.7–284.1) | 241.8 (238.0–242.8) |
-| pixels5-blur-q16 | 327.0 (300.0–343.0) | 227.4 (211.4–244.6) | 207.1 (190.4–220.0) | 176.7 (174.8–177.2) |
-| pixels5 | 347.5 (318.0–358.0) | 274.3 (255.4–289.4) | 262.5 (247.5–270.3) | 232.6 (228.9–233.6) |
-| pixels5-q16 | 282.0 (254.0–297.0) | 211.7 (196.2–229.2) | 195.9 (179.5–208.8) | 168.2 (166.5–169.0) |
-| shapes8-blur-q16 | 313.5 (303.0–340.0) | 228.3 (221.0–241.0) | 210.2 (208.3–212.5) | 183.1 (182.6–183.7) |
+| sqip-default | 337.0 (300.0–350.0) | 236.9 (224.0–241.8) | 220.7 (214.3–226.1) | 204.4 (204.0–205.0) |
+| sqip-default-q16 | 306.5 (280.0–311.0) | 209.2 (201.6–214.2) | 191.8 (188.4–196.9) | 179.2 (178.8–179.6) |
+| primitive-noblur | 256.5 (222.0–270.0) | 206.8 (194.4–212.2) | 201.4 (194.5–206.9) | 182.5 (182.2–183.2) |
+| primitive-noblur-q16 | 229.5 (202.0–234.0) | 179.7 (172.2–185.6) | 173.3 (168.9–178.7) | 158.3 (158.0–159.0) |
+| triangle | 358.5 (322.0–378.0) | 266.3 (262.6–270.0) | 243.2 (236.7–245.1) | 217.1 (216.7–217.6) |
+| triangle-q16 | 275.0 (268.0–290.0) | 236.6 (194.0–239.8) | 199.0 (176.3–217.0) | 175.5 (175.0–176.0) |
+| shapes | 264.0 (244.0–271.0) | 208.3 (205.8–216.4) | 203.1 (201.7–204.4) | 186.1 (185.9–186.8) |
+| shapes-q16 | 222.5 (201.0–229.0) | 177.3 (171.8–185.0) | 170.5 (166.9–172.3) | 156.9 (156.7–157.5) |
+| logo-grid | 982.5 (911.0–1025.0) | 648.7 (596.4–700.2) | 596.2 (587.2–630.6) | 538.5 (537.9–539.0) |
+| logo-grid-q16 | 806.5 (780.0–881.0) | 478.1 (451.4–513.6) | 425.8 (418.0–468.0) | 384.7 (384.4–385.3) |
+| pixels | 604.0 (522.0–636.0) | 520.7 (480.6–562.8) | 487.3 (479.1–514.0) | 441.2 (440.8–442.0) |
+| pixels-q16 | 415.0 (408.0–504.0) | 352.4 (336.8–400.6) | 332.7 (320.2–357.2) | 304.6 (304.2–305.1) |
+| pixels-palette | 256.5 (81.0–323.0) | 216.2 (208.4–246.2) | 192.0 (174.5–207.2) | 152.3 (152.0–152.8) |
+| pixels5-palette | 192.0 (80.0–221.0) | 130.2 (116.0–145.6) | 114.1 (104.2–127.0) | 89.4 (89.0–89.9) |
+| logo-shapes | 704.0 (663.0–713.0) | 346.2 (340.0–352.4) | 283.1 (280.1–287.9) | 235.1 (234.8–235.7) |
+| logo-shapes-q16 | 681.0 (657.0–691.0) | 323.6 (319.0–330.2) | 258.5 (255.7–263.4) | 211.1 (210.7–211.6) |
+| shapes2 | 137.5 (121.0–147.0) | 90.9 (83.2–94.6) | 82.5 (78.2–86.9) | 76.0 (75.5–76.7) |
+| shapes2-q16 | 124.5 (102.0–140.0) | 81.1 (72.4–85.6) | 72.3 (68.9–76.9) | 66.4 (65.8–66.7) |
+| shapes3 | 160.5 (144.0–161.0) | 113.1 (105.4–115.2) | 104.3 (102.7–106.8) | 99.2 (98.3–99.6) |
+| shapes3-q16 | 138.0 (117.0–151.0) | 98.6 (92.6–100.0) | 89.7 (88.4–93.0) | 85.3 (84.3–85.6) |
+| shapes4 | 178.0 (167.0–188.0) | 132.9 (122.4–138.0) | 123.9 (123.4–128.9) | 119.1 (118.6–119.5) |
+| shapes4-q16 | 154.5 (141.0–162.0) | 112.6 (104.2–119.2) | 106.1 (103.1–108.0) | 100.7 (100.0–101.8) |
+| shapes6 | 219.0 (203.0–224.0) | 171.4 (166.4–176.8) | 165.0 (163.8–168.1) | 153.2 (153.0–153.7) |
+| shapes6-q16 | 188.0 (163.0–191.0) | 146.3 (141.2–150.8) | 139.6 (136.7–140.4) | 130.3 (129.9–130.6) |
+| primitive3-blur | 220.0 (207.0–228.0) | 130.0 (126.6–139.8) | 115.3 (113.4–121.4) | 105.7 (105.1–107.0) |
+| primitive3-blur-q16 | 200.5 (196.0–212.0) | 118.0 (115.6–127.0) | 102.1 (101.1–108.5) | 92.8 (92.1–93.8) |
+| primitive3 | 140.0 (129.0–147.0) | 100.4 (97.0–110.6) | 95.5 (93.3–101.9) | 93.6 (92.9–94.6) |
+| primitive3-q16 | 119.0 (116.0–133.0) | 89.2 (86.6–97.8) | 83.1 (82.2–89.5) | 80.9 (80.2–81.6) |
+| primitive4-blur | 239.5 (225.0–249.0) | 148.4 (145.6–157.6) | 134.2 (131.5–139.4) | 124.3 (123.0–125.1) |
+| primitive4-blur-q16 | 217.0 (213.0–231.0) | 134.4 (132.4–139.8) | 118.3 (117.3–122.1) | 108.3 (107.2–109.0) |
+| primitive4 | 159.5 (147.0–169.0) | 118.7 (116.4–127.8) | 115.1 (111.7–119.8) | 109.6 (109.2–110.2) |
+| primitive4-q16 | 136.5 (133.0–152.0) | 105.7 (102.8–110.4) | 99.2 (97.8–102.6) | 96.2 (95.8–96.7) |
+| primitive6-blur | 289.5 (265.0–294.0) | 192.1 (182.2–195.4) | 174.9 (172.0–181.4) | 164.4 (163.6–165.2) |
+| primitive6-blur-q16 | 262.0 (253.0–266.0) | 172.5 (167.8–175.2) | 154.1 (152.2–158.9) | 142.5 (141.6–143.4) |
+| primitive6 | 209.5 (188.0–215.0) | 162.7 (152.6–166.2) | 156.1 (152.9–162.3) | 144.2 (143.8–144.8) |
+| primitive6-q16 | 182.5 (172.0–187.0) | 143.4 (138.4–145.8) | 134.6 (133.5–139.8) | 125.3 (124.9–125.8) |
+| pixels3-blur | 255.0 (244.0–296.0) | 152.1 (131.4–171.4) | 137.4 (119.4–144.1) | 120.0 (118.0–120.8) |
+| pixels3-blur-q16 | 223.5 (222.0–254.0) | 122.9 (105.8–143.6) | 106.2 (90.9–115.5) | 89.7 (88.2–90.9) |
+| pixels3 | 162.0 (152.0–207.0) | 117.6 (96.4–137.2) | 113.7 (95.6–120.3) | 101.1 (100.7–101.5) |
+| pixels3-q16 | 133.5 (132.0–164.0) | 90.8 (72.8–111.8) | 85.5 (69.7–93.7) | 75.3 (75.0–75.8) |
+| pixels4-blur | 346.5 (330.0–360.0) | 226.1 (204.8–241.4) | 200.6 (187.6–213.8) | 175.4 (175.2–175.9) |
+| pixels4-blur-q16 | 284.0 (282.0–307.0) | 172.4 (160.0–188.8) | 148.8 (136.8–164.0) | 131.2 (129.0–134.7) |
+| pixels4 | 255.0 (239.0–268.0) | 191.5 (170.6–206.2) | 177.0 (167.0–185.8) | 150.0 (149.6–150.6) |
+| pixels4-q16 | 195.0 (193.0–218.0) | 140.8 (127.8–157.0) | 128.5 (116.5–143.1) | 108.7 (108.3–109.2) |
+| pixels5-blur | 426.0 (405.0–442.0) | 304.4 (287.0–315.4) | 273.9 (265.6–277.9) | 237.9 (237.6–238.6) |
+| pixels5-blur-q16 | 342.5 (332.0–359.0) | 228.1 (202.8–234.0) | 201.2 (188.7–212.9) | 173.5 (173.2–174.1) |
+| pixels5 | 331.0 (315.0–349.0) | 269.2 (253.2–285.0) | 243.8 (235.4–247.6) | 215.1 (214.8–215.8) |
+| pixels5-q16 | 252.5 (242.0–270.0) | 195.4 (171.4–202.0) | 175.5 (167.8–180.5) | 150.6 (150.3–151.3) |
+| shapes8-blur-q16 | 303.0 (281.0–308.0) | 202.9 (199.0–211.2) | 187.3 (183.1–189.6) | 173.4 (172.5–173.7) |
 
 ## Bytes per image by N, raw, spread, best embedding
 
@@ -877,289 +877,289 @@ Front = no cheaper method of the same family is as similar. Plot: `curve.svg`.
 | lqip-32-avif | 631.0 (543.0–823.0) | 662.6 (632.6–680.6) | 668.4 (639.8–678.2) | 664.0 (664.0–664.0) |
 | lqip-32-png | 2292.0 (1422.0–3014.0) | 2189.6 (1855.6–2350.0) | 2217.4 (2025.2–2337.2) | 2208.6 (2208.6–2208.6) |
 | blurhash | 2078.0 (2078.0–2078.0) | 478.8 (478.8–478.8) | 278.9 (278.9–278.9) | 159.0 (159.0–159.0) |
-| sqip-default | 819.0 (782.0–830.0) | 816.2 (790.6–854.6) | 816.5 (800.2–833.2) | 818.8 (818.8–818.8) |
-| sqip-default-q16 | 787.0 (755.0–814.0) | 787.1 (760.6–830.0) | 787.4 (770.8–805.9) | 789.3 (789.3–789.3) |
-| primitive-noblur | 725.0 (688.0–736.0) | 722.2 (696.6–760.6) | 724.5 (708.2–741.2) | 729.2 (729.2–729.2) |
-| primitive-noblur-q16 | 696.0 (664.0–723.0) | 696.1 (669.6–739.0) | 698.4 (681.8–716.9) | 702.7 (702.7–702.7) |
-| triangle | 1407.5 (1373.0–1446.0) | 1389.7 (1379.4–1409.8) | 1396.6 (1382.1–1406.1) | 1394.2 (1394.2–1394.2) |
-| triangle-q16 | 906.0 (879.0–958.0) | 927.4 (910.4–932.0) | 932.2 (920.0–937.6) | 940.2 (940.2–940.2) |
-| shapes | 610.0 (562.0–733.0) | 640.3 (624.2–691.0) | 653.3 (645.5–669.1) | 661.8 (661.8–661.8) |
-| shapes-q16 | 583.0 (538.0–706.0) | 614.2 (588.4–665.2) | 624.9 (615.0–640.4) | 632.0 (632.0–632.0) |
-| logo-grid | 5108.0 (4981.0–5153.0) | 3836.3 (3751.2–4141.6) | 3696.7 (3639.4–3883.0) | 3678.9 (3678.9–3678.9) |
-| logo-grid-q16 | 4976.0 (4873.0–5024.0) | 3710.9 (3631.2–4005.4) | 3571.5 (3509.2–3744.1) | 3543.8 (3543.8–3543.8) |
-| pixels | 2291.5 (2271.0–2350.0) | 2275.1 (2233.0–2480.4) | 2318.2 (2250.5–2435.0) | 2354.2 (2354.2–2354.2) |
-| pixels-q16 | 1858.0 (1635.0–2103.0) | 1954.1 (1843.6–2108.6) | 1942.7 (1868.4–2105.2) | 2004.0 (2004.0–2004.0) |
-| pixels-palette | 667.5 (136.0–1036.0) | 922.7 (776.6–999.6) | 871.2 (692.7–1104.8) | 826.7 (826.7–826.7) |
-| pixels5-palette | 448.5 (136.0–578.0) | 523.2 (402.4–575.0) | 514.5 (398.1–564.4) | 477.5 (477.5–477.5) |
-| logo-shapes | 2534.0 (2492.0–2540.0) | 1307.5 (1298.4–1313.2) | 1145.1 (1142.1–1146.8) | 1046.6 (1046.6–1046.6) |
-| logo-shapes-q16 | 2507.0 (2468.0–2513.0) | 1281.4 (1270.4–1286.4) | 1118.2 (1115.1–1120.4) | 1019.9 (1019.9–1019.9) |
-| shapes2 | 282.0 (258.0–304.0) | 262.1 (254.0–276.8) | 260.4 (251.4–267.3) | 257.5 (257.5–257.5) |
-| shapes2-q16 | 273.0 (252.0–295.0) | 252.3 (243.2–267.8) | 251.1 (241.2–258.3) | 248.1 (248.1–248.1) |
-| shapes3 | 332.5 (285.0–384.0) | 316.5 (304.6–334.6) | 322.2 (303.8–337.4) | 321.4 (321.4–321.4) |
-| shapes3-q16 | 322.0 (273.0–372.0) | 303.6 (291.4–322.6) | 309.9 (291.2–325.7) | 309.1 (309.1–309.1) |
-| shapes4 | 402.0 (335.0–420.0) | 381.6 (357.4–396.4) | 383.5 (372.8–396.7) | 386.9 (386.9–386.9) |
-| shapes4-q16 | 387.0 (326.0–405.0) | 363.6 (334.6–381.4) | 367.2 (353.9–381.7) | 370.4 (370.4–370.4) |
-| shapes6 | 520.5 (466.0–603.0) | 506.8 (490.6–538.6) | 514.5 (503.4–537.8) | 522.4 (522.4–522.4) |
-| shapes6-q16 | 501.0 (448.0–582.0) | 481.6 (466.4–518.2) | 492.0 (480.6–517.4) | 501.0 (501.0–501.0) |
-| primitive3-blur | 451.0 (425.0–498.0) | 464.3 (454.2–477.0) | 465.5 (456.9–473.6) | 462.6 (462.6–462.6) |
-| primitive3-blur-q16 | 439.0 (410.0–489.0) | 449.0 (439.6–462.8) | 450.9 (442.4–458.0) | 448.0 (448.0–448.0) |
-| primitive3 | 357.0 (331.0–404.0) | 370.3 (360.2–383.0) | 373.5 (364.9–381.6) | 373.0 (373.0–373.0) |
-| primitive3-q16 | 348.0 (319.0–398.0) | 358.0 (348.6–371.8) | 361.9 (353.4–369.0) | 361.4 (361.4–361.4) |
-| primitive4-blur | 538.0 (523.0–585.0) | 542.7 (520.8–546.6) | 536.8 (529.3–544.7) | 542.6 (542.6–542.6) |
-| primitive4-blur-q16 | 526.0 (508.0–567.0) | 524.1 (503.8–530.6) | 519.5 (511.5–529.3) | 525.4 (525.4–525.4) |
-| primitive4 | 444.0 (429.0–491.0) | 448.7 (426.8–452.6) | 444.8 (437.3–452.7) | 453.0 (453.0–453.0) |
-| primitive4-q16 | 435.0 (417.0–476.0) | 433.1 (412.8–439.6) | 430.5 (422.5–440.3) | 438.8 (438.8–438.8) |
-| primitive6-blur | 660.5 (630.0–702.0) | 663.0 (653.8–705.0) | 682.3 (651.9–691.9) | 675.5 (675.5–675.5) |
-| primitive6-blur-q16 | 639.5 (609.0–690.0) | 635.2 (631.6–680.4) | 658.2 (626.7–669.3) | 651.5 (651.5–651.5) |
-| primitive6 | 566.5 (536.0–608.0) | 569.0 (559.8–611.0) | 590.3 (559.9–599.9) | 585.9 (585.9–585.9) |
-| primitive6-q16 | 548.5 (518.0–599.0) | 544.2 (540.6–589.4) | 569.2 (537.7–580.3) | 564.9 (564.9–564.9) |
-| pixels3-blur | 497.0 (482.0–685.0) | 541.3 (491.6–583.2) | 544.3 (501.1–553.2) | 539.4 (539.4–539.4) |
-| pixels3-blur-q16 | 467.5 (453.0–638.0) | 497.2 (436.0–540.0) | 496.5 (465.3–513.8) | 496.1 (496.1–496.1) |
-| pixels3 | 403.0 (388.0–591.0) | 447.3 (397.6–489.2) | 452.3 (409.1–461.2) | 449.8 (449.8–449.8) |
-| pixels3-q16 | 376.5 (362.0–547.0) | 406.2 (345.0–449.0) | 407.5 (376.3–424.8) | 409.5 (409.5–409.5) |
-| pixels4-blur | 798.5 (733.0–830.0) | 802.4 (778.8–832.0) | 798.2 (776.7–820.0) | 792.8 (792.8–792.8) |
-| pixels4-blur-q16 | 728.0 (670.0–761.0) | 721.4 (701.0–750.4) | 707.6 (680.1–734.5) | 706.0 (706.0–706.0) |
-| pixels4 | 704.5 (639.0–736.0) | 708.4 (684.8–738.0) | 706.2 (684.7–728.0) | 703.2 (703.2–703.2) |
-| pixels4-q16 | 637.0 (579.0–670.0) | 630.4 (610.0–659.4) | 618.6 (591.1–645.5) | 619.4 (619.4–619.4) |
-| pixels5-blur | 1140.5 (1109.0–1213.0) | 1140.8 (1080.6–1193.8) | 1134.9 (1096.7–1156.8) | 1130.9 (1130.9–1130.9) |
-| pixels5-blur-q16 | 987.5 (957.0–1046.0) | 1024.2 (968.8–1077.6) | 997.1 (961.2–1040.2) | 1006.0 (1006.0–1006.0) |
-| pixels5 | 1046.5 (1015.0–1119.0) | 1046.8 (986.6–1099.8) | 1042.9 (1004.7–1064.8) | 1041.3 (1041.3–1041.3) |
-| pixels5-q16 | 896.5 (866.0–955.0) | 933.2 (877.8–986.6) | 908.1 (872.2–951.2) | 919.4 (919.4–919.4) |
-| shapes8-blur-q16 | 639.0 (594.0–762.0) | 670.2 (644.4–721.2) | 680.9 (671.0–696.4) | 685.0 (685.0–685.0) |
+| sqip-default | 817.5 (809.0–833.0) | 746.0 (718.0–763.0) | 732.5 (717.4–738.7) | 721.7 (721.7–721.7) |
+| sqip-default-q16 | 666.5 (656.0–675.0) | 597.4 (585.0–603.4) | 581.1 (571.4–584.6) | 570.0 (570.0–570.0) |
+| primitive-noblur | 646.5 (638.0–662.0) | 633.6 (605.6–650.6) | 638.8 (623.7–645.0) | 639.2 (639.2–639.2) |
+| primitive-noblur-q16 | 498.5 (488.0–507.0) | 488.0 (475.6–494.0) | 490.4 (480.7–493.9) | 490.5 (490.5–490.5) |
+| triangle | 972.0 (962.0–982.0) | 972.0 (968.6–982.8) | 974.0 (972.2–980.2) | 974.1 (974.1–974.1) |
+| triangle-q16 | 750.5 (741.0–768.0) | 767.8 (738.8–779.4) | 755.3 (737.1–774.7) | 754.0 (754.0–754.0) |
+| shapes | 560.5 (523.0–593.0) | 569.3 (556.6–604.8) | 578.9 (574.7–586.4) | 582.8 (582.8–582.8) |
+| shapes-q16 | 441.0 (431.0–464.0) | 447.1 (439.0–456.6) | 449.5 (448.1–452.0) | 449.7 (449.7–449.7) |
+| logo-grid | 4336.0 (4130.0–4398.0) | 3790.2 (3662.0–4071.0) | 3713.9 (3654.2–3934.7) | 3769.1 (3769.1–3769.1) |
+| logo-grid-q16 | 4143.0 (3900.0–4254.0) | 3581.6 (3448.6–3840.6) | 3506.3 (3473.3–3736.5) | 3580.2 (3580.2–3580.2) |
+| pixels | 2241.5 (2220.0–2298.0) | 2224.9 (2183.6–2426.0) | 2267.4 (2199.9–2380.9) | 2301.6 (2301.6–2301.6) |
+| pixels-q16 | 1657.0 (1521.0–2052.0) | 1815.8 (1682.4–1943.2) | 1820.5 (1757.6–1981.2) | 1884.3 (1884.3–1884.3) |
+| pixels-palette | 652.5 (135.0–1016.0) | 903.7 (761.0–979.6) | 852.6 (678.5–1082.1) | 809.5 (809.5–809.5) |
+| pixels5-palette | 440.0 (135.0–573.0) | 513.5 (395.0–564.4) | 504.7 (391.1–554.1) | 468.4 (468.4–468.4) |
+| logo-shapes | 1502.5 (1462.0–1510.0) | 1012.7 (1000.4–1016.2) | 940.2 (934.0–941.7) | 897.8 (897.8–897.8) |
+| logo-shapes-q16 | 1475.5 (1443.0–1483.0) | 986.1 (971.6–989.2) | 914.0 (907.0–915.0) | 871.1 (871.1–871.1) |
+| shapes2 | 237.0 (224.0–248.0) | 235.1 (227.8–239.4) | 233.3 (232.4–237.8) | 232.0 (232.0–232.0) |
+| shapes2-q16 | 219.5 (184.0–239.0) | 211.7 (196.6–221.0) | 210.6 (202.3–216.9) | 206.3 (206.3–206.3) |
+| shapes3 | 294.0 (274.0–302.0) | 290.6 (282.0–297.4) | 292.3 (284.0–297.8) | 290.2 (290.2–290.2) |
+| shapes3-q16 | 252.0 (231.0–263.0) | 243.8 (238.2–253.6) | 245.6 (242.5–250.7) | 243.9 (243.9–243.9) |
+| shapes4 | 352.5 (301.0–373.0) | 346.6 (328.0–355.2) | 349.3 (337.5–353.3) | 347.6 (347.6–347.6) |
+| shapes4-q16 | 288.5 (269.0–304.0) | 285.2 (271.2–289.2) | 283.7 (280.4–291.1) | 284.1 (284.1–284.1) |
+| shapes6 | 453.5 (436.0–476.0) | 459.8 (448.0–476.0) | 468.1 (462.8–477.0) | 471.1 (471.1–471.1) |
+| shapes6-q16 | 363.0 (344.0–382.0) | 364.9 (356.2–370.4) | 367.3 (364.4–371.6) | 367.2 (367.2–367.2) |
+| primitive3-blur | 485.5 (474.0–488.0) | 420.8 (413.8–424.4) | 402.1 (401.0–403.5) | 392.0 (392.0–392.0) |
+| primitive3-blur-q16 | 422.5 (422.0–428.0) | 363.2 (360.8–367.4) | 344.1 (342.8–346.4) | 333.1 (333.1–333.1) |
+| primitive3 | 314.5 (303.0–317.0) | 308.4 (301.4–312.0) | 308.4 (307.3–309.8) | 309.5 (309.5–309.5) |
+| primitive3-q16 | 254.5 (254.0–260.0) | 253.8 (251.4–258.0) | 253.4 (252.1–255.7) | 253.6 (253.6–253.6) |
+| primitive4-blur | 554.5 (540.0–556.0) | 487.9 (481.4–493.0) | 470.1 (469.2–473.8) | 460.3 (460.3–460.3) |
+| primitive4-blur-q16 | 471.5 (469.0–477.0) | 413.8 (407.4–418.4) | 393.0 (390.8–396.6) | 381.6 (381.6–381.6) |
+| primitive4 | 383.5 (369.0–385.0) | 375.5 (369.0–380.6) | 376.4 (375.5–380.1) | 377.8 (377.8–377.8) |
+| primitive4-q16 | 303.5 (301.0–309.0) | 304.4 (298.0–309.0) | 302.3 (300.1–305.9) | 302.1 (302.1–302.1) |
+| primitive6-blur | 692.0 (680.0–694.0) | 616.8 (590.6–626.6) | 599.5 (585.4–605.2) | 588.6 (588.6–588.6) |
+| primitive6-blur-q16 | 571.5 (568.0–574.0) | 504.8 (498.2–510.8) | 483.3 (480.0–490.3) | 473.4 (473.4–473.4) |
+| primitive6 | 521.0 (509.0–523.0) | 504.4 (478.2–514.2) | 505.8 (491.7–511.5) | 506.2 (506.2–506.2) |
+| primitive6-q16 | 403.5 (400.0–406.0) | 395.4 (388.8–401.4) | 392.5 (389.3–399.6) | 393.9 (393.9–393.9) |
+| pixels3-blur | 565.0 (550.0–750.0) | 550.2 (501.8–590.8) | 536.3 (494.3–544.5) | 522.6 (522.6–522.6) |
+| pixels3-blur-q16 | 528.5 (503.0–624.0) | 482.0 (434.2–537.2) | 473.6 (450.5–488.3) | 468.0 (468.0–468.0) |
+| pixels3 | 394.0 (379.0–579.0) | 437.8 (389.4–478.4) | 442.6 (400.6–450.8) | 440.2 (440.2–440.2) |
+| pixels3-q16 | 360.5 (335.0–456.0) | 372.6 (324.8–427.8) | 382.9 (359.8–397.6) | 388.6 (388.6–388.6) |
+| pixels4-blur | 859.0 (794.0–887.0) | 805.0 (783.6–833.8) | 785.0 (763.7–805.1) | 770.4 (770.4–770.4) |
+| pixels4-blur-q16 | 735.5 (685.0–818.0) | 684.0 (660.2–720.0) | 667.0 (640.9–691.1) | 661.2 (661.2–661.2) |
+| pixels4 | 688.0 (623.0–716.0) | 692.6 (671.2–721.4) | 691.3 (670.0–711.4) | 687.9 (687.9–687.9) |
+| pixels4-q16 | 567.5 (517.0–650.0) | 574.6 (550.8–610.6) | 576.3 (550.2–600.4) | 581.7 (581.7–581.7) |
+| pixels5-blur | 1191.0 (1157.0–1269.0) | 1134.3 (1077.4–1185.8) | 1111.8 (1074.7–1133.1) | 1099.3 (1099.3–1099.3) |
+| pixels5-blur-q16 | 965.5 (948.0–1094.0) | 961.7 (906.8–1003.0) | 937.1 (915.7–977.2) | 946.9 (946.9–946.9) |
+| pixels5 | 1020.0 (986.0–1098.0) | 1021.9 (965.0–1073.4) | 1018.1 (981.0–1039.4) | 1016.8 (1016.8–1016.8) |
+| pixels5-q16 | 797.5 (780.0–926.0) | 852.3 (797.4–893.6) | 846.4 (825.0–886.5) | 867.4 (867.4–867.4) |
+| shapes8-blur-q16 | 564.0 (554.0–587.0) | 530.1 (505.6–539.2) | 513.1 (503.9–521.8) | 494.8 (494.8–494.8) |
 
 ## Every embedding, N = 25 (br11 / gzip9 bytes per image, median)
 
 | method | embedding | adjacent br11 | adjacent gzip9 | spread br11 | spread gzip9 |
 |---|---|---:|---:|---:|---:|
 | lqip-8-webp | native-img | 54.5 | 60.0 | 59.3 | 77.2 |
-| lqip-8-webp | group-previews | 57.4 | 65.6 | 57.3 | 77.8 |
+| lqip-8-webp | group-previews | 57.4 | 65.2 | 56.4 | 77.3 |
 | lqip-8-jpeg | native-img | 68.6 | 76.8 | 78.5 | 104.7 |
-| lqip-8-jpeg | group-previews | 71.3 | 80.9 | 71.9 | 90.9 |
+| lqip-8-jpeg | group-previews | 70.9 | 80.8 | 71.0 | 91.0 |
 | lqip-8-avif | native-img | 63.7 | 70.1 | 72.4 | 93.7 |
-| lqip-8-avif | group-previews | 66.4 | 75.0 | 65.4 | 87.7 |
+| lqip-8-avif | group-previews | 65.4 | 74.3 | 64.3 | 87.0 |
 | lqip-8-png | native-img | 242.7 | 257.6 | 249.2 | 320.0 |
-| lqip-8-png | group-previews | 244.0 | 262.8 | 241.2 | 292.3 |
+| lqip-8-png | group-previews | 242.8 | 262.1 | 240.8 | 291.5 |
 | lqip-12-webp | native-img | 72.0 | 78.6 | 78.0 | 101.1 |
-| lqip-12-webp | group-previews | 74.5 | 83.8 | 74.2 | 99.4 |
+| lqip-12-webp | group-previews | 74.4 | 83.6 | 73.4 | 99.2 |
 | lqip-12-jpeg | native-img | 94.7 | 104.1 | 105.8 | 135.8 |
-| lqip-12-jpeg | group-previews | 96.0 | 108.1 | 95.8 | 121.5 |
+| lqip-12-jpeg | group-previews | 94.0 | 107.2 | 95.6 | 120.4 |
 | lqip-12-avif | native-img | 94.3 | 103.7 | 103.0 | 135.4 |
-| lqip-12-avif | group-previews | 96.4 | 108.4 | 95.7 | 127.9 |
+| lqip-12-avif | group-previews | 95.2 | 108.0 | 95.3 | 127.5 |
 | lqip-12-png | native-img | 485.9 | 506.2 | 492.9 | 606.3 |
-| lqip-12-png | group-previews | 484.5 | 497.2 | 481.5 | 488.4 |
+| lqip-12-png | group-previews | 483.9 | 496.6 | 481.2 | 487.5 |
 | lqip-16-webp | native-img | 89.4 | 97.9 | 95.0 | 125.6 |
-| lqip-16-webp | group-previews | 91.8 | 103.2 | 90.6 | 122.5 |
+| lqip-16-webp | group-previews | 91.2 | 102.7 | 90.3 | 122.1 |
 | lqip-16-jpeg | native-img | 110.7 | 121.3 | 120.6 | 158.1 |
-| lqip-16-jpeg | group-previews | 111.8 | 124.7 | 111.9 | 141.0 |
+| lqip-16-jpeg | group-previews | 110.8 | 124.1 | 111.1 | 140.4 |
 | lqip-16-avif | native-img | 109.5 | 119.8 | 116.4 | 155.5 |
-| lqip-16-avif | group-previews | 110.7 | 124.5 | 110.5 | 146.1 |
+| lqip-16-avif | group-previews | 109.7 | 123.9 | 109.7 | 145.6 |
 | lqip-16-png | native-img | 759.8 | 785.8 | 769.1 | 923.5 |
-| lqip-16-png | group-previews | 757.1 | 786.8 | 753.8 | 815.4 |
+| lqip-16-png | group-previews | 756.7 | 786.4 | 752.6 | 815.4 |
 | lqip-32-webp | native-img | 213.8 | 229.9 | 218.2 | 283.0 |
-| lqip-32-webp | group-previews | 214.5 | 234.6 | 211.8 | 262.8 |
+| lqip-32-webp | group-previews | 214.5 | 234.5 | 212.1 | 262.9 |
 | lqip-32-jpeg | native-img | 217.4 | 232.1 | 227.4 | 291.1 |
-| lqip-32-jpeg | group-previews | 216.1 | 234.7 | 214.4 | 260.2 |
+| lqip-32-jpeg | group-previews | 214.7 | 234.3 | 213.0 | 259.6 |
 | lqip-32-avif | native-img | 211.5 | 227.8 | 219.2 | 285.1 |
-| lqip-32-avif | group-previews | 211.1 | 232.2 | 208.9 | 260.8 |
+| lqip-32-avif | group-previews | 210.3 | 231.7 | 208.1 | 260.4 |
 | lqip-32-png | native-img | 1555.2 | 1587.4 | 1569.4 | 1789.2 |
-| lqip-32-png | group-previews | 1552.3 | 1571.7 | 1545.3 | 1582.6 |
+| lqip-32-png | group-previews | 1549.0 | 1570.8 | 1545.9 | 1581.8 |
 | blurhash | canvas-js | 67.5 | 79.8 | 70.2 | 90.7 |
-| sqip-default | mini-uri-img | 179.4 | 214.7 | 195.1 | 270.7 |
-| sqip-default | inline-svg-vb | 175.1 | 207.1 | 190.3 | 261.0 |
-| sqip-default | group-previews | 181.6 | 218.5 | 182.8 | 238.7 |
-| sqip-default | hoisted-vb | 175.9 | 207.6 | 190.3 | 261.5 |
-| sqip-default-q16 | mini-uri-img | 162.8 | 197.7 | 178.8 | 250.7 |
-| sqip-default-q16 | inline-svg-vb | 157.2 | 190.3 | 172.4 | 241.0 |
-| sqip-default-q16 | group-previews | 165.2 | 201.6 | 167.7 | 219.8 |
-| sqip-default-q16 | hoisted-vb | 158.1 | 190.8 | 173.3 | 241.4 |
-| primitive-noblur | mini-uri-img | 174.9 | 206.1 | 188.2 | 260.6 |
-| primitive-noblur | inline-svg-vb | 170.9 | 200.6 | 184.3 | 252.6 |
-| primitive-noblur | group-previews | 176.4 | 210.6 | 178.2 | 231.0 |
-| primitive-noblur | hoisted-vb | 170.9 | 200.6 | 184.3 | 252.6 |
-| primitive-noblur-q16 | mini-uri-img | 158.6 | 190.2 | 173.2 | 241.4 |
-| primitive-noblur-q16 | inline-svg-vb | 153.6 | 184.7 | 166.8 | 233.1 |
-| primitive-noblur-q16 | group-previews | 160.5 | 194.6 | 163.3 | 212.9 |
-| primitive-noblur-q16 | hoisted-vb | 153.6 | 184.7 | 166.8 | 233.1 |
-| triangle | mini-uri-img | 275.0 | 347.2 | 295.9 | 417.0 |
-| triangle | inline-svg-vb | 265.9 | 329.5 | 286.7 | 398.3 |
-| triangle | group-previews | 268.1 | 344.4 | 274.1 | 363.9 |
-| triangle | hoisted-vb | 265.9 | 329.5 | 286.7 | 398.3 |
-| triangle-q16 | mini-uri-img | 208.0 | 258.1 | 224.3 | 318.1 |
-| triangle-q16 | inline-svg-vb | 199.8 | 250.0 | 216.8 | 305.6 |
-| triangle-q16 | group-previews | 210.0 | 263.9 | 211.9 | 283.5 |
-| triangle-q16 | hoisted-vb | 199.8 | 250.0 | 216.8 | 305.6 |
-| shapes | mini-uri-img | 147.8 | 171.2 | 160.4 | 222.6 |
-| shapes | inline-svg-vb | 152.6 | 176.3 | 162.7 | 227.1 |
-| shapes | group-previews | 148.5 | 176.2 | 150.5 | 198.5 |
-| shapes | hoisted-vb | 152.6 | 176.3 | 162.7 | 227.1 |
-| shapes-q16 | mini-uri-img | 129.2 | 152.6 | 142.5 | 199.3 |
-| shapes-q16 | inline-svg-vb | 132.9 | 157.8 | 145.0 | 203.5 |
-| shapes-q16 | group-previews | 131.4 | 157.7 | 133.0 | 176.4 |
-| shapes-q16 | hoisted-vb | 132.9 | 157.8 | 145.0 | 203.5 |
-| logo-grid | mini-uri-img | 336.0 | 528.6 | 372.2 | 625.5 |
-| logo-grid | inline-svg-vb | 332.5 | 507.3 | 357.5 | 600.9 |
-| logo-grid | group-previews | 338.8 | 519.0 | 344.9 | 545.1 |
-| logo-grid | hoisted-vb | 282.1 | 431.8 | 302.5 | 533.8 |
-| logo-grid-q16 | mini-uri-img | 236.8 | 400.5 | 274.9 | 475.2 |
-| logo-grid-q16 | inline-svg-vb | 235.3 | 380.2 | 262.9 | 456.2 |
-| logo-grid-q16 | group-previews | 241.5 | 393.9 | 251.7 | 426.8 |
-| logo-grid-q16 | hoisted-vb | 191.5 | 326.7 | 211.3 | 406.1 |
-| pixels | mini-uri-img | 277.6 | 421.3 | 295.5 | 511.2 |
-| pixels | inline-svg-vb | 274.5 | 410.6 | 292.1 | 503.3 |
-| pixels | group-previews | 279.8 | 421.6 | 280.9 | 446.8 |
-| pixels | hoisted-vb | 274.5 | 410.6 | 292.1 | 503.3 |
-| pixels-q16 | mini-uri-img | 206.6 | 297.4 | 225.3 | 364.3 |
-| pixels-q16 | inline-svg-vb | 201.8 | 287.7 | 219.8 | 354.2 |
-| pixels-q16 | group-previews | 205.3 | 299.0 | 205.0 | 319.5 |
-| pixels-q16 | hoisted-vb | 201.8 | 287.7 | 219.8 | 354.2 |
-| pixels-palette | mini-uri-img | 120.3 | 143.6 | 139.0 | 187.0 |
-| pixels-palette | inline-svg-vb | 116.2 | 138.1 | 133.6 | 177.3 |
-| pixels-palette | group-previews | 122.2 | 146.4 | 122.2 | 158.4 |
-| pixels-palette | hoisted-vb | 116.2 | 138.1 | 133.6 | 177.3 |
-| pixels5-palette | mini-uri-img | 66.5 | 78.0 | 79.6 | 107.0 |
-| pixels5-palette | inline-svg-vb | 62.5 | 73.7 | 74.9 | 99.9 |
-| pixels5-palette | group-previews | 70.4 | 82.3 | 72.1 | 91.7 |
-| pixels5-palette | hoisted-vb | 62.5 | 73.7 | 74.9 | 99.9 |
-| logo-shapes | mini-uri-img | 203.2 | 266.6 | 221.7 | 332.4 |
-| logo-shapes | inline-svg-vb | 193.6 | 253.8 | 214.8 | 316.8 |
-| logo-shapes | group-previews | 201.3 | 270.0 | 204.1 | 293.0 |
-| logo-shapes | hoisted-vb | 179.7 | 219.3 | 197.4 | 269.8 |
-| logo-shapes-q16 | mini-uri-img | 185.9 | 248.0 | 207.7 | 309.2 |
-| logo-shapes-q16 | inline-svg-vb | 175.0 | 233.6 | 197.6 | 293.8 |
-| logo-shapes-q16 | group-previews | 184.5 | 250.9 | 189.6 | 272.1 |
-| logo-shapes-q16 | hoisted-vb | 160.9 | 200.1 | 179.9 | 246.2 |
-| shapes2 | mini-uri-img | 58.4 | 67.6 | 66.5 | 91.9 |
-| shapes2 | inline-svg-vb | 56.5 | 65.8 | 63.3 | 88.3 |
-| shapes2 | group-previews | 62.3 | 72.8 | 63.9 | 86.3 |
-| shapes2 | hoisted-vb | 56.5 | 65.8 | 63.3 | 88.3 |
-| shapes2-q16 | mini-uri-img | 51.9 | 61.6 | 59.4 | 84.2 |
-| shapes2-q16 | inline-svg-vb | 49.8 | 59.4 | 56.2 | 80.5 |
-| shapes2-q16 | group-previews | 55.9 | 66.5 | 57.8 | 78.4 |
-| shapes2-q16 | hoisted-vb | 49.8 | 59.4 | 56.2 | 80.5 |
-| shapes3 | mini-uri-img | 73.4 | 85.6 | 81.9 | 115.6 |
-| shapes3 | inline-svg-vb | 73.5 | 84.9 | 79.9 | 113.0 |
-| shapes3 | group-previews | 77.4 | 91.2 | 79.0 | 107.2 |
-| shapes3 | hoisted-vb | 73.5 | 84.9 | 79.9 | 113.0 |
-| shapes3-q16 | mini-uri-img | 65.0 | 77.4 | 73.7 | 105.0 |
-| shapes3-q16 | inline-svg-vb | 63.5 | 76.6 | 71.7 | 102.3 |
-| shapes3-q16 | group-previews | 68.6 | 82.8 | 71.4 | 96.7 |
-| shapes3-q16 | hoisted-vb | 63.5 | 76.6 | 71.7 | 102.3 |
-| shapes4 | mini-uri-img | 88.9 | 103.9 | 99.0 | 138.1 |
-| shapes4 | inline-svg-vb | 88.9 | 103.7 | 97.3 | 136.1 |
-| shapes4 | group-previews | 91.5 | 109.0 | 94.4 | 126.5 |
-| shapes4 | hoisted-vb | 88.9 | 103.7 | 97.3 | 136.1 |
-| shapes4-q16 | mini-uri-img | 78.9 | 93.3 | 89.1 | 124.9 |
-| shapes4-q16 | inline-svg-vb | 78.3 | 93.3 | 85.9 | 122.8 |
-| shapes4-q16 | group-previews | 81.8 | 98.6 | 85.0 | 113.7 |
-| shapes4-q16 | hoisted-vb | 78.3 | 93.3 | 85.9 | 122.8 |
-| shapes6 | mini-uri-img | 118.2 | 136.7 | 129.1 | 180.0 |
-| shapes6 | inline-svg-vb | 118.9 | 137.3 | 129.1 | 179.5 |
-| shapes6 | group-previews | 119.2 | 141.3 | 121.6 | 161.8 |
-| shapes6 | hoisted-vb | 118.9 | 137.3 | 129.1 | 179.5 |
-| shapes6-q16 | mini-uri-img | 103.5 | 122.8 | 114.7 | 161.7 |
-| shapes6-q16 | inline-svg-vb | 103.1 | 123.1 | 113.9 | 161.1 |
-| shapes6-q16 | group-previews | 105.0 | 127.1 | 109.1 | 144.3 |
-| shapes6-q16 | hoisted-vb | 103.1 | 123.1 | 113.9 | 161.1 |
-| primitive3-blur | mini-uri-img | 85.7 | 103.7 | 96.8 | 135.6 |
-| primitive3-blur | inline-svg-vb | 81.9 | 97.1 | 93.2 | 127.8 |
-| primitive3-blur | group-previews | 89.6 | 107.4 | 91.9 | 122.0 |
-| primitive3-blur | hoisted-vb | 82.8 | 97.7 | 93.6 | 128.3 |
-| primitive3-blur-q16 | mini-uri-img | 77.5 | 95.2 | 88.9 | 125.4 |
-| primitive3-blur-q16 | inline-svg-vb | 73.7 | 89.4 | 84.6 | 118.1 |
-| primitive3-blur-q16 | group-previews | 81.8 | 99.3 | 83.9 | 112.5 |
-| primitive3-blur-q16 | hoisted-vb | 74.7 | 89.8 | 85.1 | 118.6 |
-| primitive3 | mini-uri-img | 80.7 | 95.1 | 90.8 | 125.6 |
-| primitive3 | inline-svg-vb | 77.6 | 91.1 | 87.1 | 119.4 |
-| primitive3 | group-previews | 85.5 | 100.3 | 87.3 | 115.0 |
-| primitive3 | hoisted-vb | 77.6 | 91.1 | 87.1 | 119.4 |
-| primitive3-q16 | mini-uri-img | 72.7 | 87.7 | 83.6 | 116.5 |
-| primitive3-q16 | inline-svg-vb | 69.5 | 84.0 | 79.1 | 110.4 |
-| primitive3-q16 | group-previews | 77.7 | 93.1 | 79.9 | 106.4 |
-| primitive3-q16 | hoisted-vb | 69.5 | 84.0 | 79.1 | 110.4 |
-| primitive4-blur | mini-uri-img | 106.0 | 126.5 | 119.2 | 165.2 |
-| primitive4-blur | inline-svg-vb | 102.2 | 120.8 | 113.6 | 156.8 |
-| primitive4-blur | group-previews | 109.0 | 130.5 | 111.6 | 146.9 |
-| primitive4-blur | hoisted-vb | 102.9 | 121.3 | 115.0 | 157.3 |
-| primitive4-blur-q16 | mini-uri-img | 95.8 | 116.5 | 109.2 | 152.6 |
-| primitive4-blur-q16 | inline-svg-vb | 91.8 | 111.1 | 103.5 | 144.7 |
-| primitive4-blur-q16 | group-previews | 99.3 | 120.8 | 102.1 | 135.2 |
-| primitive4-blur-q16 | hoisted-vb | 92.6 | 111.4 | 104.3 | 145.3 |
-| primitive4 | mini-uri-img | 101.7 | 118.6 | 112.8 | 154.7 |
-| primitive4 | inline-svg-vb | 97.1 | 114.1 | 107.9 | 148.6 |
-| primitive4 | group-previews | 104.8 | 123.1 | 106.7 | 139.7 |
-| primitive4 | hoisted-vb | 97.1 | 114.1 | 107.9 | 148.6 |
-| primitive4-q16 | mini-uri-img | 91.4 | 109.6 | 102.9 | 143.0 |
-| primitive4-q16 | inline-svg-vb | 87.4 | 105.2 | 98.3 | 137.1 |
-| primitive4-q16 | group-previews | 95.2 | 114.5 | 97.6 | 128.9 |
-| primitive4-q16 | hoisted-vb | 87.4 | 105.2 | 98.3 | 137.1 |
-| primitive6-blur | mini-uri-img | 142.6 | 169.3 | 157.2 | 217.8 |
-| primitive6-blur | inline-svg-vb | 139.3 | 163.7 | 151.7 | 208.5 |
-| primitive6-blur | group-previews | 145.1 | 173.8 | 146.7 | 193.6 |
-| primitive6-blur | hoisted-vb | 140.1 | 164.2 | 152.1 | 208.9 |
-| primitive6-blur-q16 | mini-uri-img | 129.1 | 155.9 | 142.7 | 201.2 |
-| primitive6-blur-q16 | inline-svg-vb | 125.0 | 150.8 | 138.1 | 192.2 |
-| primitive6-blur-q16 | group-previews | 132.4 | 160.7 | 134.4 | 177.8 |
-| primitive6-blur-q16 | hoisted-vb | 125.7 | 151.4 | 138.6 | 192.5 |
-| primitive6 | mini-uri-img | 138.1 | 161.5 | 150.7 | 207.7 |
-| primitive6 | inline-svg-vb | 134.6 | 157.3 | 146.1 | 200.1 |
-| primitive6 | group-previews | 140.9 | 166.3 | 142.3 | 186.4 |
-| primitive6 | hoisted-vb | 134.6 | 157.3 | 146.1 | 200.1 |
-| primitive6-q16 | mini-uri-img | 125.0 | 149.4 | 137.0 | 191.8 |
-| primitive6-q16 | inline-svg-vb | 120.6 | 144.7 | 133.3 | 184.3 |
-| primitive6-q16 | group-previews | 128.7 | 154.3 | 130.7 | 171.6 |
-| primitive6-q16 | hoisted-vb | 120.6 | 144.7 | 133.3 | 184.3 |
-| pixels3-blur | mini-uri-img | 71.4 | 92.6 | 80.1 | 124.9 |
-| pixels3-blur | inline-svg-vb | 68.1 | 87.4 | 76.6 | 116.5 |
-| pixels3-blur | group-previews | 73.3 | 96.6 | 74.2 | 111.3 |
-| pixels3-blur | hoisted-vb | 68.8 | 87.8 | 76.2 | 117.0 |
-| pixels3-blur-q16 | mini-uri-img | 57.0 | 73.8 | 67.7 | 100.4 |
-| pixels3-blur-q16 | inline-svg-vb | 53.7 | 68.5 | 63.2 | 91.9 |
-| pixels3-blur-q16 | group-previews | 60.1 | 78.1 | 62.4 | 87.5 |
-| pixels3-blur-q16 | hoisted-vb | 54.2 | 68.8 | 62.6 | 92.2 |
-| pixels3 | mini-uri-img | 64.3 | 82.9 | 74.0 | 111.3 |
-| pixels3 | inline-svg-vb | 61.6 | 78.7 | 68.7 | 105.1 |
-| pixels3 | group-previews | 66.5 | 87.8 | 67.8 | 101.9 |
-| pixels3 | hoisted-vb | 61.6 | 78.7 | 68.7 | 105.1 |
-| pixels3-q16 | mini-uri-img | 51.8 | 66.1 | 61.4 | 89.4 |
-| pixels3-q16 | inline-svg-vb | 48.6 | 62.5 | 57.8 | 82.7 |
-| pixels3-q16 | group-previews | 55.5 | 71.7 | 57.4 | 80.8 |
-| pixels3-q16 | hoisted-vb | 48.6 | 62.5 | 57.8 | 82.7 |
-| pixels4-blur | mini-uri-img | 104.9 | 140.2 | 115.2 | 186.5 |
-| pixels4-blur | inline-svg-vb | 101.3 | 134.3 | 110.4 | 178.1 |
-| pixels4-blur | group-previews | 105.1 | 143.9 | 105.0 | 163.9 |
-| pixels4-blur | hoisted-vb | 102.0 | 134.8 | 110.3 | 178.4 |
-| pixels4-blur-q16 | mini-uri-img | 81.9 | 108.6 | 95.8 | 144.9 |
-| pixels4-blur-q16 | inline-svg-vb | 78.6 | 103.6 | 91.0 | 135.3 |
-| pixels4-blur-q16 | group-previews | 85.0 | 112.9 | 85.6 | 124.8 |
-| pixels4-blur-q16 | hoisted-vb | 79.6 | 104.0 | 91.9 | 135.7 |
-| pixels4 | mini-uri-img | 98.0 | 130.2 | 107.4 | 174.0 |
-| pixels4 | inline-svg-vb | 95.3 | 126.4 | 102.8 | 166.5 |
-| pixels4 | group-previews | 98.9 | 135.0 | 98.5 | 154.1 |
-| pixels4 | hoisted-vb | 95.3 | 126.4 | 102.8 | 166.5 |
-| pixels4-q16 | mini-uri-img | 76.9 | 101.1 | 89.4 | 134.6 |
-| pixels4-q16 | inline-svg-vb | 73.8 | 97.6 | 85.7 | 125.1 |
-| pixels4-q16 | group-previews | 80.9 | 106.2 | 81.8 | 117.8 |
-| pixels4-q16 | hoisted-vb | 73.8 | 97.6 | 85.7 | 125.1 |
-| pixels5-blur | mini-uri-img | 144.4 | 202.1 | 156.6 | 264.4 |
-| pixels5-blur | inline-svg-vb | 142.5 | 196.8 | 152.3 | 255.1 |
-| pixels5-blur | group-previews | 142.4 | 206.3 | 142.4 | 231.7 |
-| pixels5-blur | hoisted-vb | 142.9 | 197.3 | 153.0 | 255.4 |
-| pixels5-blur-q16 | mini-uri-img | 111.3 | 153.2 | 125.9 | 198.8 |
-| pixels5-blur-q16 | inline-svg-vb | 107.4 | 146.4 | 121.5 | 189.2 |
-| pixels5-blur-q16 | group-previews | 111.6 | 156.5 | 112.5 | 171.1 |
-| pixels5-blur-q16 | hoisted-vb | 107.8 | 146.9 | 122.5 | 189.5 |
-| pixels5 | mini-uri-img | 138.1 | 192.6 | 149.3 | 251.8 |
-| pixels5 | inline-svg-vb | 135.7 | 187.7 | 145.3 | 243.9 |
-| pixels5 | group-previews | 136.3 | 197.1 | 135.4 | 223.1 |
-| pixels5 | hoisted-vb | 135.7 | 187.7 | 145.3 | 243.9 |
-| pixels5-q16 | mini-uri-img | 106.4 | 145.6 | 120.8 | 189.0 |
-| pixels5-q16 | inline-svg-vb | 102.4 | 139.9 | 115.8 | 180.7 |
-| pixels5-q16 | group-previews | 106.7 | 149.2 | 107.9 | 162.8 |
-| pixels5-q16 | hoisted-vb | 102.4 | 139.9 | 115.8 | 180.7 |
-| shapes8-blur-q16 | mini-uri-img | 130.1 | 154.9 | 145.3 | 202.3 |
-| shapes8-blur-q16 | inline-svg-vb | 134.1 | 158.3 | 146.7 | 205.3 |
-| shapes8-blur-q16 | group-previews | 132.3 | 159.5 | 134.0 | 178.4 |
-| shapes8-blur-q16 | hoisted-vb | 135.3 | 159.5 | 147.6 | 206.2 |
+| sqip-default | mini-uri-img | 143.6 | 172.8 | 155.2 | 226.3 |
+| sqip-default | inline-svg-vb | 137.0 | 164.7 | 148.5 | 214.9 |
+| sqip-default | group-previews | 140.4 | 175.1 | 141.5 | 199.4 |
+| sqip-default | hoisted-vb | 133.5 | 159.1 | 143.7 | 207.7 |
+| sqip-default-q16 | mini-uri-img | 123.6 | 150.9 | 136.9 | 197.4 |
+| sqip-default-q16 | inline-svg-vb | 118.1 | 144.7 | 128.9 | 186.7 |
+| sqip-default-q16 | group-previews | 123.7 | 155.9 | 127.2 | 175.2 |
+| sqip-default-q16 | hoisted-vb | 113.4 | 138.6 | 124.0 | 179.4 |
+| primitive-noblur | mini-uri-img | 127.8 | 152.1 | 136.1 | 201.6 |
+| primitive-noblur | inline-svg-vb | 126.1 | 149.1 | 134.3 | 195.4 |
+| primitive-noblur | group-previews | 125.3 | 155.0 | 126.4 | 178.9 |
+| primitive-noblur | hoisted-vb | 126.1 | 149.1 | 134.3 | 195.4 |
+| primitive-noblur-q16 | mini-uri-img | 107.8 | 132.0 | 117.9 | 172.4 |
+| primitive-noblur-q16 | inline-svg-vb | 106.1 | 128.7 | 115.8 | 167.5 |
+| primitive-noblur-q16 | group-previews | 108.7 | 136.3 | 113.1 | 155.2 |
+| primitive-noblur-q16 | hoisted-vb | 106.1 | 128.7 | 115.8 | 167.5 |
+| triangle | mini-uri-img | 164.3 | 198.2 | 180.5 | 241.7 |
+| triangle | inline-svg-vb | 181.3 | 215.1 | 200.3 | 267.7 |
+| triangle | group-previews | 158.4 | 195.5 | 164.3 | 213.1 |
+| triangle | hoisted-vb | 181.3 | 215.1 | 200.3 | 267.7 |
+| triangle-q16 | mini-uri-img | 129.3 | 153.3 | 144.2 | 191.6 |
+| triangle-q16 | inline-svg-vb | 147.8 | 172.7 | 162.9 | 213.9 |
+| triangle-q16 | group-previews | 129.6 | 157.3 | 133.1 | 172.6 |
+| triangle-q16 | hoisted-vb | 147.8 | 172.7 | 162.9 | 213.9 |
+| shapes | mini-uri-img | 133.6 | 153.9 | 145.2 | 203.0 |
+| shapes | inline-svg-vb | 131.7 | 150.4 | 142.6 | 195.1 |
+| shapes | group-previews | 133.1 | 159.0 | 135.5 | 181.5 |
+| shapes | hoisted-vb | 131.7 | 150.4 | 142.6 | 195.1 |
+| shapes-q16 | mini-uri-img | 112.0 | 132.4 | 123.2 | 171.2 |
+| shapes-q16 | inline-svg-vb | 108.2 | 127.1 | 118.6 | 163.8 |
+| shapes-q16 | group-previews | 112.1 | 136.5 | 116.5 | 154.5 |
+| shapes-q16 | hoisted-vb | 108.2 | 127.1 | 118.6 | 163.8 |
+| logo-grid | mini-uri-img | 323.9 | 489.8 | 350.9 | 590.3 |
+| logo-grid | inline-svg-vb | 318.2 | 479.3 | 341.6 | 583.7 |
+| logo-grid | group-previews | 322.0 | 475.1 | 326.8 | 505.9 |
+| logo-grid | hoisted-vb | 273.9 | 416.1 | 292.8 | 523.7 |
+| logo-grid-q16 | mini-uri-img | 209.6 | 349.5 | 239.5 | 428.2 |
+| logo-grid-q16 | inline-svg-vb | 206.2 | 341.0 | 238.5 | 423.8 |
+| logo-grid-q16 | group-previews | 209.2 | 337.5 | 217.9 | 372.2 |
+| logo-grid-q16 | hoisted-vb | 166.4 | 299.2 | 186.5 | 384.1 |
+| pixels | mini-uri-img | 274.4 | 406.3 | 290.0 | 494.2 |
+| pixels | inline-svg-vb | 275.8 | 406.9 | 293.0 | 498.5 |
+| pixels | group-previews | 267.5 | 396.1 | 272.5 | 424.0 |
+| pixels | hoisted-vb | 275.8 | 406.9 | 293.0 | 498.5 |
+| pixels-q16 | mini-uri-img | 164.5 | 278.7 | 181.8 | 342.8 |
+| pixels-q16 | inline-svg-vb | 191.1 | 270.8 | 207.8 | 333.0 |
+| pixels-q16 | group-previews | 162.0 | 272.4 | 166.5 | 298.4 |
+| pixels-q16 | hoisted-vb | 191.1 | 270.8 | 207.8 | 333.0 |
+| pixels-palette | mini-uri-img | 115.1 | 137.5 | 133.3 | 181.1 |
+| pixels-palette | inline-svg-vb | 118.3 | 138.4 | 135.7 | 178.7 |
+| pixels-palette | group-previews | 113.7 | 137.3 | 114.0 | 150.6 |
+| pixels-palette | hoisted-vb | 118.3 | 138.4 | 135.7 | 178.7 |
+| pixels5-palette | mini-uri-img | 64.2 | 75.4 | 77.9 | 104.0 |
+| pixels5-palette | inline-svg-vb | 64.0 | 74.2 | 75.8 | 100.6 |
+| pixels5-palette | group-previews | 66.0 | 78.4 | 68.0 | 88.0 |
+| pixels5-palette | hoisted-vb | 64.0 | 74.2 | 75.8 | 100.6 |
+| logo-shapes | mini-uri-img | 166.1 | 203.8 | 182.4 | 262.0 |
+| logo-shapes | inline-svg-vb | 190.2 | 229.2 | 207.0 | 293.8 |
+| logo-shapes | group-previews | 164.3 | 207.0 | 166.6 | 227.5 |
+| logo-shapes | hoisted-vb | 176.7 | 208.2 | 191.7 | 265.8 |
+| logo-shapes-q16 | mini-uri-img | 149.6 | 186.2 | 166.4 | 238.7 |
+| logo-shapes-q16 | inline-svg-vb | 170.1 | 211.2 | 190.2 | 271.2 |
+| logo-shapes-q16 | group-previews | 147.0 | 187.6 | 150.6 | 204.8 |
+| logo-shapes-q16 | hoisted-vb | 157.2 | 190.1 | 172.0 | 243.6 |
+| shapes2 | mini-uri-img | 52.5 | 61.5 | 60.1 | 84.1 |
+| shapes2 | inline-svg-vb | 48.5 | 55.9 | 54.9 | 75.9 |
+| shapes2 | group-previews | 55.4 | 66.3 | 56.7 | 80.0 |
+| shapes2 | hoisted-vb | 48.5 | 55.9 | 54.9 | 75.9 |
+| shapes2-q16 | mini-uri-img | 45.9 | 54.5 | 53.0 | 74.8 |
+| shapes2-q16 | inline-svg-vb | 40.9 | 48.4 | 47.4 | 66.1 |
+| shapes2-q16 | group-previews | 49.3 | 59.6 | 50.9 | 71.0 |
+| shapes2-q16 | hoisted-vb | 40.9 | 48.4 | 47.4 | 66.1 |
+| shapes3 | mini-uri-img | 67.6 | 78.2 | 75.8 | 106.4 |
+| shapes3 | inline-svg-vb | 63.6 | 73.4 | 70.2 | 98.7 |
+| shapes3 | group-previews | 69.7 | 83.1 | 71.6 | 99.3 |
+| shapes3 | hoisted-vb | 63.6 | 73.4 | 70.2 | 98.7 |
+| shapes3-q16 | mini-uri-img | 57.4 | 68.4 | 64.7 | 92.9 |
+| shapes3-q16 | inline-svg-vb | 53.2 | 63.1 | 60.8 | 85.0 |
+| shapes3-q16 | group-previews | 60.6 | 73.6 | 63.3 | 87.3 |
+| shapes3-q16 | hoisted-vb | 53.2 | 63.1 | 60.8 | 85.0 |
+| shapes4 | mini-uri-img | 80.9 | 93.8 | 89.0 | 126.5 |
+| shapes4 | inline-svg-vb | 77.7 | 89.4 | 84.9 | 118.6 |
+| shapes4 | group-previews | 82.5 | 99.1 | 85.2 | 116.7 |
+| shapes4 | hoisted-vb | 77.7 | 89.4 | 84.9 | 118.6 |
+| shapes4-q16 | mini-uri-img | 68.1 | 80.8 | 75.8 | 108.5 |
+| shapes4-q16 | inline-svg-vb | 64.6 | 75.7 | 72.1 | 100.3 |
+| shapes4-q16 | group-previews | 70.0 | 85.8 | 73.4 | 100.3 |
+| shapes4-q16 | hoisted-vb | 64.6 | 75.7 | 72.1 | 100.3 |
+| shapes6 | mini-uri-img | 107.8 | 125.3 | 116.9 | 165.7 |
+| shapes6 | inline-svg-vb | 104.0 | 119.9 | 113.9 | 157.8 |
+| shapes6 | group-previews | 107.7 | 129.3 | 111.1 | 150.1 |
+| shapes6 | hoisted-vb | 104.0 | 119.9 | 113.9 | 157.8 |
+| shapes6-q16 | mini-uri-img | 90.5 | 107.5 | 101.0 | 142.2 |
+| shapes6-q16 | inline-svg-vb | 87.2 | 102.2 | 96.3 | 133.0 |
+| shapes6-q16 | group-previews | 92.3 | 112.6 | 95.9 | 128.9 |
+| shapes6-q16 | hoisted-vb | 87.2 | 102.2 | 96.3 | 133.0 |
+| primitive3-blur | mini-uri-img | 77.1 | 91.9 | 86.2 | 123.8 |
+| primitive3-blur | inline-svg-vb | 69.3 | 83.7 | 77.9 | 112.9 |
+| primitive3-blur | group-previews | 77.9 | 95.3 | 79.9 | 112.0 |
+| primitive3-blur | hoisted-vb | 65.5 | 78.2 | 73.7 | 105.4 |
+| primitive3-blur-q16 | mini-uri-img | 67.9 | 81.4 | 78.1 | 110.5 |
+| primitive3-blur-q16 | inline-svg-vb | 60.9 | 73.9 | 68.4 | 100.2 |
+| primitive3-blur-q16 | group-previews | 70.1 | 86.8 | 73.8 | 101.2 |
+| primitive3-blur-q16 | hoisted-vb | 56.3 | 68.3 | 64.6 | 92.6 |
+| primitive3 | mini-uri-img | 60.5 | 71.7 | 67.2 | 98.9 |
+| primitive3 | inline-svg-vb | 57.8 | 68.3 | 62.9 | 93.2 |
+| primitive3 | group-previews | 62.8 | 75.9 | 64.6 | 92.1 |
+| primitive3 | hoisted-vb | 57.8 | 68.3 | 62.9 | 93.2 |
+| primitive3-q16 | mini-uri-img | 51.5 | 62.3 | 58.5 | 85.7 |
+| primitive3-q16 | inline-svg-vb | 49.2 | 59.1 | 55.5 | 80.5 |
+| primitive3-q16 | group-previews | 55.4 | 67.8 | 58.0 | 81.5 |
+| primitive3-q16 | hoisted-vb | 49.2 | 59.1 | 55.5 | 80.5 |
+| primitive4-blur | mini-uri-img | 87.7 | 105.2 | 97.0 | 142.0 |
+| primitive4-blur | inline-svg-vb | 80.5 | 97.8 | 89.9 | 130.7 |
+| primitive4-blur | group-previews | 87.8 | 109.0 | 89.1 | 127.1 |
+| primitive4-blur | hoisted-vb | 75.7 | 91.5 | 85.6 | 123.5 |
+| primitive4-blur-q16 | mini-uri-img | 77.8 | 93.9 | 88.6 | 125.9 |
+| primitive4-blur-q16 | inline-svg-vb | 69.8 | 86.1 | 78.5 | 115.4 |
+| primitive4-blur-q16 | group-previews | 78.6 | 98.8 | 81.8 | 114.0 |
+| primitive4-blur-q16 | hoisted-vb | 65.4 | 80.5 | 73.6 | 107.8 |
+| primitive4 | mini-uri-img | 71.5 | 85.3 | 78.3 | 117.3 |
+| primitive4 | inline-svg-vb | 68.9 | 81.9 | 76.2 | 110.8 |
+| primitive4 | group-previews | 73.8 | 89.8 | 75.9 | 107.1 |
+| primitive4 | hoisted-vb | 68.9 | 81.9 | 76.2 | 110.8 |
+| primitive4-q16 | mini-uri-img | 60.7 | 74.2 | 68.4 | 101.5 |
+| primitive4-q16 | inline-svg-vb | 58.5 | 71.3 | 65.1 | 95.9 |
+| primitive4-q16 | group-previews | 63.9 | 79.7 | 66.9 | 94.3 |
+| primitive4-q16 | hoisted-vb | 58.5 | 71.3 | 65.1 | 95.9 |
+| primitive6-blur | mini-uri-img | 114.6 | 137.0 | 124.8 | 182.6 |
+| primitive6-blur | inline-svg-vb | 108.1 | 129.7 | 117.4 | 171.2 |
+| primitive6-blur | group-previews | 113.9 | 140.5 | 114.5 | 161.7 |
+| primitive6-blur | hoisted-vb | 103.8 | 123.6 | 112.7 | 163.1 |
+| primitive6-blur-q16 | mini-uri-img | 100.5 | 120.4 | 111.8 | 159.8 |
+| primitive6-blur-q16 | inline-svg-vb | 92.8 | 113.3 | 103.0 | 148.8 |
+| primitive6-blur-q16 | group-previews | 100.5 | 125.5 | 102.9 | 142.8 |
+| primitive6-blur-q16 | hoisted-vb | 88.3 | 107.0 | 99.3 | 141.8 |
+| primitive6 | mini-uri-img | 99.3 | 117.6 | 107.1 | 157.5 |
+| primitive6 | inline-svg-vb | 96.1 | 113.1 | 103.6 | 151.2 |
+| primitive6 | group-previews | 98.9 | 120.7 | 101.8 | 141.5 |
+| primitive6 | hoisted-vb | 96.1 | 113.1 | 103.6 | 151.2 |
+| primitive6-q16 | mini-uri-img | 83.6 | 101.3 | 92.8 | 135.2 |
+| primitive6-q16 | inline-svg-vb | 81.7 | 97.9 | 89.9 | 129.5 |
+| primitive6-q16 | group-previews | 85.1 | 106.3 | 89.1 | 122.7 |
+| primitive6-q16 | hoisted-vb | 81.7 | 97.9 | 89.9 | 129.5 |
+| pixels3-blur | mini-uri-img | 81.3 | 103.6 | 92.0 | 139.4 |
+| pixels3-blur | inline-svg-vb | 75.8 | 96.2 | 83.9 | 126.4 |
+| pixels3-blur | group-previews | 81.5 | 108.0 | 82.4 | 123.8 |
+| pixels3-blur | hoisted-vb | 72.0 | 90.0 | 79.7 | 119.3 |
+| pixels3-blur-q16 | mini-uri-img | 60.9 | 80.6 | 71.5 | 109.4 |
+| pixels3-blur-q16 | inline-svg-vb | 57.0 | 73.3 | 66.3 | 96.8 |
+| pixels3-blur-q16 | group-previews | 62.7 | 85.7 | 65.5 | 96.4 |
+| pixels3-blur-q16 | hoisted-vb | 53.4 | 67.0 | 62.3 | 89.1 |
+| pixels3 | mini-uri-img | 63.9 | 81.6 | 72.5 | 109.7 |
+| pixels3 | inline-svg-vb | 61.5 | 77.9 | 68.2 | 103.8 |
+| pixels3 | group-previews | 65.5 | 85.7 | 67.3 | 99.7 |
+| pixels3 | hoisted-vb | 61.5 | 77.9 | 68.2 | 103.8 |
+| pixels3-q16 | mini-uri-img | 44.8 | 60.5 | 53.1 | 81.5 |
+| pixels3-q16 | inline-svg-vb | 45.1 | 57.8 | 53.8 | 75.9 |
+| pixels3-q16 | group-previews | 47.8 | 65.2 | 50.1 | 73.7 |
+| pixels3-q16 | hoisted-vb | 45.1 | 57.8 | 53.8 | 75.9 |
+| pixels4-blur | mini-uri-img | 115.7 | 149.1 | 126.7 | 196.3 |
+| pixels4-blur | inline-svg-vb | 110.0 | 141.9 | 120.9 | 186.8 |
+| pixels4-blur | group-previews | 113.1 | 151.6 | 113.9 | 172.3 |
+| pixels4-blur | hoisted-vb | 107.1 | 136.2 | 116.8 | 179.5 |
+| pixels4-blur-q16 | mini-uri-img | 81.4 | 112.5 | 92.8 | 147.9 |
+| pixels4-blur-q16 | inline-svg-vb | 81.1 | 105.7 | 94.8 | 137.8 |
+| pixels4-blur-q16 | group-previews | 81.1 | 115.8 | 81.1 | 129.4 |
+| pixels4-blur-q16 | hoisted-vb | 77.9 | 100.4 | 90.5 | 130.0 |
+| pixels4 | mini-uri-img | 97.4 | 125.9 | 107.5 | 167.6 |
+| pixels4 | inline-svg-vb | 96.9 | 124.7 | 105.4 | 163.2 |
+| pixels4 | group-previews | 96.0 | 128.7 | 98.0 | 147.4 |
+| pixels4 | hoisted-vb | 96.9 | 124.7 | 105.4 | 163.2 |
+| pixels4-q16 | mini-uri-img | 64.9 | 91.3 | 74.7 | 121.5 |
+| pixels4-q16 | inline-svg-vb | 69.2 | 90.6 | 80.2 | 116.6 |
+| pixels4-q16 | group-previews | 65.9 | 95.2 | 67.3 | 107.2 |
+| pixels4-q16 | hoisted-vb | 69.2 | 90.6 | 80.2 | 116.6 |
+| pixels5-blur | mini-uri-img | 152.8 | 205.5 | 164.5 | 268.2 |
+| pixels5-blur | inline-svg-vb | 151.5 | 202.4 | 162.7 | 261.8 |
+| pixels5-blur | group-previews | 149.4 | 207.1 | 150.7 | 234.0 |
+| pixels5-blur | hoisted-vb | 148.2 | 197.4 | 158.4 | 254.6 |
+| pixels5-blur-q16 | mini-uri-img | 103.8 | 149.6 | 116.6 | 195.7 |
+| pixels5-blur-q16 | inline-svg-vb | 110.3 | 146.2 | 124.8 | 187.9 |
+| pixels5-blur-q16 | group-previews | 102.0 | 154.3 | 104.3 | 170.9 |
+| pixels5-blur-q16 | hoisted-vb | 106.7 | 140.5 | 120.3 | 180.6 |
+| pixels5 | mini-uri-img | 135.5 | 183.2 | 146.2 | 239.7 |
+| pixels5 | inline-svg-vb | 137.5 | 184.2 | 146.1 | 239.6 |
+| pixels5 | group-previews | 131.5 | 184.9 | 132.6 | 211.3 |
+| pixels5 | hoisted-vb | 137.5 | 184.2 | 146.1 | 239.6 |
+| pixels5-q16 | mini-uri-img | 87.5 | 129.5 | 99.1 | 169.3 |
+| pixels5-q16 | inline-svg-vb | 98.1 | 130.1 | 110.0 | 168.0 |
+| pixels5-q16 | group-previews | 86.6 | 132.3 | 87.8 | 148.1 |
+| pixels5-q16 | hoisted-vb | 98.1 | 130.1 | 110.0 | 168.0 |
+| shapes8-blur-q16 | mini-uri-img | 125.7 | 148.4 | 139.8 | 192.5 |
+| shapes8-blur-q16 | inline-svg-vb | 117.6 | 139.6 | 130.5 | 178.6 |
+| shapes8-blur-q16 | group-previews | 125.9 | 153.5 | 130.4 | 171.9 |
+| shapes8-blur-q16 | hoisted-vb | 113.8 | 133.9 | 126.1 | 172.3 |
 
 ## Methods
 
@@ -1182,8 +1182,8 @@ Front = no cheaper method of the same family is as similar. Plot: `curve.svg`.
 | lqip-32-avif | LQIP | LQIP 32 px AVIF |
 | lqip-32-png | LQIP | LQIP 32 px PNG |
 | blurhash | blurhash | blurhash 4×3 |
-| sqip-default | A | SQIP default (primitive 8 + blur + svgo) |
-| sqip-default-q16 | A | SQIP default, colorLevels 16 |
+| sqip-default | A | primitive 8 + blur + svgo (default until beta.6) |
+| sqip-default-q16 | A | primitive 8 + blur, colorLevels 16 |
 | primitive-noblur | B | primitive 8, no blur |
 | primitive-noblur-q16 | B | primitive 8, no blur, colorLevels 16 |
 | triangle | B | triangle (no blur) |
