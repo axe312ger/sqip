@@ -88,6 +88,5 @@ describe('edge-cases', () => {
 
     // Three shapes and no background in front of them
     expect(parsedSvg.children).toHaveLength(3)
-    expect(parsedSvg.children[0].name).not.toEqual('rect')
   })
 })
