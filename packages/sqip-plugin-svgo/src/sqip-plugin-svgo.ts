@@ -112,18 +112,29 @@ export default class SVGOPlugin extends SqipPlugin {
     const hash = createHash('sha256').update(source).digest('hex').slice(0, 6)
     // prefixIds derives its prefix from the path. Without one, all SVGs get the
     // same ids and mix up their shapes when inlined on one page.
-    const result = optimize(source, { path: `s${hash}`, ...config })
+    const { datauri, js2svg, floatPrecision = 3 } = config
+    const { data } = optimize(source, {
+      path: `s${hash}`,
+      ...config,
+      datauri: undefined
+    })
 
-    const plugins: Config['plugins'] = [tidyPlugin(this.colorLevels === 16)]
-    if (result.data.includes('<symbol')) {
-      const floatPrecision = Math.max(1, config.floatPrecision ?? 3)
+    // Asked for more digits than our own rewrites keep
+    const plugins: Config['plugins'] =
+      floatPrecision > 3
+        ? []
+        : [tidyPlugin(this.colorLevels === 16, floatPrecision < 2)]
+    if (plugins.length && data.includes('<symbol')) {
       plugins.unshift(
         symbolPlugin(),
         'moveGroupAttrsToElems',
-        { name: 'convertPathData', params: { floatPrecision } },
+        {
+          name: 'convertPathData',
+          params: { floatPrecision: Math.max(1, floatPrecision) }
+        },
         'collapseGroups'
       )
     }
-    return Buffer.from(optimize(result.data, { plugins }).data)
+    return Buffer.from(optimize(data, { plugins, datauri, js2svg }).data)
   }
 }

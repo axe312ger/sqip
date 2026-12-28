@@ -4,6 +4,7 @@ exports[`runSVGO 1`] = `
 [
   "<svg />",
   {
+    "datauri": undefined,
     "floatPrecision": 1,
     "multipass": true,
     "path": "sf68e72",

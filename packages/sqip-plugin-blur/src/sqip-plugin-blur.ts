@@ -1,5 +1,6 @@
 import {
   loadSVG,
+  localBBox,
   PluginOptions,
   SqipPlugin,
   SqipPluginOptions,
@@ -7,6 +8,8 @@ import {
   SqipImageMetadata,
   parseColor
 } from 'sqip'
+
+type Element = Awaited<ReturnType<typeof loadSVG>>['svg']
 
 interface BlurPluginOptions extends SqipPluginOptions {
   options: BlurOptions
@@ -41,9 +44,9 @@ function parsePixelRadius(value: unknown): number | undefined {
  * It moves behind the blur: another color there would shine through at the
  * borders, and painting both wastes bytes.
  */
-function takeBackground(svg: Element): string | undefined {
+function takeBackground(svg: globalThis.Element): string | undefined {
   const rect = Array.from(svg.childNodes).find(
-    (node): node is Element => node.nodeType === 1
+    (node): node is globalThis.Element => node.nodeType === 1
   )
   const allowed = new Set(['x', 'y', 'width', 'height', 'fill'])
   if (
@@ -88,22 +91,39 @@ function takeBackground(svg: Element): string | undefined {
 }
 
 /**
- * A filter ends a tenth of the size outside of the shapes. True when that cuts
- * off a visible part of the blur inside of the canvas.
+ * A filter ends a tenth of the size outside of the shapes. True unless that is
+ * outside of the canvas, or so far away that nothing visible is cut off.
  */
-function cutsBlur(
-  box: { x: number; y: number; width: number; height: number },
-  canvas: number[] = [],
-  blur: number
-): boolean {
-  const cuts = (start: number, size: number, from: number, length: number) => {
-    const margin = size / 10
-    const inside =
-      !(start - margin <= from) || !(start + size + margin >= from + length)
-    return inside && margin < 2.5 * blur
+function mayCutBlur(shapes: Element[], canvas: number[], blur: number) {
+  const xs: number[] = []
+  const ys: number[] = []
+  for (const shape of shapes) {
+    // svgdom only knows the size of straight paths
+    if (/a/i.test(shape.node.getAttribute('d') ?? '')) return true
+    const { x, y, width, height } = localBBox(shape)
+    let matrix = shape.matrixify()
+    for (
+      let parent = shape.parent() as Element | null;
+      parent?.type === 'g';
+      parent = parent.parent() as Element | null
+    ) {
+      matrix = parent.matrixify().multiply(matrix)
+    }
+    for (const px of [x, x + width]) {
+      for (const py of [y, y + height]) {
+        xs.push(matrix.a * px + matrix.c * py + matrix.e)
+        ys.push(matrix.b * px + matrix.d * py + matrix.f)
+      }
+    }
   }
-  const [x, y, width, height] = canvas
-  return cuts(box.x, box.width, x, width) || cuts(box.y, box.height, y, height)
+  return [xs, ys].some((values, axis) => {
+    const [start, end] = [Math.min(...values), Math.max(...values)]
+    const margin = (end - start) / 10
+    const [from, to] = [canvas[axis], canvas[axis] + canvas[axis + 2]]
+    return (
+      !(margin >= 2.5 * blur) && !(start - margin <= from && end + margin >= to)
+    )
+  })
 }
 
 export default class SVGPlugin extends SqipPlugin {
@@ -113,29 +133,28 @@ export default class SVGPlugin extends SqipPlugin {
         name: 'blur',
         alias: 'b',
         type: String,
-        description:
-          'Set the radius value [pixel] for the GaussianBlur CSS filter. See: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/filter-function/blur',
+        description: 'Blur radius in pixels',
         defaultValue: 12
       },
       {
         name: 'styleBlur',
         type: Boolean,
         description:
-          'Use CSS style attribute instead of SVG filter attribute. See: https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/filter',
+          'Use CSS blur() in a style attribute instead of an SVG filter. Has no effect in Safari',
         defaultValue: false
       },
       {
         name: 'legacyBlur',
         type: Boolean,
         description:
-          'Use GaussianBlur SVG filter instead of CSS blur. See: https://developer.mozilla.org/en-US/docs/Web/SVG/Element/feGaussianBlur',
+          'Use the SVG filter of earlier versions, without a background',
         defaultValue: false
       },
       {
         name: 'backgroundColor',
         type: String,
         description:
-          'Color behind the blurred image, so its borders do not fade out: auto (background of the preview, else Muted), a palette color name or hex. Only takes effect when using css blur.',
+          'Color behind the blurred image, so its borders do not fade out: auto (background of the preview, else Muted), a palette color name or hex. Not used by legacyBlur.',
         defaultValue: 'auto'
       }
     ]
@@ -186,7 +205,7 @@ export default class SVGPlugin extends SqipPlugin {
 
     let background = ''
     // Previews on one page only share the id when their filters are the same
-    const filterId = `b${String(blur).replace('.', '-')}`
+    let filterId = `b${String(blur).replace('.', '-')}`
     let needsFilter = false
     if (this.options.legacyBlur) {
       // stdDeviation is in user units, a CSS length such as 1rem cannot be expressed there
@@ -219,7 +238,6 @@ export default class SVGPlugin extends SqipPlugin {
       } else {
         // Safari ignores blur() on elements inside an SVG
         needsFilter = true
-        group.attr('filter', `url(#${filterId})`)
       }
 
       const { backgroundColor } = this.options
@@ -249,12 +267,28 @@ export default class SVGPlugin extends SqipPlugin {
     // blurred with an opaque background in the wrong color space
     if (background) SVG(background).addTo(canvas)
     if (needsFilter) {
-      const region = cutsBlur(group.bbox(), viewBox?.map(Number), Number(blur))
-        ? ' x="-9" y="-9" width="19" height="19"'
-        : ''
+      const shapes = group.find(
+        'rect, ellipse, circle, polygon, path, use, line, polyline, text, image'
+      )
+      const size = viewBox?.map(Number) ?? [
+        0,
+        0,
+        width,
+        Number(canvas.node.getAttribute('height')?.trim().replace(/px$/, ''))
+      ]
+      let region = ''
+      if (mayCutBlur(shapes as unknown as Element[], size, Number(blur))) {
+        const [x, y, w, h] = size
+        const box = [x - w, y - h, 3 * w, 3 * h]
+        region = box.every(Number.isFinite)
+          ? ` filterUnits="userSpaceOnUse" x="${box[0]}" y="${box[1]}" width="${box[2]}" height="${box[3]}"`
+          : ' x="-9" y="-9" width="19" height="19"'
+        filterId += box.join('_').replace(/[^\w-]/g, '-')
+      }
       SVG(
         `<filter id="${filterId}"${region} color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="${blur}"/></filter>`
       ).addTo(canvas)
+      group.attr('filter', `url(#${filterId})`)
     }
 
     group.addTo(canvas)

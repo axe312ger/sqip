@@ -17,7 +17,11 @@ npm install sqip sqip-plugin-data-uri
 
 ## Options
 
-This plugin has no configuration options.
+| Option         | Type    | Default | CLI Flag                  | Description                                           |
+| -------------- | ------- | ------- | ------------------------- | ----------------------------------------------------- |
+| `encodeQuotes` | Boolean | `false` | `--data-uri-encodeQuotes` | Write the quotes in `dataURI` as `%22` instead of `'` |
+
+**Turn on `encodeQuotes` for Next.js and other React server rendering.** Such pages contain every preview twice: in the HTML, where React writes `'` as `&#x27;`, and in the data for hydration, where it stays `'`. With `%22` both copies are the same and compress as one, which made previews 33 % smaller with brotli in a real Next.js build. [`next-plugin-sqip`](https://github.com/axe312ger/sqip/tree/master/integrations/next-plugin-sqip#readme) does this for you. Pages without a second copy get about 2 % larger.
 
 ## Output
 

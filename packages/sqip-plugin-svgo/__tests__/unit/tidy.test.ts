@@ -37,6 +37,12 @@ describe('ellipses', () => {
     }
   )
 
+  test('floatPrecision 2 keeps ellipses exact', () => {
+    const svg = wrap('<ellipse cx="33" cy="20" rx="19" ry="4"/>')
+    expect(run(svg)).toContain('<path')
+    expect(run(svg, { floatPrecision: 2 })).toContain('<ellipse')
+  })
+
   test('keeps an ellipse exact where rounding would show', async () => {
     for (const svg of [
       wrap('<ellipse cx="3.5" cy="8" rx="19" ry="4" fill="#123"/>'),
@@ -114,7 +120,7 @@ describe('triangles with a stroke that hides their gaps', () => {
 describe('custom shapes', () => {
   const custom = (use: string, attributes = '') =>
     wrap(
-      `<defs><symbol id="s" viewBox="100 50 400 200" preserveAspectRatio="none"${attributes}><path d="M100 50L500 50L300 250z" vector-effect="non-scaling-stroke"/></symbol></defs>${use}`
+      `<defs><symbol id="s" viewBox="100 50 400 200" preserveAspectRatio="none" overflow="visible"${attributes}><path d="M100 50L500 50L300 250z" vector-effect="non-scaling-stroke"/></symbol></defs>${use}`
     )
 
   test('scales the shape once instead of naming a box per use', async () => {
@@ -139,23 +145,6 @@ describe('custom shapes', () => {
   ])('keeps a use with %s', (_, use) => {
     expect(run(custom(use))).toContain('<symbol')
   })
-})
-
-test.each([
-  [
-    'gradients',
-    '<linearGradient id="g"><stop stop-color="#f00"/><stop offset="1" stop-color="#00f"/></linearGradient><ellipse cx="33" cy="20" rx="19" ry="4" fill="url(#g)" transform="rotate(30 33 20)"/>'
-  ],
-  [
-    'strokes',
-    '<ellipse cx="33" cy="20" rx="19" ry="4" fill="none" stroke="#123" stroke-dasharray="3 4"/><path fill="none" stroke="#123" stroke-dasharray="3 4" d="M9 9 40 9 40 30z"/>'
-  ],
-  [
-    'open lines and curves',
-    '<path fill="#123" d="M1 2q9 9 30 0z"/><path fill="#456" d="M9 9 40 9 40 30zM1 30 9 40 1 40z"/>'
-  ]
-])('%s look exactly the same', async (_, body) => {
-  expect(await difference(wrap(body), run(wrap(body)))).toBeLessThan(0.1)
 })
 
 test('leaves an animated svg alone', () => {

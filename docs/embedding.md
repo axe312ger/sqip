@@ -49,17 +49,18 @@ Why it looks like this:
 
 ### What is worth it?
 
-| Step                   | Do it when                                       | Effect                                                                  |
-| ---------------------- | ------------------------------------------------ | ----------------------------------------------------------------------- |
-| Serve HTML with brotli | always, if your host can                         | the biggest win on long pages                                           |
-| `numberOfShapes: 6`    | a rougher preview is fine                        | 10 to 20 % smaller                                                      |
-| Inline SVG             | many small images close together, such as a grid | a few percent smaller than a data URI, but every shape is a DOM element |
-| `groupPreviews`        | long pages, above all with gzip                  | up to two thirds smaller with gzip                                      |
-| 16 colour levels       | already on by default                            | set it yourself if you list your own `plugins`                          |
+| Step                   | Do it when                                                                | Effect                                                                                      |
+| ---------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Serve HTML with brotli | always, if your host can                                                  | the biggest win on long pages                                                               |
+| `compact: true`        | recommended for the smallest web previews, a different look is fine       | 10 % smaller alone, 25 to 40 % on a page with many previews. Only soft ellipses, no corners |
+| `encodeQuotes: true`   | Next.js or other React server rendering. Already on in `next-plugin-sqip` | a third smaller with brotli                                                                 |
+| Inline SVG             | many small images close together, such as a grid                          | a few percent smaller than a data URI, but every shape is a DOM element                     |
+| `groupPreviews`        | long pages, above all with gzip                                           | up to two thirds smaller with gzip                                                          |
+| 16 colour levels       | already on by default                                                     | set it yourself if you list your own `plugins`                                              |
 
 ### Complete example
 
-Previews with 6 shapes, all in one stylesheet. Save it as `build.mjs`, with your photos in `photos/`:
+Compact previews, all in one stylesheet. Save it as `build.mjs`, with your photos in `photos/`:
 
 ```js
 import { readdir, writeFile } from 'node:fs/promises'
@@ -75,7 +76,7 @@ for (const file of files) {
     await sqip({
       input: `photos/${file}`,
       plugins: [
-        { name: 'shapes', options: { numberOfShapes: 6 } },
+        { name: 'shapes', options: { compact: true } },
         'blur',
         { name: 'svgo', options: { colorLevels: 16 } },
         'data-uri'

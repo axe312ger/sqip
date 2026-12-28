@@ -8,8 +8,8 @@ Outer pixels overgrow the image so blurred edges stay filled, and the grid is ce
 
 ## Examples
 
-| Original (59 KB) | Pixels — 8px (1.9 KB) | Wide pixels — `cellRatio: 2` (3.6 KB) | Pixels 4 + Blur (774 B) |
-|---|---|---|---|
+| Original (59 KB)                                              | Pixels — 8px (1.9 KB)                                                   | Wide pixels — `cellRatio: 2` (3.6 KB)                                             | Pixels 4 + Blur (774 B)                                                                     |
+| ------------------------------------------------------------- | ----------------------------------------------------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
 | <img src="./examples/beach.jpg" width="300" alt="Original" /> | <img src="./examples/beach-sqip-pixels.svg" width="300" alt="Pixels" /> | <img src="./examples/beach-sqip-pixels-wide.svg" width="300" alt="Wide pixels" /> | <img src="./examples/beach-sqip-pixels-placeholder.svg" width="300" alt="Pixels blurred" /> |
 
 > Try the [interactive demo](https://sqip.vercel.app/) to compare all plugins and configurations side by side.
@@ -22,12 +22,12 @@ npm install sqip sqip-plugin-pixels
 
 ## Options
 
-| Option            | Type    | Default    | CLI Flag                   | Description                                                                                                          |
-| ----------------- | ------- | ---------- | -------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `pixels`          | Number  | `8`        | `--pixels-pixels`          | Number of pixels on the longer axis, an integer of at least 1                                                        |
-| `cellRatio`       | Number  | `1`        | `--pixels-cellRatio`       | Width to height ratio of a pixel, from `0.125` to `8`: `2` gives wide pixels, `0.5` tall ones                        |
+| Option            | Type    | Default    | CLI Flag                   | Description                                                                                                                                   |
+| ----------------- | ------- | ---------- | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pixels`          | Number  | `8`        | `--pixels-pixels`          | Number of pixels on the longer axis, an integer of at least 1                                                                                 |
+| `cellRatio`       | Number  | `1`        | `--pixels-cellRatio`       | Width to height ratio of a pixel, from `0.125` to `8`: `2` gives wide pixels, `0.5` tall ones                                                 |
 | `merge`           | Boolean | `true`     | `--pixels-merge false`     | Merge neighbouring pixels of the same color into one rectangle. `false` keeps one rectangle per pixel, for plugins that replace single pixels |
-| `backgroundColor` | String  | `'DETECT'` | `--pixels-backgroundColor` | Color treated as transparent: pixels with exactly this RGBA color. Hex value with 3, 4, 6 or 8 digits, or palette color name |
+| `backgroundColor` | String  | `'DETECT'` | `--pixels-backgroundColor` | Color treated as transparent: pixels with exactly this RGBA color. Hex value with 3, 4, 6 or 8 digits, or palette color name                  |
 
 `pixels` always counts the longer side of the image; `cellRatio` decides how many pixels fit on the shorter side, which gets at least one. A grid above 65536 pixels throws an error: lower `pixels` or bring `cellRatio` closer to `1`.
 
@@ -62,8 +62,8 @@ const wide = await sqip({
   input: 'photo.jpg',
   plugins: [
     { name: 'sqip-plugin-pixels', options: { cellRatio: 2 } },
-    'sqip-plugin-svgo',
-  ],
+    'sqip-plugin-svgo'
+  ]
 })
 ```
 

@@ -42,6 +42,8 @@ export default withSqip(nextConfig, {
 })
 ```
 
+`data-uri` gets `encodeQuotes: true` unless you set it. Next.js sends every preview twice, and this way both copies compress as one.
+
 Plugin options must be plain values, because Turbopack passes them on as JSON.
 
 ## TypeScript

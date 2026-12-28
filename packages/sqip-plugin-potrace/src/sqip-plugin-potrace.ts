@@ -56,10 +56,14 @@ const isEnabled = (value: unknown): boolean =>
   )
 
 /** Whole pixels are enough for a preview and less than half the size. */
-const roundPaths = (svg: string) =>
-  svg.replace(/ d="[^"]*"/g, (d) =>
-    d.replace(/-?\d*\.\d+/g, (value) => String(Math.round(Number(value))))
+function roundPaths(svg: string, { width, height }: SqipImageMetadata) {
+  const digits = Math.max(width, height) < 200 ? 1 : 0
+  return svg.replace(/ d="[^"]*"/g, (d) =>
+    d.replace(/-?\d*\.\d+/g, (value) =>
+      String(Number(Number(value).toFixed(digits)))
+    )
   )
+}
 
 export default class sqipPluginPotrace extends SqipPlugin {
   static get cliOptions(): SqipCliOptionDefinition[] {
@@ -218,7 +222,7 @@ export default class sqipPluginPotrace extends SqipPlugin {
       metadata.type = 'svg'
       metadata.mimeType = 'image/svg+xml'
 
-      return Buffer.from(roundPaths(result))
+      return Buffer.from(roundPaths(result, metadata))
     }
 
     const background =
@@ -250,6 +254,6 @@ export default class sqipPluginPotrace extends SqipPlugin {
     metadata.type = 'svg'
     metadata.mimeType = 'image/svg+xml'
 
-    return Buffer.from(roundPaths(result))
+    return Buffer.from(roundPaths(result, metadata))
   }
 }

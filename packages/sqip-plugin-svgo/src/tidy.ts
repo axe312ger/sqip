@@ -4,6 +4,9 @@ import { _collections, type CustomPlugin, type XastElement } from 'svgo'
 // Rewrites the output of svgo into forms that repeat from shape to shape and
 // from preview to preview. That is not always the shortest text, but it is what
 // gzip and brotli compress best. svgo would undo it, so this runs last.
+//
+// Only for documents built like the ones sqip writes, see isPreview(). In any
+// other SVG, too many things can depend on how a shape is written.
 
 type Point = [number, number]
 
@@ -32,12 +35,41 @@ const elements = (node: { children: { type: string }[] }) =>
 const descendants = (node: { children: { type: string }[] }): XastElement[] =>
   elements(node).flatMap((child) => [child, ...descendants(child)])
 
-/** CSS, scripts and animations can refer to what gets rewritten here. */
-const isDynamic = (all: XastElement[]) =>
-  all.some(({ name }) => /^(style|script|animate.*|set)$/.test(name))
+const PREVIEW_ELEMENTS =
+  /^(g|path|rect|ellipse|circle|polygon|use|defs|symbol|filter|fe[A-Z]\w*)$/
 
-/** Corners of a path that is one straight-edged closed shape, else null. */
-function corners(d: string): Point[] | null {
+/** Flat shapes without CSS, animations, gradients, clips or outside references. */
+function isPreview(root: { children: { type: string }[] }): boolean {
+  const all = descendants(root)
+  const inDefs = new Set(
+    all.filter(({ name }) => name === 'defs').flatMap(descendants)
+  )
+  return all.every(
+    (node, i) =>
+      (i === 0 ? node.name === 'svg' : PREVIEW_ELEMENTS.test(node.name)) &&
+      Object.entries(node.attributes).every(
+        ([key, value]) =>
+          !/^(style|class|marker.*)$/.test(key) &&
+          (key === 'filter' || !value.includes('url(')) &&
+          (key !== 'id' || node.name === 'filter' || inDefs.has(node))
+      )
+  )
+}
+
+const canvasSize = ({ attributes }: XastElement): number => {
+  const [, , width, height] = (
+    attributes.viewBox?.split(/[\s,]+/) ?? [
+      0,
+      0,
+      attributes.width,
+      attributes.height
+    ]
+  ).map(Number)
+  return Math.max(width, height)
+}
+
+/** Corners of a path that is one shape with straight edges, else null. */
+function corners(d: string, mustClose = false): Point[] | null {
   if (!/^m[^mcsqta]*$/i.test(d)) return null
   const tokens = d.match(/[a-z]|[+-]?(?:\d*\.)?\d+(?:e[+-]?\d+)?/gi) ?? []
   const points: Point[] = []
@@ -61,9 +93,10 @@ function corners(d: string): Point[] | null {
     if (x !== px || y !== py) points.push([x, y])
   }
   const [first, last] = [points[0], points[points.length - 1]]
-  if (points.length > 1 && first[0] === last[0] && first[1] === last[1]) {
-    points.pop()
-  }
+  const returns =
+    points.length > 1 && first[0] === last[0] && first[1] === last[1]
+  if (mustClose && !returns && !/z$/i.test(d)) return null
+  if (returns) points.pop()
   return points.length > 1 ? points : null
 }
 
@@ -93,6 +126,8 @@ function relativePath(points: Point[]): string {
 
 /** Shortest text, then the start next to the origin. */
 function polygonPath(points: Point[]): string {
+  // Trying every corner takes too long for outlines, and saves little there
+  if (points.length > 8) return relativePath(points)
   const rank = (p: Point[]) =>
     relativePath(p).length * 1e6 + Math.abs(p[0][0]) + Math.abs(p[0][1])
   return relativePath(
@@ -153,15 +188,11 @@ function arcPath({ cx, cy, rx, ry, angle }: Ellipse): string | null {
   return `m${join([x, y])}a${join([rx, ry, angle])} 1 0 1 0`
 }
 
-/** Paint and other values a shape gets from its groups. */
-type Inherited = Record<string, string>
-
 /** `#rgb` plus an opacity as `#rgba`, when both have 16 levels. */
-function shortAlpha(node: XastElement, inherited: Inherited) {
-  const { attributes } = node
+function shortAlpha({ attributes }: XastElement, hasGroupOpacity: boolean) {
   const opacity = attributes['fill-opacity']
   // Without its own fill-opacity it would get the one of the group
-  if (!attributes.fill || (opacity && inherited['fill-opacity'])) return
+  if (!attributes.fill || (opacity && hasGroupOpacity)) return
   const paint = parseSvgPaint(attributes.fill, _collections?.colorsNames)
   if (!paint) return
   const [r, g, b, a] = paint
@@ -169,62 +200,47 @@ function shortAlpha(node: XastElement, inherited: Inherited) {
   const alpha =
     (a === null ? 1 : typeof a === 'number' ? a : parseInt(a, 16) / 255) *
     Number(opacity ?? 1)
-  if (!(alpha >= 0 && alpha <= 1)) return
+  if (alpha === 1 || !(alpha >= 0 && alpha <= 1)) return
   const digits = [r / 17, g / 17, b / 17, Math.round(alpha * 15)]
   if (digits[3] === 15) digits.pop()
-  else if (alpha === 1) return
   delete attributes['fill-opacity']
   attributes.fill = `#${digits.map((v) => v.toString(16)).join('')}`
 }
 
-function tidyShape(node: XastElement, inherited: Inherited, canArc: boolean) {
-  const paint = { ...inherited, ...node.attributes }
-  const plain =
-    (paint.stroke ?? 'none') === 'none' &&
-    !Object.keys(paint).some((name) => name.startsWith('marker'))
+function tidyPath({ attributes }: XastElement) {
+  if (/^M0 0h[\d.]+v[\d.]+H0z$/.test(attributes.d)) {
+    // Backgrounds look the same already, and a fill closes them anyway
+    attributes.d = attributes.d.slice(0, -1)
+    return
+  }
+  const points = corners(attributes.d)
+  if (points && points.length > 2) attributes.d = polygonPath(points)
+}
+
+function tidyEllipse(node: XastElement, canArc: boolean) {
+  const ellipse = readEllipse(node)
+  if (!ellipse) return
   const { attributes } = node
-
-  if (node.name === 'path' && plain && !attributes.id && attributes.d) {
-    const points = corners(attributes.d)
-    if (/^M0 0h[\d.]+v[\d.]+H0z$/.test(attributes.d)) {
-      // Backgrounds look the same already, and a fill closes them anyway
-      attributes.d = attributes.d.slice(0, -1)
-    } else if (points && points.length > 2) {
-      attributes.d = polygonPath(points)
-    }
+  const { cx, cy, rx, ry, angle } = ellipse
+  const d =
+    canArc && [cx, cy, rx, ry].every(Number.isInteger) && arcPath(ellipse)
+  for (const name of ['cx', 'cy', 'r', 'rx', 'ry', 'transform']) {
+    delete attributes[name]
   }
-
-  if (node.name === 'ellipse' || node.name === 'circle') {
-    // Gradients and patterns follow the axes of the ellipse
-    const ellipse =
-      plain && !/url\(/.test(Object.values(paint).join()) && readEllipse(node)
-    if (ellipse) {
-      const { cx, cy, rx, ry, angle } = ellipse
-      const d =
-        canArc && [cx, cy, rx, ry].every(Number.isInteger) && arcPath(ellipse)
-      for (const name of ['cx', 'cy', 'r', 'rx', 'ry', 'transform']) {
-        delete attributes[name]
-      }
-      if (d) {
-        node.name = 'path'
-        attributes.d = d
-      } else {
-        node.name = 'ellipse'
-        // rotate(angle cx cy) would need the centre twice
-        if (!angle && cx) attributes.cx = format(cx)
-        if (!angle && cy) attributes.cy = format(cy)
-        attributes.rx = format(rx)
-        attributes.ry = format(ry)
-        if (angle) {
-          attributes.transform = `translate(${join([cx, cy])})rotate(${format(angle)})`
-        }
-      }
-    }
+  if (d) {
+    node.name = 'path'
+    attributes.d = d
+    return
   }
-
-  // The rarer attribute first, so `fill="#…" d="` repeats
-  const { 'fill-opacity': opacity, ...rest } = attributes
-  if (opacity) node.attributes = { 'fill-opacity': opacity, ...rest }
+  node.name = 'ellipse'
+  // rotate(angle cx cy) would need the centre twice
+  if (!angle && cx) attributes.cx = format(cx)
+  if (!angle && cy) attributes.cy = format(cy)
+  attributes.rx = format(rx)
+  attributes.ry = format(ry)
+  if (angle) {
+    attributes.transform = `translate(${join([cx, cy])})rotate(${format(angle)})`
+  }
 }
 
 /**
@@ -233,24 +249,27 @@ function tidyShape(node: XastElement, inherited: Inherited, canArc: boolean) {
  */
 function tidyMesh(group: XastElement): boolean {
   const paths = elements(group)
+  if (group.name !== 'g' || group.attributes['stroke-linecap'] !== 'round') {
+    return false
+  }
   // svgo moves a paint that all of them share to the group
   const colors = paths.map(({ attributes }) => {
     const { fill, stroke } = { ...group.attributes, ...attributes }
-    return fill === stroke && !/url\(/.test(fill) ? fill : undefined
+    return fill === stroke && fill !== 'currentColor' && fill !== 'none'
+      ? fill
+      : undefined
   })
   const triangles = paths.map(({ name, attributes: { d, ...rest } }) =>
     name === 'path' &&
     Object.keys(rest).every((key) => key === 'fill' || key === 'stroke')
-      ? corners(d)
+      ? corners(d, true)
       : null
   )
   if (
-    group.name !== 'g' ||
-    paths.length < 2 ||
-    group.attributes['stroke-linecap'] !== 'round' ||
     group.attributes.color ||
     !colors.every(Boolean) ||
-    !triangles.every((points) => points && points.length < 4)
+    !triangles.every((points) => points && points.length < 4) ||
+    !triangles.some((points) => points?.length === 3)
   ) {
     return false
   }
@@ -283,7 +302,8 @@ function tidyMesh(group: XastElement): boolean {
       }
       if (repeated > best.repeated) best = { d, repeated }
     }
-    seen += best.d
+    // The neighbours are near, looking further back takes too long
+    seen = (seen + best.d).slice(-2000)
     path.attributes = {
       ...(!oneColor && { color: colors[i] as string }),
       d: best.d
@@ -297,30 +317,29 @@ function tidyMesh(group: XastElement): boolean {
  * source file. Drawn SYMBOL_WIDTH wide around 0,0 instead, a use only needs
  * translate(), rotate() and scale().
  */
-function shrinkSymbol(symbol: XastElement, all: XastElement[]) {
-  const { id, viewBox, preserveAspectRatio, ...rest } = symbol.attributes
-  if (!id || !viewBox || preserveAspectRatio !== 'none') return
-  if (Object.keys(rest).length) return
+function shrinkSymbol(
+  symbol: XastElement,
+  uses: XastElement[],
+  digits: number
+) {
+  const { id, viewBox, preserveAspectRatio, overflow, ...rest } =
+    symbol.attributes
+  // Without overflow it would clip, which a group does not do
+  if (preserveAspectRatio !== 'none' || overflow !== 'visible') return
+  if (!id || !viewBox || Object.keys(rest).length) return
   const [left, top, width, height] = viewBox.split(/[\s,]+/).map(Number)
   if (!(width > 0 && height > 0)) return
 
-  const uses = all.filter(({ attributes }) =>
-    Object.values(attributes).some((value) => value.includes(`#${id}`))
-  )
-  const boxes = uses.map(({ name, attributes }) => {
-    const { x = 0, y = 0, transform, stroke } = attributes
+  const boxes = uses.map(({ attributes }) => {
+    const { x = 0, y = 0, transform } = attributes
     const [w, h] = [Number(attributes.width), Number(attributes.height)]
     const [cx, cy] = [Number(x) + w / 2, Number(y) + h / 2]
     const [, angle, turnX, turnY] =
       /^rotate\((\S+) (-?[\d.]+)[ ,]?(-?[\d.]+)\)$/.exec(transform) ?? []
     // The shapes plugin rounds the box, so its centre is a little off
-    const inPlace = Math.hypot(Number(turnX) - cx, Number(turnY) - cy) < 0.2
-    return name === 'use' &&
-      !stroke &&
-      w > 0 &&
-      h > 0 &&
-      Number.isFinite(cx + cy) &&
-      (!transform || inPlace)
+    const inPlace =
+      Math.hypot(Number(turnX) - cx, Number(turnY) - cy) < 2 * 10 ** -digits
+    return w > 0 && h > 0 && Number.isFinite(cx + cy) && (!transform || inPlace)
       ? { cx, cy, w, h, angle }
       : null
   })
@@ -332,7 +351,7 @@ function shrinkSymbol(symbol: XastElement, all: XastElement[]) {
     for (const name of ['x', 'y', 'width', 'height']) delete attributes[name]
     const [sx, sy] = [w / SYMBOL_WIDTH, h / (height * scale)]
     attributes.transform =
-      `translate(${join([round(cx, 1), round(cy, 1)])})` +
+      `translate(${join([round(cx, digits), round(cy, digits)])})` +
       (angle ? `rotate(${angle})` : '') +
       `scale(${Math.abs(sx - sy) < 0.01 * sx ? format(sx) : join([sx, sy])})`
   })
@@ -351,41 +370,70 @@ export function symbolPlugin(): CustomPlugin {
     name: 'sqipSymbols',
     fn: (root) => {
       const all = descendants(root)
-      if (isDynamic(all)) return
-      for (const node of all)
-        if (node.name === 'symbol') shrinkSymbol(node, all)
+      // A stroke would get thinner with the shape
+      if (!isPreview(root) || all.some((node) => node.attributes.stroke)) return
+      const digits = canvasSize(all[0]) >= MIN_ARC_CANVAS ? 1 : 3
+      for (const { name, children } of all) {
+        if (name !== 'defs') continue
+        for (const symbol of elements({ children })) {
+          if (symbol.name !== 'symbol') continue
+          const uses = all.filter(
+            ({ attributes }) =>
+              (attributes.href ?? attributes['xlink:href']) ===
+              `#${symbol.attributes.id}`
+          )
+          shrinkSymbol(symbol, uses, digits)
+        }
+      }
     }
   }
 }
 
-/** Inherited attributes that change how a shape has to be handled. */
-const INHERITED = /^(fill|fill-opacity|stroke|marker.*)$/
-
-/** `alpha16`: opacities may be rounded to 16 levels, like the colours. */
-export function tidyPlugin(alpha16: boolean): CustomPlugin {
+/**
+ * `alpha16`: opacities may be rounded to 16 levels, like the colours.
+ * `roundEllipses`: ellipses may move by up to 0.7 units.
+ */
+export function tidyPlugin(
+  alpha16: boolean,
+  roundEllipses: boolean
+): CustomPlugin {
   return {
     name: 'sqipTidy',
     fn: (root) => {
-      const [svg] = elements(root)
-      if (!svg || isDynamic(descendants(root))) return
-      const [, , width, height] = svg.attributes.viewBox
-        ? svg.attributes.viewBox.split(/[\s,]+/).map(Number)
-        : [0, 0, svg.attributes.width, svg.attributes.height].map(Number)
-      const canArc = Math.max(width, height) >= MIN_ARC_CANVAS
-
-      const visit = (node: XastElement, inherited: Inherited) => {
-        const own = Object.entries(node.attributes).filter(([name]) =>
-          INHERITED.test(name)
-        )
-        const next = { ...inherited, ...Object.fromEntries(own) }
-        for (const child of elements(node)) {
-          if (tidyMesh(child)) continue
-          visit(child, next)
-          if (alpha16) shortAlpha(child, next)
-          tidyShape(child, next, canArc)
+      if (!isPreview(root)) return
+      const visit = (
+        node: XastElement,
+        inherited: { stroke?: string; opacity?: string; canArc: boolean }
+      ) => {
+        const { attributes } = node
+        const stroke = attributes.stroke ?? inherited.stroke
+        if (node.name === 'svg' || node.name === 'g') {
+          if (tidyMesh(node)) return
+          const next = {
+            stroke,
+            opacity: attributes['fill-opacity'] ?? inherited.opacity,
+            // Half a unit would be more once it is scaled
+            canArc:
+              inherited.canArc &&
+              /^(translate\([^)]*\))?$/.test(attributes.transform ?? '')
+          }
+          for (const child of elements(node)) visit(child, next)
+          return
+        }
+        if (!/^(path|rect|ellipse|circle|polygon|use)$/.test(node.name)) return
+        // The shape of a use could have its own fill, but not the opacity
+        const isMixed = node.name === 'use' && attributes['fill-opacity']
+        if (alpha16 && !isMixed) shortAlpha(node, Boolean(inherited.opacity))
+        if ((stroke ?? 'none') !== 'none') return
+        if (node.name === 'path' && attributes.d) tidyPath(node)
+        if (node.name === 'ellipse' || node.name === 'circle') {
+          tidyEllipse(node, inherited.canArc)
         }
       }
-      visit(svg, {})
+      const [svg] = elements(root)
+      visit(svg, {
+        canArc: roundEllipses && canvasSize(svg) >= MIN_ARC_CANVAS
+      })
     }
   }
 }

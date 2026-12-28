@@ -125,7 +125,7 @@ describe('blur options', () => {
 
   test('uses filter attribute by default', async () => {
     const result = await applyBlur({})
-    expect(result).toContain('<g filter="url(#b12)">')
+    expect(result).toMatch(/<g filter="url\(#b12[\w-]*\)">/)
     expect(result).not.toContain('style=')
   })
 
@@ -187,6 +187,11 @@ describe('blur options', () => {
       '<rect width="80" height="60" x="-9" y="-9"/>',
       false
     ],
+    [
+      'ellipses are not as high as wide',
+      '<ellipse rx="30" ry="2" cx="37" cy="25"/>',
+      true
+    ],
     ['too little inside', '<rect width="60" height="40"/>', true]
   ])('filter region, %s', async (_, shape, wide) => {
     const result = await applyBlur(
@@ -195,7 +200,9 @@ describe('blur options', () => {
         `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200" viewBox="0 0 75 50">${shape}</svg>`
       )
     )
-    expect(/<filter [^>]*width="19"/.test(result)).toBe(wide)
+    expect(result.includes('filterUnits="userSpaceOnUse"')).toBe(wide)
+    // Another region needs another id, previews can be on one page
+    expect(result.includes('<filter id="b3"')).toBe(!wide)
   })
 
   test('scales the blur to the viewBox', async () => {
@@ -285,7 +292,7 @@ describe('blur edge cases', () => {
 
   test('blur undefined in plugin options falls back to the default', async () => {
     const result = await applyBlur({ blur: undefined })
-    expect(result).toContain('<g filter="url(#b12)">')
+    expect(result).toMatch(/<g filter="url\(#b12[\w-]*\)">/)
   })
 
   test.each([-5, '-5'])(

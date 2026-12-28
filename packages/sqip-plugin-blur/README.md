@@ -2,7 +2,7 @@
 
 > SQIP plugin to add CSS or SVG blur effects to images
 
-Adds a blur effect to SVG output using pure SVG/CSS generation — no external image processing dependencies. Supports modern CSS `filter: blur()` (default) or legacy SVG `feGaussianBlur`. Typically used after a shape-generating plugin (like `shapes` or `pixels`) to smooth the preview image.
+Adds a blur effect to SVG output using pure SVG/CSS generation — no external image processing dependencies. Works in Chrome, Firefox and Safari. Typically used after a shape-generating plugin (like `shapes` or `pixels`) to smooth the preview image.
 
 ## Examples
 
@@ -23,13 +23,16 @@ npm install sqip sqip-plugin-blur
 | Option            | Type          | Default  | CLI Flag                 | Description                                                                                                                                                            |
 | ----------------- | ------------- | -------- | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `blur`            | Number/String | `12`     | `-b`, `--blur-blur`      | Blur radius: a number of px, a px string (`'12px'`) or another CSS length (`'1rem'`, CSS blur only). Negative values are clamped to 0 (no blur).                       |
-| `legacyBlur`      | Boolean       | `false`  | `--blur-legacyBlur`      | Use SVG `feGaussianBlur` filter instead of CSS `filter: blur()`. Needs a number or px value.                                                                           |
-| `styleBlur`       | Boolean       | `false`  | `--blur-styleBlur`       | Put the CSS blur in the `style` attribute instead of the `filter` attribute.                                                                                           |
+| `legacyBlur`      | Boolean       | `false`  | `--blur-legacyBlur`      | The SVG filter of earlier versions, see below. Needs a number or px value.                                                                                             |
+| `styleBlur`       | Boolean       | `false`  | `--blur-styleBlur`       | CSS `blur()` in the `style` attribute instead of an SVG filter. Has no effect in Safari.                                                                               |
 | `backgroundColor` | String        | `'auto'` | `--blur-backgroundColor` | Color behind the blurred image, so its edges do not fade out. `auto` reuses the background of the preview, or `Muted` if it has none. Hex value or palette color name. |
 
-### CSS Blur vs Legacy SVG Blur
+### Why an SVG filter?
 
-By default, the blur plugin uses CSS `filter: blur(Npx)` which is lightweight and well-supported in modern browsers. Set `legacyBlur: true` to use an inline SVG `feGaussianBlur` filter instead, which increases SVG size but works in older environments.
+Safari ignores CSS `blur()` on elements inside an SVG. The default is an SVG filter (`feGaussianBlur`), which looks the same in Chrome, Firefox and Safari. The background stays outside of the filter, because Safari mixes transparent shapes with it in a different color space otherwise.
+
+- `styleBlur: true` and lengths like `'1rem'` use CSS `blur()`. Safari shows those without blur.
+- `legacyBlur: true` is the SVG filter of earlier versions, without a background and with slightly different colors.
 
 ## Usage
 

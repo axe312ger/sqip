@@ -441,7 +441,7 @@ export async function loadShape(shape: string): Promise<ShapeSource> {
   const viewBox = [box.x, box.y, box.width, box.height]
     .map((n) => round(n * zoom))
     .join(' ')
-  const content = `viewBox="${viewBox}" preserveAspectRatio="none">${geometry.join('')}</symbol>`
+  const content = `viewBox="${viewBox}" preserveAspectRatio="none" overflow="visible">${geometry.join('')}</symbol>`
   const id = `s${createHash('sha256').update(content).digest('hex').slice(0, 6)}`
 
   return {
