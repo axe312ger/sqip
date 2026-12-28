@@ -49,6 +49,9 @@ Options
  --shapes-quality string Search effort: fast | balanced | best
  --shapes-seed number Seed for the shape search (same seed, same
  output)
+ --shapes-compact Smallest output for web previews: only
+ opaque ellipses, chosen so that they need
+ little text. Best with blur
  -b, --blur-blur string Set the radius value [pixel] for the
  GaussianBlur CSS filter. See:
  https://developer.mozilla.org/en-

@@ -2,7 +2,13 @@ import { resolve } from 'path'
 import { readFileSync } from 'fs'
 import sharp from 'sharp'
 import { load as cheerioLoad } from 'cheerio'
-import { SqipImageMetadata, loadShape, mockedMetadata } from 'sqip'
+import {
+  SqipImageMetadata,
+  SqipResult,
+  loadShape,
+  mockedMetadata,
+  sqip
+} from 'sqip'
 
 import ShapesPlugin from '../../src/sqip-plugin-shapes.js'
 
@@ -85,7 +91,8 @@ describe('sqip-plugin-shapes options', () => {
       'alpha',
       'background',
       'quality',
-      'seed'
+      'seed',
+      'compact'
     ])
   })
 
@@ -250,8 +257,7 @@ describe('sqip-plugin-shapes output', () => {
   })
 
   it('compact only draws opaque ellipses in short colors, with less text', async () => {
-    const plain = await run({ numberOfShapes: 6 })
-    const { $, buffer } = await run({ numberOfShapes: 6, compact: true })
+    const { $ } = await run({ compact: true })
     const shapes = $('svg > :not(rect)').toArray()
     expect(shapes.length).toBeGreaterThan(2)
     for (const { name, attribs } of shapes) {
@@ -259,7 +265,15 @@ describe('sqip-plugin-shapes output', () => {
       expect(attribs.fill).toMatch(/^#[0-9a-f]{3}$/)
       expect(attribs['fill-opacity']).toBeUndefined()
     }
-    expect(buffer.length).toBeLessThan(plain.buffer.length)
+    const size = async (options: object) => {
+      const result = (await sqip({
+        input: FILE_BEACH,
+        silent: true,
+        plugins: [{ name: 'shapes', options }, 'svgo']
+      })) as SqipResult
+      return result.content.length
+    }
+    expect(await size({ compact: true })).toBeLessThan(await size({}))
     // Given options win
     const triangles = await run({
       compact: true,
