@@ -5,7 +5,7 @@
 **Answer:**
 
 <!-- claims:summary -->
-- **Bytes:** reduced SQIP settings (`primitive3-q16`, `shapes2-q16`) are smaller than the smallest LQIP in 27 of 40 cells, all at N ≥ 1.
+- **Bytes:** reduced SQIP settings (`shapes2-q16`) are smaller than the smallest LQIP in 25 of 40 cells, all at N ≥ 1.
 - **Equal similarity:** LQIP wins: SQIP needs more bytes for the same SSIM, and the most similar LQIPs are out of SQIP's reach.
 - **Default SQIP:** 1.4× the bytes of `lqip-16-webp`, at lower SSIM.
 <!-- /claims -->
@@ -26,15 +26,13 @@ Every number in this report sits in a generated block (`<!-- claims:… -->`). `
   - `lqip-8-avif` (64.3 B, SSIM 0.576): cheapest SQIP at least as similar is `shapes6-q16` (95.9 B, SSIM 0.579);
   - `lqip-12-webp` (73.4 B, SSIM 0.585): cheapest SQIP at least as similar is `shapes-q16` (116.5 B, SSIM 0.586);
   - no SQIP reaches `lqip-16-webp`, `lqip-16-avif`, `lqip-32-avif`, `lqip-32-png`. The highest SQIP SSIM is 0.586.
-- **Smallest overall.** Across 40 cells (5 compressors × 2 layouts × N = 1, 5, 10, 25), the smallest LQIP (`lqip-8-webp`) beats the smallest SQIP in 13. SQIP is smaller in 27, all at N ≥ 1:
-  - gzip 6, adjacent, N=1: `primitive3-q16` 115.0 B vs `lqip-8-webp` 116.0 B;
+- **Smallest overall.** Across 40 cells (5 compressors × 2 layouts × N = 1, 5, 10, 25), the smallest LQIP (`lqip-8-webp`) beats the smallest SQIP in 15. SQIP is smaller in 25, all at N ≥ 1:
   - gzip 6, adjacent, N=5: `shapes2-q16` 67.8 B vs `lqip-8-webp` 75.4 B;
   - gzip 6, adjacent, N=10: `shapes2-q16` 56.8 B vs `lqip-8-webp` 66.9 B;
   - gzip 6, adjacent, N=25: `shapes2-q16` 48.6 B vs `lqip-8-webp` 60.1 B;
   - gzip 6, spread, N=5: `shapes2-q16` 81.1 B vs `lqip-8-webp` 84.6 B;
   - gzip 6, spread, N=10: `shapes2-q16` 72.3 B vs `lqip-8-webp` 80.0 B;
   - gzip 6, spread, N=25: `shapes2-q16` 66.4 B vs `lqip-8-webp` 77.3 B;
-  - gzip 9, adjacent, N=1: `primitive3-q16` 115.0 B vs `lqip-8-webp` 116.0 B;
   - gzip 9, adjacent, N=5: `shapes2-q16` 67.9 B vs `lqip-8-webp` 75.4 B;
   - gzip 9, adjacent, N=10: `shapes2-q16` 56.6 B vs `lqip-8-webp` 67.0 B;
   - gzip 9, adjacent, N=25: `shapes2-q16` 48.4 B vs `lqip-8-webp` 60.0 B;
@@ -47,14 +45,14 @@ Every number in this report sits in a generated block (`<!-- claims:… -->`). `
   - Brotli 5, spread, N=5: `shapes2-q16` 74.5 B vs `lqip-8-webp` 76.9 B;
   - Brotli 5, spread, N=10: `shapes2-q16` 63.7 B vs `lqip-8-webp` 68.7 B;
   - Brotli 5, spread, N=25: `shapes2-q16` 56.6 B vs `lqip-8-webp` 62.8 B;
-  - Brotli 11, adjacent, N=1: `primitive3-q16` 107.0 B vs `lqip-8-webp` 120.0 B;
+  - Brotli 11, adjacent, N=1: `shapes2-q16` 111.0 B vs `lqip-8-webp` 120.0 B;
   - Brotli 11, adjacent, N=5: `shapes2-q16` 61.6 B vs `lqip-8-webp` 71.8 B;
   - Brotli 11, adjacent, N=10: `shapes2-q16` 48.8 B vs `lqip-8-webp` 62.4 B;
   - Brotli 11, adjacent, N=25: `shapes2-q16` 40.9 B vs `lqip-8-webp` 54.5 B;
   - Brotli 11, spread, N=5: `shapes2-q16` 68.7 B vs `lqip-8-webp` 76.8 B;
   - Brotli 11, spread, N=10: `shapes2-q16` 57.5 B vs `lqip-8-webp` 67.6 B;
   - Brotli 11, spread, N=25: `shapes2-q16` 47.4 B vs `lqip-8-webp` 56.4 B;
-- **The default SQIP still needs more bytes:** `shapes8-blur-q16` 126.1 B, SSIM 0.581, against `lqip-16-webp` 90.3 B, SSIM 0.596. It replaced `sqip-default` (141.5 B, SSIM 0.578) in 1.0.0-beta.7.
+- **The default SQIP still needs more bytes:** `shapes8-blur-q16` 126.1 B, SSIM 0.581, against `lqip-16-webp` 90.3 B, SSIM 0.596. It replaced `sqip-default` (147.5 B, SSIM 0.579) in 1.0.0-beta.7.
 - **Compression favours SQIP.** With its best Brotli 11 embedding, `shapes8-blur-q16` keeps 25.5 % of its raw bytes and `lqip-16-webp` 37.9 % (spread; adjacent 23.0 % and 42.1 %).
 <!-- /claims -->
 
@@ -100,9 +98,9 @@ Run: `node benchmark/sqip-vs-lqip/run.ts`, 2026-12-25, on beta.5 (origin/master 
   - The renderers disagree on blurred SVG: librsvg fades the blur filter to transparent at the edges, where Chromium keeps the oversized background rect opaque.
 
 <!-- claims:renderers -->
-- sharp and Chromium agree within 0.010 SSIM for 51 methods; Chromium scores 0.012–0.038 higher for the 15 blurred ones (`sqip-default`, `sqip-default-q16`, `primitive3-blur`, `primitive3-blur-q16`, `primitive4-blur`, `primitive4-blur-q16`, `primitive6-blur`, `primitive6-blur-q16`, `pixels3-blur`, `pixels3-blur-q16`, `pixels4-blur`, `pixels4-blur-q16`, `pixels5-blur`, `pixels5-blur-q16`, `shapes8-blur-q16`).
-- Chromium render of 25 placeholders (median of 3 per method): 34–167 ms; single runs 21–170 ms.
-- blurhash decode of 25 hashes at 32 px in Node: median 4.9 ms (min 4.8, max 9.8).
+- sharp and Chromium agree within 0.010 SSIM for 51 methods; Chromium scores 0.012–0.037 higher for the 15 blurred ones (`sqip-default`, `sqip-default-q16`, `primitive3-blur`, `primitive3-blur-q16`, `primitive4-blur`, `primitive4-blur-q16`, `primitive6-blur`, `primitive6-blur-q16`, `pixels3-blur`, `pixels3-blur-q16`, `pixels4-blur`, `pixels4-blur-q16`, `pixels5-blur`, `pixels5-blur-q16`, `shapes8-blur-q16`).
+- Chromium render of 25 placeholders (median of 3 per method): 33–146 ms; single runs 20–175 ms.
+- blurhash decode of 25 hashes at 32 px in Node: median 4.9 ms (min 4.8, max 9.5).
 <!-- /claims -->
 
 ## 2. Size against similarity at N = 25
@@ -121,8 +119,8 @@ Brotli 11, spread layout, best embedding, median over the orders; SSIM in Chromi
 | lqip-32-png | 1545.9 | 0.651 | | shapes-q16 | 116.5 | 0.586 |
 
 - Methods on the SQIP front: `shapes`.
-- Below the fronts: `pixels3-q16` 50.1 B, SSIM 0.543; `pixels3-blur-q16` 62.3 B, SSIM 0.553; `primitive3-q16` 55.5 B, SSIM 0.564; `primitive3-blur-q16` 64.6 B, SSIM 0.566; `blurhash` 70.2 B, SSIM 0.544.
-- Default chains: `shapes8-blur-q16` 126.1 B, SSIM 0.581 (hoisted-vb); `sqip-default` 141.5 B, SSIM 0.578 (group-previews); `sqip-default-q16` 124.0 B, SSIM 0.579 (hoisted-vb); `logo-shapes-q16` 150.6 B, SSIM 0.570 (group-previews); `logo-grid-q16` 186.5 B, SSIM 0.308 (hoisted-vb).
+- Below the fronts: `pixels3-q16` 50.1 B, SSIM 0.543; `pixels3-blur-q16` 62.3 B, SSIM 0.553; `primitive3-q16` 55.3 B, SSIM 0.564; `primitive3-blur-q16` 64.9 B, SSIM 0.567; `blurhash` 70.2 B, SSIM 0.544.
+- Default chains: `shapes8-blur-q16` 126.1 B, SSIM 0.581 (hoisted-vb); `sqip-default` 147.5 B, SSIM 0.579 (group-previews); `sqip-default-q16` 128.9 B, SSIM 0.579 (hoisted-vb); `logo-shapes-q16` 150.6 B, SSIM 0.570 (group-previews); `logo-grid-q16` 186.5 B, SSIM 0.308 (hoisted-vb).
 <!-- /claims -->
 
 ### Soft previews and the overall look
@@ -140,7 +138,7 @@ Scores in Chromium 154.0.8037.0. Overall look: photo and placeholder shrunk to 4
 | `lqip-12-webp` | 73.4 | 0.585 | 0.586 | 0.63 | 0.60 |
 | `lqip-16-webp` | 90.3 | 0.596 | 0.591 | 0.71 | 0.65 |
 | `blurhash` | 70.2 | 0.544 | 0.546 | 0.35 | 0.35 |
-| `sqip-default` | 141.5 | 0.578 | 0.576 | 0.54 | 0.52 |
+| `sqip-default` | 147.5 | 0.579 | 0.576 | 0.54 | 0.52 |
 | `shapes8-blur-q16` | 126.1 | 0.581 | 0.579 | 0.57 | 0.54 |
 | `shapes2-q16` | 47.4 | 0.566 | 0.569 | 0.46 | 0.44 |
 | `shapes4-q16` | 72.1 | 0.573 | 0.578 | 0.54 | 0.51 |
@@ -166,15 +164,15 @@ Brotli 11, bytes per image, median (min–max at N=1) over orders. Gzip and the 
 | shapes3-q16 | 0.570 | 122 (117–141) | 82 | 71 | 61 | 125 (115–134) | 74 | 61 | 53 |
 | shapes4-q16 | 0.573 | 144 (139–161) | 90 | 83 | 72 | 136 (131–147) | 84 | 72 | 65 |
 | pixels3-q16 | 0.543 | 131 (121–164) | 74 | 70 | 50 | 126 (122–156) | 66 | 58 | 45 |
-| primitive3-blur-q16 | 0.566 | 188 (186–217) | 99 | 81 | 65 | 184 (179–193) | 86 | 68 | 56 |
-| sqip-default | 0.578 | 313 (291–327) | 190 | 164 | 141 | 298 (274–312) | 176 | 150 | 134 |
+| primitive3-blur-q16 | 0.567 | 196 (191–216) | 99 | 80 | 65 | 184 (175–197) | 87 | 68 | 56 |
+| sqip-default | 0.579 | 312 (307–323) | 191 | 168 | 147 | 294 (288–307) | 176 | 153 | 138 |
 | shapes8-blur-q16 | 0.581 | 287 (279–304) | 170 | 146 | 126 | 273 (261–281) | 154 | 132 | 114 |
 
-- From N=1 to N=25 (Brotli 11, spread) `shapes2-q16` drops by 57.5 %, `lqip-8-webp` by 42.5 % and `sqip-default` by 54.8 %.
+- From N=1 to N=25 (Brotli 11, spread) `shapes2-q16` drops by 57.5 %, `lqip-8-webp` by 42.5 % and `sqip-default` by 52.7 %.
 - Under Brotli 11 `shapes2-q16` passes `lqip-8-webp` between N=1 and N=5 when cards are spread out, and is smaller from N=1 when they are adjacent.
 - Header effect: `lqip-8-avif` is 503.8 B raw but 64.3 B with Brotli 11 (12.8 %).
 - gzip with spread cards: the smallest SQIP is smaller than the smallest LQIP in 6 of 8 cells (gzip 9, N=25: `shapes2-q16` 66.1 B vs `lqip-8-webp` 77.2 B).
-- Image order at N=25: the largest deviation of one order from the median is 10.8 % (`pixels3-q16`, `group-previews`, spread, Brotli 5: 1456–1638 B for 25 images, median 1632 B); 2142 of 2290 method × embedding × layout × compressor combinations stay within 2 %. At N=1 one photo decides, e.g. `lqip-16-webp` 147 (132–247) B.
+- Image order at N=25: the largest deviation of one order from the median is 10.8 % (`pixels3-q16`, `group-previews`, spread, Brotli 5: 1456–1638 B for 25 images, median 1632 B); 2147 of 2290 method × embedding × layout × compressor combinations stay within 2 %. At N=1 one photo decides, e.g. `lqip-16-webp` 147 (132–247) B.
 <!-- /claims -->
 
 - **Repetition is what lets reduced SQIP catch up.**
@@ -190,14 +188,14 @@ Bytes per image at N=25 (next best in brackets).
 | method | Brotli 11 spread | gzip 9 spread | Brotli 11 adjacent | gzip 9 adjacent |
 |---|---|---|---|---|
 | shapes8-blur-q16 | hoisted-vb 126.1 (next group-previews 130.4) | group-previews 171.9 (next hoisted-vb 172.3) | hoisted-vb 113.8 (next inline-svg-vb 117.6) | hoisted-vb 133.9 (next inline-svg-vb 139.6) |
-| sqip-default | group-previews 141.5 (next hoisted-vb 143.7) | group-previews 199.4 (next hoisted-vb 207.7) | hoisted-vb 133.5 (next inline-svg-vb 137.0) | hoisted-vb 159.1 (next inline-svg-vb 164.7) |
-| sqip-default-q16 | hoisted-vb 124.0 (next group-previews 127.2) | group-previews 175.2 (next hoisted-vb 179.4) | hoisted-vb 113.4 (next inline-svg-vb 118.1) | hoisted-vb 138.6 (next inline-svg-vb 144.7) |
-| primitive3-blur-q16 | hoisted-vb 64.6 (next inline-svg-vb 68.4) | hoisted-vb 92.6 (next inline-svg-vb 100.2) | hoisted-vb 56.3 (next inline-svg-vb 60.9) | hoisted-vb 68.3 (next inline-svg-vb 73.9) |
+| sqip-default | group-previews 147.5 (next hoisted-vb 148.1) | group-previews 205.9 (next hoisted-vb 213.6) | hoisted-vb 138.1 (next inline-svg-vb 142.0) | hoisted-vb 164.0 (next inline-svg-vb 169.9) |
+| sqip-default-q16 | hoisted-vb 128.9 (next group-previews 131.9) | group-previews 182.0 (next hoisted-vb 184.7) | hoisted-vb 117.9 (next inline-svg-vb 122.3) | hoisted-vb 143.3 (next inline-svg-vb 149.4) |
+| primitive3-blur-q16 | hoisted-vb 64.9 (next inline-svg-vb 69.3) | hoisted-vb 92.0 (next inline-svg-vb 99.6) | hoisted-vb 55.7 (next inline-svg-vb 60.0) | hoisted-vb 68.2 (next inline-svg-vb 73.9) |
 | shapes2-q16 | inline-svg-vb 47.4 (next hoisted-vb 47.4) | inline-svg-vb 66.1 (next hoisted-vb 66.1) | inline-svg-vb 40.9 (next hoisted-vb 40.9) | inline-svg-vb 48.4 (next hoisted-vb 48.4) |
 | shapes4-q16 | inline-svg-vb 72.1 (next hoisted-vb 72.1) | inline-svg-vb 100.3 (next hoisted-vb 100.3) | inline-svg-vb 64.6 (next hoisted-vb 64.6) | inline-svg-vb 75.7 (next hoisted-vb 75.7) |
 | lqip-16-webp | group-previews 90.3 (next native-img 95.0) | group-previews 122.1 (next native-img 125.6) | native-img 89.4 (next group-previews 91.2) | native-img 97.9 (next group-previews 102.7) |
 
-- Brotli 11, spread: `group-previews` is the cheapest embedding for 28 of 49 SQIP methods; not for `sqip-default-q16`, `logo-grid`, `logo-grid-q16`, `shapes2`, `shapes2-q16`, `shapes3`, `shapes3-q16`, `shapes4`, `shapes4-q16`, `primitive3-blur`, `primitive3-blur-q16`, `primitive3`, `primitive3-q16`, `primitive4-blur`, `primitive4-blur-q16`, `primitive4-q16`, `primitive6-blur`, `primitive6-blur-q16`, `pixels3-blur`, `pixels3-blur-q16`, `shapes8-blur-q16`.
+- Brotli 11, spread: `group-previews` is the cheapest embedding for 28 of 49 SQIP methods; not for `sqip-default-q16`, `logo-grid`, `logo-grid-q16`, `shapes2`, `shapes2-q16`, `shapes3`, `shapes3-q16`, `shapes4`, `shapes4-q16`, `primitive3-blur`, `primitive3-blur-q16`, `primitive3`, `primitive3-q16`, `primitive4-blur`, `primitive4-blur-q16`, `primitive4-q16`, `primitive6-blur-q16`, `primitive6-q16`, `pixels3-blur`, `pixels3-blur-q16`, `shapes8-blur-q16`.
 - gzip 9, spread: `group-previews` is the cheapest embedding for 36 of 49 SQIP methods; not for `shapes2`, `shapes2-q16`, `shapes3`, `shapes3-q16`, `shapes4-q16`, `primitive3-blur`, `primitive3-blur-q16`, `primitive3-q16`, `primitive4-blur`, `primitive4-blur-q16`, `primitive6-blur-q16`, `pixels3-blur`, `pixels3-blur-q16`.
 - Brotli 11, adjacent: `group-previews` is the cheapest embedding for 12 of 49 SQIP methods (`primitive-noblur`, `triangle`, `triangle-q16`, `pixels`, `pixels-q16`, `pixels-palette`, `logo-shapes`, `logo-shapes-q16`, `pixels4`, `pixels5-blur-q16`, `pixels5`, `pixels5-q16`).
 - gzip 9, adjacent: `group-previews` is the cheapest embedding for 3 of 49 SQIP methods (`triangle`, `pixels`, `pixels-palette`).
@@ -233,10 +231,10 @@ Reruns of the same method varied as much as different methods (timings in sectio
 <!-- claims:recommendation -->
 1. **Default for photo grids: `lqip-16-webp`** (90.3 B, SSIM 0.596, N=25, Brotli 11, spread). Smaller: `lqip-12-webp` (73.4 B, SSIM 0.585) or `lqip-8-webp` (56.4 B, SSIM 0.575); closer: `lqip-32-avif` (208.1 B, SSIM 0.639).
 2. **SQIP when its look is wanted:** sqip-plugin-shapes forms the whole SQIP front (every point); its `colorLevels: 16` points: 2 shapes 47.4 B / 0.566, 3 shapes 60.8 B / 0.570, 4 shapes 72.1 B / 0.573, 6 shapes 95.9 B / 0.579, 8 shapes 116.5 B / 0.586. SSIM 0.579 or more needs 6 shapes or more.
-   - For a blurred SQIP: `primitive3-blur-q16` 64.6 B, SSIM 0.566 against the default `shapes8-blur-q16` 126.1 B, SSIM 0.581.
+   - For a blurred SQIP: `primitive3-blur-q16` 64.9 B, SSIM 0.567 against the default `shapes8-blur-q16` 126.1 B, SSIM 0.581.
    - Cheapest embedding at N=25 (more in the embedding table): `sqip-default`: Brotli 11 spread group-previews, gzip 9 spread group-previews, Brotli 11 adjacent hoisted-vb, gzip 9 adjacent hoisted-vb; `primitive3-blur-q16`: Brotli 11 spread hoisted-vb, gzip 9 spread hoisted-vb, Brotli 11 adjacent hoisted-vb, gzip 9 adjacent hoisted-vb; `shapes2-q16`: Brotli 11 spread inline-svg-vb, gzip 9 spread inline-svg-vb, Brotli 11 adjacent inline-svg-vb, gzip 9 adjacent inline-svg-vb.
 3. **blurhash** costs 29.4 B per extra image (N 10→25, Brotli 11, spread) once its script is on the page, and 70.2 B on average at N=25, at SSIM 0.544. On that average, `lqip-8-webp` (56.4 B, SSIM 0.575) is cheaper and more similar, and `shapes2-q16` (47.4 B, SSIM 0.566) is cheaper and more similar.
-4. **SQIP is smaller than the smallest LQIP in 27 of 40 cells**, all at N ≥ 1, by at most 13.6 B per image. Wherever an LQIP fits the same budget, it is closer to the photo (6 of 6 front points), so SQIP does not save bytes at equal likeness.
+4. **SQIP is smaller than the smallest LQIP in 25 of 40 cells**, all at N ≥ 1, by at most 13.6 B per image. Wherever an LQIP fits the same budget, it is closer to the photo (6 of 6 front points), so SQIP does not save bytes at equal likeness.
 <!-- /claims -->
 
 Notes:

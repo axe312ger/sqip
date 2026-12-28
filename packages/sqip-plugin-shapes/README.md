@@ -66,24 +66,24 @@ Measured with [`scripts/benchmark`](../../scripts/benchmark/README.md) against t
 
 | Generator         |  Mean SSIM | Mean RMSE | Median ms | Mean raw bytes | Mean gzip bytes | Mean elements |
 | ----------------- | ---------: | --------: | --------: | -------------: | --------------: | ------------: |
-| primitive         |     0.4663 |     43.07 |      1606 |           1030 |             392 |           9.0 |
-| triangle          |     0.2951 |     73.98 |       146 |           1220 |             449 |           8.0 |
-| pixels            |     0.3788 |     45.02 |       104 |            625 |             240 |           7.6 |
-| potrace           |     0.6090 |     82.81 |       159 |          20072 |            6403 |           1.0 |
-| shapes            | **0.5344** | **32.98** |       224 |            739 |             365 |           9.0 |
-| shapes (`best`)\* | **0.5522** | **32.14** |       451 |            761 |             376 |           9.0 |
+| primitive         |     0.4679 |     42.84 |       979 |           1050 |             396 |           9.0 |
+| triangle          |     0.3000 |     73.63 |       149 |           1219 |             450 |           8.0 |
+| pixels            |     0.3788 |     45.02 |       111 |            625 |             240 |           7.6 |
+| potrace           |     0.6090 |     82.81 |       156 |          20072 |            6403 |           1.0 |
+| shapes            | **0.5344** | **32.98** |       243 |            739 |             365 |           9.0 |
+| shapes (`best`)\* | **0.5522** | **32.14** |       449 |            761 |             376 |           9.0 |
 
-\* separate run of primitive and shapes only (`--shapes-quality best`); primitive scored 0.4716 / 42.91 / 1070 ms there.
+\* separate run of primitive and shapes only (`--shapes-quality best`); primitive scored 0.4709 / 42.60 / 997 ms there.
 
 ### N = 16
 
 | Generator |  Mean SSIM | Mean RMSE | Median ms | Mean raw bytes | Mean gzip bytes | Mean elements |
 | --------- | ---------: | --------: | --------: | -------------: | --------------: | ------------: |
-| primitive |     0.5367 |     37.77 |      2234 |           1843 |             568 |          17.0 |
-| triangle  |     0.3059 |     68.37 |       159 |           2140 |             608 |          16.0 |
-| pixels    |     0.4071 |     42.96 |       124 |            954 |             299 |          13.0 |
-| potrace   |     0.6090 |     82.81 |       157 |          20072 |            6403 |           1.0 |
-| shapes    | **0.6053** | **28.21** |       399 |           1314 |             512 |          17.0 |
+| primitive |     0.5353 |     37.76 |      1454 |           1883 |             581 |          17.0 |
+| triangle  |     0.3026 |     68.51 |       145 |           2143 |             609 |          16.0 |
+| pixels    |     0.4071 |     42.96 |       107 |            954 |             299 |          13.0 |
+| potrace   |     0.6090 |     82.81 |       158 |          20072 |            6403 |           1.0 |
+| shapes    | **0.6053** | **28.21** |       367 |           1314 |             512 |          17.0 |
 
 ### Without the transparent PNG (13 images), SSIM / RMSE
 
@@ -91,19 +91,19 @@ The aggregate above is flattered by `transparent-background.png`: the judge flat
 
 | Generator       | N = 8          | N = 16         |
 | --------------- | -------------- | -------------- |
-| primitive       | 0.4977 / 31.48 | 0.5740 / 25.33 |
+| primitive       | 0.5005 / 31.18 | 0.5730 / 25.31 |
 | shapes          | 0.5288 / 28.93 | 0.6016 / 23.80 |
 | shapes (`best`) | 0.5471 / 27.98 | –              |
 | potrace         | 0.5961 / 87.66 | 0.5961 / 87.66 |
 
 ### Where shapes loses
 
-- **N = 8 (`balanced`)**: lower SSIM than primitive on `eric-marty` (0.457 vs 0.480).
-- **N = 16**: behind on `eric-marty` (0.513 vs 0.526), `ian-dooley` (0.919 vs 0.924) and the fixture `beach.jpg` (0.696 vs 0.704), with an RMSE up to 0.5 higher.
-- **N = 8 `best`**: `eric-marty` (0.481 vs 0.496).
+- **N = 8 (`balanced`)**: lower SSIM than primitive on `eric-marty` (0.457 vs 0.479); a tie on the fixture `beach.jpg`.
+- **N = 16**: behind on `eric-marty` (0.513 vs 0.528) and `ian-dooley` (0.919 vs 0.928), with an RMSE up to 0.7 higher.
+- **N = 8 `best`**: `eric-marty` (0.481 vs 0.485).
 - **Elements are not reduced**: N shapes plus a background, like primitive. The savings are bytes (integer coordinates in a small `viewBox`, short colours, a shared opacity group) and time.
 - **Potrace** has the highest SSIM, but it is a monochrome trace: its RMSE is 2–3× worse and its SVGs are ~20 kB (27× larger).
-- **Presets**: `fast` (single ad-hoc run, N=8, not in the tables) scored 0.4969 SSIM on the 13 images, about the same as primitive's 0.4977 — at about half the time of `balanced`; `best` costs about twice the time of `balanced` for +0.02 SSIM. Different seeds move the mean SSIM by about ±0.002.
+- **Presets**: `fast` (single ad-hoc run, N=8, not in the tables) scored 0.4969 SSIM on the 13 images, about the same as primitive's 0.5005 — at about half the time of `balanced`; `best` costs about twice the time of `balanced` for +0.02 SSIM. Different seeds move the mean SSIM by about ±0.002.
 
 ### Reproduce
 

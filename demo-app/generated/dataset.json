@@ -35,7 +35,7 @@
           "width": 300,
           "height": 225
         },
-        "processTimeMs": 22,
+        "processTimeMs": 23,
         "configSnippet": "import sharp from 'sharp'\nawait sharp('image.jpg').resize(300).jpeg().toBuffer()",
         "dependencies": [
           "sharp"
@@ -125,15 +125,15 @@
         "fileName": "aaron-burden-151465-unsplash-sqip-default.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 669,
-          "gzipBytes": 287,
-          "brotliBytes": 247
+          "originalBytes": 668,
+          "gzipBytes": 279,
+          "brotliBytes": 236
         },
         "dimensions": {
           "width": 300,
           "height": 225
         },
-        "processTimeMs": 1121,
+        "processTimeMs": 1213,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: ['primitive', 'svgo', 'data-uri'],\n})",
         "dependencies": [
           "Go",
@@ -160,7 +160,7 @@
           "width": 300,
           "height": 225
         },
-        "processTimeMs": 129,
+        "processTimeMs": 138,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: ['pixels', 'svgo', 'data-uri'],\n})",
         "dependencies": [
           "sharp"
@@ -186,7 +186,7 @@
           "width": 300,
           "height": 225
         },
-        "processTimeMs": 259,
+        "processTimeMs": 265,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: ['potrace', 'svgo', 'data-uri'],\n})",
         "dependencies": [
           "sharp"
@@ -204,15 +204,15 @@
         "fileName": "aaron-burden-151465-unsplash-sqip-triangle.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 1030,
-          "gzipBytes": 359,
-          "brotliBytes": 310
+          "originalBytes": 1021,
+          "gzipBytes": 363,
+          "brotliBytes": 323
         },
         "dimensions": {
           "width": 300,
           "height": 225
         },
-        "processTimeMs": 296,
+        "processTimeMs": 298,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: ['triangle', 'svgo', 'data-uri'],\n})",
         "dependencies": [
           "Go",
@@ -239,7 +239,7 @@
           "width": 300,
           "height": 225
         },
-        "processTimeMs": 260,
+        "processTimeMs": 276,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    'shapes',\n    'svgo',\n    'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -263,7 +263,7 @@
           "width": 32,
           "height": 24
         },
-        "processTimeMs": 138,
+        "processTimeMs": 118,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: ['blurhash'],\n})",
         "dependencies": [
           "sharp"
@@ -287,7 +287,7 @@
           "width": 64,
           "height": 48
         },
-        "processTimeMs": 122,
+        "processTimeMs": 128,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'blurhash', options: { width: 10 } },\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -306,15 +306,15 @@
         "fileName": "aaron-burden-151465-unsplash-sqip-default-blur.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 655,
-          "gzipBytes": 378,
-          "brotliBytes": 336
+          "originalBytes": 665,
+          "gzipBytes": 364,
+          "brotliBytes": 318
         },
         "dimensions": {
           "width": 300,
           "height": 225
         },
-        "processTimeMs": 666,
+        "processTimeMs": 782,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: ['primitive', 'blur', 'svgo', 'data-uri'],\n})",
         "dependencies": [
           "Go",
@@ -342,7 +342,7 @@
           "width": 300,
           "height": 225
         },
-        "processTimeMs": 258,
+        "processTimeMs": 256,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({ input: 'image.jpg' })",
         "dependencies": [
           "sharp"
@@ -369,7 +369,7 @@
           "width": 300,
           "height": 225
         },
-        "processTimeMs": 122,
+        "processTimeMs": 126,
         "configSnippet": "import { sqip } from 'sqip'\\nconst result = await sqip({\\n  input: 'image.jpg',\\n  plugins: ['pixels', 'blur', 'svgo', 'data-uri'],\\n})",
         "dependencies": [
           "sharp"
@@ -396,7 +396,7 @@
           "width": 300,
           "height": 225
         },
-        "processTimeMs": 233,
+        "processTimeMs": 253,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    'potrace',\n    { name: 'blur', options: { blur: 6 } },\n    'svgo', 'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -415,15 +415,15 @@
         "fileName": "aaron-burden-151465-unsplash-sqip-triangle-blur.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 1185,
-          "gzipBytes": 463,
-          "brotliBytes": 410
+          "originalBytes": 1196,
+          "gzipBytes": 467,
+          "brotliBytes": 411
         },
         "dimensions": {
           "width": 300,
           "height": 225
         },
-        "processTimeMs": 152,
+        "processTimeMs": 162,
         "configSnippet": "import { sqip } from 'sqip'\\nconst result = await sqip({\\n  input: 'image.jpg',\\n  plugins: [\\n    'triangle',\\n    { name: 'blur', options: { blur: 20 } },\\n    'svgo', 'data-uri',\\n  ],\\n})",
         "dependencies": [
           "Go",
@@ -443,15 +443,15 @@
         "fileName": "aaron-burden-151465-unsplash-sqip-primitive-circles-blur.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 1749,
-          "gzipBytes": 613,
-          "brotliBytes": 541
+          "originalBytes": 1750,
+          "gzipBytes": 610,
+          "brotliBytes": 542
         },
         "dimensions": {
           "width": 300,
           "height": 225
         },
-        "processTimeMs": 1512,
+        "processTimeMs": 1644,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'primitive', options: { numberOfPrimitives: 30, mode: 4 } },\n    { name: 'blur', options: { blur: 10 } },\n    'svgo', 'data-uri',\n  ],\n})",
         "dependencies": [
           "Go",
@@ -478,7 +478,7 @@
           "width": 300,
           "height": 225
         },
-        "processTimeMs": 1244,
+        "processTimeMs": 1300,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'potrace', options: { posterize: true } },\n    'svgo', 'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -496,15 +496,15 @@
         "fileName": "aaron-burden-151465-unsplash-sqip-primitive-art.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 3276,
-          "gzipBytes": 926,
-          "brotliBytes": 801
+          "originalBytes": 3265,
+          "gzipBytes": 924,
+          "brotliBytes": 791
         },
         "dimensions": {
           "width": 300,
           "height": 225
         },
-        "processTimeMs": 1480,
+        "processTimeMs": 1518,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'primitive', options: { numberOfPrimitives: 50, mode: 1 } },\n    'svgo', 'data-uri',\n  ],\n})",
         "dependencies": [
           "Go",
@@ -523,15 +523,15 @@
         "fileName": "aaron-burden-151465-unsplash-sqip-primitive-circles.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 2158,
-          "gzipBytes": 532,
-          "brotliBytes": 465
+          "originalBytes": 2153,
+          "gzipBytes": 517,
+          "brotliBytes": 458
         },
         "dimensions": {
           "width": 300,
           "height": 225
         },
-        "processTimeMs": 1891,
+        "processTimeMs": 2383,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'primitive', options: { numberOfPrimitives: 30, mode: 4 } },\n    'svgo', 'data-uri',\n  ],\n})",
         "dependencies": [
           "Go",
@@ -550,15 +550,15 @@
         "fileName": "aaron-burden-151465-unsplash-sqip-triangle-art.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 53046,
-          "gzipBytes": 10535,
-          "brotliBytes": 8924
+          "originalBytes": 52820,
+          "gzipBytes": 10471,
+          "brotliBytes": 8790
         },
         "dimensions": {
           "width": 300,
           "height": 225
         },
-        "processTimeMs": 597,
+        "processTimeMs": 607,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'triangle', options: { pts: 420 } },\n    'svgo', 'data-uri',\n  ],\n})",
         "dependencies": [
           "Go",
@@ -585,7 +585,7 @@
           "width": 300,
           "height": 225
         },
-        "processTimeMs": 1915,
+        "processTimeMs": 1958,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'shapes', options: { numberOfShapes: 40, quality: 'best' } },\n    'svgo',\n    'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -612,7 +612,7 @@
           "width": 300,
           "height": 225
         },
-        "processTimeMs": 154,
+        "processTimeMs": 156,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'pixels', options: { pixels: 16, merge: false } },\n    { name: 'shape-transform', options: { shape: 'circle' } },\n    'svgo',\n    'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -638,7 +638,7 @@
           "width": 300,
           "height": 225
         },
-        "processTimeMs": 2078,
+        "processTimeMs": 2088,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'shapes', options: { numberOfShapes: 40, shape: 'custom', path: './shapes/osi-solid.svg' } },\n    'svgo',\n    'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -664,7 +664,7 @@
           "width": 300,
           "height": 225
         },
-        "processTimeMs": 128,
+        "processTimeMs": 126,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'pixels', options: { pixels: 16 } },\n    'svgo', 'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -717,7 +717,7 @@
           "width": 300,
           "height": 225
         },
-        "processTimeMs": 118,
+        "processTimeMs": 142,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'pixels', options: { pixels: 12, cellRatio: 1.5 } },\n    { name: 'palette', options: { palette: ['#1b0c41', '#4a0c6b', '#a52c60', '#e25734', '#fb9b06', '#fcffa4'] } },\n    'svgo',\n    'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -736,15 +736,15 @@
         "fileName": "aaron-burden-151465-unsplash-sqip-triangle-palette.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 864,
-          "gzipBytes": 289,
-          "brotliBytes": 251
+          "originalBytes": 855,
+          "gzipBytes": 292,
+          "brotliBytes": 245
         },
         "dimensions": {
           "width": 300,
           "height": 225
         },
-        "processTimeMs": 144,
+        "processTimeMs": 186,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    'triangle',\n    { name: 'palette', options: { palette: ['#16324f', '#2a628f', '#3e92cc', '#9ad1d4', '#fff4d6'] } },\n    'svgo',\n    'data-uri',\n  ],\n})",
         "dependencies": [
           "Go",
@@ -763,15 +763,15 @@
         "fileName": "aaron-burden-151465-unsplash-blur-none.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 667,
-          "gzipBytes": 289,
-          "brotliBytes": 255
+          "originalBytes": 676,
+          "gzipBytes": 285,
+          "brotliBytes": 252
         },
         "dimensions": {
           "width": 300,
           "height": 225
         },
-        "processTimeMs": 2,
+        "processTimeMs": 5,
         "configSnippet": "import { sqip } from 'sqip'\\nconst result = await sqip({\\n  input: 'image.jpg',\\n  plugins: ['primitive', 'svgo', 'data-uri'],\\n})",
         "dependencies": [
           "Go",
@@ -791,15 +791,15 @@
         "fileName": "aaron-burden-151465-unsplash-blur-legacy.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 856,
-          "gzipBytes": 418,
-          "brotliBytes": 362
+          "originalBytes": 865,
+          "gzipBytes": 415,
+          "brotliBytes": 369
         },
         "dimensions": {
           "width": 300,
           "height": 225
         },
-        "processTimeMs": 3,
+        "processTimeMs": 8,
         "configSnippet": "import { sqip } from 'sqip'\\nconst result = await sqip({\\n  input: 'image.jpg',\\n  plugins: [\\n    'primitive',\\n    { name: 'blur', options: { legacyBlur: true } },\\n    'svgo', 'data-uri',\\n  ],\\n})",
         "dependencies": [
           "Go",
@@ -819,15 +819,15 @@
         "fileName": "aaron-burden-151465-unsplash-blur-css.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 659,
-          "gzipBytes": 378,
-          "brotliBytes": 339
+          "originalBytes": 668,
+          "gzipBytes": 373,
+          "brotliBytes": 331
         },
         "dimensions": {
           "width": 300,
           "height": 225
         },
-        "processTimeMs": 3,
+        "processTimeMs": 4,
         "configSnippet": "import { sqip } from 'sqip'\\nconst result = await sqip({\\n  input: 'image.jpg',\\n  plugins: [\\n    'primitive', 'blur', 'svgo', 'data-uri',\\n  ],\\n})",
         "dependencies": [
           "Go",
@@ -846,15 +846,15 @@
         "fileName": "aaron-burden-151465-unsplash-blur-browser.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 667,
-          "gzipBytes": 289,
-          "brotliBytes": 255
+          "originalBytes": 676,
+          "gzipBytes": 285,
+          "brotliBytes": 252
         },
         "dimensions": {
           "width": 300,
           "height": 225
         },
-        "processTimeMs": 2,
+        "processTimeMs": 3,
         "configSnippet": "<!-- No blur plugin needed -->\\n<img\\n  src=\"placeholder.svg\"\\n  style=\"filter: blur(12px);\"\\n/>",
         "dependencies": [
           "Go",
@@ -879,7 +879,7 @@
           "width": 24,
           "height": 18
         },
-        "processTimeMs": 20,
+        "processTimeMs": 21,
         "configSnippet": "import lqip from 'lqip-modern'\nconst { content } = await lqip('image.jpg', { resize: 24 })",
         "dependencies": [
           "sharp"
@@ -923,7 +923,7 @@
           "width": 300,
           "height": 225
         },
-        "processTimeMs": 16,
+        "processTimeMs": 15,
         "configSnippet": "import sharp from 'sharp'\nawait sharp('image.jpg').resize(300).jpeg().toBuffer()",
         "dependencies": [
           "sharp"
@@ -947,7 +947,7 @@
           "width": 16,
           "height": 12
         },
-        "processTimeMs": 15,
+        "processTimeMs": 13,
         "configSnippet": "import lqip from 'lqip-modern'\nconst { content } = await lqip('image.jpg')",
         "dependencies": [
           "sharp"
@@ -971,7 +971,7 @@
           "width": 32,
           "height": 24
         },
-        "processTimeMs": 15,
+        "processTimeMs": 14,
         "configSnippet": "import lqip from 'lqip-modern'\nconst { content } = await lqip('image.jpg', { resize: 32 })",
         "dependencies": [
           "sharp"
@@ -995,7 +995,7 @@
           "width": 16,
           "height": 12
         },
-        "processTimeMs": 14,
+        "processTimeMs": 13,
         "configSnippet": "import lqip from 'lqip-modern'\nconst { content } = await lqip('image.jpg', { outputFormat: 'jpeg' })",
         "dependencies": [
           "sharp"
@@ -1013,15 +1013,15 @@
         "fileName": "anthony-esau-173126-unsplash-sqip-default.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 667,
-          "gzipBytes": 273,
-          "brotliBytes": 242
+          "originalBytes": 678,
+          "gzipBytes": 284,
+          "brotliBytes": 256
         },
         "dimensions": {
           "width": 300,
           "height": 225
         },
-        "processTimeMs": 813,
+        "processTimeMs": 855,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: ['primitive', 'svgo', 'data-uri'],\n})",
         "dependencies": [
           "Go",
@@ -1048,7 +1048,7 @@
           "width": 300,
           "height": 225
         },
-        "processTimeMs": 98,
+        "processTimeMs": 105,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: ['pixels', 'svgo', 'data-uri'],\n})",
         "dependencies": [
           "sharp"
@@ -1074,7 +1074,7 @@
           "width": 300,
           "height": 225
         },
-        "processTimeMs": 150,
+        "processTimeMs": 149,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: ['potrace', 'svgo', 'data-uri'],\n})",
         "dependencies": [
           "sharp"
@@ -1092,15 +1092,15 @@
         "fileName": "anthony-esau-173126-unsplash-sqip-triangle.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 1051,
-          "gzipBytes": 368,
-          "brotliBytes": 316
+          "originalBytes": 1046,
+          "gzipBytes": 370,
+          "brotliBytes": 324
         },
         "dimensions": {
           "width": 300,
           "height": 225
         },
-        "processTimeMs": 133,
+        "processTimeMs": 131,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: ['triangle', 'svgo', 'data-uri'],\n})",
         "dependencies": [
           "Go",
@@ -1127,7 +1127,7 @@
           "width": 300,
           "height": 225
         },
-        "processTimeMs": 217,
+        "processTimeMs": 225,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    'shapes',\n    'svgo',\n    'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -1151,7 +1151,7 @@
           "width": 32,
           "height": 24
         },
-        "processTimeMs": 98,
+        "processTimeMs": 96,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: ['blurhash'],\n})",
         "dependencies": [
           "sharp"
@@ -1175,7 +1175,7 @@
           "width": 64,
           "height": 48
         },
-        "processTimeMs": 106,
+        "processTimeMs": 107,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'blurhash', options: { width: 10 } },\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -1194,15 +1194,15 @@
         "fileName": "anthony-esau-173126-unsplash-sqip-default-blur.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 656,
-          "gzipBytes": 363,
-          "brotliBytes": 329
+          "originalBytes": 662,
+          "gzipBytes": 357,
+          "brotliBytes": 313
         },
         "dimensions": {
           "width": 300,
           "height": 225
         },
-        "processTimeMs": 762,
+        "processTimeMs": 681,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: ['primitive', 'blur', 'svgo', 'data-uri'],\n})",
         "dependencies": [
           "Go",
@@ -1230,7 +1230,7 @@
           "width": 300,
           "height": 225
         },
-        "processTimeMs": 213,
+        "processTimeMs": 212,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({ input: 'image.jpg' })",
         "dependencies": [
           "sharp"
@@ -1257,7 +1257,7 @@
           "width": 300,
           "height": 225
         },
-        "processTimeMs": 103,
+        "processTimeMs": 100,
         "configSnippet": "import { sqip } from 'sqip'\\nconst result = await sqip({\\n  input: 'image.jpg',\\n  plugins: ['pixels', 'blur', 'svgo', 'data-uri'],\\n})",
         "dependencies": [
           "sharp"
@@ -1284,7 +1284,7 @@
           "width": 300,
           "height": 225
         },
-        "processTimeMs": 171,
+        "processTimeMs": 181,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    'potrace',\n    { name: 'blur', options: { blur: 6 } },\n    'svgo', 'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -1303,15 +1303,15 @@
         "fileName": "anthony-esau-173126-unsplash-sqip-triangle-blur.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 1201,
-          "gzipBytes": 477,
-          "brotliBytes": 421
+          "originalBytes": 1213,
+          "gzipBytes": 467,
+          "brotliBytes": 410
         },
         "dimensions": {
           "width": 300,
           "height": 225
         },
-        "processTimeMs": 132,
+        "processTimeMs": 137,
         "configSnippet": "import { sqip } from 'sqip'\\nconst result = await sqip({\\n  input: 'image.jpg',\\n  plugins: [\\n    'triangle',\\n    { name: 'blur', options: { blur: 20 } },\\n    'svgo', 'data-uri',\\n  ],\\n})",
         "dependencies": [
           "Go",
@@ -1331,15 +1331,15 @@
         "fileName": "anthony-esau-173126-unsplash-sqip-primitive-circles-blur.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 1751,
-          "gzipBytes": 595,
-          "brotliBytes": 528
+          "originalBytes": 1747,
+          "gzipBytes": 579,
+          "brotliBytes": 509
         },
         "dimensions": {
           "width": 300,
           "height": 225
         },
-        "processTimeMs": 1802,
+        "processTimeMs": 1661,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'primitive', options: { numberOfPrimitives: 30, mode: 4 } },\n    { name: 'blur', options: { blur: 10 } },\n    'svgo', 'data-uri',\n  ],\n})",
         "dependencies": [
           "Go",
@@ -1366,7 +1366,7 @@
           "width": 300,
           "height": 225
         },
-        "processTimeMs": 1100,
+        "processTimeMs": 1107,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'potrace', options: { posterize: true } },\n    'svgo', 'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -1384,15 +1384,15 @@
         "fileName": "anthony-esau-173126-unsplash-sqip-primitive-art.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 3288,
-          "gzipBytes": 935,
-          "brotliBytes": 826
+          "originalBytes": 3303,
+          "gzipBytes": 938,
+          "brotliBytes": 840
         },
         "dimensions": {
           "width": 300,
           "height": 225
         },
-        "processTimeMs": 1720,
+        "processTimeMs": 1804,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'primitive', options: { numberOfPrimitives: 50, mode: 1 } },\n    'svgo', 'data-uri',\n  ],\n})",
         "dependencies": [
           "Go",
@@ -1411,15 +1411,15 @@
         "fileName": "anthony-esau-173126-unsplash-sqip-primitive-circles.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 2143,
-          "gzipBytes": 513,
-          "brotliBytes": 440
+          "originalBytes": 2158,
+          "gzipBytes": 509,
+          "brotliBytes": 446
         },
         "dimensions": {
           "width": 300,
           "height": 225
         },
-        "processTimeMs": 2455,
+        "processTimeMs": 2343,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'primitive', options: { numberOfPrimitives: 30, mode: 4 } },\n    'svgo', 'data-uri',\n  ],\n})",
         "dependencies": [
           "Go",
@@ -1438,15 +1438,15 @@
         "fileName": "anthony-esau-173126-unsplash-sqip-triangle-art.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 53964,
-          "gzipBytes": 10533,
-          "brotliBytes": 8703
+          "originalBytes": 54455,
+          "gzipBytes": 10528,
+          "brotliBytes": 8681
         },
         "dimensions": {
           "width": 300,
           "height": 225
         },
-        "processTimeMs": 538,
+        "processTimeMs": 531,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'triangle', options: { pts: 420 } },\n    'svgo', 'data-uri',\n  ],\n})",
         "dependencies": [
           "Go",
@@ -1473,7 +1473,7 @@
           "width": 300,
           "height": 225
         },
-        "processTimeMs": 1796,
+        "processTimeMs": 1793,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'shapes', options: { numberOfShapes: 40, quality: 'best' } },\n    'svgo',\n    'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -1500,7 +1500,7 @@
           "width": 300,
           "height": 225
         },
-        "processTimeMs": 130,
+        "processTimeMs": 125,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'pixels', options: { pixels: 16, merge: false } },\n    { name: 'shape-transform', options: { shape: 'circle' } },\n    'svgo',\n    'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -1526,7 +1526,7 @@
           "width": 300,
           "height": 225
         },
-        "processTimeMs": 2439,
+        "processTimeMs": 2375,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'shapes', options: { numberOfShapes: 40, shape: 'custom', path: './shapes/osi-solid.svg' } },\n    'svgo',\n    'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -1552,7 +1552,7 @@
           "width": 300,
           "height": 225
         },
-        "processTimeMs": 113,
+        "processTimeMs": 126,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'pixels', options: { pixels: 16 } },\n    'svgo', 'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -1578,7 +1578,7 @@
           "width": 300,
           "height": 225
         },
-        "processTimeMs": 127,
+        "processTimeMs": 132,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'pixels', options: { pixels: 16, cellRatio: 2 } },\n    'svgo',\n    'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -1605,7 +1605,7 @@
           "width": 300,
           "height": 225
         },
-        "processTimeMs": 106,
+        "processTimeMs": 103,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'pixels', options: { pixels: 12, cellRatio: 1.5 } },\n    { name: 'palette', options: { palette: ['#1b0c41', '#4a0c6b', '#a52c60', '#e25734', '#fb9b06', '#fcffa4'] } },\n    'svgo',\n    'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -1624,15 +1624,15 @@
         "fileName": "anthony-esau-173126-unsplash-sqip-triangle-palette.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 842,
-          "gzipBytes": 289,
-          "brotliBytes": 248
+          "originalBytes": 827,
+          "gzipBytes": 294,
+          "brotliBytes": 250
         },
         "dimensions": {
           "width": 300,
           "height": 225
         },
-        "processTimeMs": 135,
+        "processTimeMs": 128,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    'triangle',\n    { name: 'palette', options: { palette: ['#16324f', '#2a628f', '#3e92cc', '#9ad1d4', '#fff4d6'] } },\n    'svgo',\n    'data-uri',\n  ],\n})",
         "dependencies": [
           "Go",
@@ -1651,15 +1651,15 @@
         "fileName": "anthony-esau-173126-unsplash-blur-none.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 670,
-          "gzipBytes": 270,
-          "brotliBytes": 246
+          "originalBytes": 682,
+          "gzipBytes": 285,
+          "brotliBytes": 253
         },
         "dimensions": {
           "width": 300,
           "height": 225
         },
-        "processTimeMs": 3,
+        "processTimeMs": 2,
         "configSnippet": "import { sqip } from 'sqip'\\nconst result = await sqip({\\n  input: 'image.jpg',\\n  plugins: ['primitive', 'svgo', 'data-uri'],\\n})",
         "dependencies": [
           "Go",
@@ -1679,15 +1679,15 @@
         "fileName": "anthony-esau-173126-unsplash-blur-legacy.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 859,
-          "gzipBytes": 399,
-          "brotliBytes": 345
+          "originalBytes": 871,
+          "gzipBytes": 415,
+          "brotliBytes": 351
         },
         "dimensions": {
           "width": 300,
           "height": 225
         },
-        "processTimeMs": 4,
+        "processTimeMs": 3,
         "configSnippet": "import { sqip } from 'sqip'\\nconst result = await sqip({\\n  input: 'image.jpg',\\n  plugins: [\\n    'primitive',\\n    { name: 'blur', options: { legacyBlur: true } },\\n    'svgo', 'data-uri',\\n  ],\\n})",
         "dependencies": [
           "Go",
@@ -1707,15 +1707,15 @@
         "fileName": "anthony-esau-173126-unsplash-blur-css.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 662,
-          "gzipBytes": 358,
-          "brotliBytes": 322
+          "originalBytes": 674,
+          "gzipBytes": 372,
+          "brotliBytes": 325
         },
         "dimensions": {
           "width": 300,
           "height": 225
         },
-        "processTimeMs": 3,
+        "processTimeMs": 4,
         "configSnippet": "import { sqip } from 'sqip'\\nconst result = await sqip({\\n  input: 'image.jpg',\\n  plugins: [\\n    'primitive', 'blur', 'svgo', 'data-uri',\\n  ],\\n})",
         "dependencies": [
           "Go",
@@ -1734,9 +1734,9 @@
         "fileName": "anthony-esau-173126-unsplash-blur-browser.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 670,
-          "gzipBytes": 270,
-          "brotliBytes": 246
+          "originalBytes": 682,
+          "gzipBytes": 285,
+          "brotliBytes": 253
         },
         "dimensions": {
           "width": 300,
@@ -1811,7 +1811,7 @@
           "width": 300,
           "height": 375
         },
-        "processTimeMs": 26,
+        "processTimeMs": 25,
         "configSnippet": "import sharp from 'sharp'\nawait sharp('image.jpg').resize(300).jpeg().toBuffer()",
         "dependencies": [
           "sharp"
@@ -1835,7 +1835,7 @@
           "width": 13,
           "height": 16
         },
-        "processTimeMs": 24,
+        "processTimeMs": 23,
         "configSnippet": "import lqip from 'lqip-modern'\nconst { content } = await lqip('image.jpg')",
         "dependencies": [
           "sharp"
@@ -1859,7 +1859,7 @@
           "width": 26,
           "height": 32
         },
-        "processTimeMs": 21,
+        "processTimeMs": 22,
         "configSnippet": "import lqip from 'lqip-modern'\nconst { content } = await lqip('image.jpg', { resize: 32 })",
         "dependencies": [
           "sharp"
@@ -1883,7 +1883,7 @@
           "width": 13,
           "height": 16
         },
-        "processTimeMs": 22,
+        "processTimeMs": 21,
         "configSnippet": "import lqip from 'lqip-modern'\nconst { content } = await lqip('image.jpg', { outputFormat: 'jpeg' })",
         "dependencies": [
           "sharp"
@@ -1901,15 +1901,15 @@
         "fileName": "aron-visuals-974734-unsplash-sqip-default.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 675,
-          "gzipBytes": 278,
-          "brotliBytes": 243
+          "originalBytes": 700,
+          "gzipBytes": 295,
+          "brotliBytes": 263
         },
         "dimensions": {
           "width": 298,
           "height": 375
         },
-        "processTimeMs": 1034,
+        "processTimeMs": 1159,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: ['primitive', 'svgo', 'data-uri'],\n})",
         "dependencies": [
           "Go",
@@ -1936,7 +1936,7 @@
           "width": 300,
           "height": 375
         },
-        "processTimeMs": 174,
+        "processTimeMs": 153,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: ['pixels', 'svgo', 'data-uri'],\n})",
         "dependencies": [
           "sharp"
@@ -1962,7 +1962,7 @@
           "width": 300,
           "height": 375
         },
-        "processTimeMs": 216,
+        "processTimeMs": 204,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: ['potrace', 'svgo', 'data-uri'],\n})",
         "dependencies": [
           "sharp"
@@ -1980,15 +1980,15 @@
         "fileName": "aron-visuals-974734-unsplash-sqip-triangle.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 1032,
-          "gzipBytes": 350,
-          "brotliBytes": 309
+          "originalBytes": 1024,
+          "gzipBytes": 356,
+          "brotliBytes": 313
         },
         "dimensions": {
           "width": 300,
           "height": 375
         },
-        "processTimeMs": 207,
+        "processTimeMs": 202,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: ['triangle', 'svgo', 'data-uri'],\n})",
         "dependencies": [
           "Go",
@@ -2015,7 +2015,7 @@
           "width": 300,
           "height": 375
         },
-        "processTimeMs": 268,
+        "processTimeMs": 260,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    'shapes',\n    'svgo',\n    'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -2039,7 +2039,7 @@
           "width": 32,
           "height": 40
         },
-        "processTimeMs": 149,
+        "processTimeMs": 150,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: ['blurhash'],\n})",
         "dependencies": [
           "sharp"
@@ -2063,7 +2063,7 @@
           "width": 64,
           "height": 80
         },
-        "processTimeMs": 178,
+        "processTimeMs": 190,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'blurhash', options: { width: 10 } },\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -2082,15 +2082,15 @@
         "fileName": "aron-visuals-974734-unsplash-sqip-default-blur.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 659,
-          "gzipBytes": 362,
-          "brotliBytes": 319
+          "originalBytes": 667,
+          "gzipBytes": 382,
+          "brotliBytes": 344
         },
         "dimensions": {
           "width": 298,
           "height": 375
         },
-        "processTimeMs": 1091,
+        "processTimeMs": 1013,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: ['primitive', 'blur', 'svgo', 'data-uri'],\n})",
         "dependencies": [
           "Go",
@@ -2118,7 +2118,7 @@
           "width": 300,
           "height": 375
         },
-        "processTimeMs": 265,
+        "processTimeMs": 263,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({ input: 'image.jpg' })",
         "dependencies": [
           "sharp"
@@ -2145,7 +2145,7 @@
           "width": 300,
           "height": 375
         },
-        "processTimeMs": 154,
+        "processTimeMs": 151,
         "configSnippet": "import { sqip } from 'sqip'\\nconst result = await sqip({\\n  input: 'image.jpg',\\n  plugins: ['pixels', 'blur', 'svgo', 'data-uri'],\\n})",
         "dependencies": [
           "sharp"
@@ -2172,7 +2172,7 @@
           "width": 300,
           "height": 375
         },
-        "processTimeMs": 204,
+        "processTimeMs": 184,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    'potrace',\n    { name: 'blur', options: { blur: 6 } },\n    'svgo', 'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -2191,15 +2191,15 @@
         "fileName": "aron-visuals-974734-unsplash-sqip-triangle-blur.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 1165,
-          "gzipBytes": 453,
-          "brotliBytes": 401
+          "originalBytes": 1195,
+          "gzipBytes": 456,
+          "brotliBytes": 404
         },
         "dimensions": {
           "width": 300,
           "height": 375
         },
-        "processTimeMs": 198,
+        "processTimeMs": 197,
         "configSnippet": "import { sqip } from 'sqip'\\nconst result = await sqip({\\n  input: 'image.jpg',\\n  plugins: [\\n    'triangle',\\n    { name: 'blur', options: { blur: 20 } },\\n    'svgo', 'data-uri',\\n  ],\\n})",
         "dependencies": [
           "Go",
@@ -2219,15 +2219,15 @@
         "fileName": "aron-visuals-974734-unsplash-sqip-primitive-circles-blur.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 1760,
-          "gzipBytes": 620,
-          "brotliBytes": 553
+          "originalBytes": 1765,
+          "gzipBytes": 626,
+          "brotliBytes": 551
         },
         "dimensions": {
           "width": 298,
           "height": 375
         },
-        "processTimeMs": 1822,
+        "processTimeMs": 2001,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'primitive', options: { numberOfPrimitives: 30, mode: 4 } },\n    { name: 'blur', options: { blur: 10 } },\n    'svgo', 'data-uri',\n  ],\n})",
         "dependencies": [
           "Go",
@@ -2254,7 +2254,7 @@
           "width": 300,
           "height": 375
         },
-        "processTimeMs": 1189,
+        "processTimeMs": 1184,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'potrace', options: { posterize: true } },\n    'svgo', 'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -2272,15 +2272,15 @@
         "fileName": "aron-visuals-974734-unsplash-sqip-primitive-art.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 3339,
-          "gzipBytes": 950,
-          "brotliBytes": 852
+          "originalBytes": 3338,
+          "gzipBytes": 949,
+          "brotliBytes": 846
         },
         "dimensions": {
           "width": 298,
           "height": 375
         },
-        "processTimeMs": 2704,
+        "processTimeMs": 2826,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'primitive', options: { numberOfPrimitives: 50, mode: 1 } },\n    'svgo', 'data-uri',\n  ],\n})",
         "dependencies": [
           "Go",
@@ -2300,14 +2300,14 @@
         "resultFileType": "svg",
         "sizes": {
           "originalBytes": 2170,
-          "gzipBytes": 534,
-          "brotliBytes": 458
+          "gzipBytes": 530,
+          "brotliBytes": 466
         },
         "dimensions": {
           "width": 298,
           "height": 375
         },
-        "processTimeMs": 3011,
+        "processTimeMs": 3014,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'primitive', options: { numberOfPrimitives: 30, mode: 4 } },\n    'svgo', 'data-uri',\n  ],\n})",
         "dependencies": [
           "Go",
@@ -2326,15 +2326,15 @@
         "fileName": "aron-visuals-974734-unsplash-sqip-triangle-art.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 53473,
-          "gzipBytes": 9980,
-          "brotliBytes": 8433
+          "originalBytes": 53097,
+          "gzipBytes": 9957,
+          "brotliBytes": 8404
         },
         "dimensions": {
           "width": 300,
           "height": 375
         },
-        "processTimeMs": 644,
+        "processTimeMs": 624,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'triangle', options: { pts: 420 } },\n    'svgo', 'data-uri',\n  ],\n})",
         "dependencies": [
           "Go",
@@ -2361,7 +2361,7 @@
           "width": 300,
           "height": 375
         },
-        "processTimeMs": 1941,
+        "processTimeMs": 1906,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'shapes', options: { numberOfShapes: 40, quality: 'best' } },\n    'svgo',\n    'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -2388,7 +2388,7 @@
           "width": 300,
           "height": 375
         },
-        "processTimeMs": 180,
+        "processTimeMs": 181,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'pixels', options: { pixels: 16, merge: false } },\n    { name: 'shape-transform', options: { shape: 'circle' } },\n    'svgo',\n    'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -2414,7 +2414,7 @@
           "width": 300,
           "height": 375
         },
-        "processTimeMs": 2531,
+        "processTimeMs": 2518,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'shapes', options: { numberOfShapes: 40, shape: 'custom', path: './shapes/osi-solid.svg' } },\n    'svgo',\n    'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -2440,7 +2440,7 @@
           "width": 300,
           "height": 375
         },
-        "processTimeMs": 161,
+        "processTimeMs": 172,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'pixels', options: { pixels: 16 } },\n    'svgo', 'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -2466,7 +2466,7 @@
           "width": 300,
           "height": 375
         },
-        "processTimeMs": 151,
+        "processTimeMs": 150,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'pixels', options: { pixels: 16, cellRatio: 2 } },\n    'svgo',\n    'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -2493,7 +2493,7 @@
           "width": 300,
           "height": 375
         },
-        "processTimeMs": 144,
+        "processTimeMs": 147,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'pixels', options: { pixels: 12, cellRatio: 1.5 } },\n    { name: 'palette', options: { palette: ['#1b0c41', '#4a0c6b', '#a52c60', '#e25734', '#fb9b06', '#fcffa4'] } },\n    'svgo',\n    'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -2512,15 +2512,15 @@
         "fileName": "aron-visuals-974734-unsplash-sqip-triangle-palette.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 880,
-          "gzipBytes": 280,
-          "brotliBytes": 241
+          "originalBytes": 872,
+          "gzipBytes": 297,
+          "brotliBytes": 255
         },
         "dimensions": {
           "width": 300,
           "height": 375
         },
-        "processTimeMs": 195,
+        "processTimeMs": 200,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    'triangle',\n    { name: 'palette', options: { palette: ['#16324f', '#2a628f', '#3e92cc', '#9ad1d4', '#fff4d6'] } },\n    'svgo',\n    'data-uri',\n  ],\n})",
         "dependencies": [
           "Go",
@@ -2539,9 +2539,9 @@
         "fileName": "aron-visuals-974734-unsplash-blur-none.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 673,
-          "gzipBytes": 276,
-          "brotliBytes": 241
+          "originalBytes": 672,
+          "gzipBytes": 277,
+          "brotliBytes": 248
         },
         "dimensions": {
           "width": 298,
@@ -2567,9 +2567,9 @@
         "fileName": "aron-visuals-974734-unsplash-blur-legacy.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 862,
-          "gzipBytes": 403,
-          "brotliBytes": 347
+          "originalBytes": 861,
+          "gzipBytes": 405,
+          "brotliBytes": 358
         },
         "dimensions": {
           "width": 298,
@@ -2595,15 +2595,15 @@
         "fileName": "aron-visuals-974734-unsplash-blur-css.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 665,
-          "gzipBytes": 362,
-          "brotliBytes": 322
+          "originalBytes": 664,
+          "gzipBytes": 365,
+          "brotliBytes": 324
         },
         "dimensions": {
           "width": 298,
           "height": 375
         },
-        "processTimeMs": 4,
+        "processTimeMs": 3,
         "configSnippet": "import { sqip } from 'sqip'\\nconst result = await sqip({\\n  input: 'image.jpg',\\n  plugins: [\\n    'primitive', 'blur', 'svgo', 'data-uri',\\n  ],\\n})",
         "dependencies": [
           "Go",
@@ -2622,9 +2622,9 @@
         "fileName": "aron-visuals-974734-unsplash-blur-browser.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 673,
-          "gzipBytes": 276,
-          "brotliBytes": 241
+          "originalBytes": 672,
+          "gzipBytes": 277,
+          "brotliBytes": 248
         },
         "dimensions": {
           "width": 298,
@@ -2655,7 +2655,7 @@
           "width": 19,
           "height": 24
         },
-        "processTimeMs": 22,
+        "processTimeMs": 21,
         "configSnippet": "import lqip from 'lqip-modern'\nconst { content } = await lqip('image.jpg', { resize: 24 })",
         "dependencies": [
           "sharp"
@@ -2699,7 +2699,7 @@
           "width": 300,
           "height": 188
         },
-        "processTimeMs": 6,
+        "processTimeMs": 5,
         "configSnippet": "import sharp from 'sharp'\nawait sharp('image.jpg').resize(300).jpeg().toBuffer()",
         "dependencies": [
           "sharp"
@@ -2789,15 +2789,15 @@
         "fileName": "beach-sqip-default.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 668,
-          "gzipBytes": 291,
-          "brotliBytes": 253
+          "originalBytes": 674,
+          "gzipBytes": 296,
+          "brotliBytes": 265
         },
         "dimensions": {
           "width": 300,
           "height": 187
         },
-        "processTimeMs": 418,
+        "processTimeMs": 420,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: ['primitive', 'svgo', 'data-uri'],\n})",
         "dependencies": [
           "Go",
@@ -2824,7 +2824,7 @@
           "width": 300,
           "height": 188
         },
-        "processTimeMs": 30,
+        "processTimeMs": 31,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: ['pixels', 'svgo', 'data-uri'],\n})",
         "dependencies": [
           "sharp"
@@ -2850,7 +2850,7 @@
           "width": 300,
           "height": 188
         },
-        "processTimeMs": 74,
+        "processTimeMs": 70,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: ['potrace', 'svgo', 'data-uri'],\n})",
         "dependencies": [
           "sharp"
@@ -2868,15 +2868,15 @@
         "fileName": "beach-sqip-triangle.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 1044,
-          "gzipBytes": 363,
-          "brotliBytes": 314
+          "originalBytes": 1061,
+          "gzipBytes": 362,
+          "brotliBytes": 319
         },
         "dimensions": {
           "width": 300,
           "height": 188
         },
-        "processTimeMs": 59,
+        "processTimeMs": 60,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: ['triangle', 'svgo', 'data-uri'],\n})",
         "dependencies": [
           "Go",
@@ -2903,7 +2903,7 @@
           "width": 300,
           "height": 188
         },
-        "processTimeMs": 116,
+        "processTimeMs": 117,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    'shapes',\n    'svgo',\n    'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -2970,15 +2970,15 @@
         "fileName": "beach-sqip-default-blur.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 651,
-          "gzipBytes": 371,
-          "brotliBytes": 329
+          "originalBytes": 678,
+          "gzipBytes": 379,
+          "brotliBytes": 334
         },
         "dimensions": {
           "width": 300,
           "height": 187
         },
-        "processTimeMs": 460,
+        "processTimeMs": 449,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: ['primitive', 'blur', 'svgo', 'data-uri'],\n})",
         "dependencies": [
           "Go",
@@ -3006,7 +3006,7 @@
           "width": 300,
           "height": 188
         },
-        "processTimeMs": 119,
+        "processTimeMs": 125,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({ input: 'image.jpg' })",
         "dependencies": [
           "sharp"
@@ -3033,7 +3033,7 @@
           "width": 300,
           "height": 188
         },
-        "processTimeMs": 32,
+        "processTimeMs": 37,
         "configSnippet": "import { sqip } from 'sqip'\\nconst result = await sqip({\\n  input: 'image.jpg',\\n  plugins: ['pixels', 'blur', 'svgo', 'data-uri'],\\n})",
         "dependencies": [
           "sharp"
@@ -3060,7 +3060,7 @@
           "width": 300,
           "height": 188
         },
-        "processTimeMs": 71,
+        "processTimeMs": 78,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    'potrace',\n    { name: 'blur', options: { blur: 6 } },\n    'svgo', 'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -3079,15 +3079,15 @@
         "fileName": "beach-sqip-triangle-blur.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 1192,
-          "gzipBytes": 466,
-          "brotliBytes": 404
+          "originalBytes": 1195,
+          "gzipBytes": 476,
+          "brotliBytes": 415
         },
         "dimensions": {
           "width": 300,
           "height": 188
         },
-        "processTimeMs": 61,
+        "processTimeMs": 72,
         "configSnippet": "import { sqip } from 'sqip'\\nconst result = await sqip({\\n  input: 'image.jpg',\\n  plugins: [\\n    'triangle',\\n    { name: 'blur', options: { blur: 20 } },\\n    'svgo', 'data-uri',\\n  ],\\n})",
         "dependencies": [
           "Go",
@@ -3107,15 +3107,15 @@
         "fileName": "beach-sqip-primitive-circles-blur.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 1764,
-          "gzipBytes": 608,
-          "brotliBytes": 537
+          "originalBytes": 1762,
+          "gzipBytes": 618,
+          "brotliBytes": 542
         },
         "dimensions": {
           "width": 300,
           "height": 187
         },
-        "processTimeMs": 1295,
+        "processTimeMs": 1408,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'primitive', options: { numberOfPrimitives: 30, mode: 4 } },\n    { name: 'blur', options: { blur: 10 } },\n    'svgo', 'data-uri',\n  ],\n})",
         "dependencies": [
           "Go",
@@ -3142,7 +3142,7 @@
           "width": 300,
           "height": 188
         },
-        "processTimeMs": 981,
+        "processTimeMs": 993,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'potrace', options: { posterize: true } },\n    'svgo', 'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -3160,15 +3160,15 @@
         "fileName": "beach-sqip-primitive-art.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 3280,
-          "gzipBytes": 930,
-          "brotliBytes": 813
+          "originalBytes": 3282,
+          "gzipBytes": 929,
+          "brotliBytes": 823
         },
         "dimensions": {
           "width": 300,
           "height": 187
         },
-        "processTimeMs": 1438,
+        "processTimeMs": 1492,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'primitive', options: { numberOfPrimitives: 50, mode: 1 } },\n    'svgo', 'data-uri',\n  ],\n})",
         "dependencies": [
           "Go",
@@ -3187,15 +3187,15 @@
         "fileName": "beach-sqip-primitive-circles.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 2167,
-          "gzipBytes": 533,
-          "brotliBytes": 460
+          "originalBytes": 2163,
+          "gzipBytes": 525,
+          "brotliBytes": 451
         },
         "dimensions": {
           "width": 300,
           "height": 187
         },
-        "processTimeMs": 1973,
+        "processTimeMs": 2014,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'primitive', options: { numberOfPrimitives: 30, mode: 4 } },\n    'svgo', 'data-uri',\n  ],\n})",
         "dependencies": [
           "Go",
@@ -3214,15 +3214,15 @@
         "fileName": "beach-sqip-triangle-art.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 54178,
-          "gzipBytes": 10062,
-          "brotliBytes": 8263
+          "originalBytes": 54307,
+          "gzipBytes": 10087,
+          "brotliBytes": 8251
         },
         "dimensions": {
           "width": 300,
           "height": 188
         },
-        "processTimeMs": 455,
+        "processTimeMs": 446,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'triangle', options: { pts: 420 } },\n    'svgo', 'data-uri',\n  ],\n})",
         "dependencies": [
           "Go",
@@ -3249,7 +3249,7 @@
           "width": 300,
           "height": 188
         },
-        "processTimeMs": 1423,
+        "processTimeMs": 1442,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'shapes', options: { numberOfShapes: 40, quality: 'best' } },\n    'svgo',\n    'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -3276,7 +3276,7 @@
           "width": 300,
           "height": 188
         },
-        "processTimeMs": 69,
+        "processTimeMs": 61,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'pixels', options: { pixels: 16, merge: false } },\n    { name: 'shape-transform', options: { shape: 'circle' } },\n    'svgo',\n    'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -3302,7 +3302,7 @@
           "width": 300,
           "height": 188
         },
-        "processTimeMs": 1863,
+        "processTimeMs": 1827,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'shapes', options: { numberOfShapes: 40, shape: 'custom', path: './shapes/osi-solid.svg' } },\n    'svgo',\n    'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -3328,7 +3328,7 @@
           "width": 300,
           "height": 188
         },
-        "processTimeMs": 38,
+        "processTimeMs": 43,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'pixels', options: { pixels: 16 } },\n    'svgo', 'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -3354,7 +3354,7 @@
           "width": 300,
           "height": 188
         },
-        "processTimeMs": 52,
+        "processTimeMs": 61,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'pixels', options: { pixels: 16, cellRatio: 2 } },\n    'svgo',\n    'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -3400,15 +3400,15 @@
         "fileName": "beach-sqip-triangle-palette.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 858,
-          "gzipBytes": 287,
-          "brotliBytes": 246
+          "originalBytes": 865,
+          "gzipBytes": 276,
+          "brotliBytes": 236
         },
         "dimensions": {
           "width": 300,
           "height": 188
         },
-        "processTimeMs": 59,
+        "processTimeMs": 57,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    'triangle',\n    { name: 'palette', options: { palette: ['#16324f', '#2a628f', '#3e92cc', '#9ad1d4', '#fff4d6'] } },\n    'svgo',\n    'data-uri',\n  ],\n})",
         "dependencies": [
           "Go",
@@ -3427,15 +3427,15 @@
         "fileName": "beach-blur-none.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 662,
-          "gzipBytes": 282,
-          "brotliBytes": 250
+          "originalBytes": 679,
+          "gzipBytes": 290,
+          "brotliBytes": 259
         },
         "dimensions": {
           "width": 300,
           "height": 187
         },
-        "processTimeMs": 2,
+        "processTimeMs": 3,
         "configSnippet": "import { sqip } from 'sqip'\\nconst result = await sqip({\\n  input: 'image.jpg',\\n  plugins: ['primitive', 'svgo', 'data-uri'],\\n})",
         "dependencies": [
           "Go",
@@ -3455,15 +3455,15 @@
         "fileName": "beach-blur-legacy.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 851,
-          "gzipBytes": 411,
-          "brotliBytes": 357
+          "originalBytes": 868,
+          "gzipBytes": 420,
+          "brotliBytes": 369
         },
         "dimensions": {
           "width": 300,
           "height": 187
         },
-        "processTimeMs": 4,
+        "processTimeMs": 3,
         "configSnippet": "import { sqip } from 'sqip'\\nconst result = await sqip({\\n  input: 'image.jpg',\\n  plugins: [\\n    'primitive',\\n    { name: 'blur', options: { legacyBlur: true } },\\n    'svgo', 'data-uri',\\n  ],\\n})",
         "dependencies": [
           "Go",
@@ -3483,9 +3483,9 @@
         "fileName": "beach-blur-css.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 654,
-          "gzipBytes": 372,
-          "brotliBytes": 331
+          "originalBytes": 671,
+          "gzipBytes": 379,
+          "brotliBytes": 340
         },
         "dimensions": {
           "width": 300,
@@ -3510,9 +3510,9 @@
         "fileName": "beach-blur-browser.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 662,
-          "gzipBytes": 282,
-          "brotliBytes": 250
+          "originalBytes": 679,
+          "gzipBytes": 290,
+          "brotliBytes": 259
         },
         "dimensions": {
           "width": 300,
@@ -3543,7 +3543,7 @@
           "width": 24,
           "height": 15
         },
-        "processTimeMs": 4,
+        "processTimeMs": 3,
         "configSnippet": "import lqip from 'lqip-modern'\nconst { content } = await lqip('image.jpg', { resize: 24 })",
         "dependencies": [
           "sharp"
@@ -3635,7 +3635,7 @@
           "width": 32,
           "height": 32
         },
-        "processTimeMs": 17,
+        "processTimeMs": 16,
         "configSnippet": "import lqip from 'lqip-modern'\nconst { content } = await lqip('image.jpg', { resize: 32 })",
         "dependencies": [
           "sharp"
@@ -3659,7 +3659,7 @@
           "width": 16,
           "height": 16
         },
-        "processTimeMs": 16,
+        "processTimeMs": 17,
         "configSnippet": "import lqip from 'lqip-modern'\nconst { content } = await lqip('image.jpg', { outputFormat: 'jpeg' })",
         "dependencies": [
           "sharp"
@@ -3678,14 +3678,14 @@
         "resultFileType": "svg",
         "sizes": {
           "originalBytes": 668,
-          "gzipBytes": 283,
-          "brotliBytes": 257
+          "gzipBytes": 284,
+          "brotliBytes": 252
         },
         "dimensions": {
           "width": 300,
           "height": 300
         },
-        "processTimeMs": 1076,
+        "processTimeMs": 1057,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: ['primitive', 'svgo', 'data-uri'],\n})",
         "dependencies": [
           "Go",
@@ -3738,7 +3738,7 @@
           "width": 300,
           "height": 300
         },
-        "processTimeMs": 205,
+        "processTimeMs": 193,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: ['potrace', 'svgo', 'data-uri'],\n})",
         "dependencies": [
           "sharp"
@@ -3756,15 +3756,15 @@
         "fileName": "eric-marty-780304-unsplash-sqip-triangle.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 1052,
-          "gzipBytes": 367,
-          "brotliBytes": 319
+          "originalBytes": 1046,
+          "gzipBytes": 360,
+          "brotliBytes": 316
         },
         "dimensions": {
           "width": 300,
           "height": 300
         },
-        "processTimeMs": 163,
+        "processTimeMs": 164,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: ['triangle', 'svgo', 'data-uri'],\n})",
         "dependencies": [
           "Go",
@@ -3791,7 +3791,7 @@
           "width": 300,
           "height": 300
         },
-        "processTimeMs": 255,
+        "processTimeMs": 256,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    'shapes',\n    'svgo',\n    'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -3815,7 +3815,7 @@
           "width": 32,
           "height": 32
         },
-        "processTimeMs": 119,
+        "processTimeMs": 116,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: ['blurhash'],\n})",
         "dependencies": [
           "sharp"
@@ -3839,7 +3839,7 @@
           "width": 64,
           "height": 64
         },
-        "processTimeMs": 141,
+        "processTimeMs": 142,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'blurhash', options: { width: 10 } },\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -3858,15 +3858,15 @@
         "fileName": "eric-marty-780304-unsplash-sqip-default-blur.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 658,
-          "gzipBytes": 367,
-          "brotliBytes": 324
+          "originalBytes": 663,
+          "gzipBytes": 366,
+          "brotliBytes": 328
         },
         "dimensions": {
           "width": 300,
           "height": 300
         },
-        "processTimeMs": 1010,
+        "processTimeMs": 1142,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: ['primitive', 'blur', 'svgo', 'data-uri'],\n})",
         "dependencies": [
           "Go",
@@ -3894,7 +3894,7 @@
           "width": 300,
           "height": 300
         },
-        "processTimeMs": 281,
+        "processTimeMs": 257,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({ input: 'image.jpg' })",
         "dependencies": [
           "sharp"
@@ -3921,7 +3921,7 @@
           "width": 300,
           "height": 300
         },
-        "processTimeMs": 124,
+        "processTimeMs": 131,
         "configSnippet": "import { sqip } from 'sqip'\\nconst result = await sqip({\\n  input: 'image.jpg',\\n  plugins: ['pixels', 'blur', 'svgo', 'data-uri'],\\n})",
         "dependencies": [
           "sharp"
@@ -3948,7 +3948,7 @@
           "width": 300,
           "height": 300
         },
-        "processTimeMs": 178,
+        "processTimeMs": 181,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    'potrace',\n    { name: 'blur', options: { blur: 6 } },\n    'svgo', 'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -3967,15 +3967,15 @@
         "fileName": "eric-marty-780304-unsplash-sqip-triangle-blur.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 1206,
-          "gzipBytes": 465,
-          "brotliBytes": 411
+          "originalBytes": 1187,
+          "gzipBytes": 455,
+          "brotliBytes": 409
         },
         "dimensions": {
           "width": 300,
           "height": 300
         },
-        "processTimeMs": 164,
+        "processTimeMs": 165,
         "configSnippet": "import { sqip } from 'sqip'\\nconst result = await sqip({\\n  input: 'image.jpg',\\n  plugins: [\\n    'triangle',\\n    { name: 'blur', options: { blur: 20 } },\\n    'svgo', 'data-uri',\\n  ],\\n})",
         "dependencies": [
           "Go",
@@ -3995,15 +3995,15 @@
         "fileName": "eric-marty-780304-unsplash-sqip-primitive-circles-blur.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 1730,
-          "gzipBytes": 630,
-          "brotliBytes": 566
+          "originalBytes": 1747,
+          "gzipBytes": 631,
+          "brotliBytes": 559
         },
         "dimensions": {
           "width": 300,
           "height": 300
         },
-        "processTimeMs": 2045,
+        "processTimeMs": 2019,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'primitive', options: { numberOfPrimitives: 30, mode: 4 } },\n    { name: 'blur', options: { blur: 10 } },\n    'svgo', 'data-uri',\n  ],\n})",
         "dependencies": [
           "Go",
@@ -4030,7 +4030,7 @@
           "width": 300,
           "height": 300
         },
-        "processTimeMs": 1149,
+        "processTimeMs": 1193,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'potrace', options: { posterize: true } },\n    'svgo', 'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -4048,15 +4048,15 @@
         "fileName": "eric-marty-780304-unsplash-sqip-primitive-art.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 3302,
-          "gzipBytes": 946,
-          "brotliBytes": 846
+          "originalBytes": 3288,
+          "gzipBytes": 943,
+          "brotliBytes": 848
         },
         "dimensions": {
           "width": 300,
           "height": 300
         },
-        "processTimeMs": 2487,
+        "processTimeMs": 2609,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'primitive', options: { numberOfPrimitives: 50, mode: 1 } },\n    'svgo', 'data-uri',\n  ],\n})",
         "dependencies": [
           "Go",
@@ -4075,15 +4075,15 @@
         "fileName": "eric-marty-780304-unsplash-sqip-primitive-circles.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 2149,
-          "gzipBytes": 545,
-          "brotliBytes": 476
+          "originalBytes": 2136,
+          "gzipBytes": 537,
+          "brotliBytes": 475
         },
         "dimensions": {
           "width": 300,
           "height": 300
         },
-        "processTimeMs": 3274,
+        "processTimeMs": 3348,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'primitive', options: { numberOfPrimitives: 30, mode: 4 } },\n    'svgo', 'data-uri',\n  ],\n})",
         "dependencies": [
           "Go",
@@ -4102,15 +4102,15 @@
         "fileName": "eric-marty-780304-unsplash-sqip-triangle-art.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 54044,
-          "gzipBytes": 10366,
-          "brotliBytes": 8551
+          "originalBytes": 53951,
+          "gzipBytes": 10441,
+          "brotliBytes": 8653
         },
         "dimensions": {
           "width": 300,
           "height": 300
         },
-        "processTimeMs": 597,
+        "processTimeMs": 582,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'triangle', options: { pts: 420 } },\n    'svgo', 'data-uri',\n  ],\n})",
         "dependencies": [
           "Go",
@@ -4137,7 +4137,7 @@
           "width": 300,
           "height": 300
         },
-        "processTimeMs": 2135,
+        "processTimeMs": 2079,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'shapes', options: { numberOfShapes: 40, quality: 'best' } },\n    'svgo',\n    'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -4164,7 +4164,7 @@
           "width": 300,
           "height": 300
         },
-        "processTimeMs": 160,
+        "processTimeMs": 161,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'pixels', options: { pixels: 16, merge: false } },\n    { name: 'shape-transform', options: { shape: 'circle' } },\n    'svgo',\n    'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -4190,7 +4190,7 @@
           "width": 300,
           "height": 300
         },
-        "processTimeMs": 2638,
+        "processTimeMs": 2625,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'shapes', options: { numberOfShapes: 40, shape: 'custom', path: './shapes/osi-solid.svg' } },\n    'svgo',\n    'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -4216,7 +4216,7 @@
           "width": 300,
           "height": 300
         },
-        "processTimeMs": 141,
+        "processTimeMs": 139,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'pixels', options: { pixels: 16 } },\n    'svgo', 'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -4242,7 +4242,7 @@
           "width": 300,
           "height": 300
         },
-        "processTimeMs": 168,
+        "processTimeMs": 165,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'pixels', options: { pixels: 16, cellRatio: 2 } },\n    'svgo',\n    'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -4269,7 +4269,7 @@
           "width": 300,
           "height": 300
         },
-        "processTimeMs": 123,
+        "processTimeMs": 124,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'pixels', options: { pixels: 12, cellRatio: 1.5 } },\n    { name: 'palette', options: { palette: ['#1b0c41', '#4a0c6b', '#a52c60', '#e25734', '#fb9b06', '#fcffa4'] } },\n    'svgo',\n    'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -4288,15 +4288,15 @@
         "fileName": "eric-marty-780304-unsplash-sqip-triangle-palette.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 858,
-          "gzipBytes": 286,
-          "brotliBytes": 245
+          "originalBytes": 872,
+          "gzipBytes": 296,
+          "brotliBytes": 258
         },
         "dimensions": {
           "width": 300,
           "height": 300
         },
-        "processTimeMs": 160,
+        "processTimeMs": 163,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    'triangle',\n    { name: 'palette', options: { palette: ['#16324f', '#2a628f', '#3e92cc', '#9ad1d4', '#fff4d6'] } },\n    'svgo',\n    'data-uri',\n  ],\n})",
         "dependencies": [
           "Go",
@@ -4315,9 +4315,9 @@
         "fileName": "eric-marty-780304-unsplash-blur-none.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 672,
-          "gzipBytes": 279,
-          "brotliBytes": 244
+          "originalBytes": 673,
+          "gzipBytes": 289,
+          "brotliBytes": 259
         },
         "dimensions": {
           "width": 300,
@@ -4343,15 +4343,15 @@
         "fileName": "eric-marty-780304-unsplash-blur-legacy.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 861,
-          "gzipBytes": 408,
-          "brotliBytes": 345
+          "originalBytes": 862,
+          "gzipBytes": 418,
+          "brotliBytes": 362
         },
         "dimensions": {
           "width": 300,
           "height": 300
         },
-        "processTimeMs": 3,
+        "processTimeMs": 4,
         "configSnippet": "import { sqip } from 'sqip'\\nconst result = await sqip({\\n  input: 'image.jpg',\\n  plugins: [\\n    'primitive',\\n    { name: 'blur', options: { legacyBlur: true } },\\n    'svgo', 'data-uri',\\n  ],\\n})",
         "dependencies": [
           "Go",
@@ -4371,9 +4371,9 @@
         "fileName": "eric-marty-780304-unsplash-blur-css.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 664,
-          "gzipBytes": 367,
-          "brotliBytes": 324
+          "originalBytes": 665,
+          "gzipBytes": 376,
+          "brotliBytes": 334
         },
         "dimensions": {
           "width": 300,
@@ -4398,9 +4398,9 @@
         "fileName": "eric-marty-780304-unsplash-blur-browser.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 672,
-          "gzipBytes": 279,
-          "brotliBytes": 244
+          "originalBytes": 673,
+          "gzipBytes": 289,
+          "brotliBytes": 259
         },
         "dimensions": {
           "width": 300,
@@ -4523,7 +4523,7 @@
           "width": 32,
           "height": 32
         },
-        "processTimeMs": 4,
+        "processTimeMs": 3,
         "configSnippet": "import lqip from 'lqip-modern'\nconst { content } = await lqip('image.jpg', { resize: 32 })",
         "dependencies": [
           "sharp"
@@ -4565,15 +4565,15 @@
         "fileName": "hashbite-consent-manager-logo-sqip-default.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 620,
+          "originalBytes": 614,
           "gzipBytes": 262,
-          "brotliBytes": 228
+          "brotliBytes": 229
         },
         "dimensions": {
           "width": 300,
           "height": 300
         },
-        "processTimeMs": 1200,
+        "processTimeMs": 1455,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: ['primitive', 'svgo', 'data-uri'],\n})",
         "dependencies": [
           "Go",
@@ -4600,7 +4600,7 @@
           "width": 300,
           "height": 300
         },
-        "processTimeMs": 23,
+        "processTimeMs": 22,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: ['pixels', 'svgo', 'data-uri'],\n})",
         "dependencies": [
           "sharp"
@@ -4626,7 +4626,7 @@
           "width": 300,
           "height": 300
         },
-        "processTimeMs": 55,
+        "processTimeMs": 68,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: ['potrace', 'svgo', 'data-uri'],\n})",
         "dependencies": [
           "sharp"
@@ -4644,15 +4644,15 @@
         "fileName": "hashbite-consent-manager-logo-sqip-triangle.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 1030,
-          "gzipBytes": 346,
-          "brotliBytes": 309
+          "originalBytes": 1013,
+          "gzipBytes": 304,
+          "brotliBytes": 273
         },
         "dimensions": {
           "width": 300,
           "height": 300
         },
-        "processTimeMs": 58,
+        "processTimeMs": 64,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: ['triangle', 'svgo', 'data-uri'],\n})",
         "dependencies": [
           "Go",
@@ -4679,7 +4679,7 @@
           "width": 300,
           "height": 300
         },
-        "processTimeMs": 146,
+        "processTimeMs": 188,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    'shapes',\n    'svgo',\n    'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -4703,7 +4703,7 @@
           "width": 32,
           "height": 32
         },
-        "processTimeMs": 18,
+        "processTimeMs": 20,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: ['blurhash'],\n})",
         "dependencies": [
           "sharp"
@@ -4727,7 +4727,7 @@
           "width": 64,
           "height": 64
         },
-        "processTimeMs": 38,
+        "processTimeMs": 40,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'blurhash', options: { width: 10 } },\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -4746,15 +4746,15 @@
         "fileName": "hashbite-consent-manager-logo-sqip-default-blur.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 608,
-          "gzipBytes": 350,
-          "brotliBytes": 306
+          "originalBytes": 611,
+          "gzipBytes": 343,
+          "brotliBytes": 305
         },
         "dimensions": {
           "width": 300,
           "height": 300
         },
-        "processTimeMs": 1696,
+        "processTimeMs": 1489,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: ['primitive', 'blur', 'svgo', 'data-uri'],\n})",
         "dependencies": [
           "Go",
@@ -4782,7 +4782,7 @@
           "width": 300,
           "height": 300
         },
-        "processTimeMs": 154,
+        "processTimeMs": 149,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({ input: 'image.jpg' })",
         "dependencies": [
           "sharp"
@@ -4809,7 +4809,7 @@
           "width": 300,
           "height": 300
         },
-        "processTimeMs": 24,
+        "processTimeMs": 29,
         "configSnippet": "import { sqip } from 'sqip'\\nconst result = await sqip({\\n  input: 'image.jpg',\\n  plugins: ['pixels', 'blur', 'svgo', 'data-uri'],\\n})",
         "dependencies": [
           "sharp"
@@ -4836,7 +4836,7 @@
           "width": 300,
           "height": 300
         },
-        "processTimeMs": 53,
+        "processTimeMs": 69,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    'potrace',\n    { name: 'blur', options: { blur: 6 } },\n    'svgo', 'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -4855,15 +4855,15 @@
         "fileName": "hashbite-consent-manager-logo-sqip-triangle-blur.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 1173,
-          "gzipBytes": 427,
-          "brotliBytes": 379
+          "originalBytes": 1183,
+          "gzipBytes": 423,
+          "brotliBytes": 366
         },
         "dimensions": {
           "width": 300,
           "height": 300
         },
-        "processTimeMs": 58,
+        "processTimeMs": 56,
         "configSnippet": "import { sqip } from 'sqip'\\nconst result = await sqip({\\n  input: 'image.jpg',\\n  plugins: [\\n    'triangle',\\n    { name: 'blur', options: { blur: 20 } },\\n    'svgo', 'data-uri',\\n  ],\\n})",
         "dependencies": [
           "Go",
@@ -4883,15 +4883,15 @@
         "fileName": "hashbite-consent-manager-logo-sqip-primitive-circles-blur.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 1605,
-          "gzipBytes": 581,
-          "brotliBytes": 514
+          "originalBytes": 1561,
+          "gzipBytes": 563,
+          "brotliBytes": 501
         },
         "dimensions": {
           "width": 300,
           "height": 300
         },
-        "processTimeMs": 3279,
+        "processTimeMs": 3596,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'primitive', options: { numberOfPrimitives: 30, mode: 4 } },\n    { name: 'blur', options: { blur: 10 } },\n    'svgo', 'data-uri',\n  ],\n})",
         "dependencies": [
           "Go",
@@ -4918,7 +4918,7 @@
           "width": 300,
           "height": 300
         },
-        "processTimeMs": 990,
+        "processTimeMs": 949,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'potrace', options: { posterize: true } },\n    'svgo', 'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -4936,15 +4936,15 @@
         "fileName": "hashbite-consent-manager-logo-sqip-primitive-art.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 3086,
-          "gzipBytes": 873,
-          "brotliBytes": 772
+          "originalBytes": 3091,
+          "gzipBytes": 879,
+          "brotliBytes": 788
         },
         "dimensions": {
           "width": 300,
           "height": 300
         },
-        "processTimeMs": 3782,
+        "processTimeMs": 4086,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'primitive', options: { numberOfPrimitives: 50, mode: 1 } },\n    'svgo', 'data-uri',\n  ],\n})",
         "dependencies": [
           "Go",
@@ -4964,14 +4964,14 @@
         "resultFileType": "svg",
         "sizes": {
           "originalBytes": 1979,
-          "gzipBytes": 495,
-          "brotliBytes": 440
+          "gzipBytes": 483,
+          "brotliBytes": 422
         },
         "dimensions": {
           "width": 300,
           "height": 300
         },
-        "processTimeMs": 3892,
+        "processTimeMs": 3914,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'primitive', options: { numberOfPrimitives: 30, mode: 4 } },\n    'svgo', 'data-uri',\n  ],\n})",
         "dependencies": [
           "Go",
@@ -4990,15 +4990,15 @@
         "fileName": "hashbite-consent-manager-logo-sqip-triangle-art.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 53360,
-          "gzipBytes": 7853,
-          "brotliBytes": 6594
+          "originalBytes": 53172,
+          "gzipBytes": 7777,
+          "brotliBytes": 6577
         },
         "dimensions": {
           "width": 300,
           "height": 300
         },
-        "processTimeMs": 446,
+        "processTimeMs": 463,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'triangle', options: { pts: 420 } },\n    'svgo', 'data-uri',\n  ],\n})",
         "dependencies": [
           "Go",
@@ -5025,7 +5025,7 @@
           "width": 300,
           "height": 300
         },
-        "processTimeMs": 1735,
+        "processTimeMs": 1730,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'shapes', options: { numberOfShapes: 40, quality: 'best' } },\n    'svgo',\n    'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -5052,7 +5052,7 @@
           "width": 300,
           "height": 300
         },
-        "processTimeMs": 48,
+        "processTimeMs": 75,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'pixels', options: { pixels: 16, merge: false } },\n    { name: 'shape-transform', options: { shape: 'circle' } },\n    'svgo',\n    'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -5078,7 +5078,7 @@
           "width": 300,
           "height": 300
         },
-        "processTimeMs": 2048,
+        "processTimeMs": 2075,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'shapes', options: { numberOfShapes: 40, shape: 'custom', path: './shapes/osi-solid.svg' } },\n    'svgo',\n    'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -5104,7 +5104,7 @@
           "width": 300,
           "height": 300
         },
-        "processTimeMs": 33,
+        "processTimeMs": 36,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'pixels', options: { pixels: 16 } },\n    'svgo', 'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -5157,7 +5157,7 @@
           "width": 300,
           "height": 300
         },
-        "processTimeMs": 34,
+        "processTimeMs": 38,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'pixels', options: { pixels: 12, cellRatio: 1.5 } },\n    { name: 'palette', options: { palette: ['#1b0c41', '#4a0c6b', '#a52c60', '#e25734', '#fb9b06', '#fcffa4'] } },\n    'svgo',\n    'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -5176,15 +5176,15 @@
         "fileName": "hashbite-consent-manager-logo-sqip-triangle-palette.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 863,
-          "gzipBytes": 282,
-          "brotliBytes": 241
+          "originalBytes": 865,
+          "gzipBytes": 288,
+          "brotliBytes": 245
         },
         "dimensions": {
           "width": 300,
           "height": 300
         },
-        "processTimeMs": 55,
+        "processTimeMs": 63,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    'triangle',\n    { name: 'palette', options: { palette: ['#16324f', '#2a628f', '#3e92cc', '#9ad1d4', '#fff4d6'] } },\n    'svgo',\n    'data-uri',\n  ],\n})",
         "dependencies": [
           "Go",
@@ -5203,15 +5203,15 @@
         "fileName": "hashbite-consent-manager-logo-blur-none.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 615,
-          "gzipBytes": 265,
-          "brotliBytes": 232
+          "originalBytes": 614,
+          "gzipBytes": 264,
+          "brotliBytes": 227
         },
         "dimensions": {
           "width": 300,
           "height": 300
         },
-        "processTimeMs": 2,
+        "processTimeMs": 3,
         "configSnippet": "import { sqip } from 'sqip'\\nconst result = await sqip({\\n  input: 'image.jpg',\\n  plugins: ['primitive', 'svgo', 'data-uri'],\\n})",
         "dependencies": [
           "Go",
@@ -5231,15 +5231,15 @@
         "fileName": "hashbite-consent-manager-logo-blur-legacy.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 804,
-          "gzipBytes": 392,
-          "brotliBytes": 333
+          "originalBytes": 803,
+          "gzipBytes": 393,
+          "brotliBytes": 335
         },
         "dimensions": {
           "width": 300,
           "height": 300
         },
-        "processTimeMs": 3,
+        "processTimeMs": 4,
         "configSnippet": "import { sqip } from 'sqip'\\nconst result = await sqip({\\n  input: 'image.jpg',\\n  plugins: [\\n    'primitive',\\n    { name: 'blur', options: { legacyBlur: true } },\\n    'svgo', 'data-uri',\\n  ],\\n})",
         "dependencies": [
           "Go",
@@ -5259,15 +5259,15 @@
         "fileName": "hashbite-consent-manager-logo-blur-css.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 607,
-          "gzipBytes": 349,
-          "brotliBytes": 312
+          "originalBytes": 606,
+          "gzipBytes": 350,
+          "brotliBytes": 307
         },
         "dimensions": {
           "width": 300,
           "height": 300
         },
-        "processTimeMs": 3,
+        "processTimeMs": 4,
         "configSnippet": "import { sqip } from 'sqip'\\nconst result = await sqip({\\n  input: 'image.jpg',\\n  plugins: [\\n    'primitive', 'blur', 'svgo', 'data-uri',\\n  ],\\n})",
         "dependencies": [
           "Go",
@@ -5286,9 +5286,9 @@
         "fileName": "hashbite-consent-manager-logo-blur-browser.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 615,
-          "gzipBytes": 265,
-          "brotliBytes": 232
+          "originalBytes": 614,
+          "gzipBytes": 264,
+          "brotliBytes": 227
         },
         "dimensions": {
           "width": 300,
@@ -5363,7 +5363,7 @@
           "width": 300,
           "height": 450
         },
-        "processTimeMs": 15,
+        "processTimeMs": 17,
         "configSnippet": "import sharp from 'sharp'\nawait sharp('image.jpg').resize(300).jpeg().toBuffer()",
         "dependencies": [
           "sharp"
@@ -5411,7 +5411,7 @@
           "width": 21,
           "height": 32
         },
-        "processTimeMs": 13,
+        "processTimeMs": 14,
         "configSnippet": "import lqip from 'lqip-modern'\nconst { content } = await lqip('image.jpg', { resize: 32 })",
         "dependencies": [
           "sharp"
@@ -5453,15 +5453,15 @@
         "fileName": "ian-dooley-298769-unsplash-sqip-default.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 656,
-          "gzipBytes": 279,
-          "brotliBytes": 249
+          "originalBytes": 654,
+          "gzipBytes": 289,
+          "brotliBytes": 264
         },
         "dimensions": {
           "width": 298,
           "height": 450
         },
-        "processTimeMs": 819,
+        "processTimeMs": 832,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: ['primitive', 'svgo', 'data-uri'],\n})",
         "dependencies": [
           "Go",
@@ -5488,7 +5488,7 @@
           "width": 300,
           "height": 450
         },
-        "processTimeMs": 122,
+        "processTimeMs": 128,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: ['pixels', 'svgo', 'data-uri'],\n})",
         "dependencies": [
           "sharp"
@@ -5514,7 +5514,7 @@
           "width": 300,
           "height": 450
         },
-        "processTimeMs": 158,
+        "processTimeMs": 169,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: ['potrace', 'svgo', 'data-uri'],\n})",
         "dependencies": [
           "sharp"
@@ -5532,15 +5532,15 @@
         "fileName": "ian-dooley-298769-unsplash-sqip-triangle.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 1062,
-          "gzipBytes": 351,
-          "brotliBytes": 292
+          "originalBytes": 1057,
+          "gzipBytes": 354,
+          "brotliBytes": 307
         },
         "dimensions": {
           "width": 300,
           "height": 450
         },
-        "processTimeMs": 175,
+        "processTimeMs": 178,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: ['triangle', 'svgo', 'data-uri'],\n})",
         "dependencies": [
           "Go",
@@ -5567,7 +5567,7 @@
           "width": 300,
           "height": 450
         },
-        "processTimeMs": 213,
+        "processTimeMs": 255,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    'shapes',\n    'svgo',\n    'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -5591,7 +5591,7 @@
           "width": 32,
           "height": 48
         },
-        "processTimeMs": 118,
+        "processTimeMs": 129,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: ['blurhash'],\n})",
         "dependencies": [
           "sharp"
@@ -5615,7 +5615,7 @@
           "width": 64,
           "height": 96
         },
-        "processTimeMs": 151,
+        "processTimeMs": 155,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'blurhash', options: { width: 10 } },\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -5634,15 +5634,15 @@
         "fileName": "ian-dooley-298769-unsplash-sqip-default-blur.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 651,
-          "gzipBytes": 366,
-          "brotliBytes": 327
+          "originalBytes": 649,
+          "gzipBytes": 376,
+          "brotliBytes": 333
         },
         "dimensions": {
           "width": 298,
           "height": 450
         },
-        "processTimeMs": 891,
+        "processTimeMs": 759,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: ['primitive', 'blur', 'svgo', 'data-uri'],\n})",
         "dependencies": [
           "Go",
@@ -5670,7 +5670,7 @@
           "width": 300,
           "height": 450
         },
-        "processTimeMs": 259,
+        "processTimeMs": 232,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({ input: 'image.jpg' })",
         "dependencies": [
           "sharp"
@@ -5697,7 +5697,7 @@
           "width": 300,
           "height": 450
         },
-        "processTimeMs": 123,
+        "processTimeMs": 122,
         "configSnippet": "import { sqip } from 'sqip'\\nconst result = await sqip({\\n  input: 'image.jpg',\\n  plugins: ['pixels', 'blur', 'svgo', 'data-uri'],\\n})",
         "dependencies": [
           "sharp"
@@ -5724,7 +5724,7 @@
           "width": 300,
           "height": 450
         },
-        "processTimeMs": 186,
+        "processTimeMs": 181,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    'potrace',\n    { name: 'blur', options: { blur: 6 } },\n    'svgo', 'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -5743,15 +5743,15 @@
         "fileName": "ian-dooley-298769-unsplash-sqip-triangle-blur.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 1228,
-          "gzipBytes": 463,
-          "brotliBytes": 396
+          "originalBytes": 1236,
+          "gzipBytes": 458,
+          "brotliBytes": 395
         },
         "dimensions": {
           "width": 300,
           "height": 450
         },
-        "processTimeMs": 172,
+        "processTimeMs": 176,
         "configSnippet": "import { sqip } from 'sqip'\\nconst result = await sqip({\\n  input: 'image.jpg',\\n  plugins: [\\n    'triangle',\\n    { name: 'blur', options: { blur: 20 } },\\n    'svgo', 'data-uri',\\n  ],\\n})",
         "dependencies": [
           "Go",
@@ -5771,15 +5771,15 @@
         "fileName": "ian-dooley-298769-unsplash-sqip-primitive-circles-blur.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 1769,
-          "gzipBytes": 619,
-          "brotliBytes": 556
+          "originalBytes": 1771,
+          "gzipBytes": 623,
+          "brotliBytes": 549
         },
         "dimensions": {
           "width": 298,
           "height": 450
         },
-        "processTimeMs": 1740,
+        "processTimeMs": 1864,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'primitive', options: { numberOfPrimitives: 30, mode: 4 } },\n    { name: 'blur', options: { blur: 10 } },\n    'svgo', 'data-uri',\n  ],\n})",
         "dependencies": [
           "Go",
@@ -5806,7 +5806,7 @@
           "width": 300,
           "height": 450
         },
-        "processTimeMs": 1081,
+        "processTimeMs": 1073,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'potrace', options: { posterize: true } },\n    'svgo', 'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -5824,15 +5824,15 @@
         "fileName": "ian-dooley-298769-unsplash-sqip-primitive-art.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 3305,
-          "gzipBytes": 932,
-          "brotliBytes": 829
+          "originalBytes": 3302,
+          "gzipBytes": 947,
+          "brotliBytes": 852
         },
         "dimensions": {
           "width": 298,
           "height": 450
         },
-        "processTimeMs": 3142,
+        "processTimeMs": 3295,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'primitive', options: { numberOfPrimitives: 50, mode: 1 } },\n    'svgo', 'data-uri',\n  ],\n})",
         "dependencies": [
           "Go",
@@ -5851,15 +5851,15 @@
         "fileName": "ian-dooley-298769-unsplash-sqip-primitive-circles.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 2161,
-          "gzipBytes": 531,
-          "brotliBytes": 476
+          "originalBytes": 2172,
+          "gzipBytes": 530,
+          "brotliBytes": 479
         },
         "dimensions": {
           "width": 298,
           "height": 450
         },
-        "processTimeMs": 3130,
+        "processTimeMs": 2871,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'primitive', options: { numberOfPrimitives: 30, mode: 4 } },\n    'svgo', 'data-uri',\n  ],\n})",
         "dependencies": [
           "Go",
@@ -5878,15 +5878,15 @@
         "fileName": "ian-dooley-298769-unsplash-sqip-triangle-art.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 78102,
-          "gzipBytes": 15103,
-          "brotliBytes": 12067
+          "originalBytes": 56025,
+          "gzipBytes": 9480,
+          "brotliBytes": 7673
         },
         "dimensions": {
           "width": 300,
           "height": 450
         },
-        "processTimeMs": 350,
+        "processTimeMs": 602,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'triangle', options: { pts: 420 } },\n    'svgo', 'data-uri',\n  ],\n})",
         "dependencies": [
           "Go",
@@ -5913,7 +5913,7 @@
           "width": 300,
           "height": 450
         },
-        "processTimeMs": 1545,
+        "processTimeMs": 1499,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'shapes', options: { numberOfShapes: 40, quality: 'best' } },\n    'svgo',\n    'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -5940,7 +5940,7 @@
           "width": 300,
           "height": 450
         },
-        "processTimeMs": 154,
+        "processTimeMs": 163,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'pixels', options: { pixels: 16, merge: false } },\n    { name: 'shape-transform', options: { shape: 'circle' } },\n    'svgo',\n    'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -5966,7 +5966,7 @@
           "width": 300,
           "height": 450
         },
-        "processTimeMs": 2217,
+        "processTimeMs": 2181,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'shapes', options: { numberOfShapes: 40, shape: 'custom', path: './shapes/osi-solid.svg' } },\n    'svgo',\n    'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -6018,7 +6018,7 @@
           "width": 300,
           "height": 450
         },
-        "processTimeMs": 126,
+        "processTimeMs": 122,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'pixels', options: { pixels: 16, cellRatio: 2 } },\n    'svgo',\n    'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -6045,7 +6045,7 @@
           "width": 300,
           "height": 450
         },
-        "processTimeMs": 123,
+        "processTimeMs": 118,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'pixels', options: { pixels: 12, cellRatio: 1.5 } },\n    { name: 'palette', options: { palette: ['#1b0c41', '#4a0c6b', '#a52c60', '#e25734', '#fb9b06', '#fcffa4'] } },\n    'svgo',\n    'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -6064,15 +6064,15 @@
         "fileName": "ian-dooley-298769-unsplash-sqip-triangle-palette.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 880,
-          "gzipBytes": 275,
-          "brotliBytes": 233
+          "originalBytes": 878,
+          "gzipBytes": 279,
+          "brotliBytes": 239
         },
         "dimensions": {
           "width": 300,
           "height": 450
         },
-        "processTimeMs": 168,
+        "processTimeMs": 170,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    'triangle',\n    { name: 'palette', options: { palette: ['#16324f', '#2a628f', '#3e92cc', '#9ad1d4', '#fff4d6'] } },\n    'svgo',\n    'data-uri',\n  ],\n})",
         "dependencies": [
           "Go",
@@ -6091,15 +6091,15 @@
         "fileName": "ian-dooley-298769-unsplash-blur-none.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 640,
-          "gzipBytes": 274,
-          "brotliBytes": 246
+          "originalBytes": 656,
+          "gzipBytes": 288,
+          "brotliBytes": 263
         },
         "dimensions": {
           "width": 298,
           "height": 450
         },
-        "processTimeMs": 3,
+        "processTimeMs": 2,
         "configSnippet": "import { sqip } from 'sqip'\\nconst result = await sqip({\\n  input: 'image.jpg',\\n  plugins: ['primitive', 'svgo', 'data-uri'],\\n})",
         "dependencies": [
           "Go",
@@ -6119,15 +6119,15 @@
         "fileName": "ian-dooley-298769-unsplash-blur-legacy.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 829,
-          "gzipBytes": 401,
-          "brotliBytes": 351
+          "originalBytes": 845,
+          "gzipBytes": 419,
+          "brotliBytes": 366
         },
         "dimensions": {
           "width": 298,
           "height": 450
         },
-        "processTimeMs": 4,
+        "processTimeMs": 3,
         "configSnippet": "import { sqip } from 'sqip'\\nconst result = await sqip({\\n  input: 'image.jpg',\\n  plugins: [\\n    'primitive',\\n    { name: 'blur', options: { legacyBlur: true } },\\n    'svgo', 'data-uri',\\n  ],\\n})",
         "dependencies": [
           "Go",
@@ -6147,9 +6147,9 @@
         "fileName": "ian-dooley-298769-unsplash-blur-css.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 632,
-          "gzipBytes": 361,
-          "brotliBytes": 321
+          "originalBytes": 648,
+          "gzipBytes": 378,
+          "brotliBytes": 337
         },
         "dimensions": {
           "width": 298,
@@ -6174,15 +6174,15 @@
         "fileName": "ian-dooley-298769-unsplash-blur-browser.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 640,
-          "gzipBytes": 274,
-          "brotliBytes": 246
+          "originalBytes": 656,
+          "gzipBytes": 288,
+          "brotliBytes": 263
         },
         "dimensions": {
           "width": 298,
           "height": 450
         },
-        "processTimeMs": 2,
+        "processTimeMs": 3,
         "configSnippet": "<!-- No blur plugin needed -->\\n<img\\n  src=\"placeholder.svg\"\\n  style=\"filter: blur(12px);\"\\n/>",
         "dependencies": [
           "Go",
@@ -6251,7 +6251,7 @@
           "width": 300,
           "height": 447
         },
-        "processTimeMs": 27,
+        "processTimeMs": 24,
         "configSnippet": "import sharp from 'sharp'\nawait sharp('image.jpg').resize(300).jpeg().toBuffer()",
         "dependencies": [
           "sharp"
@@ -6299,7 +6299,7 @@
           "width": 22,
           "height": 32
         },
-        "processTimeMs": 21,
+        "processTimeMs": 20,
         "configSnippet": "import lqip from 'lqip-modern'\nconst { content } = await lqip('image.jpg', { resize: 32 })",
         "dependencies": [
           "sharp"
@@ -6323,7 +6323,7 @@
           "width": 11,
           "height": 16
         },
-        "processTimeMs": 22,
+        "processTimeMs": 21,
         "configSnippet": "import lqip from 'lqip-modern'\nconst { content } = await lqip('image.jpg', { outputFormat: 'jpeg' })",
         "dependencies": [
           "sharp"
@@ -6341,15 +6341,15 @@
         "fileName": "mona-lisa-sqip-default.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 646,
-          "gzipBytes": 274,
-          "brotliBytes": 254
+          "originalBytes": 663,
+          "gzipBytes": 277,
+          "brotliBytes": 244
         },
         "dimensions": {
           "width": 300,
           "height": 447
         },
-        "processTimeMs": 868,
+        "processTimeMs": 836,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: ['primitive', 'svgo', 'data-uri'],\n})",
         "dependencies": [
           "Go",
@@ -6376,7 +6376,7 @@
           "width": 300,
           "height": 447
         },
-        "processTimeMs": 106,
+        "processTimeMs": 105,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: ['pixels', 'svgo', 'data-uri'],\n})",
         "dependencies": [
           "sharp"
@@ -6402,7 +6402,7 @@
           "width": 300,
           "height": 447
         },
-        "processTimeMs": 186,
+        "processTimeMs": 204,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: ['potrace', 'svgo', 'data-uri'],\n})",
         "dependencies": [
           "sharp"
@@ -6420,15 +6420,15 @@
         "fileName": "mona-lisa-sqip-triangle.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 1038,
-          "gzipBytes": 360,
-          "brotliBytes": 314
+          "originalBytes": 1040,
+          "gzipBytes": 356,
+          "brotliBytes": 316
         },
         "dimensions": {
           "width": 300,
           "height": 447
         },
-        "processTimeMs": 159,
+        "processTimeMs": 162,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: ['triangle', 'svgo', 'data-uri'],\n})",
         "dependencies": [
           "Go",
@@ -6455,7 +6455,7 @@
           "width": 300,
           "height": 447
         },
-        "processTimeMs": 256,
+        "processTimeMs": 216,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    'shapes',\n    'svgo',\n    'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -6479,7 +6479,7 @@
           "width": 32,
           "height": 48
         },
-        "processTimeMs": 103,
+        "processTimeMs": 105,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: ['blurhash'],\n})",
         "dependencies": [
           "sharp"
@@ -6522,15 +6522,15 @@
         "fileName": "mona-lisa-sqip-default-blur.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 653,
-          "gzipBytes": 359,
-          "brotliBytes": 319
+          "originalBytes": 648,
+          "gzipBytes": 361,
+          "brotliBytes": 324
         },
         "dimensions": {
           "width": 300,
           "height": 447
         },
-        "processTimeMs": 774,
+        "processTimeMs": 983,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: ['primitive', 'blur', 'svgo', 'data-uri'],\n})",
         "dependencies": [
           "Go",
@@ -6558,7 +6558,7 @@
           "width": 300,
           "height": 447
         },
-        "processTimeMs": 217,
+        "processTimeMs": 220,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({ input: 'image.jpg' })",
         "dependencies": [
           "sharp"
@@ -6585,7 +6585,7 @@
           "width": 300,
           "height": 447
         },
-        "processTimeMs": 112,
+        "processTimeMs": 107,
         "configSnippet": "import { sqip } from 'sqip'\\nconst result = await sqip({\\n  input: 'image.jpg',\\n  plugins: ['pixels', 'blur', 'svgo', 'data-uri'],\\n})",
         "dependencies": [
           "sharp"
@@ -6612,7 +6612,7 @@
           "width": 300,
           "height": 447
         },
-        "processTimeMs": 213,
+        "processTimeMs": 190,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    'potrace',\n    { name: 'blur', options: { blur: 6 } },\n    'svgo', 'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -6631,15 +6631,15 @@
         "fileName": "mona-lisa-sqip-triangle-blur.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 1192,
+          "originalBytes": 1199,
           "gzipBytes": 464,
-          "brotliBytes": 416
+          "brotliBytes": 413
         },
         "dimensions": {
           "width": 300,
           "height": 447
         },
-        "processTimeMs": 168,
+        "processTimeMs": 164,
         "configSnippet": "import { sqip } from 'sqip'\\nconst result = await sqip({\\n  input: 'image.jpg',\\n  plugins: [\\n    'triangle',\\n    { name: 'blur', options: { blur: 20 } },\\n    'svgo', 'data-uri',\\n  ],\\n})",
         "dependencies": [
           "Go",
@@ -6659,15 +6659,15 @@
         "fileName": "mona-lisa-sqip-primitive-circles-blur.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 1761,
-          "gzipBytes": 611,
-          "brotliBytes": 559
+          "originalBytes": 1760,
+          "gzipBytes": 618,
+          "brotliBytes": 553
         },
         "dimensions": {
           "width": 300,
           "height": 447
         },
-        "processTimeMs": 1646,
+        "processTimeMs": 1735,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'primitive', options: { numberOfPrimitives: 30, mode: 4 } },\n    { name: 'blur', options: { blur: 10 } },\n    'svgo', 'data-uri',\n  ],\n})",
         "dependencies": [
           "Go",
@@ -6694,7 +6694,7 @@
           "width": 300,
           "height": 447
         },
-        "processTimeMs": 1174,
+        "processTimeMs": 1151,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'potrace', options: { posterize: true } },\n    'svgo', 'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -6712,15 +6712,15 @@
         "fileName": "mona-lisa-sqip-primitive-art.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 3317,
-          "gzipBytes": 954,
-          "brotliBytes": 839
+          "originalBytes": 3325,
+          "gzipBytes": 953,
+          "brotliBytes": 850
         },
         "dimensions": {
           "width": 300,
           "height": 447
         },
-        "processTimeMs": 2085,
+        "processTimeMs": 2241,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'primitive', options: { numberOfPrimitives: 50, mode: 1 } },\n    'svgo', 'data-uri',\n  ],\n})",
         "dependencies": [
           "Go",
@@ -6740,14 +6740,14 @@
         "resultFileType": "svg",
         "sizes": {
           "originalBytes": 2164,
-          "gzipBytes": 534,
-          "brotliBytes": 465
+          "gzipBytes": 527,
+          "brotliBytes": 463
         },
         "dimensions": {
           "width": 300,
           "height": 447
         },
-        "processTimeMs": 2608,
+        "processTimeMs": 2829,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'primitive', options: { numberOfPrimitives: 30, mode: 4 } },\n    'svgo', 'data-uri',\n  ],\n})",
         "dependencies": [
           "Go",
@@ -6766,15 +6766,15 @@
         "fileName": "mona-lisa-sqip-triangle-art.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 53311,
-          "gzipBytes": 10190,
-          "brotliBytes": 8475
+          "originalBytes": 53364,
+          "gzipBytes": 10316,
+          "brotliBytes": 8542
         },
         "dimensions": {
           "width": 300,
           "height": 447
         },
-        "processTimeMs": 572,
+        "processTimeMs": 567,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'triangle', options: { pts: 420 } },\n    'svgo', 'data-uri',\n  ],\n})",
         "dependencies": [
           "Go",
@@ -6801,7 +6801,7 @@
           "width": 300,
           "height": 447
         },
-        "processTimeMs": 1914,
+        "processTimeMs": 1865,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'shapes', options: { numberOfShapes: 40, quality: 'best' } },\n    'svgo',\n    'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -6828,7 +6828,7 @@
           "width": 300,
           "height": 447
         },
-        "processTimeMs": 130,
+        "processTimeMs": 129,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'pixels', options: { pixels: 16, merge: false } },\n    { name: 'shape-transform', options: { shape: 'circle' } },\n    'svgo',\n    'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -6854,7 +6854,7 @@
           "width": 300,
           "height": 447
         },
-        "processTimeMs": 2354,
+        "processTimeMs": 2359,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'shapes', options: { numberOfShapes: 40, shape: 'custom', path: './shapes/osi-solid.svg' } },\n    'svgo',\n    'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -6880,7 +6880,7 @@
           "width": 300,
           "height": 447
         },
-        "processTimeMs": 148,
+        "processTimeMs": 118,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'pixels', options: { pixels: 16 } },\n    'svgo', 'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -6906,7 +6906,7 @@
           "width": 300,
           "height": 447
         },
-        "processTimeMs": 113,
+        "processTimeMs": 109,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'pixels', options: { pixels: 16, cellRatio: 2 } },\n    'svgo',\n    'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -6933,7 +6933,7 @@
           "width": 300,
           "height": 447
         },
-        "processTimeMs": 105,
+        "processTimeMs": 102,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    { name: 'pixels', options: { pixels: 12, cellRatio: 1.5 } },\n    { name: 'palette', options: { palette: ['#1b0c41', '#4a0c6b', '#a52c60', '#e25734', '#fb9b06', '#fcffa4'] } },\n    'svgo',\n    'data-uri',\n  ],\n})",
         "dependencies": [
           "sharp"
@@ -6952,15 +6952,15 @@
         "fileName": "mona-lisa-sqip-triangle-palette.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 859,
-          "gzipBytes": 293,
-          "brotliBytes": 249
+          "originalBytes": 881,
+          "gzipBytes": 291,
+          "brotliBytes": 247
         },
         "dimensions": {
           "width": 300,
           "height": 447
         },
-        "processTimeMs": 164,
+        "processTimeMs": 160,
         "configSnippet": "import { sqip } from 'sqip'\nconst result = await sqip({\n  input: 'image.jpg',\n  plugins: [\n    'triangle',\n    { name: 'palette', options: { palette: ['#16324f', '#2a628f', '#3e92cc', '#9ad1d4', '#fff4d6'] } },\n    'svgo',\n    'data-uri',\n  ],\n})",
         "dependencies": [
           "Go",
@@ -6979,15 +6979,15 @@
         "fileName": "mona-lisa-blur-none.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 663,
-          "gzipBytes": 283,
-          "brotliBytes": 250
+          "originalBytes": 661,
+          "gzipBytes": 281,
+          "brotliBytes": 248
         },
         "dimensions": {
           "width": 300,
           "height": 447
         },
-        "processTimeMs": 3,
+        "processTimeMs": 2,
         "configSnippet": "import { sqip } from 'sqip'\\nconst result = await sqip({\\n  input: 'image.jpg',\\n  plugins: ['primitive', 'svgo', 'data-uri'],\\n})",
         "dependencies": [
           "Go",
@@ -7007,9 +7007,9 @@
         "fileName": "mona-lisa-blur-legacy.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 852,
-          "gzipBytes": 411,
-          "brotliBytes": 355
+          "originalBytes": 850,
+          "gzipBytes": 410,
+          "brotliBytes": 350
         },
         "dimensions": {
           "width": 300,
@@ -7035,9 +7035,9 @@
         "fileName": "mona-lisa-blur-css.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 655,
-          "gzipBytes": 368,
-          "brotliBytes": 327
+          "originalBytes": 653,
+          "gzipBytes": 369,
+          "brotliBytes": 324
         },
         "dimensions": {
           "width": 300,
@@ -7062,9 +7062,9 @@
         "fileName": "mona-lisa-blur-browser.svg",
         "resultFileType": "svg",
         "sizes": {
-          "originalBytes": 663,
-          "gzipBytes": 283,
-          "brotliBytes": 250
+          "originalBytes": 661,
+          "gzipBytes": 281,
+          "brotliBytes": 248
         },
         "dimensions": {
           "width": 300,
@@ -7095,7 +7095,7 @@
           "width": 16,
           "height": 24
         },
-        "processTimeMs": 21,
+        "processTimeMs": 20,
         "configSnippet": "import lqip from 'lqip-modern'\nconst { content } = await lqip('image.jpg', { resize: 24 })",
         "dependencies": [
           "sharp"

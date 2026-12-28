@@ -6,7 +6,7 @@ Adds a blur effect to SVG output using pure SVG/CSS generation — no external i
 
 ## Examples
 
-| Original (59 KB)                                              | Primitive + Blur (675 B)                                            | Primitive only, no blur (3.2 KB)                                           |
+| Original (59 KB)                                              | Primitive + Blur (713 B)                                            | Primitive only, no blur (3.2 KB)                                           |
 | ------------------------------------------------------------- | ------------------------------------------------------------------- | -------------------------------------------------------------------------- |
 | <img src="./examples/beach.jpg" width="300" alt="Original" /> | <img src="./examples/beach-sqip.svg" width="300" alt="With blur" /> | <img src="./examples/beach-sqip-art.svg" width="300" alt="Without blur" /> |
 

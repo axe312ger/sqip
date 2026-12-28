@@ -63,31 +63,31 @@ Highest SQIP SSIM: 0.586; highest LQIP SSIM: 0.651.
 | raw | spread | 5 | lqip-8-webp | 166.6 | shapes2-q16 | 211.7 | LQIP |
 | raw | spread | 10 | lqip-8-webp | 167.6 | shapes2-q16 | 210.6 | LQIP |
 | raw | spread | 25 | lqip-8-webp | 167.8 | shapes2-q16 | 206.3 | LQIP |
-| gzip6 | adjacent | 1 | lqip-8-webp | 116.0 | primitive3-q16 | 115.0 | SQIP |
+| gzip6 | adjacent | 1 | lqip-8-webp | 116.0 | primitive3-q16 | 116.0 | SQIP |
 | gzip6 | adjacent | 5 | lqip-8-webp | 75.4 | shapes2-q16 | 67.8 | SQIP |
 | gzip6 | adjacent | 10 | lqip-8-webp | 66.9 | shapes2-q16 | 56.8 | SQIP |
 | gzip6 | adjacent | 25 | lqip-8-webp | 60.1 | shapes2-q16 | 48.6 | SQIP |
-| gzip6 | spread | 1 | lqip-8-webp | 114.0 | primitive3-q16 | 119.0 | LQIP |
+| gzip6 | spread | 1 | lqip-8-webp | 114.0 | primitive3-q16 | 122.5 | LQIP |
 | gzip6 | spread | 5 | lqip-8-webp | 84.6 | shapes2-q16 | 81.1 | SQIP |
 | gzip6 | spread | 10 | lqip-8-webp | 80.0 | shapes2-q16 | 72.3 | SQIP |
 | gzip6 | spread | 25 | lqip-8-webp | 77.3 | shapes2-q16 | 66.4 | SQIP |
-| gzip9 | adjacent | 1 | lqip-8-webp | 116.0 | primitive3-q16 | 115.0 | SQIP |
+| gzip9 | adjacent | 1 | lqip-8-webp | 116.0 | primitive3-q16 | 116.0 | SQIP |
 | gzip9 | adjacent | 5 | lqip-8-webp | 75.4 | shapes2-q16 | 67.9 | SQIP |
 | gzip9 | adjacent | 10 | lqip-8-webp | 67.0 | shapes2-q16 | 56.6 | SQIP |
 | gzip9 | adjacent | 25 | lqip-8-webp | 60.0 | shapes2-q16 | 48.4 | SQIP |
-| gzip9 | spread | 1 | lqip-8-webp | 114.0 | primitive3-q16 | 119.0 | LQIP |
+| gzip9 | spread | 1 | lqip-8-webp | 114.0 | primitive3-q16 | 122.5 | LQIP |
 | gzip9 | spread | 5 | lqip-8-webp | 84.4 | shapes2-q16 | 81.5 | SQIP |
 | gzip9 | spread | 10 | lqip-8-webp | 80.2 | shapes2-q16 | 72.3 | SQIP |
 | gzip9 | spread | 25 | lqip-8-webp | 77.2 | shapes2-q16 | 66.1 | SQIP |
-| br5 | adjacent | 1 | lqip-8-webp | 105.0 | primitive3-q16 | 111.5 | LQIP |
+| br5 | adjacent | 1 | lqip-8-webp | 105.0 | primitive3-q16 | 114.5 | LQIP |
 | br5 | adjacent | 5 | lqip-8-webp | 70.6 | shapes2-q16 | 64.2 | SQIP |
 | br5 | adjacent | 10 | lqip-8-webp | 64.3 | shapes2-q16 | 53.5 | SQIP |
 | br5 | adjacent | 25 | lqip-8-webp | 56.6 | shapes2-q16 | 45.6 | SQIP |
-| br5 | spread | 1 | lqip-8-webp | 113.0 | primitive3-q16 | 125.0 | LQIP |
+| br5 | spread | 1 | lqip-8-webp | 113.0 | primitive3-q16 | 128.0 | LQIP |
 | br5 | spread | 5 | lqip-8-webp | 76.9 | shapes2-q16 | 74.5 | SQIP |
 | br5 | spread | 10 | lqip-8-webp | 68.7 | shapes2-q16 | 63.7 | SQIP |
 | br5 | spread | 25 | lqip-8-webp | 62.8 | shapes2-q16 | 56.6 | SQIP |
-| br11 | adjacent | 1 | lqip-8-webp | 120.0 | primitive3-q16 | 107.0 | SQIP |
+| br11 | adjacent | 1 | lqip-8-webp | 120.0 | shapes2-q16 | 111.0 | SQIP |
 | br11 | adjacent | 5 | lqip-8-webp | 71.8 | shapes2-q16 | 61.6 | SQIP |
 | br11 | adjacent | 10 | lqip-8-webp | 62.4 | shapes2-q16 | 48.8 | SQIP |
 | br11 | adjacent | 25 | lqip-8-webp | 54.5 | shapes2-q16 | 40.9 | SQIP |
@@ -109,9 +109,9 @@ Smallest LQIP smaller in 13 of 40 cells.
 | shapes3-q16 | 0.570 | 122 (117–141) | 82 (76–86) | 71 (69–73) | 61 (60–63) | -50.2 % |
 | shapes4-q16 | 0.573 | 144 (139–161) | 90 (85–102) | 83 (79–86) | 72 (71–74) | -49.9 % |
 | pixels3-q16 | 0.543 | 131 (121–164) | 74 (60–96) | 70 (54–75) | 50 (49–51) | -61.6 % |
-| primitive3-blur-q16 | 0.566 | 188 (186–217) | 99 (97–105) | 81 (80–84) | 65 (64–67) | -65.6 % |
+| primitive3-blur-q16 | 0.567 | 196 (191–216) | 99 (97–106) | 80 (76–84) | 65 (62–67) | -66.8 % |
 | pixels3-blur-q16 | 0.553 | 227 (217–261) | 104 (90–125) | 88 (75–92) | 62 (61–64) | -72.6 % |
-| sqip-default | 0.578 | 313 (291–327) | 190 (184–198) | 164 (162–169) | 141 (141–142) | -54.8 % |
+| sqip-default | 0.579 | 312 (307–323) | 191 (185–204) | 168 (165–173) | 147 (146–149) | -52.7 % |
 
 ## By N: br11, adjacent
 
@@ -124,9 +124,9 @@ Smallest LQIP smaller in 13 of 40 cells.
 | shapes3-q16 | 0.570 | 125 (115–134) | 74 (72–75) | 61 (60–63) | 53 (53–55) | -57.2 % |
 | shapes4-q16 | 0.573 | 136 (131–147) | 84 (79–90) | 72 (71–74) | 65 (64–65) | -52.5 % |
 | pixels3-q16 | 0.543 | 126 (122–156) | 66 (53–80) | 58 (46–64) | 45 (44–45) | -64.3 % |
-| primitive3-blur-q16 | 0.566 | 184 (179–193) | 86 (85–92) | 68 (65–73) | 56 (55–57) | -69.3 % |
+| primitive3-blur-q16 | 0.567 | 184 (175–197) | 87 (86–90) | 68 (67–72) | 56 (55–57) | -69.7 % |
 | pixels3-blur-q16 | 0.553 | 217 (212–236) | 90 (79–104) | 73 (60–80) | 53 (52–54) | -75.4 % |
-| sqip-default | 0.578 | 298 (274–312) | 176 (167–177) | 150 (147–155) | 134 (133–134) | -55.2 % |
+| sqip-default | 0.579 | 294 (288–307) | 176 (170–187) | 153 (152–161) | 138 (137–139) | -53.0 % |
 
 ## By N: gzip9, spread
 
@@ -139,9 +139,9 @@ Smallest LQIP smaller in 13 of 40 cells.
 | shapes3-q16 | 0.570 | 138 (117–151) | 99 (92–100) | 90 (89–93) | 85 (84–85) | -38.4 % |
 | shapes4-q16 | 0.573 | 155 (141–162) | 113 (104–119) | 106 (103–108) | 100 (100–102) | -35.1 % |
 | pixels3-q16 | 0.543 | 134 (132–164) | 91 (73–112) | 85 (70–94) | 74 (74–74) | -44.8 % |
-| primitive3-blur-q16 | 0.566 | 201 (196–212) | 118 (116–127) | 102 (101–108) | 93 (92–93) | -53.8 % |
+| primitive3-blur-q16 | 0.567 | 204 (197–215) | 120 (117–123) | 103 (102–107) | 92 (92–93) | -54.8 % |
 | pixels3-blur-q16 | 0.553 | 224 (222–254) | 123 (106–143) | 106 (91–115) | 89 (88–90) | -60.1 % |
-| sqip-default | 0.578 | 336 (300–350) | 236 (224–240) | 219 (213–224) | 199 (199–200) | -40.6 % |
+| sqip-default | 0.579 | 334 (323–348) | 238 (228–252) | 223 (219–231) | 206 (206–206) | -38.4 % |
 
 ## By N: gzip9, adjacent
 
@@ -154,16 +154,16 @@ Smallest LQIP smaller in 13 of 40 cells.
 | shapes3-q16 | 0.570 | 130 (109–144) | 82 (77–83) | 71 (70–73) | 63 (63–63) | -51.5 % |
 | shapes4-q16 | 0.573 | 145 (132–153) | 94 (88–100) | 84 (82–87) | 76 (75–76) | -47.8 % |
 | pixels3-q16 | 0.543 | 132 (129–160) | 78 (63–97) | 71 (57–79) | 58 (57–58) | -56.2 % |
-| primitive3-blur-q16 | 0.566 | 193 (188–204) | 100 (98–106) | 81 (80–86) | 68 (68–69) | -64.6 % |
+| primitive3-blur-q16 | 0.567 | 195 (188–206) | 101 (99–103) | 81 (80–85) | 68 (68–69) | -65.0 % |
 | pixels3-blur-q16 | 0.553 | 222 (219–249) | 106 (92–126) | 87 (73–97) | 67 (66–67) | -69.7 % |
-| sqip-default | 0.578 | 317 (285–327) | 196 (188–201) | 176 (171–182) | 159 (159–159) | -49.8 % |
+| sqip-default | 0.579 | 314 (303–324) | 199 (191–210) | 179 (177–187) | 164 (164–164) | -47.8 % |
 
 ## Compressed / raw (best Brotli 11 embedding)
 
 | method | layout | raw B | br11 B | br11 / raw |
 |---|---|---:|---:|---:|
-| sqip-default | adjacent | 721.7 | 133.5 | 18.5 % |
-| sqip-default | spread | 1173.1 | 141.5 | 12.1 % |
+| sqip-default | adjacent | 733.8 | 138.1 | 18.8 % |
+| sqip-default | spread | 1182.4 | 147.5 | 12.5 % |
 | lqip-16-webp | adjacent | 212.4 | 89.4 | 42.1 % |
 | lqip-16-webp | spread | 238.6 | 90.3 | 37.9 % |
 | lqip-8-webp | adjacent | 167.8 | 54.5 | 32.5 % |
@@ -188,12 +188,12 @@ Smallest LQIP smaller in 13 of 40 cells.
 
 ## Image order
 
-At N = 25 the largest deviation of one order from the median is 10.8 % (pixels3-q16, group-previews, spread, br5: 1456–1638 B for 25 images, median 1632 B); 2142 of 2290 method × embedding × layout × compressor combinations stay within 2 %.
+At N = 25 the largest deviation of one order from the median is 10.8 % (pixels3-q16, group-previews, spread, br5: 1456–1638 B for 25 images, median 1632 B); 2147 of 2290 method × embedding × layout × compressor combinations stay within 2 %.
 
 ## Renderers
 
-sharp vs Chromium SSIM within 0.010 for 51 methods; Chromium higher by 0.012–0.038 for 15: sqip-default, sqip-default-q16, primitive3-blur, primitive3-blur-q16, primitive4-blur, primitive4-blur-q16, primitive6-blur, primitive6-blur-q16, pixels3-blur, pixels3-blur-q16, pixels4-blur, pixels4-blur-q16, pixels5-blur, pixels5-blur-q16, shapes8-blur-q16.
+sharp vs Chromium SSIM within 0.010 for 51 methods; Chromium higher by 0.012–0.037 for 15: sqip-default, sqip-default-q16, primitive3-blur, primitive3-blur-q16, primitive4-blur, primitive4-blur-q16, primitive6-blur, primitive6-blur-q16, pixels3-blur, pixels3-blur-q16, pixels4-blur, pixels4-blur-q16, pixels5-blur, pixels5-blur-q16, shapes8-blur-q16.
 
-Chromium render of 25 placeholders: medians per method 34–167 ms, single runs 21–170 ms.
-blurhash decode of 25 hashes at 32 px (Node): median 4.9 ms, min 4.8, max 9.8.
+Chromium render of 25 placeholders: medians per method 33–146 ms, single runs 20–175 ms.
+blurhash decode of 25 hashes at 32 px (Node): median 4.9 ms, min 4.8, max 9.5.
 

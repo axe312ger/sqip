@@ -6,7 +6,7 @@ Generates triangulated SVG art using Delaunay triangulation with edge detection,
 
 ## Examples
 
-| Original (59 KB)                                              | Default — 6 points + blur (1.2 KB)                                         | Art — 420 points (52.7 KB)                                                 |
+| Original (59 KB)                                              | Default — 6 points + blur (1.2 KB)                                         | Art — 420 points (52.9 KB)                                                 |
 | ------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
 | <img src="./examples/beach.jpg" width="300" alt="Original" /> | <img src="./examples/beach-sqip-triangle.svg" width="300" alt="Default" /> | <img src="./examples/beach-sqip-triangle-art.svg" width="300" alt="Art" /> |
 
