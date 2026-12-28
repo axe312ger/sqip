@@ -13,7 +13,7 @@ import {
 import { mulberry32 } from './prng.js'
 import type { Level, RGB, ShapeKind } from './raster.js'
 import { type Preset, ShapeSearch } from './search.js'
-import { toSvg } from './svg.js'
+import { hexColor, toSvg } from './svg.js'
 
 export type ShapeType = 'combo' | ShapeKind
 export type Quality = 'fast' | 'balanced' | 'best'
@@ -73,6 +73,8 @@ interface ShapesOptions extends PluginOptions {
   background?: string
   quality?: Quality
   seed?: number
+  /** Prefer shapes that need little text */
+  compact?: boolean
 }
 
 interface ShapesConfig extends PluginOptions {
@@ -80,6 +82,7 @@ interface ShapesConfig extends PluginOptions {
   shape: ShapeType
   path: string
   keepProportions: boolean
+  compact: boolean
   alpha: number
   background: string
   quality: Quality
@@ -95,6 +98,7 @@ const DEFAULTS: ShapesConfig = {
   shape: 'combo',
   path: '',
   keepProportions: false,
+  compact: false,
   alpha: 0,
   background: 'auto',
   quality: 'balanced',
@@ -210,6 +214,13 @@ export default class ShapesPlugin extends SqipPlugin {
         type: Number,
         description: 'Seed for the shape search (same seed, same output)',
         defaultValue: DEFAULTS.seed
+      },
+      {
+        name: 'compact',
+        type: Boolean,
+        description:
+          'Smallest output for web previews: only opaque ellipses, chosen so that they need little text. Best with blur',
+        defaultValue: DEFAULTS.compact
       }
     ]
   }
@@ -232,7 +243,8 @@ export default class ShapesPlugin extends SqipPlugin {
         'The shapes plugin needs a raster image buffer as input. Check if you run this plugin in the first place.'
       )
     }
-    const { numberOfShapes, shape, alpha, quality, seed } = this.options
+    const { numberOfShapes, shape, alpha, quality, seed, compact } =
+      this.options
     const background =
       this.options.background === 'auto'
         ? null
@@ -258,26 +270,33 @@ export default class ShapesPlugin extends SqipPlugin {
     const levels = images.map((image) => flatten(image, backgroundRgb))
 
     const search = new ShapeSearch({
-      kinds: shape === 'combo' ? COMBO : [shape],
-      alphas: alpha ? [Math.round((alpha / 255) * 1000) / 1000] : AUTO_ALPHAS,
+      kinds: shape !== 'combo' ? [shape] : compact ? ['rotatedellipse'] : COMBO,
+      alphas: alpha
+        ? [Math.round((alpha / 255) * 1000) / 1000]
+        : compact
+          ? [1]
+          : AUTO_ALPHAS,
+      compact,
       custom: custom && custom.elements,
       ratio: custom && this.options.keepProportions ? ratioOf(custom) : null,
       random: mulberry32(seed)
     })
     const shapes = search.place(levels, numberOfShapes, backgroundRgb, preset)
 
+    const drawn = !background || background.visible ? backgroundRgb : null
     const svg = toSvg({
       width: metadata.width,
       height: metadata.height,
       viewWidth: finest.width,
       viewHeight: finest.height,
-      background: !background || background.visible ? backgroundRgb : null,
+      background: drawn,
       shapes,
       custom
     })
 
     metadata.type = 'svg'
     metadata.mimeType = 'image/svg+xml'
+    if (drawn) metadata.drawnBackgroundColor = hexColor(drawn)
 
     return Buffer.from(svg)
   }

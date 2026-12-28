@@ -131,6 +131,7 @@ interface ShapeOptions extends PluginOptions {
 
 // Presentation attributes the replacement inherits from the original shape
 const COPIED_ATTRIBUTES = [
+  'color',
   'fill',
   'fill-opacity',
   'opacity',

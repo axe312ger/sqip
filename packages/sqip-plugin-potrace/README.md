@@ -6,7 +6,7 @@ Traces raster images into SVG vector paths using [@gatsbyjs/potrace](https://www
 
 ## Examples
 
-| Original (59 KB)                                              | Trace — default (8.5 KB)                                                | Posterize — 8 steps (27.6 KB)                                                         |
+| Original (59 KB)                                              | Trace — default (6.3 KB)                                                | Posterize — 4 steps (19.8 KB)                                                         |
 | ------------------------------------------------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
 | <img src="./examples/beach.jpg" width="300" alt="Original" /> | <img src="./examples/beach-sqip-potrace.svg" width="300" alt="Trace" /> | <img src="./examples/beach-sqip-potrace-posterize.svg" width="300" alt="Posterize" /> |
 
@@ -28,7 +28,7 @@ npm install sqip sqip-plugin-potrace
 | `background`   | String             | _auto_                  | `--potrace-background`   | Background color — auto: `transparent` in trace mode, `DarkMuted` in posterize mode (palette names or hex)                            |
 | `turnPolicy`   | String             | `'TURNPOLICY_MINORITY'` | `--potrace-turnPolicy`   | Ambiguity resolution: TURNPOLICY_BLACK, TURNPOLICY_WHITE, TURNPOLICY_LEFT, TURNPOLICY_RIGHT, TURNPOLICY_MINORITY, TURNPOLICY_MAJORITY |
 | `turdSize`     | Number             | `2`                     | `--potrace-turdSize`     | Suppress speckles up to this pixel size                                                                                               |
-| `alphaMax`     | Number             | `1`                     | `--potrace-alphaMax`     | Corner threshold parameter                                                                                                            |
+| `alphaMax`     | Number             | `1`                     | `--potrace-alphaMax`     | Corner threshold: `1` draws smooth curves, `0` only straight lines, which is about 30 % smaller                                       |
 | `optCurve`     | Boolean            | `true`                  | `--potrace-optCurve`     | Enable curve optimization. Disable with `false`, e.g. `--potrace-optCurve false`                                                      |
 | `optTolerance` | Number             | `0.2`                   | `--potrace-optTolerance` | Curve optimization tolerance                                                                                                          |
 | `threshold`    | Number             | _auto_                  | `--potrace-threshold`    | Black/white threshold (0–255). Auto uses multilevel thresholding algorithm.                                                           |
@@ -51,7 +51,7 @@ const traced = await sqip({
 const posterized = await sqip({
   input: 'photo.jpg',
   plugins: [
-    { name: 'sqip-plugin-potrace', options: { posterize: true, steps: 8 } },
+    { name: 'sqip-plugin-potrace', options: { posterize: true, steps: 4 } },
     'sqip-plugin-svgo',
     'sqip-plugin-data-uri'
   ]
@@ -64,8 +64,8 @@ const posterized = await sqip({
 # Default trace
 sqip -i photo.jpg -p potrace -p svgo
 
-# Posterize with 8 steps
-sqip -i photo.jpg -p potrace -p svgo --potrace-posterize --potrace-steps 8
+# Posterize with 4 steps
+sqip -i photo.jpg -p potrace -p svgo --potrace-posterize --potrace-steps 4
 ```
 
 ## Part of SQIP

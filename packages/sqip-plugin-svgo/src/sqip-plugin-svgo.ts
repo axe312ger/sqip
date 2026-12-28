@@ -4,12 +4,18 @@ import {
   SqipPlugin,
   SqipPluginOptions,
   PluginOptions,
-  SqipCliOptionDefinition
+  SqipCliOptionDefinition,
+  SqipImageMetadata
 } from 'sqip'
 
 import { optimize, type Config } from 'svgo'
 
-import { assertColorLevels, quantizeColorsPlugin } from './quantize-colors.js'
+import { symbolPlugin, tidyPlugin } from './tidy.js'
+import {
+  assertColorLevels,
+  quantizeColor,
+  quantizeColorsPlugin
+} from './quantize-colors.js'
 
 export { quantizeColor } from './quantize-colors.js'
 
@@ -18,19 +24,6 @@ interface SvgoPluginOptions extends SqipPluginOptions {
 }
 
 // SVGO with settings for maximum compression to optimize the Primitive-generated SVG
-/**
- * `rotate(angle cx cy)` repeats the centre of the ellipse, `translate()rotate()`
- * needs it once. Runs after svgo, which would merge the two again.
- */
-export function shortenEllipses(svg: string): string {
-  // Gradients, filters, … and css can depend on the coordinates of the ellipse
-  if (/url\(|<style/i.test(svg)) return svg
-  return svg.replace(
-    /<ellipse cx="([^"]+)" cy="([^"]+)"([^<>]*) transform="rotate\((\S+) \1 \2\)"([^<>]*)\/>/g,
-    '<ellipse$3 transform="translate($1 $2)rotate($4)"$5/>'
-  )
-}
-
 export default class SVGOPlugin extends SqipPlugin {
   static get cliOptions(): SqipCliOptionDefinition[] {
     return [
@@ -64,7 +57,9 @@ export default class SVGOPlugin extends SqipPlugin {
             overrides: {
               convertTransform: {
                 transformPrecision: 2
-              }
+              },
+              // Joins neighbours of one colour and leaves gaps in Firefox
+              mergePaths: false
             }
           }
         },
@@ -96,7 +91,7 @@ export default class SVGOPlugin extends SqipPlugin {
       ...pluginOptions
     }
   }
-  apply(svg: Buffer): Buffer {
+  apply(svg: Buffer, metadata?: SqipImageMetadata): Buffer {
     let config = this.options as Config
     if (this.colorLevels !== undefined) {
       config = {
@@ -106,13 +101,49 @@ export default class SVGOPlugin extends SqipPlugin {
           quantizeColorsPlugin(this.colorLevels)
         ]
       }
+      if (metadata?.drawnBackgroundColor) {
+        metadata.drawnBackgroundColor = quantizeColor(
+          metadata.drawnBackgroundColor,
+          this.colorLevels
+        )
+      }
     }
     const source = svg.toString()
     const hash = createHash('sha256').update(source).digest('hex').slice(0, 6)
     // prefixIds derives its prefix from the path. Without one, all SVGs get the
     // same ids and mix up their shapes when inlined on one page.
-    const result = optimize(source, { path: `s${hash}`, ...config })
+    const { datauri, js2svg, floatPrecision = 3 } = config
+    let { data } = optimize(source, {
+      path: `s${hash}`,
+      ...config,
+      datauri: undefined
+    })
 
-    return Buffer.from(shortenEllipses(result.data))
+    // More digits than our own rewrites keep
+    if (floatPrecision > 3) {
+      return Buffer.from(optimize(data, { plugins: [], datauri, js2svg }).data)
+    }
+    if (data.includes('<symbol')) {
+      let changed = false
+      const shrunk = optimize(data, {
+        plugins: [symbolPlugin(() => (changed = true))]
+      }).data
+      if (changed) {
+        data = optimize(shrunk, {
+          plugins: [
+            'moveGroupAttrsToElems',
+            {
+              name: 'convertPathData',
+              params: { floatPrecision: Math.max(1, floatPrecision) }
+            },
+            'collapseGroups'
+          ]
+        }).data
+      }
+    }
+    const tidy = tidyPlugin(this.colorLevels === 16, floatPrecision < 2)
+    return Buffer.from(
+      optimize(data, { plugins: [tidy], datauri, js2svg }).data
+    )
   }
 }

@@ -114,3 +114,26 @@ test('data uris drop the id prefix of the svgo plugin, the content keeps it', ()
     ).toString()
   ).toContain('<symbol id="a"/><path id="keep"/><use href="#a"/>')
 })
+
+test('encodeQuotes writes quotes that React does not escape', () => {
+  const run = (svg: string, pluginOptions = {}) => {
+    const metadata = { ...mockedMetadata }
+    new sqipPluginDataUri({
+      pluginOptions,
+      options: {},
+      sqipConfig: mockedConfig
+    }).apply(Buffer.from(svg), metadata)
+    return String(metadata.dataURI)
+  }
+  const svg =
+    '<svg xmlns="http://www.w3.org/2000/svg"><path fill="#123"/></svg>'
+  const encoded = run(svg, { encodeQuotes: true })
+  expect(encoded).not.toMatch(/['"]/)
+  expect(decodeURIComponent(encoded.replace('data:image/svg+xml,', ''))).toBe(
+    svg
+  )
+  expect(run(svg)).toContain("fill='%23123'")
+  // Mixed quotes can't all become the same
+  const mixed = `<svg><text font-family="'A B'"/></svg>`
+  expect(run(mixed, { encodeQuotes: true })).toBe(run(mixed))
+})

@@ -31,9 +31,9 @@ function fmtB(bytes: number): string {
       <h1>SVG Blur Technique Comparison</h1>
       <p class="subtitle">
         Compare different blur techniques side by side across all images.
-        <strong>SVG Blur</strong> and <strong>CSS Blur</strong> (Plugin) are both applied
-        by <code>sqip-plugin-blur</code> at build time — one uses an SVG <code>&lt;feGaussianBlur&gt;</code>
-        filter, the other a CSS <code>filter: blur()</code> inside the SVG.
+        <strong>SVG Blur</strong> and <strong>Legacy SVG Blur</strong> are both applied
+        by <code>sqip-plugin-blur</code> at build time with an SVG <code>&lt;feGaussianBlur&gt;</code>
+        filter. The default keeps the background of the preview behind the blur.
         <strong>CSS Blur (Browser)</strong> applies <code>filter: blur()</code> on the
         <code>&lt;img&gt;</code> element at display time — notice how it bleeds the image edges.
       </p>

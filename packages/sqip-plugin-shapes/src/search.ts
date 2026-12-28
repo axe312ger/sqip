@@ -42,9 +42,13 @@ export interface SearchOptions {
   /** Width to height ratio every custom shape keeps, null stretches freely */
   ratio: number | null
   random: Random
+  /** Prefer shapes that need little text, off by default */
+  compact?: boolean
 }
 
 const RAD = Math.PI / 180
+/** Squared error per pixel that one byte has to remove. */
+const BYTE_COST = 8
 const BLOB_RADII = [0.07, 0.14, 0.28]
 const TRIANGLE_PHASES = [0, 60, 90, 150]
 
@@ -145,7 +149,16 @@ export class ShapeSearch {
   private score(level: Level, shape: Shape): Evaluation | null {
     if (!isValid(shape)) return null
     rasterize(level, shape, this.options.custom, this.spans)
-    return evaluate(level, this.spans, this.options.alphas)
+    if (!this.options.compact) {
+      return evaluate(level, this.spans, this.options.alphas)
+    }
+    // Colors as #rgb, and every shape has to be worth its text
+    const evaluation = evaluate(level, this.spans, this.options.alphas, 17)
+    if (evaluation) {
+      const bytes = 5 + 0.45 * shape.p.join('').length
+      evaluation.delta += BYTE_COST * bytes * level.width * level.height
+    }
+    return evaluation
   }
 
   private search(level: Level, age: number, preset: Preset): Candidate | null {

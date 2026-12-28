@@ -125,7 +125,7 @@ describe('blur options', () => {
 
   test('uses filter attribute by default', async () => {
     const result = await applyBlur({})
-    expect(result).toContain('<g filter="blur(12px)">')
+    expect(result).toMatch(/<g filter="url\(#b12[\w-]*\)">/)
     expect(result).not.toContain('style=')
   })
 
@@ -166,11 +166,65 @@ describe('blur options', () => {
     })
   })
 
+  test('draws the background behind the blur, the filter comes before its use', async () => {
+    const result = await applyBlur(
+      {},
+      Buffer.from(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200" viewBox="0 0 75 50"><rect width="75" height="50" fill="#abc"/><circle r="50" fill="#00f"/></svg>'
+      )
+    )
+    // Safari ignores blur() and mixes transparent colors wrongly inside of it
+    expect(result).toMatch(
+      /<rect [^>]*fill="#abc"[^>]*\/?>(<\/rect>)?<filter id="b3" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="3"/
+    )
+    expect(result).toMatch(/<\/filter><g filter="url\(#b3\)"><circle/)
+  })
+
+  test.each([
+    ['small shapes would be cut off', '<circle r="5" cx="30" cy="20"/>', true],
+    [
+      'the cut is outside',
+      '<rect width="80" height="60" x="-9" y="-9"/>',
+      false
+    ],
+    [
+      'ellipses are not as high as wide',
+      '<ellipse rx="30" ry="2" cx="37" cy="25"/>',
+      true
+    ],
+    [
+      'only the use of a large symbol counts',
+      '<defs><symbol id="s" viewBox="0 0 512 512"><path d="M0 0L512 0L256 512z"/></symbol></defs><use href="#s" x="30" y="20" width="9" height="9"/>',
+      true
+    ],
+    [
+      'strokes count',
+      '<rect x="20" y="10" width="40" height="30" stroke="#123" stroke-width="20"/>',
+      true
+    ],
+    [
+      'a nested svg has its own size',
+      '<svg x="30" y="20" width="9" height="9" viewBox="0 0 900 900"><rect width="900" height="900"/></svg>',
+      true
+    ],
+    ['too little inside', '<rect width="60" height="40"/>', true]
+  ])('filter region, %s', async (_, shape, wide) => {
+    const result = await applyBlur(
+      {},
+      Buffer.from(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200" viewBox="0 0 75 50">${shape}</svg>`
+      )
+    )
+    expect(result.includes('filterUnits="userSpaceOnUse"')).toBe(wide)
+    // Another region needs another id, previews can be on one page
+    expect(result.includes('<filter id="b3"')).toBe(!wide)
+  })
+
   test('scales the blur to the viewBox', async () => {
     const svg = Buffer.from(
       '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200" viewBox="0 0 75 50"><rect width="9" height="9"/></svg>'
     )
-    expect(await applyBlur({ blur: 12 }, svg)).toContain('filter="blur(3px)"')
+    expect(await applyBlur({ blur: 12 }, svg)).toContain('stdDeviation="3"')
     expect(await applyBlur({ blur: 12, legacyBlur: true }, svg)).toContain(
       'stdDeviation="3"'
     )
@@ -247,13 +301,13 @@ describe('blur edge cases', () => {
     ]
   ])('viewBox scale stays finite for %s', async (_, svg) => {
     const result = await applyBlur({ blur: 12 }, Buffer.from(svg))
-    expect(result).toContain('filter="blur(12px)"')
+    expect(result).toContain('stdDeviation="12"')
     expect(result).not.toMatch(/blur\((NaN|Infinity)/)
   })
 
   test('blur undefined in plugin options falls back to the default', async () => {
     const result = await applyBlur({ blur: undefined })
-    expect(result).toContain('<g filter="blur(12px)">')
+    expect(result).toMatch(/<g filter="url\(#b12[\w-]*\)">/)
   })
 
   test.each([-5, '-5'])(

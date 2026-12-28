@@ -179,26 +179,27 @@ describe('sqip-plugin-shape-transform', () => {
       expect($('svg > rect').get(0)!.attribs).toEqual(background)
     }
 
-    test('mode 0: keeps rotated groups', async () => {
+    test('mode 0: keeps rotations', async () => {
       const generated = await primitive(0)
       const $in = load(generated)
-      const shapes = $in('svg > g').find('rect, ellipse, polygon').toArray()
+      const shapes = $in('svg > *').toArray().slice(1)
 
       const $ = await applyShape(generated, { rotate: 30, scale: 2 })
       expectSingleSymbol($)
       expectBackgroundUntouched($in, $)
       expect($('use')).toHaveLength(shapes.length)
-      expect($('svg > g').find('rect, ellipse, polygon')).toHaveLength(0)
+      expect($('ellipse, polygon')).toHaveLength(0)
 
       shapes.forEach((shape, i) => {
         const use = $('use').get(i)!
         expect(use.attribs.fill).toBe(shape.attribs.fill)
         expect(use.attribs['fill-opacity']).toBe(shape.attribs['fill-opacity'])
-        // Same parent, so the generator's translate/rotate/scale group stays
-        expect(use.parent && 'attribs' in use.parent).toBe(true)
-        expect((use.parent as typeof use).attribs.transform).toBe(
-          (shape.parent as typeof shape).attribs.transform
-        )
+        // The rotation of the generator stays, the option comes on top
+        expect(
+          use.attribs.transform
+            .trim()
+            .startsWith(shape.attribs.transform ?? 'rotate')
+        ).toBe(true)
       })
 
       // Every shape: own bbox scaled by 2 around its center, rotated around it
@@ -213,7 +214,9 @@ describe('sqip-plugin-shape-transform', () => {
           width: fmt(2 * w),
           height: fmt(2 * h)
         })
-        const [angle, rx, ry] = nums($('use').get(i)!.attribs.transform)
+        const [angle, rx, ry] = nums($('use').get(i)!.attribs.transform).slice(
+          -3
+        )
         expect(angle).toBe(30)
         expect(Math.abs(rx - cx)).toBeLessThan(0.0021)
         expect(Math.abs(ry - cy)).toBeLessThan(0.0021)

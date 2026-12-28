@@ -55,6 +55,16 @@ const isEnabled = (value: unknown): boolean =>
     (typeof value === 'string' && value.toLowerCase() === 'false')
   )
 
+/** Whole pixels are enough for a preview and less than half the size. */
+function roundPaths(svg: string, { width, height }: SqipImageMetadata) {
+  const digits = Math.max(width, height) < 200 ? 1 : 0
+  return svg.replace(/ d="[^"]*"/g, (d) =>
+    d.replace(/-?\d*\.\d+/g, (value) =>
+      String(Number(Number(value).toFixed(digits)))
+    )
+  )
+}
+
 export default class sqipPluginPotrace extends SqipPlugin {
   static get cliOptions(): SqipCliOptionDefinition[] {
     return [
@@ -100,7 +110,8 @@ export default class sqipPluginPotrace extends SqipPlugin {
       {
         name: 'alphaMax',
         type: Number,
-        description: 'corner threshold parameter',
+        description:
+          'corner threshold parameter: 1 draws smooth curves, 0 only straight lines, which is smaller',
         defaultValue: 1
       },
       {
@@ -211,7 +222,7 @@ export default class sqipPluginPotrace extends SqipPlugin {
       metadata.type = 'svg'
       metadata.mimeType = 'image/svg+xml'
 
-      return Buffer.from(result)
+      return Buffer.from(roundPaths(result, metadata))
     }
 
     const background =
@@ -243,6 +254,6 @@ export default class sqipPluginPotrace extends SqipPlugin {
     metadata.type = 'svg'
     metadata.mimeType = 'image/svg+xml'
 
-    return Buffer.from(result)
+    return Buffer.from(roundPaths(result, metadata))
   }
 }

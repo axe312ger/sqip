@@ -128,9 +128,6 @@ export function groupPreviews(
   }
   const nameByURI = new Map<string, string>()
   const usedNames = new Set<string>()
-  const rules: string[] = [
-    `.${prefix}{background-size:cover;background-position:center;background-repeat:no-repeat}`
-  ]
   const classNames = previews.map((preview) => {
     // a quote, backslash or newline would end the CSS string, '<' could close <style>
     const uri = toDataURI(preview).replace(/["\\\n\r<]/g, encodeURIComponent)
@@ -149,10 +146,16 @@ export function groupPreviews(
       }
       nameByURI.set(uri, name)
       usedNames.add(name)
-      rules.push(`.${name}{background-image:url("${uri}")}`)
     }
     return `${prefix} ${name}`
   })
+  const rules = [
+    `.${prefix}{background-size:cover;background-position:center;background-repeat:no-repeat}`,
+    // Similar previews next to each other compress better
+    ...[...nameByURI]
+      .sort(([a], [b]) => (a < b ? -1 : 1))
+      .map(([uri, name]) => `.${name}{background-image:url("${uri}")}`)
+  ]
   return {
     css: rules.join('\n'),
     classFor: (i: number) => {

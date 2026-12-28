@@ -52,14 +52,15 @@ describe('sqip-plugin-svgo colorLevels', () => {
     expect(out).toMatch(/currentColor/i)
   })
 
-  test('default output only differs from plain svgo in the unique id prefix', () => {
+  test('default output of a curve only differs from plain svgo in the unique id prefix', () => {
     const plugin = new SvgoPlugin({
       pluginOptions: {},
       options: {},
       sqipConfig: mockedConfig
     })
-    expect(run().replace(/s[0-9a-f]{6}__/g, 'prefix__')).toBe(
-      optimize(SVG, plugin.options).data
+    const curve = `<svg xmlns="http://www.w3.org/2000/svg"><path id="a" fill="#4c83ac" d="M0 0q9 9 20 0z"/><use href="#a" x="9"/></svg>`
+    expect(run({}, curve).replace(/s[0-9a-f]{6}__/g, 'prefix__')).toBe(
+      optimize(curve, plugin.options).data
     )
   })
 

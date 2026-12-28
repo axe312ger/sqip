@@ -53,7 +53,7 @@ const PAGES: { layout: Layout; n: number; label: string }[] = [
 ]
 
 interface Row {
-  shapes: number
+  preview: string
   embedding: string
   page: string
   gzip: number
@@ -62,7 +62,7 @@ interface Row {
 
 const files = readdirSync(CROPS).sort()
 const rows: Row[] = []
-for (const shapes of [8, 6]) {
+for (const preview of ['default', 'compact']) {
   const results: SqipResult[] = []
   for (const file of files) {
     results.push(
@@ -70,7 +70,7 @@ for (const shapes of [8, 6]) {
         input: path.join(CROPS, file),
         silent: true,
         plugins: [
-          { name: 'shapes', options: { numberOfShapes: shapes } },
+          { name: 'shapes', options: { compact: preview === 'compact' } },
           'blur',
           { name: 'svgo', options: { colorLevels: 16 } },
           'data-uri'
@@ -98,7 +98,7 @@ for (const shapes of [8, 6]) {
       const per = (key: 'gzip9' | 'br11') =>
         Math.round((size[key] - without[key]) / n)
       rows.push({
-        shapes,
+        preview,
         embedding,
         page: label,
         gzip: per('gzip9'),
@@ -112,21 +112,21 @@ const table = (key: 'gzip' | 'brotli') =>
   [
     `| Preview | Embedding | ${PAGES.map((p) => p.label).join(' | ')} |`,
     `| --- | --- | ${PAGES.map(() => '--:').join(' | ')} |`,
-    ...[8, 6].flatMap((shapes) =>
+    ...['default', 'compact'].flatMap((preview) =>
       Object.keys(EMBEDDINGS).map((embedding) => {
         const cells = PAGES.map(({ label }) => {
           const all = rows.filter((r) => r.page === label)
           const value = (
             all.find(
-              (r) => r.shapes === shapes && r.embedding === embedding
+              (r) => r.preview === preview && r.embedding === embedding
             ) as Row
           )[key]
           const best = Math.min(
-            ...all.filter((r) => r.shapes === shapes).map((r) => r[key])
+            ...all.filter((r) => r.preview === preview).map((r) => r[key])
           )
           return value === best ? `**${value}**` : String(value)
         })
-        return `| ${shapes === 8 ? 'default' : '6 shapes'} | ${embedding} | ${cells.join(' | ')} |`
+        return `| ${preview} | ${embedding} | ${cells.join(' | ')} |`
       })
     )
   ].join('\n')

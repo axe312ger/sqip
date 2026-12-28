@@ -114,7 +114,7 @@ test('placeholder comparison pages: index, nav link and 25 photos with one place
   const blurhash = await readPage('placeholders/blurhash/')
   assert.equal((blurhash.match(/<canvas [^>]*data-bh="/g) ?? []).length, 25)
   assert.match(blurhash, /<script>\(\(\)=>/)
-  assert.equal((await readPage('placeholders/logo-grid/')).match(/<symbol/g)?.length, 1)
+  assert.equal((await readPage('placeholders/logo-grid/')).match(/<path [^>]*id="/g)?.length, 1)
   // reduced variants are inline SVG that scales to the card: every one has a viewBox
   for (const slug of ['shapes-2', 'shapes-4', 'shapes-6', 'primitive-3-blur'])
     assert.equal((await readPage(`placeholders/${slug}/`)).match(/<svg class="pc-ph[^>]*viewBox=/g)?.length, 25, slug)

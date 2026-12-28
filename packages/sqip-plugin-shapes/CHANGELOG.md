@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.0.0-beta.9](https://github.com/axe312ger/sqip/compare/sqip-plugin-shapes%401.0.0-beta.8...sqip-plugin-shapes%401.0.0-beta.9) (2026-12-28)
+
+### Features
+
+* `compact` option for the smallest web previews: only opaque ellipses that need little text, about a quarter smaller
+* sets `metadata.drawnBackgroundColor`
+
 # [1.0.0-beta.8](https://github.com/axe312ger/sqip/compare/sqip-plugin-shapes%401.0.0-beta.7...sqip-plugin-shapes%401.0.0-beta.8) (2026-12-27)
 
 ### Bug Fixes

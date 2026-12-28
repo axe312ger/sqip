@@ -61,6 +61,8 @@ console.log(result)
 
 Palette colors come from [node-vibrant](https://github.com/akfish/node-vibrant#vibrantswatch). Plugins may add additional metadata fields.
 
+`backgroundColor` is detected from the edges of the image. For the colour the preview is really drawn on, for example as an even lighter placeholder, use `drawnBackgroundColor`: lowercase hex, set by `shapes` and kept up to date by `palette` and the `colorLevels` of `svgo`. It is missing when there is no background.
+
 ### Process a Folder
 
 ```js
@@ -93,12 +95,12 @@ const result = await sqip({
 
 ## Options
 
-| Option    | Type   | Default                                  | Description                                           |
-| --------- | ------ | ---------------------------------------- | ----------------------------------------------------- |
-| `input`   | String | _(required)_                             | Input file, directory, or glob pattern                |
-| `output`  | String |                                          | Output file or directory                              |
-| `width`   | Number | `300`                                    | Width of the resulting SVG (0 or negative = original) |
-| `plugins` | Array  | `['shapes', 'blur', 'svgo', 'data-uri']` | Array of plugin names or `{ name, options }` objects  |
+| Option    | Type   | Default                                  | Description                                                                                                                    |
+| --------- | ------ | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `input`   | String | _(required)_                             | Input file, directory, or glob pattern                                                                                         |
+| `output`  | String |                                          | Output file or directory                                                                                                       |
+| `width`   | Number | `300`                                    | Width of the resulting SVG (0 or negative = original)                                                                          |
+| `plugins` | Array  | `['shapes', 'blur', 'svgo', 'data-uri']` | Array of plugin names or `{ name, options, Plugin }` objects, see [bundled servers](https://github.com/axe312ger/sqip#plugins) |
 
 ## Plugins
 

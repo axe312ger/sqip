@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.0.0-beta.9](https://github.com/axe312ger/sqip/compare/sqip%401.0.0-beta.8...sqip%401.0.0-beta.9) (2026-12-28)
+
+### Features
+
+* `plugins` accepts an imported plugin: `{ name, Plugin, options }`. Bundlers can trace it, so previews work in bundled servers such as Next.js on Vercel
+* `metadata.drawnBackgroundColor`: the color a preview is really drawn on
+
+### Bug Fixes
+
+* the default preview is blurred in Safari too, and about 12 % smaller on a page with many previews
+* `groupPreviews` puts similar previews next to each other, which compresses better
+
 # [1.0.0-beta.8](https://github.com/axe312ger/sqip/compare/sqip%401.0.0-beta.7...sqip%401.0.0-beta.8) (2026-12-27)
 
 ### Bug Fixes

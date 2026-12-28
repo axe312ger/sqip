@@ -36,11 +36,11 @@ describe('plugins e2e', () => {
     const { $, content } = expectSvg(result)
 
     // shapes: up to 8, plus one background
-    const shapes = $('svg g > *').length - 1
+    const shapes = $('svg g > *').length
     expect(shapes).toBeGreaterThan(4)
     expect(shapes).toBeLessThanOrEqual(8)
     // blur
-    expect(content).toContain('filter="blur(')
+    expect(content).toContain('<feGaussianBlur')
     // svgo with 16 levels: only short colors
     expect(content).not.toMatch(/#[0-9a-f]{6}/i)
     // svgo
@@ -55,7 +55,7 @@ describe('plugins e2e', () => {
         ),
         'base64'
       ).toString()
-    ).toBe(content)
+    ).toBe(content.replace(/\bs[0-9a-f]{6}__/g, ''))
 
     expect(result.metadata.width).toBe(300)
     expect(result.metadata.height).toBe(188)
@@ -69,7 +69,7 @@ describe('plugins e2e', () => {
     const { $ } = expectSvg(result)
 
     // Mode 1 creates triangles only
-    expect($('svg > g > polygon')).toHaveLength(4)
+    expect($('svg > polygon')).toHaveLength(4)
     expect($('svg > rect')).toHaveLength(1)
   })
 
@@ -194,7 +194,10 @@ describe('plugins e2e', () => {
 
       // blur wraps everything into one blurred group
       expect($('svg > g')).toHaveLength(1)
-      expect($('svg > g').attr('filter')).toBe('blur(12px)')
+      expect($('svg > g').attr('filter')).toBe(
+        `url(#${$('filter').attr('id')})`
+      )
+      expect($('feGaussianBlur')).toHaveLength(1)
       // svgo
       expect(content).not.toContain('\n')
       // data-uri
@@ -312,7 +315,7 @@ describe('plugins e2e', () => {
         // must resolve to the detected background instead of staying a name.
         expect(result.metadata.palette.Vibrant).toBeFalsy()
         expect(result.metadata.backgroundColor).toBe('#ffffffff')
-        expect($('svg > g > rect').first().attr('fill')).toBe('#ffffffff')
+        expect($('svg > rect').first().attr('fill')).toBe('#ffffffff')
       }
     )
 

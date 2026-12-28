@@ -243,7 +243,8 @@ export interface Evaluation {
 export function evaluate(
   level: Level,
   spans: Spans,
-  alphas: number[]
+  alphas: number[],
+  colorStep = 1
 ): Evaluation | null {
   const { target, canvas, width } = level
   const sumD = [0, 0, 0]
@@ -293,7 +294,10 @@ export function evaluate(
     for (let ch = 0; ch < 3; ch++) {
       const sumR = sumD[ch] + a * sumC[ch]
       const sumRR = sumDD[ch] + 2 * a * sumDC[ch] + a * a * sumCC[ch]
-      const c = Math.min(255, Math.max(0, Math.round(sumR / (a * n))))
+      const c = Math.min(
+        255,
+        Math.max(0, Math.round(sumR / (a * n) / colorStep) * colorStep)
+      )
       color[ch] = c
       after += sumRR - 2 * a * c * sumR + n * a * a * c * c
     }

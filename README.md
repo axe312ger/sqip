@@ -373,6 +373,21 @@ await sqip({
 })
 ```
 
+**Bundled servers** (Next.js on Vercel, pnpm, serverless): sqip imports plugins by name, which bundlers cannot follow. Import them yourself and pass the class as `Plugin`:
+
+```js
+import ShapesPlugin from 'sqip-plugin-shapes'
+import SvgoPlugin from 'sqip-plugin-svgo'
+
+await sqip({
+  input: 'photo.jpg',
+  plugins: [
+    { name: 'shapes', Plugin: ShapesPlugin, options: { numberOfShapes: 6 } },
+    { name: 'svgo', Plugin: SvgoPlugin }
+  ]
+})
+```
+
 **CLI usage:**
 
 `-p/--plugins`
@@ -475,16 +490,17 @@ Runs after a plugin that generates shapes, like pixels, primitive, triangle or s
 <details>
 <summary><strong>sqip-plugin-shapes</strong> — Fitted shapes without external binaries</summary>
 
-| Option            | Type    | Default      | CLI Flag | Description                                                         |
-| ----------------- | ------- | ------------ | -------- | ------------------------------------------------------------------- |
-| `numberOfShapes`  | Number  | `8`          |          | The number of shapes to use                                         |
-| `shape`           | String  | `'combo'`    |          | combo, triangle, rect, ellipse, rotatedellipse, polygon or custom   |
-| `path`            | String  | `''`         |          | `.svg` file, SVG markup or path data for `shape: 'custom'`          |
-| `keepProportions` | Boolean | `false`      |          | Never stretch a `shape: 'custom'`                                   |
-| `alpha`           | Number  | `0`          |          | Shape alpha 1–255, or 0 to pick it per shape                        |
-| `background`      | String  | `'auto'`     |          | `auto` (mean color), palette color name or hex (`#rrggbb00` = none) |
-| `quality`         | String  | `'balanced'` |          | fast, balanced or best                                              |
-| `seed`            | Number  | `1`          |          | Seed for deterministic output                                       |
+| Option            | Type    | Default      | CLI Flag                                                          | Description                                                         |
+| ----------------- | ------- | ------------ | ----------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `numberOfShapes`  | Number  | `8`          |                                                                   | The number of shapes to use                                         |
+| `shape`           | String  | `'combo'`    |                                                                   | combo, triangle, rect, ellipse, rotatedellipse, polygon or custom   |
+| `path`            | String  | `''`         |                                                                   | `.svg` file, SVG markup or path data for `shape: 'custom'`          |
+| `keepProportions` | Boolean | `false`      |                                                                   | Never stretch a `shape: 'custom'`                                   |
+| `compact`         | Boolean | `false`      | Smallest web previews: only opaque ellipses that need little text |
+| `alpha`           | Number  | `0`          |                                                                   | Shape alpha 1–255, or 0 to pick it per shape                        |
+| `background`      | String  | `'auto'`     |                                                                   | `auto` (mean color), palette color name or hex (`#rrggbb00` = none) |
+| `quality`         | String  | `'balanced'` |                                                                   | fast, balanced or best                                              |
+| `seed`            | Number  | `1`          |                                                                   | Seed for deterministic output                                       |
 
 See the [plugin README](https://github.com/axe312ger/sqip/tree/master/packages/sqip-plugin-shapes#readme) for benchmark results against the other generators.
 
@@ -495,8 +511,8 @@ See the [plugin README](https://github.com/axe312ger/sqip/tree/master/packages/s
 
 | Option            | Type    | Default  | CLI Flag | Description                                                             |
 | ----------------- | ------- | -------- | -------- | ----------------------------------------------------------------------- |
-| `blur`            | Number  | `12`     | `-b`     | Blur value in px for CSS blur / stdDeviation for SVG blur               |
-| `legacyBlur`      | Boolean | `false`  |          | Use SVG `feGaussianBlur` filter instead of CSS `filter: blur()`         |
+| `blur`            | Number  | `12`     | `-b`     | Blur value in px                                                        |
+| `legacyBlur`      | Boolean | `false`  |          | The SVG filter of earlier versions, without a background                |
 | `backgroundColor` | String  | `'auto'` |          | Color behind the blurred image: background of the preview, else `Muted` |
 
 </details>
@@ -517,7 +533,11 @@ For pages with many previews, see also [`groupPreviews`](https://github.com/axe3
 <details>
 <summary><strong>sqip-plugin-data-uri</strong> — Convert to Data URI</summary>
 
-No configuration options. Converts the SVG output to a Data URI string, available as `result.metadata.dataURI` and `result.metadata.dataURIBase64`.
+Converts the SVG output to a Data URI string, available as `result.metadata.dataURI` and `result.metadata.dataURIBase64`.
+
+| Option         | Type    | Default | Description                                                                                                                     |
+| -------------- | ------- | ------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `encodeQuotes` | Boolean | `false` | Write quotes as `%22`. Makes pages with React server rendering, such as Next.js, a good deal smaller and others slightly larger |
 
 </details>
 
@@ -536,19 +556,19 @@ No configuration options. Converts the SVG output to a Data URI string, availabl
 <details>
 <summary><strong>sqip-plugin-potrace</strong> — Vector tracing</summary>
 
-| Option         | Type    | Default                 | Description                                  |
-| -------------- | ------- | ----------------------- | -------------------------------------------- |
-| `posterize`    | Boolean | `false`                 | Use posterize instead of trace               |
-| `steps`        | Number  | `4`                     | Posterize: number of threshold steps         |
-| `color`        | String  | auto                    | Fill color                                   |
-| `background`   | String  | auto                    | Background color                             |
-| `turnPolicy`   | String  | `'TURNPOLICY_MINORITY'` | Path decomposition ambiguity resolution      |
-| `turdSize`     | Number  | `2`                     | Suppress speckles up to this size            |
-| `alphaMax`     | Number  | `1`                     | Corner threshold parameter                   |
-| `optCurve`     | Boolean | `true`                  | Enable curve optimization                    |
-| `optTolerance` | Number  | `0.2`                   | Curve optimization tolerance                 |
-| `threshold`    | Number  | auto                    | Black/white threshold (0-255)                |
-| `blackOnWhite` | Boolean | `true`                  | Which side of threshold becomes vector shape |
+| Option         | Type    | Default                 | Description                                                                                     |
+| -------------- | ------- | ----------------------- | ----------------------------------------------------------------------------------------------- |
+| `posterize`    | Boolean | `false`                 | Use posterize instead of trace                                                                  |
+| `steps`        | Number  | `4`                     | Posterize: number of threshold steps                                                            |
+| `color`        | String  | auto                    | Fill color                                                                                      |
+| `background`   | String  | auto                    | Background color                                                                                |
+| `turnPolicy`   | String  | `'TURNPOLICY_MINORITY'` | Path decomposition ambiguity resolution                                                         |
+| `turdSize`     | Number  | `2`                     | Suppress speckles up to this size                                                               |
+| `alphaMax`     | Number  | `1`                     | Corner threshold: `1` draws smooth curves, `0` only straight lines, which is about 30 % smaller |
+| `optCurve`     | Boolean | `true`                  | Enable curve optimization                                                                       |
+| `optTolerance` | Number  | `0.2`                   | Curve optimization tolerance                                                                    |
+| `threshold`    | Number  | auto                    | Black/white threshold (0-255)                                                                   |
+| `blackOnWhite` | Boolean | `true`                  | Which side of threshold becomes vector shape                                                    |
 
 </details>
 

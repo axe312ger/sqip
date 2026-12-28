@@ -4,8 +4,10 @@ import { constants } from 'fs'
 import fs from 'fs/promises'
 import os from 'os'
 
-import PrimitivePlugin from '../../src/sqip-plugin-primitive'
-import { SqipImageMetadata, mockedMetadata } from 'sqip'
+import PrimitivePlugin, {
+  simplifyShapes
+} from '../../src/sqip-plugin-primitive'
+import { SqipImageMetadata, loadSVG, mockedMetadata } from 'sqip'
 
 const sqipMockedMetadata: SqipImageMetadata = {
   ...mockedMetadata,
@@ -383,5 +385,44 @@ describe('primitive options', () => {
     })) as any)
     const { result } = await run({ background: '#ff0000ff' })
     expect(result).not.toContain('fill-opacity')
+  })
+})
+
+describe('simplifyShapes', () => {
+  const run = async (body: string, digits = 0) => {
+    const loaded = await loadSVG(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200"><g transform="scale(2) translate(0.5 0.5)">${body}</g></svg>`
+    )
+    simplifyShapes(loaded, digits)
+    return loaded.svg.node.innerHTML.replaceAll(
+      ' xmlns="http://www.w3.org/2000/svg"',
+      ''
+    )
+  }
+
+  test('folds all transforms into whole pixels', async () => {
+    const result = await run(
+      '<g transform="translate(20 10) rotate(30) scale(9 4)"><ellipse fill="#123456" fill-opacity="0.5" cx="0" cy="0" rx="1" ry="1"></ellipse></g><polygon fill="#abcdef" points="1,2 30.2,4 5,60"></polygon><g transform="translate(20 10) rotate(90) scale(4 2)"><rect fill="#fff" x="-0.5" y="-0.5" width="1" height="1"></rect></g>'
+    )
+    expect(result).toMatch(
+      /^<ellipse cx="41" cy="21" rx="18" ry="8" transform="rotate\(30 41 21\)" fill="#123456" fill-opacity="0.5"/
+    )
+    expect(result).toContain('<polygon points="3,5 61,9 11,121" fill="#abcdef"')
+    expect(result).toContain(
+      '<rect x="37" y="19" width="8" height="4" transform="rotate(90 41 21)" fill="#fff"'
+    )
+    expect(result).not.toContain('<g')
+  })
+
+  test('keeps small shapes visible and more digits for small images', async () => {
+    const shape = '<ellipse cx="1" cy="1" rx="0.1" ry="9"></ellipse>'
+    expect(await run(shape)).toContain('rx="1" ry="18"')
+    expect(await run(shape, 1)).toContain('rx="0.2" ry="18"')
+  })
+
+  test('leaves modes with curves alone', async () => {
+    expect(await run('<path d="M0 0Q1 2 3 4" stroke="#123"></path>')).toContain(
+      '<g transform="scale(2) translate(0.5 0.5)">'
+    )
   })
 })

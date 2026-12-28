@@ -12,7 +12,7 @@ const createShapeSymbol = async (shape: string) =>
 describe('loadShape', () => {
   test('raw path data', async () => {
     expect(await createShapeSymbol('M0 0L30 0L15 24z')).toBe(
-      '<symbol id="ID" viewBox="0 0 30 24" preserveAspectRatio="none"><path d="M0 0L30 0L15 24z" vector-effect="non-scaling-stroke"/></symbol>'
+      '<symbol id="ID" viewBox="0 0 30 24" preserveAspectRatio="none" overflow="visible"><path d="M0 0L30 0L15 24z" vector-effect="non-scaling-stroke"/></symbol>'
     )
   })
 
@@ -28,7 +28,7 @@ describe('loadShape', () => {
       </svg>`
     )
     expect(symbol).toBe(
-      '<symbol id="ID" viewBox="-10 -50 40 100" preserveAspectRatio="none"><ellipse cx="0" cy="0" rx="20" ry="50" transform="translate(10 0)" vector-effect="non-scaling-stroke"/></symbol>'
+      '<symbol id="ID" viewBox="-10 -50 40 100" preserveAspectRatio="none" overflow="visible"><ellipse cx="0" cy="0" rx="20" ry="50" transform="translate(10 0)" vector-effect="non-scaling-stroke"/></symbol>'
     )
   })
 
@@ -58,7 +58,7 @@ describe('loadShape', () => {
       </svg>`
     )
     expect(symbol).toBe(
-      '<symbol id="ID" viewBox="2 2 20 19" preserveAspectRatio="none"><path d="M12 2L22 21H2z" vector-effect="non-scaling-stroke"/></symbol>'
+      '<symbol id="ID" viewBox="2 2 20 19" preserveAspectRatio="none" overflow="visible"><path d="M12 2L22 21H2z" vector-effect="non-scaling-stroke"/></symbol>'
     )
   })
 
