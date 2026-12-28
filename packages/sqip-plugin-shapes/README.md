@@ -12,17 +12,17 @@ npm install sqip sqip-plugin-shapes
 
 ## Options
 
-| Option            | Default    | Description                                                                                                                                                                                                                               |
-| ----------------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `numberOfShapes`  | `8`        | Number of shapes, plus the background rect. Fewer may be drawn if a shape would not improve the result.                                                                                                                                   |
-| `shape`           | `combo`    | `combo` (triangles, rects and rotated ellipses), `triangle`, `rect`, `ellipse`, `rotatedellipse`, `polygon` (4 vertices) or `custom`                                                                                                      |
-| `path`            | `''`       | Your shape for `shape: 'custom'`: a path to an `.svg` file, SVG markup or raw SVG path data. It is stretched to fit, so any size works.                                                                                                   |
-| `keepProportions` | `false`    | `true` never stretches a custom shape, so a logo stays recognisable. The preview can be a bit less close to the image.                                                                                                                    |
-| `compact`         | `false`    | `true` for the smallest web previews: only opaque ellipses, picked so that they need little text. More than a third smaller with blur, but it looks different: rounder, without corners. `shape` and `alpha` still win when you set them. |
-| `alpha`           | `0`        | `0` picks the opacity per shape, `1`–`255` uses one fixed opacity for all shapes                                                                                                                                                          |
-| `background`      | `auto`     | `auto` (mean image colour), a palette colour name (e.g. `Muted`) or hex; `#rrggbb00` draws no background rect. A transparent color still counts as the color behind the image, so pick one the image does not contain.                    |
-| `quality`         | `balanced` | `fast`, `balanced` or `best` (slower, closer to the source)                                                                                                                                                                               |
-| `seed`            | `1`        | Seed of the search; change it for a different result                                                                                                                                                                                      |
+| Option            | Default    | Description                                                                                                                                                                                                                             |
+| ----------------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `numberOfShapes`  | `8`        | Number of shapes, plus the background rect. Fewer may be drawn if a shape would not improve the result.                                                                                                                                 |
+| `shape`           | `combo`    | `combo` (triangles, rects and rotated ellipses), `triangle`, `rect`, `ellipse`, `rotatedellipse`, `polygon` (4 vertices) or `custom`                                                                                                    |
+| `path`            | `''`       | Your shape for `shape: 'custom'`: a path to an `.svg` file, SVG markup or raw SVG path data. It is stretched to fit, so any size works.                                                                                                 |
+| `keepProportions` | `false`    | `true` never stretches a custom shape, so a logo stays recognisable. The preview can be a bit less close to the image.                                                                                                                  |
+| `compact`         | `false`    | `true` for the smallest web previews: only opaque ellipses, picked so that they need little text. About a quarter smaller with blur, but it looks different: rounder, without corners. `shape` and `alpha` still win when you set them. |
+| `alpha`           | `0`        | `0` picks the opacity per shape, `1`–`255` uses one fixed opacity for all shapes                                                                                                                                                        |
+| `background`      | `auto`     | `auto` (mean image colour), a palette colour name (e.g. `Muted`) or hex; `#rrggbb00` draws no background rect. A transparent color still counts as the color behind the image, so pick one the image does not contain.                  |
+| `quality`         | `balanced` | `fast`, `balanced` or `best` (slower, closer to the source)                                                                                                                                                                             |
+| `seed`            | `1`        | Seed of the search; change it for a different result                                                                                                                                                                                    |
 
 Transparent input is flattened onto the background colour.
 
@@ -66,24 +66,24 @@ Measured with [`scripts/benchmark`](../../scripts/benchmark/README.md) against t
 
 | Generator         |  Mean SSIM | Mean RMSE | Median ms | Mean raw bytes | Mean gzip bytes | Mean elements |
 | ----------------- | ---------: | --------: | --------: | -------------: | --------------: | ------------: |
-| primitive         |     0.4739 |     42.65 |      1200 |           1347 |             515 |           9.0 |
-| triangle          |     0.2912 |     74.91 |       133 |           1217 |             449 |           8.0 |
-| pixels            |     0.3628 |     48.46 |       129 |            702 |             249 |           7.6 |
-| potrace           |     0.6122 |     82.80 |       159 |          35653 |           14494 |           1.0 |
-| shapes            | **0.5344** | **32.98** |       238 |            739 |             365 |           9.0 |
-| shapes (`best`)\* | **0.5522** | **32.14** |       445 |            761 |             376 |           9.0 |
+| primitive         |     0.4663 |     43.07 |      1606 |           1030 |             392 |           9.0 |
+| triangle          |     0.2951 |     73.98 |       146 |           1220 |             449 |           8.0 |
+| pixels            |     0.3788 |     45.02 |       104 |            625 |             240 |           7.6 |
+| potrace           |     0.6090 |     82.81 |       159 |          20072 |            6403 |           1.0 |
+| shapes            | **0.5344** | **32.98** |       224 |            739 |             365 |           9.0 |
+| shapes (`best`)\* | **0.5522** | **32.14** |       451 |            761 |             376 |           9.0 |
 
-\* separate run of primitive and shapes only (`--shapes-quality best`); primitive scored 0.4748 / 42.70 / 1032 ms there.
+\* separate run of primitive and shapes only (`--shapes-quality best`); primitive scored 0.4716 / 42.91 / 1070 ms there.
 
 ### N = 16
 
 | Generator |  Mean SSIM | Mean RMSE | Median ms | Mean raw bytes | Mean gzip bytes | Mean elements |
 | --------- | ---------: | --------: | --------: | -------------: | --------------: | ------------: |
-| primitive |     0.5400 |     37.62 |      1488 |           2485 |             782 |          17.0 |
-| triangle  |     0.3016 |     70.12 |       140 |           2143 |             608 |          16.0 |
-| pixels    |     0.3941 |     45.17 |       124 |           1060 |             310 |          12.9 |
-| potrace   |     0.6122 |     82.80 |       157 |          35653 |           14494 |           1.0 |
-| shapes    | **0.6053** | **28.21** |       323 |           1314 |             512 |          17.0 |
+| primitive |     0.5367 |     37.77 |      2234 |           1843 |             568 |          17.0 |
+| triangle  |     0.3059 |     68.37 |       159 |           2140 |             608 |          16.0 |
+| pixels    |     0.4071 |     42.96 |       124 |            954 |             299 |          13.0 |
+| potrace   |     0.6090 |     82.81 |       157 |          20072 |            6403 |           1.0 |
+| shapes    | **0.6053** | **28.21** |       399 |           1314 |             512 |          17.0 |
 
 ### Without the transparent PNG (13 images), SSIM / RMSE
 
@@ -91,19 +91,19 @@ The aggregate above is flattered by `transparent-background.png`: the judge flat
 
 | Generator       | N = 8          | N = 16         |
 | --------------- | -------------- | -------------- |
-| primitive       | 0.5063 / 31.10 | 0.5775 / 25.24 |
+| primitive       | 0.4977 / 31.48 | 0.5740 / 25.33 |
 | shapes          | 0.5288 / 28.93 | 0.6016 / 23.80 |
 | shapes (`best`) | 0.5471 / 27.98 | –              |
-| potrace         | 0.5997 / 87.64 | 0.5997 / 87.64 |
+| potrace         | 0.5961 / 87.66 | 0.5961 / 87.66 |
 
 ### Where shapes loses
 
-- **N = 8 (`balanced`)**: lower SSIM than primitive on `anthony-esau` (0.435 vs 0.445) and `eric-marty` (0.457 vs 0.485); slightly higher RMSE on the demo `beach.jpg` (23.56 vs 23.39) while its SSIM is higher. Fixture `beach.jpg` ties on SSIM.
-- **N = 16**: within ±0.005 SSIM of primitive, but behind, on `anthony-esau`, `eric-marty` and `ian-dooley` (0.919 vs 0.922, RMSE 10.5 vs 9.9); higher RMSE on fixture `beach.jpg` (18.6 vs 18.3).
-- **N = 8 `best`**: `anthony-esau` (0.435 vs 0.453) and `eric-marty` (0.481 vs 0.482).
+- **N = 8 (`balanced`)**: lower SSIM than primitive on `eric-marty` (0.457 vs 0.480).
+- **N = 16**: behind on `eric-marty` (0.513 vs 0.526), `ian-dooley` (0.919 vs 0.924) and the fixture `beach.jpg` (0.696 vs 0.704), with an RMSE up to 0.5 higher.
+- **N = 8 `best`**: `eric-marty` (0.481 vs 0.496).
 - **Elements are not reduced**: N shapes plus a background, like primitive. The savings are bytes (integer coordinates in a small `viewBox`, short colours, a shared opacity group) and time.
-- **Potrace** has the highest SSIM, but it is a monochrome trace: its RMSE is 2–3× worse and its SVGs are ~35 kB (50× larger).
-- **Presets**: `fast` (single ad-hoc run, N=8, not in the tables) scored 0.4969 SSIM on the 13 images, slightly below primitive's 0.5063 — at about half the time of `balanced`; `best` costs about twice the time of `balanced` for +0.02 SSIM. Different seeds move the mean SSIM by about ±0.002.
+- **Potrace** has the highest SSIM, but it is a monochrome trace: its RMSE is 2–3× worse and its SVGs are ~20 kB (27× larger).
+- **Presets**: `fast` (single ad-hoc run, N=8, not in the tables) scored 0.4969 SSIM on the 13 images, about the same as primitive's 0.4977 — at about half the time of `balanced`; `best` costs about twice the time of `balanced` for +0.02 SSIM. Different seeds move the mean SSIM by about ±0.002.
 
 ### Reproduce
 

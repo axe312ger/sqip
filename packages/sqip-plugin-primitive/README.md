@@ -6,7 +6,7 @@ Generates SVG shapes that approximate the input image using [Primitive](https://
 
 ## Examples
 
-| Original (59 KB)                                              | Default — 8 shapes + blur (962 B)                                 | Art — 50 triangles, no blur (2.9 KB)                              |
+| Original (59 KB)                                              | Default — 8 shapes + blur (675 B)                                 | Art — 50 triangles, no blur (3.2 KB)                              |
 | ------------------------------------------------------------- | ----------------------------------------------------------------- | ----------------------------------------------------------------- |
 | <img src="./examples/beach.jpg" width="300" alt="Original" /> | <img src="./examples/beach-sqip.svg" width="300" alt="Default" /> | <img src="./examples/beach-sqip-art.svg" width="300" alt="Art" /> |
 

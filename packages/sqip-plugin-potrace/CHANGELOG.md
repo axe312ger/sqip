@@ -5,13 +5,9 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 # [1.0.0-beta.9](https://github.com/axe312ger/sqip/compare/sqip-plugin-potrace%401.0.0-beta.7...sqip-plugin-potrace%401.0.0-beta.9) (2026-12-28)
 
-### ⚠ BREAKING CHANGES
-
-* `alphaMax` is now `0`: straight lines instead of curves. Set it to `1` for the old look
-
 ### Bug Fixes
 
-* whole pixels for images of 200 px and more. Together about 60 % smaller
+* whole pixels for images of 200 px and more: almost half the size with the same look. `alphaMax: 0` draws straight lines and saves about 30 % more
 
 # [1.0.0-beta.7](https://github.com/axe312ger/sqip/compare/sqip-plugin-potrace%401.0.0-beta.6...sqip-plugin-potrace%401.0.0-beta.7) (2026-12-26)
 

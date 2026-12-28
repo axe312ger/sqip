@@ -8,7 +8,7 @@ Outer pixels overgrow the image so blurred edges stay filled, and the grid is ce
 
 ## Examples
 
-| Original (59 KB)                                              | Pixels — 8px (1.9 KB)                                                   | Wide pixels — `cellRatio: 2` (3.6 KB)                                             | Pixels 4 + Blur (774 B)                                                                     |
+| Original (59 KB)                                              | Pixels — 8px (1.8 KB)                                                   | Wide pixels — `cellRatio: 2` (3.6 KB)                                             | Pixels 4 + Blur (861 B)                                                                     |
 | ------------------------------------------------------------- | ----------------------------------------------------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
 | <img src="./examples/beach.jpg" width="300" alt="Original" /> | <img src="./examples/beach-sqip-pixels.svg" width="300" alt="Pixels" /> | <img src="./examples/beach-sqip-pixels-wide.svg" width="300" alt="Wide pixels" /> | <img src="./examples/beach-sqip-pixels-placeholder.svg" width="300" alt="Pixels blurred" /> |
 

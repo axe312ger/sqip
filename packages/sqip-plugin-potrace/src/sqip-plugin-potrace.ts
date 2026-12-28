@@ -111,8 +111,8 @@ export default class sqipPluginPotrace extends SqipPlugin {
         name: 'alphaMax',
         type: Number,
         description:
-          'corner threshold parameter: 0 only draws straight lines, 1 smooth curves',
-        defaultValue: 0
+          'corner threshold parameter: 1 draws smooth curves, 0 only straight lines, which is smaller',
+        defaultValue: 1
       },
       {
         name: 'optCurve',
@@ -157,7 +157,7 @@ export default class sqipPluginPotrace extends SqipPlugin {
       posterize: false,
       steps: 4,
       turdSize: 2,
-      alphaMax: 0,
+      alphaMax: 1,
       optTolerance: 0.2,
       color: 'COLOR_AUTO',
       background: 'COLOR_AUTO',

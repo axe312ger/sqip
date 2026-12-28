@@ -556,19 +556,19 @@ Converts the SVG output to a Data URI string, available as `result.metadata.data
 <details>
 <summary><strong>sqip-plugin-potrace</strong> — Vector tracing</summary>
 
-| Option         | Type    | Default                 | Description                                                                            |
-| -------------- | ------- | ----------------------- | -------------------------------------------------------------------------------------- |
-| `posterize`    | Boolean | `false`                 | Use posterize instead of trace                                                         |
-| `steps`        | Number  | `4`                     | Posterize: number of threshold steps                                                   |
-| `color`        | String  | auto                    | Fill color                                                                             |
-| `background`   | String  | auto                    | Background color                                                                       |
-| `turnPolicy`   | String  | `'TURNPOLICY_MINORITY'` | Path decomposition ambiguity resolution                                                |
-| `turdSize`     | Number  | `2`                     | Suppress speckles up to this size                                                      |
-| `alphaMax`     | Number  | `0`                     | Corner threshold: `0` only draws straight lines, `1` smooth curves (about 40 % larger) |
-| `optCurve`     | Boolean | `true`                  | Enable curve optimization                                                              |
-| `optTolerance` | Number  | `0.2`                   | Curve optimization tolerance                                                           |
-| `threshold`    | Number  | auto                    | Black/white threshold (0-255)                                                          |
-| `blackOnWhite` | Boolean | `true`                  | Which side of threshold becomes vector shape                                           |
+| Option         | Type    | Default                 | Description                                                                                     |
+| -------------- | ------- | ----------------------- | ----------------------------------------------------------------------------------------------- |
+| `posterize`    | Boolean | `false`                 | Use posterize instead of trace                                                                  |
+| `steps`        | Number  | `4`                     | Posterize: number of threshold steps                                                            |
+| `color`        | String  | auto                    | Fill color                                                                                      |
+| `background`   | String  | auto                    | Background color                                                                                |
+| `turnPolicy`   | String  | `'TURNPOLICY_MINORITY'` | Path decomposition ambiguity resolution                                                         |
+| `turdSize`     | Number  | `2`                     | Suppress speckles up to this size                                                               |
+| `alphaMax`     | Number  | `1`                     | Corner threshold: `1` draws smooth curves, `0` only straight lines, which is about 30 % smaller |
+| `optCurve`     | Boolean | `true`                  | Enable curve optimization                                                                       |
+| `optTolerance` | Number  | `0.2`                   | Curve optimization tolerance                                                                    |
+| `threshold`    | Number  | auto                    | Black/white threshold (0-255)                                                                   |
+| `blackOnWhite` | Boolean | `true`                  | Which side of threshold becomes vector shape                                                    |
 
 </details>
 
