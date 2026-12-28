@@ -256,7 +256,9 @@ function tidyMesh(group: XastElement): boolean {
   // svgo moves a paint that all of them share to the group
   const colors = paths.map(({ attributes }) => {
     const { fill, stroke } = { ...group.attributes, ...attributes }
-    return fill === stroke && fill !== 'currentColor' && fill !== 'none'
+    // `inherit` or `currentColor` could mean two colors
+    return fill === stroke &&
+      parseSvgPaint(fill ?? '', _collections?.colorsNames)
       ? fill
       : undefined
   })
@@ -314,11 +316,7 @@ function tidyMesh(group: XastElement): boolean {
  * source file. Drawn SYMBOL_WIDTH wide around 0,0 instead, a use only needs
  * translate(), rotate() and scale().
  */
-function shrinkSymbol(
-  symbol: XastElement,
-  uses: XastElement[],
-  digits: number
-): boolean {
+function shrinkSymbol(symbol: XastElement, uses: XastElement[]): boolean {
   const { id, viewBox, preserveAspectRatio, overflow, ...rest } =
     symbol.attributes
   // Without overflow it would clip, which a group does not do
@@ -339,8 +337,7 @@ function shrinkSymbol(
     const [, angle, turnX, turnY] =
       /^rotate\((\S+) (-?[\d.]+)[ ,]?(-?[\d.]+)\)$/.exec(transform) ?? []
     // The shapes plugin rounds the box, so its centre is a little off
-    const inPlace =
-      Math.hypot(Number(turnX) - cx, Number(turnY) - cy) < 2 * 10 ** -digits
+    const inPlace = Math.hypot(Number(turnX) - cx, Number(turnY) - cy) < 0.2
     return w > 0 && h > 0 && Number.isFinite(cx + cy) && (!transform || inPlace)
       ? { cx, cy, w, h, angle }
       : null
@@ -353,7 +350,7 @@ function shrinkSymbol(
     for (const name of ['x', 'y', 'width', 'height']) delete attributes[name]
     const [sx, sy] = [w / SYMBOL_WIDTH, h / (height * scale)]
     attributes.transform =
-      `translate(${join([round(cx, digits), round(cy, digits)])})` +
+      `translate(${join([round(cx, 1), round(cy, 1)])})` +
       (angle ? `rotate(${angle})` : '') +
       `scale(${Math.abs(sx - sy) < 0.01 * sx ? format(sx) : join([sx, sy])})`
   })
@@ -373,9 +370,9 @@ export function symbolPlugin(onChange: () => void): CustomPlugin {
     name: 'sqipSymbols',
     fn: (root) => {
       const all = descendants(root)
-      // A stroke would get thinner with the shape
-      if (!isPreview(root) || all.some((node) => node.attributes.stroke)) return
-      const digits = isLarge(all[0]) ? 1 : 3
+      // A stroke would get thinner with the shape, and small ones need more digits
+      if (!isPreview(root) || !isLarge(all[0])) return
+      if (all.some((node) => node.attributes.stroke)) return
       for (const { name, children } of all) {
         if (name !== 'defs') continue
         for (const symbol of elements({ children })) {
@@ -385,7 +382,7 @@ export function symbolPlugin(onChange: () => void): CustomPlugin {
               (attributes.href ?? attributes['xlink:href']) ===
               `#${symbol.attributes.id}`
           )
-          if (shrinkSymbol(symbol, uses, digits)) onChange()
+          if (shrinkSymbol(symbol, uses)) onChange()
         }
       }
     }

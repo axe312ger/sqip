@@ -92,6 +92,11 @@ test.each<[string, string, object?]>([
     '<defs><symbol id="s" viewBox="0 0 100 100" preserveAspectRatio="none" overflow="visible"><rect width="100%" height="50%"/></symbol></defs><use href="#s" width="30" height="20" fill="#456"/>'
   ],
   [
+    'inherited paints that only have the same name',
+    '<g stroke-linecap="round" fill="#f00" stroke="#00f" stroke-width="4"><path fill="inherit" stroke="inherit" d="M9 9 30 20 9 31 9 9"/><path fill="inherit" stroke="inherit" d="M35 9 60 20 35 31 35 9"/></g>',
+    { plugins: [] }
+  ],
+  [
     'css',
     '<ellipse cx="33" cy="20" rx="19" ry="4" style="fill:none;stroke:#123"/>',
     { plugins: [] }
@@ -112,6 +117,15 @@ test('an ellipse on a flat canvas that gets stretched stays exact', () => {
       '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="430" viewBox="0 0 64 4" preserveAspectRatio="none"><ellipse cx="33" cy="2" rx="19" ry="1"/></svg>'
     )
   ).toContain('<ellipse')
+})
+
+test('a shape on a tiny canvas keeps its size', () => {
+  expect(
+    run(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 .01 .01"><defs><symbol id="s" viewBox="0 0 100 100" preserveAspectRatio="none" overflow="visible"><path d="M0 0L100 0L50 100z"/></symbol></defs><use href="#s" width=".005" height=".005"/></svg>',
+      { floatPrecision: 3 }
+    )
+  ).toContain('width=".005"')
 })
 
 test('an outline with thousands of corners is fast', () => {

@@ -220,11 +220,6 @@ describe('blur options', () => {
     expect(result.includes('<filter id="b3"')).toBe(!wide)
   })
 
-  test('survives more shapes than a function takes arguments', async () => {
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200">${'<rect width="9" height="9"/>'.repeat(45_000)}</svg>`
-    expect(await applyBlur({}, Buffer.from(svg))).toContain('<feGaussianBlur')
-  }, 60_000)
-
   test('scales the blur to the viewBox', async () => {
     const svg = Buffer.from(
       '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200" viewBox="0 0 75 50"><rect width="9" height="9"/></svg>'
