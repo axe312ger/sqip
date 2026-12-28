@@ -52,7 +52,7 @@ export function factsMd(res: Results, browser?: BrowserTimings): string {
     const a = pick(isLqip), b = pick(isSqip)
     cells++
     if (a.b < b.b) lqWins++
-    out.push(`| ${k} | ${l} | ${N} | ${a.n} | ${f1(a.b)} | ${b.n} | ${f1(b.b)} | ${a.b < b.b ? 'LQIP' : 'SQIP'} |`)
+    out.push(`| ${k} | ${l} | ${N} | ${a.n} | ${f1(a.b)} | ${b.n} | ${f1(b.b)} | ${a.b === b.b ? 'tie' : a.b < b.b ? 'LQIP' : 'SQIP'} |`)
   }
   out.push('', `Smallest LQIP smaller in ${lqWins} of ${cells} cells.`, '')
 

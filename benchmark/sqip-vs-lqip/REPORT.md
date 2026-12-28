@@ -26,7 +26,7 @@ Every number in this report sits in a generated block (`<!-- claims:… -->`). `
   - `lqip-8-avif` (64.3 B, SSIM 0.576): cheapest SQIP at least as similar is `shapes6-q16` (95.9 B, SSIM 0.579);
   - `lqip-12-webp` (73.4 B, SSIM 0.585): cheapest SQIP at least as similar is `shapes-q16` (116.5 B, SSIM 0.586);
   - no SQIP reaches `lqip-16-webp`, `lqip-16-avif`, `lqip-32-avif`, `lqip-32-png`. The highest SQIP SSIM is 0.586.
-- **Smallest overall.** Across 40 cells (5 compressors × 2 layouts × N = 1, 5, 10, 25), the smallest LQIP (`lqip-8-webp`) beats the smallest SQIP in 15. SQIP is smaller in 25, all at N ≥ 1:
+- **Smallest overall.** Across 40 cells (5 compressors × 2 layouts × N = 1, 5, 10, 25), the smallest LQIP (`lqip-8-webp`) beats the smallest SQIP in 13 and ties in 2. SQIP is smaller in 25, all at N ≥ 1:
   - gzip 6, adjacent, N=5: `shapes2-q16` 67.8 B vs `lqip-8-webp` 75.4 B;
   - gzip 6, adjacent, N=10: `shapes2-q16` 56.8 B vs `lqip-8-webp` 66.9 B;
   - gzip 6, adjacent, N=25: `shapes2-q16` 48.6 B vs `lqip-8-webp` 60.1 B;

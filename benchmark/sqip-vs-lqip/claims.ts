@@ -74,6 +74,7 @@ export function claims(res: Results, browser?: BrowserTimings): Record<string, s
     cells.push({ k, l, N, a: pick(isLqip), b: pick(isSqip) })
   }
   const sqipWins = cells.filter((c) => c.b.b < c.a.b)
+  const ties = cells.filter((c) => c.b.b === c.a.b).length
   const lqipNames = [...new Set(cells.map((c) => c.a.n))]
   const minWinN = Math.min(...sqipWins.map((c) => c.N))
   const ratio = (n: string, l: Layout) => { const r = bestRow(n, l, 25, 'br11'); return perImage(r, 'br11').median / perImage(r, 'raw').median }
@@ -89,7 +90,7 @@ export function claims(res: Results, browser?: BrowserTimings): Record<string, s
     `- **Equal similarity.** Matching an LQIP's SSIM takes SQIP ${ratios.length ? `${Math.min(...ratios).toFixed(2)}–${Math.max(...ratios).toFixed(2)}×` : 'no'} its bytes:`,
     ...matched.map((m) => `  - ${code(m.l.method)} (${at(m.l.method)}): cheapest SQIP at least as similar is ${code(m.s.method)} (${at(m.s.method)});`),
     `  - no SQIP reaches ${matches.filter((m) => !m.s).map((m) => code(m.l.method)).join(', ')}. The highest SQIP SSIM is ${f3(Math.max(...sqipAll.map((p) => p.ssim)))}.`,
-    `- **Smallest overall.** Across ${cells.length} cells (5 compressors × 2 layouts × N = ${NS.join(', ')}), the smallest LQIP (${lqipNames.map(code).join(', ')}) beats the smallest SQIP in ${cells.length - sqipWins.length}. ${sqipWins.length ? `SQIP is smaller in ${sqipWins.length}, all at N ≥ ${minWinN}:` : ''}`,
+    `- **Smallest overall.** Across ${cells.length} cells (5 compressors × 2 layouts × N = ${NS.join(', ')}), the smallest LQIP (${lqipNames.map(code).join(', ')}) beats the smallest SQIP in ${cells.length - sqipWins.length - ties}${ties ? ` and ties in ${ties}` : ''}. ${sqipWins.length ? `SQIP is smaller in ${sqipWins.length}, all at N ≥ ${minWinN}:` : ''}`,
     ...sqipWins.map((c) => `  - ${KEY_LABEL[c.k]}, ${c.l}, N=${c.N}: ${code(c.b.n)} ${f1(c.b.b)} B vs ${code(c.a.n)} ${f1(c.a.b)} B;`),
     `- **The default SQIP still needs more bytes:** ${code(DEFAULT)} ${at(DEFAULT)}, against ${code('lqip-16-webp')} ${at('lqip-16-webp')}. It replaced ${code('sqip-default')} (${at('sqip-default')}) in 1.0.0-beta.7.`,
     `- **Compression favours SQIP.** With its best Brotli 11 embedding, ${code(DEFAULT)} keeps ${pct(ratio(DEFAULT, 'spread'))} of its raw bytes and ${code('lqip-16-webp')} ${pct(ratio('lqip-16-webp', 'spread'))} (spread; adjacent ${pct(ratio(DEFAULT, 'adjacent'))} and ${pct(ratio('lqip-16-webp', 'adjacent'))}).`

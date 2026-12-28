@@ -63,7 +63,7 @@ Highest SQIP SSIM: 0.586; highest LQIP SSIM: 0.651.
 | raw | spread | 5 | lqip-8-webp | 166.6 | shapes2-q16 | 211.7 | LQIP |
 | raw | spread | 10 | lqip-8-webp | 167.6 | shapes2-q16 | 210.6 | LQIP |
 | raw | spread | 25 | lqip-8-webp | 167.8 | shapes2-q16 | 206.3 | LQIP |
-| gzip6 | adjacent | 1 | lqip-8-webp | 116.0 | primitive3-q16 | 116.0 | SQIP |
+| gzip6 | adjacent | 1 | lqip-8-webp | 116.0 | primitive3-q16 | 116.0 | tie |
 | gzip6 | adjacent | 5 | lqip-8-webp | 75.4 | shapes2-q16 | 67.8 | SQIP |
 | gzip6 | adjacent | 10 | lqip-8-webp | 66.9 | shapes2-q16 | 56.8 | SQIP |
 | gzip6 | adjacent | 25 | lqip-8-webp | 60.1 | shapes2-q16 | 48.6 | SQIP |
@@ -71,7 +71,7 @@ Highest SQIP SSIM: 0.586; highest LQIP SSIM: 0.651.
 | gzip6 | spread | 5 | lqip-8-webp | 84.6 | shapes2-q16 | 81.1 | SQIP |
 | gzip6 | spread | 10 | lqip-8-webp | 80.0 | shapes2-q16 | 72.3 | SQIP |
 | gzip6 | spread | 25 | lqip-8-webp | 77.3 | shapes2-q16 | 66.4 | SQIP |
-| gzip9 | adjacent | 1 | lqip-8-webp | 116.0 | primitive3-q16 | 116.0 | SQIP |
+| gzip9 | adjacent | 1 | lqip-8-webp | 116.0 | primitive3-q16 | 116.0 | tie |
 | gzip9 | adjacent | 5 | lqip-8-webp | 75.4 | shapes2-q16 | 67.9 | SQIP |
 | gzip9 | adjacent | 10 | lqip-8-webp | 67.0 | shapes2-q16 | 56.6 | SQIP |
 | gzip9 | adjacent | 25 | lqip-8-webp | 60.0 | shapes2-q16 | 48.4 | SQIP |
