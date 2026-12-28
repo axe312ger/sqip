@@ -182,7 +182,7 @@ describe('sqip-plugin-shape-transform', () => {
     test('mode 0: keeps rotations', async () => {
       const generated = await primitive(0)
       const $in = load(generated)
-      const shapes = $in('ellipse, polygon').toArray()
+      const shapes = $in('svg > *').toArray().slice(1)
 
       const $ = await applyShape(generated, { rotate: 30, scale: 2 })
       expectSingleSymbol($)

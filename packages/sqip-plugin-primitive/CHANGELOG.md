@@ -7,7 +7,7 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 ### Bug Fixes
 
-* writes plain ellipses and polygons in whole pixels, about a third smaller. The shapes are no longer wrapped in groups, and rotated rects are polygons, so `sqip-plugin-shape-transform` no longer rotates its shape with them
+* writes plain ellipses and polygons in whole pixels, about 30 % smaller. The shapes are no longer wrapped in groups
 
 # [1.0.0-beta.7](https://github.com/axe312ger/sqip/compare/sqip-plugin-primitive%401.0.0-beta.6...sqip-plugin-primitive%401.0.0-beta.7) (2026-12-26)
 

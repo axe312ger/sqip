@@ -72,24 +72,32 @@ export function simplifyShapes(
       round(b * x + d * y + f)
     ]
     const get = (name: string) => Number(shape.attr(name) ?? 0)
+    const smallest = 10 ** -digits
+    const width = (value: number) =>
+      Math.max(smallest, round(value * Math.hypot(a, b)))
+    const height = (value: number) =>
+      Math.max(smallest, round(value * Math.hypot(c, d)))
+    const angle = Math.round((Math.atan2(b, a) * 180) / Math.PI)
+    const turn = ([cx, cy]: number[]) =>
+      angle ? ` transform="rotate(${angle} ${cx} ${cy})"` : ''
+
     let plain: string
     if (shape.type === 'ellipse') {
-      const [cx, cy] = map(get('cx'), get('cy'))
-      const smallest = 10 ** -digits
-      const rx = Math.max(smallest, round(get('rx') * Math.hypot(a, b)))
-      const ry = Math.max(smallest, round(get('ry') * Math.hypot(c, d)))
-      const angle = Math.round((Math.atan2(b, a) * 180) / Math.PI)
-      plain = `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"${
-        angle && rx !== ry ? ` transform="rotate(${angle} ${cx} ${cy})"` : ''
+      const centre = map(get('cx'), get('cy'))
+      const [rx, ry] = [width(get('rx')), height(get('ry'))]
+      plain = `<ellipse cx="${centre[0]}" cy="${centre[1]}" rx="${rx}" ry="${ry}"${
+        rx === ry ? '' : turn(centre)
       }/>`
-    } else {
+    } else if (shape.type === 'rect') {
       const [x, y, w, h] = ['x', 'y', 'width', 'height'].map(get)
-      const numbers =
-        shape.type === 'rect'
-          ? [x, y, x + w, y, x + w, y + h, x, y + h]
-          : (
-              String(shape.node.getAttribute('points')).match(/[^\s,]+/g) ?? []
-            ).map(Number)
+      const centre = map(x + w / 2, y + h / 2)
+      const size = [width(w), height(h)]
+      const [left, top] = centre.map((value, k) => value - size[k] / 2)
+      plain = `<rect x="${left}" y="${top}" width="${size[0]}" height="${size[1]}"${turn(centre)}/>`
+    } else {
+      const numbers = (
+        String(shape.node.getAttribute('points')).match(/[^\s,]+/g) ?? []
+      ).map(Number)
       const points = numbers.flatMap((value, i) =>
         i % 2 ? [] : [map(value, numbers[i + 1]).join(',')]
       )

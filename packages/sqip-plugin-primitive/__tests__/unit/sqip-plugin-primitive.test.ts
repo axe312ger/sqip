@@ -409,7 +409,7 @@ describe('simplifyShapes', () => {
     )
     expect(result).toContain('<polygon points="3,5 61,9 11,121" fill="#abcdef"')
     expect(result).toContain(
-      '<polygon points="43,17 43,25 39,25 39,17" fill="#fff"'
+      '<rect x="37" y="19" width="8" height="4" transform="rotate(90 41 21)" fill="#fff"'
     )
     expect(result).not.toContain('<g')
   })
