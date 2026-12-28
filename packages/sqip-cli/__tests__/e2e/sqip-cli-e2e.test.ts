@@ -155,7 +155,7 @@ describe('cli api', () => {
     // Same result as the library
     const result = await sqip({ input: inputFile, silent: true })
     expect(content).toBe((result as SqipResult).content.toString())
-    expect(content).toContain('blur(')
+    expect(content).toContain('<feGaussianBlur')
 
     await remove(tmpOutputFile)
   })
@@ -195,7 +195,7 @@ describe('cli api', () => {
     ])
 
     const $ = cheerioLoad(stdout, { xml: true })
-    expect($('svg > g').attr('filter')).toBe('blur(5px)')
+    expect($('feGaussianBlur').attr('stdDeviation')).toBe('5')
     expect(stdout).not.toContain('\n')
   })
 

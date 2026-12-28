@@ -60,12 +60,12 @@ describe('primitive e2e/integration tests', () => {
     const content = await readFile(outputFile)
 
     const $ = cheerioLoad(content, { xml: true })
-    const $primitives = $('svg > g *:not(g)')
+    const $primitives = $('svg > *:not(rect)')
     const types = [
       ...new Set($primitives.map((i, $primitive) => $primitive.tagName).get())
     ]
 
-    const firstPrimitive = $('svg > g *:not(g)').get(0)
+    const firstPrimitive = $('svg > *:not(rect)').get(0)
     if (!firstPrimitive) {
       throw new Error('Unable to allocate first primitive shape')
     }
@@ -119,12 +119,12 @@ describe('primitive e2e/integration tests', () => {
     const content = await readFile(outputFile)
 
     const $ = cheerioLoad(content, { xml: true })
-    const $primitives = $('svg > g *:not(g)')
+    const $primitives = $('svg > *:not(rect)')
     const types = [
       ...new Set($primitives.map((i, $primitive) => $primitive.tagName).get())
     ]
 
-    const firstPrimitive = $('svg > g *:not(g)').get(0)
+    const firstPrimitive = $('svg > *:not(rect)').get(0)
     if (!firstPrimitive) {
       throw new Error('Unable to allocate first primitive shape')
     }

@@ -57,7 +57,8 @@ function corners(d: string): Point[] | null {
     if (!/v/i.test(command)) x = round(next(x))
     if (!/h/i.test(command)) y = round(next(y))
     if (Number.isNaN(x + y)) return null
-    points.push([x, y])
+    const [px, py] = points.at(-1) ?? []
+    if (x !== px || y !== py) points.push([x, y])
   }
   const [first, last] = [points[0], points[points.length - 1]]
   if (points.length > 1 && first[0] === last[0] && first[1] === last[1]) {
@@ -185,12 +186,10 @@ function tidyShape(node: XastElement, inherited: Inherited, canArc: boolean) {
 
   if (node.name === 'path' && plain && !attributes.id && attributes.d) {
     const points = corners(attributes.d)
-    // A rect in the corner is a background, those already look the same
-    if (
-      points &&
-      points.length > 2 &&
-      !/^M0 0h[\d.]+v[\d.]+H0z?$/.test(attributes.d)
-    ) {
+    if (/^M0 0h[\d.]+v[\d.]+H0z$/.test(attributes.d)) {
+      // Backgrounds look the same already, and a fill closes them anyway
+      attributes.d = attributes.d.slice(0, -1)
+    } else if (points && points.length > 2) {
       attributes.d = polygonPath(points)
     }
   }

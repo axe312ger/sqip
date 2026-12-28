@@ -156,6 +156,13 @@ describe('potrace options', () => {
     expect(metadata.mimeType).toBe('image/svg+xml')
   })
 
+  test('draws straight lines between whole pixels, alphaMax brings curves', async () => {
+    expect((await run()).$('path').attr('d')).toMatch(/^[MLHVZ\d\s,-]+$/i)
+    expect((await run({ alphaMax: 1 })).$('path').attr('d')).toMatch(
+      /^(?=.*C)[^.]+$/
+    )
+  })
+
   test('marks posterized result as svg', async () => {
     const { metadata } = await run({ posterize: true, steps: 2 })
     expect(metadata.type).toBe('svg')

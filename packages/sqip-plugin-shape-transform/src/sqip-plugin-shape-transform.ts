@@ -247,11 +247,7 @@ export default class ShapePlugin extends SqipPlugin {
       }
       // Without any size no other element can be told apart as the background
       if (!sizeKnown) return false
-      // The blur plugin wraps everything in one group
-      const parent = el.node.parentNode as Element
-      const inBlur =
-        parent.parentNode === canvas.node && parent.hasAttribute('filter')
-      if (parent !== canvas.node && !inBlur) return false
+      if (el.node.parentNode !== canvas.node) return false
       if (el.node.getAttribute('transform')) return false
       let left: number, top: number, width: number, height: number
       if (el.type === 'path') {

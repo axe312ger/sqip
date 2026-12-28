@@ -584,7 +584,7 @@ describe('parseableOutput', () => {
 
     const output = logSpy.mock.calls.map(([line]) => String(line)).join('\n')
     expect(output).not.toMatch(/[│┌┐└┘├┤┬┴┼─]/)
-     
+
     expect(output).not.toMatch(/\x1b\[/)
     expect(output).toMatch(
       /^beach +1024 +640 +300 +188 +unknown +image\/jpeg$/m

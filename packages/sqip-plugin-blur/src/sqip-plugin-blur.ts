@@ -38,8 +38,8 @@ function parsePixelRadius(value: unknown): number | undefined {
 
 /**
  * Removes the background rect a generator painted first and returns its color.
- * The larger rect behind the blur replaces it: another color there would shine
- * through at the borders, and painting both wastes bytes.
+ * It moves behind the blur: another color there would shine through at the
+ * borders, and painting both wastes bytes.
  */
 function takeBackground(svg: Element): string | undefined {
   const rect = Array.from(svg.childNodes).find(
@@ -85,6 +85,25 @@ function takeBackground(svg: Element): string | undefined {
   }
   rect.parentNode?.removeChild(rect)
   return fill
+}
+
+/**
+ * A filter ends a tenth of the size outside of the shapes. True when that cuts
+ * off a visible part of the blur inside of the canvas.
+ */
+function cutsBlur(
+  box: { x: number; y: number; width: number; height: number },
+  canvas: number[] = [],
+  blur: number
+): boolean {
+  const cuts = (start: number, size: number, from: number, length: number) => {
+    const margin = size / 10
+    const inside =
+      !(start - margin <= from) || !(start + size + margin >= from + length)
+    return inside && margin < 2.5 * blur
+  }
+  const [x, y, width, height] = canvas
+  return cuts(box.x, box.width, x, width) || cuts(box.y, box.height, y, height)
 }
 
 export default class SVGPlugin extends SqipPlugin {
@@ -165,6 +184,10 @@ export default class SVGPlugin extends SqipPlugin {
     const blur =
       pixels === undefined ? '' : Math.round(pixels * scale * 1000) / 1000
 
+    let background = ''
+    // Previews on one page only share the id when their filters are the same
+    const filterId = `b${String(blur).replace('.', '-')}`
+    let needsFilter = false
     if (this.options.legacyBlur) {
       // stdDeviation is in user units, a CSS length such as 1rem cannot be expressed there
       if (pixels === undefined) {
@@ -194,13 +217,9 @@ export default class SVGPlugin extends SqipPlugin {
       } else if (pixels === undefined) {
         group.attr('filter', `blur(${cssBlur})`)
       } else {
-        // Safari ignores blur() on elements inside an SVG. Previews on one page
-        // only share the id when their filters are the same.
-        const id = `b${String(blur).replace('.', '-')}`
-        SVG(
-          `<filter id="${id}" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="${blur}"/></filter>`
-        ).addTo(canvas)
-        group.attr('filter', `url(#${id})`)
+        // Safari ignores blur() on elements inside an SVG
+        needsFilter = true
+        group.attr('filter', `url(#${filterId})`)
       }
 
       const { backgroundColor } = this.options
@@ -218,28 +237,25 @@ export default class SVGPlugin extends SqipPlugin {
       const transparent =
         bg === 'transparent' || /^#[0-9a-f]{3}0$|^#[0-9a-f]{6}00$/.test(bg)
       if (!transparent) {
-        // Plain numbers are shorter, percentages work without a known size
-        const [left, top, ...sides] = viewBox?.map(Number) ?? [
-          0,
-          0,
-          width,
-          Number(canvas.node.getAttribute('height')?.trim().replace(/px$/, ''))
-        ]
-        // A blur is not visible further out than three times its radius
-        const margin = Math.ceil(3 * Number(blur || NaN))
-        const size = Math.ceil(Math.max(...sides)) + 2 * margin
-        const box = [left - margin, top - margin, size, size]
-        const [x, y, w, h] = box.every(Number.isFinite)
-          ? box
-          : ['-50%', '-50%', '200%', '200%']
-        const imageBorderFix = SVG(
-          `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${bg}"/>`
-        )
-        imageBorderFix.addTo(group)
+        const [x, y, w, h] = viewBox?.map(Number).every(Number.isFinite)
+          ? viewBox
+          : [0, 0, '100%', '100%']
+        background = `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${bg}"/>`
       }
     }
 
     canvas.children().each((child) => child.putIn(group))
+    // Behind the blur, not in it: Safari mixes transparent shapes that get
+    // blurred with an opaque background in the wrong color space
+    if (background) SVG(background).addTo(canvas)
+    if (needsFilter) {
+      const region = cutsBlur(group.bbox(), viewBox?.map(Number), Number(blur))
+        ? ' x="-9" y="-9" width="19" height="19"'
+        : ''
+      SVG(
+        `<filter id="${filterId}"${region} color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="${blur}"/></filter>`
+      ).addTo(canvas)
+    }
 
     group.addTo(canvas)
 

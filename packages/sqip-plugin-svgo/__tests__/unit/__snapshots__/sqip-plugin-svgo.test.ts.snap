@@ -15,6 +15,7 @@ exports[`runSVGO 1`] = `
             "convertTransform": {
               "transformPrecision": 2,
             },
+            "mergePaths": false,
           },
         },
       },

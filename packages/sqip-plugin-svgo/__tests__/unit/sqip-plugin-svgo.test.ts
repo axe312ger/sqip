@@ -27,7 +27,8 @@ test('runSVGO', () => {
   const inputSVG = Buffer.from('<svg />')
   svgoPlugin.apply(inputSVG)
 
-  expect(mockedSVGOOptimize).toHaveBeenCalledTimes(1)
+  // The second call only runs our own rewrites
+  expect(mockedSVGOOptimize).toHaveBeenCalledTimes(2)
   expect(mockedSVGOOptimize.mock.calls[0][0]).toBe(inputSVG.toString())
   expect(mockedSVGOOptimize.mock.calls[0]).toMatchSnapshot()
 })

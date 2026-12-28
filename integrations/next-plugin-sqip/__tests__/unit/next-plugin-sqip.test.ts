@@ -29,7 +29,11 @@ describe('withSqip', () => {
         loader: require.resolve('sqip-webpack-loader'),
         options: {
           width: 300,
-          plugins: defaultPlugins
+          plugins: defaultPlugins.map((plugin) =>
+            plugin === 'data-uri'
+              ? { name: plugin, options: { encodeQuotes: true } }
+              : plugin
+          )
         }
       }
     ])
@@ -49,13 +53,32 @@ describe('withSqip', () => {
     ])
   })
 
+  it('keeps a given encodeQuotes', () => {
+    const plugin = {
+      name: 'sqip-plugin-data-uri',
+      options: { encodeQuotes: false }
+    }
+    const wrapped = withSqip({}, { plugins: [plugin] })
+    const [rule] = wrapped.turbopack!.rules![imageGlob] as [
+      { loaders: [{ options: { plugins: unknown[] } }] }
+    ]
+    expect(rule.loaders[0].options.plugins).toEqual([plugin])
+  })
+
   it('runs the given SQIP plugins in both bundlers', () => {
     const plugins = ['shapes', 'svgo', 'data-uri']
     const wrapped = withSqip({}, { plugins })
     const [rule] = wrapped.turbopack!.rules![imageGlob] as [
       { loaders: [{ options: unknown }] }
     ]
-    expect(rule.loaders[0].options).toEqual({ width: 300, plugins })
+    expect(rule.loaders[0].options).toEqual({
+      width: 300,
+      plugins: [
+        'shapes',
+        'svgo',
+        { name: 'data-uri', options: { encodeQuotes: true } }
+      ]
+    })
     const config = { module: { rules: [] as { use: unknown[] }[] } }
     wrapped.webpack!(config, {} as never)
     expect(config.module.rules[0].use).toEqual(rule.loaders)

@@ -32,10 +32,10 @@ const load = async (uri: string) =>
 
 /** The URL inside the CSS string `url("…")` of the k-th distinct preview (no CSS escapes are generated). */
 const cssUrl = (css: string, k: number) => {
+  const url = '\\{background-image:url\\("([^"\\\\]*)"\\)\\}$'
   const m =
-    /^\.sqip-(?:\d+|[0-9a-f]{8,})\{background-image:url\("([^"\\]*)"\)\}$/.exec(
-      css.split('\n')[k + 1] ?? ''
-    )
+    new RegExp(`^\\.sqip-${k}${url}`, 'm').exec(css) ??
+    new RegExp(`^\\.sqip-[0-9a-f]{8,}${url}`, 'm').exec(css)
   if (!m) throw new Error(`no rule for preview ${k}`)
   return m[1]
 }
@@ -268,6 +268,14 @@ describe('groupPreviews', () => {
     ]) {
       expect(uri(same)).toBe(svgToCssDataURI(same))
     }
+  })
+
+  test('similar previews are neighbours in the css, the classes keep their order', () => {
+    const { css, classNames } = groupPreviews([B, A, `${B} `])
+    expect(classNames).toEqual(['sqip sqip-0', 'sqip sqip-1', 'sqip sqip-2'])
+    expect([...css.matchAll(/^\.(sqip-\d)/gm)].map(([, name]) => name)).toEqual(
+      ['sqip-1', 'sqip-0', 'sqip-2']
+    )
   })
 
   test('long runs of inner spaces stay fast', () => {

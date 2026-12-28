@@ -86,7 +86,8 @@ describe('edge-cases', () => {
     const svgContent = await fs.readFile(tmpPathTransparentBackground)
     const parsedSvg = await svgson.parse(svgContent.toString())
 
-    // We expect a group of elements, not a single element representing the background. (Might be a rect or a path, primitive is shaky)
-    expect(parsedSvg.children[0].name).toEqual('g')
+    // Three shapes and no background in front of them
+    expect(parsedSvg.children).toHaveLength(3)
+    expect(parsedSvg.children[0].name).not.toEqual('rect')
   })
 })
