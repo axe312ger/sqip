@@ -13,7 +13,7 @@ import {
 import { mulberry32 } from './prng.js'
 import type { Level, RGB, ShapeKind } from './raster.js'
 import { type Preset, ShapeSearch } from './search.js'
-import { toSvg } from './svg.js'
+import { hexColor, toSvg } from './svg.js'
 
 export type ShapeType = 'combo' | ShapeKind
 export type Quality = 'fast' | 'balanced' | 'best'
@@ -266,18 +266,20 @@ export default class ShapesPlugin extends SqipPlugin {
     })
     const shapes = search.place(levels, numberOfShapes, backgroundRgb, preset)
 
+    const drawn = !background || background.visible ? backgroundRgb : null
     const svg = toSvg({
       width: metadata.width,
       height: metadata.height,
       viewWidth: finest.width,
       viewHeight: finest.height,
-      background: !background || background.visible ? backgroundRgb : null,
+      background: drawn,
       shapes,
       custom
     })
 
     metadata.type = 'svg'
     metadata.mimeType = 'image/svg+xml'
+    if (drawn) metadata.drawnBackgroundColor = hexColor(drawn)
 
     return Buffer.from(svg)
   }

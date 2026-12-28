@@ -534,6 +534,18 @@ describe('plugins', () => {
       expect(plugin.Plugin).toBe(pixels)
     })
 
+    test('takes an imported plugin instead of loading one by name', async () => {
+      const options = { numberOfShapes: 2 }
+      const [plugin] = await resolvePlugins([
+        { name: 'not-installed', Plugin: shapes, options }
+      ])
+      expect(plugin).toEqual({
+        name: 'not-installed',
+        Plugin: shapes,
+        options
+      })
+    })
+
     test('throws when plugin config has no name', async () => {
       await expect(
         resolvePlugins([{ options: {} } as unknown as string])
@@ -572,7 +584,7 @@ describe('parseableOutput', () => {
 
     const output = logSpy.mock.calls.map(([line]) => String(line)).join('\n')
     expect(output).not.toMatch(/[│┌┐└┘├┤┬┴┼─]/)
-    // eslint-disable-next-line no-control-regex
+     
     expect(output).not.toMatch(/\x1b\[/)
     expect(output).toMatch(
       /^beach +1024 +640 +300 +188 +unknown +image\/jpeg$/m

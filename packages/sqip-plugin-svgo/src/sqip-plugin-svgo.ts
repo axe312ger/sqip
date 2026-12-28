@@ -4,12 +4,17 @@ import {
   SqipPlugin,
   SqipPluginOptions,
   PluginOptions,
-  SqipCliOptionDefinition
+  SqipCliOptionDefinition,
+  SqipImageMetadata
 } from 'sqip'
 
 import { optimize, type Config } from 'svgo'
 
-import { assertColorLevels, quantizeColorsPlugin } from './quantize-colors.js'
+import {
+  assertColorLevels,
+  quantizeColor,
+  quantizeColorsPlugin
+} from './quantize-colors.js'
 
 export { quantizeColor } from './quantize-colors.js'
 
@@ -96,7 +101,7 @@ export default class SVGOPlugin extends SqipPlugin {
       ...pluginOptions
     }
   }
-  apply(svg: Buffer): Buffer {
+  apply(svg: Buffer, metadata?: SqipImageMetadata): Buffer {
     let config = this.options as Config
     if (this.colorLevels !== undefined) {
       config = {
@@ -105,6 +110,12 @@ export default class SVGOPlugin extends SqipPlugin {
           ...(config.plugins ?? ['preset-default']),
           quantizeColorsPlugin(this.colorLevels)
         ]
+      }
+      if (metadata?.drawnBackgroundColor) {
+        metadata.drawnBackgroundColor = quantizeColor(
+          metadata.drawnBackgroundColor,
+          this.colorLevels
+        )
       }
     }
     const source = svg.toString()

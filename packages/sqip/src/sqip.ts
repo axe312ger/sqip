@@ -63,6 +63,8 @@ export interface PluginOptions {
 export interface PluginResolver {
   name: string
   options?: PluginOptions
+  /** The imported plugin class. Without it, the plugin is imported by its name. */
+  Plugin?: typeof SqipPlugin
 }
 
 export interface SqipOptions {
@@ -100,7 +102,10 @@ export interface SqipImageMetadata {
   originalWidth: number
   originalHeight: number
   palette: Palette
+  /** Detected from the edges of the image, not what a preview is drawn on. */
   backgroundColor: string
+  /** Background the preview is drawn on, as lowercase hex. Set by `shapes`. */
+  drawnBackgroundColor?: string
   height: number
   width: number
   type: 'unknown' | 'pixel' | 'svg'
@@ -159,6 +164,9 @@ export async function resolvePlugins(
           `Unable to read plugin name from:\n${JSON.stringify(plugin, null, 2)}`
         )
       }
+      // Bundlers can only trace plugins the caller imports itself
+      if (plugin.Plugin) return { ...plugin, Plugin: plugin.Plugin }
+
       const moduleName =
         name.indexOf('sqip-plugin-') !== -1 ? name : `sqip-plugin-${name}`
       try {

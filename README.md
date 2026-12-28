@@ -373,6 +373,21 @@ await sqip({
 })
 ```
 
+**Bundled servers** (Next.js on Vercel, pnpm, serverless): sqip imports plugins by name, which bundlers cannot follow. Import them yourself and pass the class as `Plugin`:
+
+```js
+import ShapesPlugin from 'sqip-plugin-shapes'
+import SvgoPlugin from 'sqip-plugin-svgo'
+
+await sqip({
+  input: 'photo.jpg',
+  plugins: [
+    { name: 'shapes', Plugin: ShapesPlugin, options: { numberOfShapes: 6 } },
+    { name: 'svgo', Plugin: SvgoPlugin }
+  ]
+})
+```
+
 **CLI usage:**
 
 `-p/--plugins`

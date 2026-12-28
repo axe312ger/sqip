@@ -93,6 +93,9 @@ export default class PalettePlugin extends SqipPlugin {
     }
     const recolour = (value: string) =>
       mapSvgPaint(value, map, _collections?.colorsNames)
+    if (metadata.drawnBackgroundColor) {
+      metadata.drawnBackgroundColor = recolour(metadata.drawnBackgroundColor)
+    }
     const { svg } = await loadSVG(imageBuffer.toString())
     for (const { node } of [svg, ...svg.find('*')]) {
       for (const prop of SVG_PAINT_PROPS) {
