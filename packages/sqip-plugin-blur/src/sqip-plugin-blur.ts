@@ -189,9 +189,19 @@ export default class SVGPlugin extends SqipPlugin {
       const cssBlur =
         pixels === undefined ? String(this.options.blur) : `${blur}px`
 
-      if (this.options.styleBlur)
+      if (this.options.styleBlur) {
         group.attr('style', `filter: blur(${cssBlur});`)
-      else group.attr('filter', `blur(${cssBlur})`)
+      } else if (pixels === undefined) {
+        group.attr('filter', `blur(${cssBlur})`)
+      } else {
+        // Safari ignores blur() on elements inside an SVG. Previews on one page
+        // only share the id when their filters are the same.
+        const id = `b${String(blur).replace('.', '-')}`
+        SVG(
+          `<filter id="${id}" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="${blur}"/></filter>`
+        ).addTo(canvas)
+        group.attr('filter', `url(#${id})`)
+      }
 
       const { backgroundColor } = this.options
       const auto = !backgroundColor || backgroundColor === 'auto'
@@ -208,8 +218,22 @@ export default class SVGPlugin extends SqipPlugin {
       const transparent =
         bg === 'transparent' || /^#[0-9a-f]{3}0$|^#[0-9a-f]{6}00$/.test(bg)
       if (!transparent) {
+        // Plain numbers are shorter, percentages work without a known size
+        const [left, top, ...sides] = viewBox?.map(Number) ?? [
+          0,
+          0,
+          width,
+          Number(canvas.node.getAttribute('height')?.trim().replace(/px$/, ''))
+        ]
+        // A blur is not visible further out than three times its radius
+        const margin = Math.ceil(3 * Number(blur || NaN))
+        const size = Math.ceil(Math.max(...sides)) + 2 * margin
+        const box = [left - margin, top - margin, size, size]
+        const [x, y, w, h] = box.every(Number.isFinite)
+          ? box
+          : ['-50%', '-50%', '200%', '200%']
         const imageBorderFix = SVG(
-          `<rect x="-50%" y="-50%" width="200%" height="200%" fill="${bg}"/>`
+          `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${bg}"/>`
         )
         imageBorderFix.addTo(group)
       }

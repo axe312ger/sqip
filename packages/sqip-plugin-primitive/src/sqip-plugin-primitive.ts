@@ -39,6 +39,72 @@ const VENDOR_DIR = path.resolve(__dirname, '..', 'primitive-binaries')
 
 let primitiveExecutable = 'primitive'
 
+type LoadedSVG = Awaited<ReturnType<typeof loadSVG>>
+type Element = LoadedSVG['svg']
+
+/**
+ * Primitive draws in its own scale, with six decimals and up to two groups per
+ * shape. Writes plain ellipses and polygons in the units of the image instead.
+ */
+export function simplifyShapes(
+  { svg: canvas, SVG }: LoadedSVG,
+  digits: number
+) {
+  const group = canvas.findOne('g')
+  if (!group) return
+  const shapes = group.find('ellipse, polygon, rect')
+  // Curves and other modes with strokes keep their form
+  if (group.find('*:not(g)').length !== shapes.length) return
+  const round = (value: number) => Number(value.toFixed(digits))
+
+  for (const shape of shapes) {
+    let matrix = shape.matrixify()
+    for (
+      let parent = shape.parent();
+      parent && parent !== canvas;
+      parent = parent.parent()
+    ) {
+      matrix = (parent as Element).matrixify().multiply(matrix)
+    }
+    const { a, b, c, d, e, f } = matrix
+    const map = (x: number, y: number) => [
+      round(a * x + c * y + e),
+      round(b * x + d * y + f)
+    ]
+    const get = (name: string) => Number(shape.attr(name) ?? 0)
+    let plain: string
+    if (shape.type === 'ellipse') {
+      const [cx, cy] = map(get('cx'), get('cy'))
+      const smallest = 10 ** -digits
+      const rx = Math.max(smallest, round(get('rx') * Math.hypot(a, b)))
+      const ry = Math.max(smallest, round(get('ry') * Math.hypot(c, d)))
+      const angle = Math.round((Math.atan2(b, a) * 180) / Math.PI)
+      plain = `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"${
+        angle && rx !== ry ? ` transform="rotate(${angle} ${cx} ${cy})"` : ''
+      }/>`
+    } else {
+      const [x, y, w, h] = ['x', 'y', 'width', 'height'].map(get)
+      const numbers =
+        shape.type === 'rect'
+          ? [x, y, x + w, y, x + w, y + h, x, y + h]
+          : (
+              String(shape.node.getAttribute('points')).match(/[^\s,]+/g) ?? []
+            ).map(Number)
+      const points = numbers.flatMap((value, i) =>
+        i % 2 ? [] : [map(value, numbers[i + 1]).join(',')]
+      )
+      plain = `<polygon points="${points.join(' ')}"/>`
+    }
+    const element = SVG(plain)
+    for (const name of ['fill', 'fill-opacity']) {
+      const value = shape.node.getAttribute(name)
+      if (value !== null) element.node.setAttribute(name, value)
+    }
+    element.insertBefore(group as Element)
+  }
+  group.remove()
+}
+
 export default class PrimitivePlugin extends SqipPlugin {
   static get cliOptions(): SqipCliOptionDefinition[] {
     return [
@@ -184,7 +250,8 @@ export default class PrimitivePlugin extends SqipPlugin {
       }
     )
 
-    const { svg: canvas } = await loadSVG(result.stdout)
+    const loaded = await loadSVG(result.stdout)
+    const canvas = loaded.svg
 
     const bgRect = canvas.findOne('rect[fill]')
 
@@ -205,6 +272,8 @@ export default class PrimitivePlugin extends SqipPlugin {
         }
       }
     }
+
+    simplifyShapes(loaded, Math.max(width, height) < 200 ? 1 : 0)
 
     metadata.type = 'svg'
     metadata.mimeType = 'image/svg+xml'

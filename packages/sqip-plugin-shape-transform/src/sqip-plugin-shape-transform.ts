@@ -131,6 +131,7 @@ interface ShapeOptions extends PluginOptions {
 
 // Presentation attributes the replacement inherits from the original shape
 const COPIED_ATTRIBUTES = [
+  'color',
   'fill',
   'fill-opacity',
   'opacity',
@@ -246,7 +247,11 @@ export default class ShapePlugin extends SqipPlugin {
       }
       // Without any size no other element can be told apart as the background
       if (!sizeKnown) return false
-      if (el.node.parentNode !== canvas.node) return false
+      // The blur plugin wraps everything in one group
+      const parent = el.node.parentNode as Element
+      const inBlur =
+        parent.parentNode === canvas.node && parent.hasAttribute('filter')
+      if (parent !== canvas.node && !inBlur) return false
       if (el.node.getAttribute('transform')) return false
       let left: number, top: number, width: number, height: number
       if (el.type === 'path') {

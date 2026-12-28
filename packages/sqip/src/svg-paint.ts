@@ -2,7 +2,9 @@ export const SVG_PAINT_PROPS = [
   'fill',
   'stroke',
   'stop-color',
-  'flood-color'
+  'flood-color',
+  // What `currentColor` stands for
+  'color'
 ] as const
 
 type RGB = [number, number, number]

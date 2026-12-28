@@ -43,6 +43,15 @@ function excludeSqipFromNextImages(rules: unknown[]): void {
   }
 }
 
+/** React sends every preview twice, the same quotes let both compress as one. */
+function encodeQuotes(plugin: NonNullable<SqipRunOptions['plugins']>[number]) {
+  const { name, options, ...rest } =
+    typeof plugin === 'string' ? { name: plugin, options: {} } : plugin
+  return name === 'data-uri' || name === 'sqip-plugin-data-uri'
+    ? { ...rest, name, options: { encodeQuotes: true, ...options } }
+    : plugin
+}
+
 export function withSqip(
   nextConfig: NextConfig = {},
   options: SqipOptions = {}
@@ -82,7 +91,7 @@ export function withSqip(
     loader: createRequire(import.meta.url).resolve('sqip-webpack-loader'),
     options: {
       width,
-      plugins
+      plugins: plugins.map(encodeQuotes)
     }
   }
   const existing = [turbopack?.rules?.[imageGlob] ?? []].flat()

@@ -55,6 +55,12 @@ const isEnabled = (value: unknown): boolean =>
     (typeof value === 'string' && value.toLowerCase() === 'false')
   )
 
+/** Whole pixels are enough for a preview and less than half the size. */
+const roundPaths = (svg: string) =>
+  svg.replace(/ d="[^"]*"/g, (d) =>
+    d.replace(/-?\d*\.\d+/g, (value) => String(Math.round(Number(value))))
+  )
+
 export default class sqipPluginPotrace extends SqipPlugin {
   static get cliOptions(): SqipCliOptionDefinition[] {
     return [
@@ -100,8 +106,9 @@ export default class sqipPluginPotrace extends SqipPlugin {
       {
         name: 'alphaMax',
         type: Number,
-        description: 'corner threshold parameter',
-        defaultValue: 1
+        description:
+          'corner threshold parameter: 0 only draws straight lines, 1 smooth curves',
+        defaultValue: 0
       },
       {
         name: 'optCurve',
@@ -146,7 +153,7 @@ export default class sqipPluginPotrace extends SqipPlugin {
       posterize: false,
       steps: 4,
       turdSize: 2,
-      alphaMax: 1,
+      alphaMax: 0,
       optTolerance: 0.2,
       color: 'COLOR_AUTO',
       background: 'COLOR_AUTO',
@@ -211,7 +218,7 @@ export default class sqipPluginPotrace extends SqipPlugin {
       metadata.type = 'svg'
       metadata.mimeType = 'image/svg+xml'
 
-      return Buffer.from(result)
+      return Buffer.from(roundPaths(result))
     }
 
     const background =
@@ -243,6 +250,6 @@ export default class sqipPluginPotrace extends SqipPlugin {
     metadata.type = 'svg'
     metadata.mimeType = 'image/svg+xml'
 
-    return Buffer.from(result)
+    return Buffer.from(roundPaths(result))
   }
 }

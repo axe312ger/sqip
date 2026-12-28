@@ -14,7 +14,9 @@ function stripQuery(id: string): string {
   return id.replace(/\?.*$/, '')
 }
 
-export default function sqipPlugin(options: VitePluginSqipOptions = {}): Plugin {
+export default function sqipPlugin(
+  options: VitePluginSqipOptions = {}
+): Plugin {
   return {
     name: 'vite-plugin-sqip',
     enforce: 'pre',

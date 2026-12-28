@@ -10,6 +10,7 @@ import {
 
 import { optimize, type Config } from 'svgo'
 
+import { symbolPlugin, tidyPlugin } from './tidy.js'
 import {
   assertColorLevels,
   quantizeColor,
@@ -23,19 +24,6 @@ interface SvgoPluginOptions extends SqipPluginOptions {
 }
 
 // SVGO with settings for maximum compression to optimize the Primitive-generated SVG
-/**
- * `rotate(angle cx cy)` repeats the centre of the ellipse, `translate()rotate()`
- * needs it once. Runs after svgo, which would merge the two again.
- */
-export function shortenEllipses(svg: string): string {
-  // Gradients, filters, … and css can depend on the coordinates of the ellipse
-  if (/url\(|<style/i.test(svg)) return svg
-  return svg.replace(
-    /<ellipse cx="([^"]+)" cy="([^"]+)"([^<>]*) transform="rotate\((\S+) \1 \2\)"([^<>]*)\/>/g,
-    '<ellipse$3 transform="translate($1 $2)rotate($4)"$5/>'
-  )
-}
-
 export default class SVGOPlugin extends SqipPlugin {
   static get cliOptions(): SqipCliOptionDefinition[] {
     return [
@@ -69,7 +57,9 @@ export default class SVGOPlugin extends SqipPlugin {
             overrides: {
               convertTransform: {
                 transformPrecision: 2
-              }
+              },
+              // Joins neighbours of one colour and leaves gaps in Firefox
+              mergePaths: false
             }
           }
         },
@@ -124,6 +114,16 @@ export default class SVGOPlugin extends SqipPlugin {
     // same ids and mix up their shapes when inlined on one page.
     const result = optimize(source, { path: `s${hash}`, ...config })
 
-    return Buffer.from(shortenEllipses(result.data))
+    const plugins: Config['plugins'] = [tidyPlugin(this.colorLevels === 16)]
+    if (result.data.includes('<symbol')) {
+      const floatPrecision = Math.max(1, config.floatPrecision ?? 3)
+      plugins.unshift(
+        symbolPlugin(),
+        'moveGroupAttrsToElems',
+        { name: 'convertPathData', params: { floatPrecision } },
+        'collapseGroups'
+      )
+    }
+    return Buffer.from(optimize(result.data, { plugins }).data)
   }
 }
