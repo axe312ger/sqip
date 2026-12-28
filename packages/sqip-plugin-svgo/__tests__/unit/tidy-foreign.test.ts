@@ -80,6 +80,18 @@ test.each<[string, string, object?]>([
     '<g stroke-linecap="round" fill="#123" stroke="#123" stroke-width="3"><path d="M9 9 30 20 9 31z"/><path d="M42 9v24z"/></g>'
   ],
   [
+    'triangles with another line join',
+    '<g stroke-linecap="round" stroke-linejoin="bevel" fill="#123" stroke="#123" stroke-width="6"><path d="M9 9 30 20 9 31z"/><path d="M35 9 60 20 35 31z"/></g>'
+  ],
+  [
+    'a line that goes back between triangles',
+    '<g stroke-linecap="round" stroke-linejoin="round" fill="#123" stroke="#123" stroke-width="3"><path d="M9 9 30 20 9 31 9 9"/><path d="M42 9v24V9"/></g>'
+  ],
+  [
+    'percentages in a symbol',
+    '<defs><symbol id="s" viewBox="0 0 100 100" preserveAspectRatio="none" overflow="visible"><rect width="100%" height="50%"/></symbol></defs><use href="#s" width="30" height="20" fill="#456"/>'
+  ],
+  [
     'css',
     '<ellipse cx="33" cy="20" rx="19" ry="4" style="fill:none;stroke:#123"/>',
     { plugins: [] }

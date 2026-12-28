@@ -101,8 +101,8 @@ Run: `node benchmark/sqip-vs-lqip/run.ts`, 2026-12-25, on beta.5 (origin/master 
 
 <!-- claims:renderers -->
 - sharp and Chromium agree within 0.010 SSIM for 51 methods; Chromium scores 0.012–0.038 higher for the 15 blurred ones (`sqip-default`, `sqip-default-q16`, `primitive3-blur`, `primitive3-blur-q16`, `primitive4-blur`, `primitive4-blur-q16`, `primitive6-blur`, `primitive6-blur-q16`, `pixels3-blur`, `pixels3-blur-q16`, `pixels4-blur`, `pixels4-blur-q16`, `pixels5-blur`, `pixels5-blur-q16`, `shapes8-blur-q16`).
-- Chromium render of 25 placeholders (median of 3 per method): 28–152 ms; single runs 20–168 ms.
-- blurhash decode of 25 hashes at 32 px in Node: median 5.0 ms (min 4.8, max 16.7).
+- Chromium render of 25 placeholders (median of 3 per method): 34–167 ms; single runs 21–170 ms.
+- blurhash decode of 25 hashes at 32 px in Node: median 4.9 ms (min 4.8, max 9.8).
 <!-- /claims -->
 
 ## 2. Size against similarity at N = 25
@@ -199,7 +199,7 @@ Bytes per image at N=25 (next best in brackets).
 
 - Brotli 11, spread: `group-previews` is the cheapest embedding for 28 of 49 SQIP methods; not for `sqip-default-q16`, `logo-grid`, `logo-grid-q16`, `shapes2`, `shapes2-q16`, `shapes3`, `shapes3-q16`, `shapes4`, `shapes4-q16`, `primitive3-blur`, `primitive3-blur-q16`, `primitive3`, `primitive3-q16`, `primitive4-blur`, `primitive4-blur-q16`, `primitive4-q16`, `primitive6-blur`, `primitive6-blur-q16`, `pixels3-blur`, `pixels3-blur-q16`, `shapes8-blur-q16`.
 - gzip 9, spread: `group-previews` is the cheapest embedding for 36 of 49 SQIP methods; not for `shapes2`, `shapes2-q16`, `shapes3`, `shapes3-q16`, `shapes4-q16`, `primitive3-blur`, `primitive3-blur-q16`, `primitive3-q16`, `primitive4-blur`, `primitive4-blur-q16`, `primitive6-blur-q16`, `pixels3-blur`, `pixels3-blur-q16`.
-- Brotli 11, adjacent: `group-previews` is the cheapest embedding for 11 of 49 SQIP methods (`primitive-noblur`, `triangle`, `pixels`, `pixels-q16`, `pixels-palette`, `logo-shapes`, `logo-shapes-q16`, `pixels4`, `pixels5-blur-q16`, `pixels5`, `pixels5-q16`).
+- Brotli 11, adjacent: `group-previews` is the cheapest embedding for 12 of 49 SQIP methods (`primitive-noblur`, `triangle`, `triangle-q16`, `pixels`, `pixels-q16`, `pixels-palette`, `logo-shapes`, `logo-shapes-q16`, `pixels4`, `pixels5-blur-q16`, `pixels5`, `pixels5-q16`).
 - gzip 9, adjacent: `group-previews` is the cheapest embedding for 3 of 49 SQIP methods (`triangle`, `pixels`, `pixels-palette`).
 <!-- /claims -->
 

@@ -197,6 +197,16 @@ describe('blur options', () => {
       '<defs><symbol id="s" viewBox="0 0 512 512"><path d="M0 0L512 0L256 512z"/></symbol></defs><use href="#s" x="30" y="20" width="9" height="9"/>',
       true
     ],
+    [
+      'strokes count',
+      '<rect x="20" y="10" width="40" height="30" stroke="#123" stroke-width="20"/>',
+      true
+    ],
+    [
+      'a nested svg has its own size',
+      '<svg x="30" y="20" width="9" height="9" viewBox="0 0 900 900"><rect width="900" height="900"/></svg>',
+      true
+    ],
     ['too little inside', '<rect width="60" height="40"/>', true]
   ])('filter region, %s', async (_, shape, wide) => {
     const result = await applyBlur(
@@ -209,6 +219,11 @@ describe('blur options', () => {
     // Another region needs another id, previews can be on one page
     expect(result.includes('<filter id="b3"')).toBe(!wide)
   })
+
+  test('survives more shapes than a function takes arguments', async () => {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200">${'<rect width="9" height="9"/>'.repeat(45_000)}</svg>`
+    expect(await applyBlur({}, Buffer.from(svg))).toContain('<feGaussianBlur')
+  }, 60_000)
 
   test('scales the blur to the viewBox', async () => {
     const svg = Buffer.from(

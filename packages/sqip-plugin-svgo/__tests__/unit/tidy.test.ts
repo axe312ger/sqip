@@ -105,7 +105,7 @@ describe('triangles with a stroke that hides their gaps', () => {
     const svg = mesh(['#123', '#456', '#789'])
     const result = run(svg)
     expect(result).toContain('fill="currentColor"')
-    expect(result.match(/<path color="#\d{3}" d="M[^"]+z"\/>/g)).toHaveLength(2)
+    expect(result.match(/<path color="#\d{3}" d="M[^"]+z"\/>/g)).toHaveLength(3)
     expect(await difference(svg, result)).toBeLessThan(1)
   })
 

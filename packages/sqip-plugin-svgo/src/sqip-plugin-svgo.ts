@@ -113,28 +113,37 @@ export default class SVGOPlugin extends SqipPlugin {
     // prefixIds derives its prefix from the path. Without one, all SVGs get the
     // same ids and mix up their shapes when inlined on one page.
     const { datauri, js2svg, floatPrecision = 3 } = config
-    const { data } = optimize(source, {
+    let { data } = optimize(source, {
       path: `s${hash}`,
       ...config,
       datauri: undefined
     })
 
-    // Asked for more digits than our own rewrites keep
-    const plugins: Config['plugins'] =
-      floatPrecision > 3
-        ? []
-        : [tidyPlugin(this.colorLevels === 16, floatPrecision < 2)]
-    if (plugins.length && data.includes('<symbol')) {
-      plugins.unshift(
-        symbolPlugin(),
-        'moveGroupAttrsToElems',
-        {
-          name: 'convertPathData',
-          params: { floatPrecision: Math.max(1, floatPrecision) }
-        },
-        'collapseGroups'
-      )
+    // More digits than our own rewrites keep
+    if (floatPrecision > 3) {
+      return Buffer.from(optimize(data, { plugins: [], datauri, js2svg }).data)
     }
-    return Buffer.from(optimize(data, { plugins, datauri, js2svg }).data)
+    if (data.includes('<symbol')) {
+      let changed = false
+      const shrunk = optimize(data, {
+        plugins: [symbolPlugin(() => (changed = true))]
+      }).data
+      if (changed) {
+        data = optimize(shrunk, {
+          plugins: [
+            'moveGroupAttrsToElems',
+            {
+              name: 'convertPathData',
+              params: { floatPrecision: Math.max(1, floatPrecision) }
+            },
+            'collapseGroups'
+          ]
+        }).data
+      }
+    }
+    const tidy = tidyPlugin(this.colorLevels === 16, floatPrecision < 2)
+    return Buffer.from(
+      optimize(data, { plugins: [tidy], datauri, js2svg }).data
+    )
   }
 }

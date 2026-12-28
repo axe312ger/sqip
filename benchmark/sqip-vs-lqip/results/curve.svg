@@ -80,13 +80,13 @@
 <circle cx="394.2" cy="206.7" r="2.5" fill="#d62728" fill-opacity="0.4"><title>sqip-default-q16 124.0 B, SSIM 0.579</title></circle>
 <circle cx="399.1" cy="202.3" r="2.5" fill="#d62728" fill-opacity="0.4"><title>shapes8-blur-q16 126.1 B, SSIM 0.581</title></circle>
 <circle cx="399.9" cy="214.7" r="2.5" fill="#d62728" fill-opacity="0.4"><title>primitive-noblur 126.4 B, SSIM 0.576</title></circle>
+<circle cx="412.1" cy="347.7" r="2.5" fill="#d62728" fill-opacity="0.4"><title>triangle-q16 131.8 B, SSIM 0.518</title></circle>
 <circle cx="414.0" cy="262.0" r="2.5" fill="#d62728" fill-opacity="0.4"><title>pixels5 132.6 B, SSIM 0.555</title></circle>
-<circle cx="415.0" cy="348.0" r="2.5" fill="#d62728" fill-opacity="0.4"><title>triangle-q16 133.1 B, SSIM 0.518</title></circle>
 <circle cx="420.2" cy="193.1" r="2.5" fill="#d62728" fill-opacity="0.4"><title>shapes 135.5 B, SSIM 0.585</title></circle>
 <circle cx="433.0" cy="208.7" r="2.5" fill="#d62728" fill-opacity="0.4"><title>sqip-default 141.5 B, SSIM 0.578</title></circle>
 <circle cx="451.5" cy="228.1" r="2.5" fill="#d62728" fill-opacity="0.4"><title>logo-shapes-q16 150.6 B, SSIM 0.570</title></circle>
 <circle cx="451.8" cy="231.8" r="2.5" fill="#d62728" fill-opacity="0.4"><title>pixels5-blur 150.7 B, SSIM 0.568</title></circle>
-<circle cx="477.2" cy="340.6" r="2.5" fill="#d62728" fill-opacity="0.4"><title>triangle 164.3 B, SSIM 0.521</title></circle>
+<circle cx="476.1" cy="342.6" r="2.5" fill="#d62728" fill-opacity="0.4"><title>triangle 163.7 B, SSIM 0.520</title></circle>
 <circle cx="481.1" cy="282.5" r="2.5" fill="#d62728" fill-opacity="0.4"><title>pixels-q16 166.5 B, SSIM 0.546</title></circle>
 <circle cx="481.3" cy="228.1" r="2.5" fill="#d62728" fill-opacity="0.4"><title>logo-shapes 166.6 B, SSIM 0.570</title></circle>
 <circle cx="547.0" cy="68.7" r="4" fill="#1f77b4" fill-opacity="1"><title>lqip-32-avif 208.1 B, SSIM 0.639</title></circle>

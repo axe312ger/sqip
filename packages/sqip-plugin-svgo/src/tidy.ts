@@ -268,6 +268,7 @@ function tidyMesh(group: XastElement): boolean {
   )
   if (
     group.attributes.color ||
+    group.attributes['stroke-linejoin'] ||
     !colors.every(Boolean) ||
     !triangles.every((points) => points && points.length < 4) ||
     !triangles.some((points) => points?.length === 3)
@@ -284,11 +285,6 @@ function tidyMesh(group: XastElement): boolean {
   let seen = ''
   paths.forEach((path, i) => {
     const points = triangles[i] as Point[]
-    // Without an area, its neighbours cover it
-    if (points.length < 3) {
-      group.children.splice(group.children.indexOf(path), 1)
-      return
-    }
     let best = { d: '', repeated: -1 }
     for (const order of orders(points)) {
       const d = `M${join(order.flat())}z`
@@ -322,14 +318,19 @@ function shrinkSymbol(
   symbol: XastElement,
   uses: XastElement[],
   digits: number
-) {
+): boolean {
   const { id, viewBox, preserveAspectRatio, overflow, ...rest } =
     symbol.attributes
   // Without overflow it would clip, which a group does not do
-  if (preserveAspectRatio !== 'none' || overflow !== 'visible') return
-  if (!id || !viewBox || Object.keys(rest).length) return
+  if (preserveAspectRatio !== 'none' || overflow !== 'visible') return false
+  if (!id || !viewBox || Object.keys(rest).length) return false
   const [left, top, width, height] = viewBox.split(/[\s,]+/).map(Number)
-  if (!(width > 0 && height > 0)) return
+  if (!(width > 0 && height > 0)) return false
+  // Percentages refer to the symbol
+  const values = descendants(symbol).flatMap((node) =>
+    Object.values(node.attributes)
+  )
+  if (values.some((value) => value.includes('%'))) return false
 
   const boxes = uses.map(({ attributes }) => {
     const { x = 0, y = 0, transform } = attributes
@@ -344,7 +345,7 @@ function shrinkSymbol(
       ? { cx, cy, w, h, angle }
       : null
   })
-  if (!boxes.length || boxes.includes(null)) return
+  if (!boxes.length || boxes.includes(null)) return false
 
   const scale = SYMBOL_WIDTH / width
   uses.forEach(({ attributes }, i) => {
@@ -363,10 +364,11 @@ function shrinkSymbol(
     id,
     transform: `scale(${scale})translate(${-left - width / 2} ${-top - height / 2})`
   }
+  return true
 }
 
-/** Runs before svgo applies the new transform to the paths of the symbol. */
-export function symbolPlugin(): CustomPlugin {
+/** svgo still has to apply the new transform to the paths, see `onChange`. */
+export function symbolPlugin(onChange: () => void): CustomPlugin {
   return {
     name: 'sqipSymbols',
     fn: (root) => {
@@ -383,7 +385,7 @@ export function symbolPlugin(): CustomPlugin {
               (attributes.href ?? attributes['xlink:href']) ===
               `#${symbol.attributes.id}`
           )
-          shrinkSymbol(symbol, uses, digits)
+          if (shrinkSymbol(symbol, uses, digits)) onChange()
         }
       }
     }

@@ -103,8 +103,15 @@ function mayCutBlur(group: Element, canvas: number[], blur: number) {
       .find('defs *, symbol *, clipPath *, mask *, pattern *')
       .map((el) => el.node)
   )
-  const xs: number[] = []
-  const ys: number[] = []
+  // Has its own coordinates
+  if (group.findOne('svg')) return true
+  const strokes = group
+    .find('[stroke], [stroke-width]')
+    .map((el) => Number(el.node.getAttribute('stroke-width') ?? 1))
+  const stroke = Math.max(0, ...new Set(strokes))
+  // Running values, there can be more shapes than arguments of Math.min()
+  const start = [Infinity, Infinity]
+  const end = [-Infinity, -Infinity]
   for (const shape of shapes) {
     // Not painted themselves
     if (hidden.has(shape.node)) continue
@@ -121,17 +128,24 @@ function mayCutBlur(group: Element, canvas: number[], blur: number) {
     }
     for (const px of [x, x + width]) {
       for (const py of [y, y + height]) {
-        xs.push(matrix.a * px + matrix.c * py + matrix.e)
-        ys.push(matrix.b * px + matrix.d * py + matrix.f)
+        const point = [
+          matrix.a * px + matrix.c * py + matrix.e,
+          matrix.b * px + matrix.d * py + matrix.f
+        ]
+        point.forEach((value, axis) => {
+          // Not Math.min(), a size nobody knows has to stay NaN
+          if (!(value >= start[axis])) start[axis] = value
+          if (!(value <= end[axis])) end[axis] = value
+        })
       }
     }
   }
-  return [xs, ys].some((values, axis) => {
-    const [start, end] = [Math.min(...values), Math.max(...values)]
-    const margin = (end - start) / 10
+  return [0, 1].some((axis) => {
+    const margin = (end[axis] - start[axis]) / 10
     const [from, to] = [canvas[axis], canvas[axis] + canvas[axis + 2]]
     return (
-      !(margin >= 2.5 * blur) && !(start - margin <= from && end + margin >= to)
+      !(margin - stroke >= 2.5 * blur) &&
+      !(start[axis] - margin <= from && end[axis] + margin >= to)
     )
   })
 }
