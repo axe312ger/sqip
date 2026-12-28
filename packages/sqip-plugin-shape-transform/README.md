@@ -16,6 +16,8 @@ The examples below also use a generator and the CLI:
 npm install sqip-cli sqip-plugin-pixels sqip-plugin-triangle
 ```
 
+Run it before `sqip-plugin-svgo`, which writes ellipses in a form this plugin cannot measure.
+
 ## Options
 
 | Option   | Type   | Default    | CLI Flag                   | Description                                                                                         |

@@ -192,6 +192,11 @@ describe('blur options', () => {
       '<ellipse rx="30" ry="2" cx="37" cy="25"/>',
       true
     ],
+    [
+      'only the use of a large symbol counts',
+      '<defs><symbol id="s" viewBox="0 0 512 512"><path d="M0 0L512 0L256 512z"/></symbol></defs><use href="#s" x="30" y="20" width="9" height="9"/>',
+      true
+    ],
     ['too little inside', '<rect width="60" height="40"/>', true]
   ])('filter region, %s', async (_, shape, wide) => {
     const result = await applyBlur(

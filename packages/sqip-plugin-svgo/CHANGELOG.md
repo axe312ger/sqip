@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.0.0-beta.9](https://github.com/axe312ger/sqip/compare/sqip-plugin-svgo%401.0.0-beta.8...sqip-plugin-svgo%401.0.0-beta.9) (2026-12-28)
+
+### Bug Fixes
+
+* a last step after SVGO writes previews so that many of them compress better: 14 % smaller for `shapes`, 33 % for custom shapes, 37 % for `triangle`, 18 % for `pixels` on a page with brotli. Ellipses can move by up to 0.7 units, `floatPrecision: 2` keeps them exact
+* `colorLevels: 16` also rounds opacities to 16 levels, so that both fit into `#rgba`
+* no more gaps in `pixels` previews in Firefox (`mergePaths` is off)
+
 # [1.0.0-beta.8](https://github.com/axe312ger/sqip/compare/sqip-plugin-svgo%401.0.0-beta.7...sqip-plugin-svgo%401.0.0-beta.8) (2026-12-27)
 
 ### Bug Fixes

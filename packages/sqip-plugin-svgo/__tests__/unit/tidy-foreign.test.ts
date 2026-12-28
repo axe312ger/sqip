@@ -68,6 +68,18 @@ test.each<[string, string, object?]>([
     '<defs><symbol id="s" viewBox="0 0 100 100" preserveAspectRatio="none" overflow="visible"><path d="M0 0L100 0L50 100z" vector-effect="non-scaling-stroke"/></symbol></defs><g stroke="#123" stroke-width="2"><use href="#s" width="30" height="20" fill="#456"/><use href="#s" x="30" width="30" height="20" fill="#456"/></g>'
   ],
   [
+    'a filter on a rotated ellipse',
+    '<filter id="f"><feOffset dx="9"/></filter><ellipse cx="33" cy="20" rx="19" ry="4" fill="#123" transform="rotate(60 33 20)" filter="url(#f)"/>'
+  ],
+  [
+    'transform-origin',
+    '<ellipse cx="33" cy="20" rx="19" ry="4" fill="#123" transform="rotate(60)" transform-origin="33 20"/>'
+  ],
+  [
+    'a closed line in a group with round caps',
+    '<g stroke-linecap="round" fill="#123" stroke="#123" stroke-width="3"><path d="M9 9 30 20 9 31z"/><path d="M42 9v24z"/></g>'
+  ],
+  [
     'css',
     '<ellipse cx="33" cy="20" rx="19" ry="4" style="fill:none;stroke:#123"/>',
     { plugins: [] }
@@ -80,6 +92,14 @@ test.each<[string, string, object?]>([
   const strong = a.filter((value, i) => Math.abs(value - b[i]) > 40).length
   // Antialiased edges may shift a little, that is svgo rounding
   expect(strong / a.length).toBeLessThan(0.002)
+})
+
+test('an ellipse on a flat canvas that gets stretched stays exact', () => {
+  expect(
+    run(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="430" viewBox="0 0 64 4" preserveAspectRatio="none"><ellipse cx="33" cy="2" rx="19" ry="1"/></svg>'
+    )
+  ).toContain('<ellipse')
 })
 
 test('an outline with thousands of corners is fast', () => {

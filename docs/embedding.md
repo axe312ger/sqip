@@ -49,14 +49,14 @@ Why it looks like this:
 
 ### What is worth it?
 
-| Step                   | Do it when                                                                | Effect                                                                                      |
-| ---------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| Serve HTML with brotli | always, if your host can                                                  | the biggest win on long pages                                                               |
-| `compact: true`        | recommended for the smallest web previews, a different look is fine       | 10 % smaller alone, 25 to 40 % on a page with many previews. Only soft ellipses, no corners |
-| `encodeQuotes: true`   | Next.js or other React server rendering. Already on in `next-plugin-sqip` | a third smaller with brotli                                                                 |
-| Inline SVG             | many small images close together, such as a grid                          | a few percent smaller than a data URI, but every shape is a DOM element                     |
-| `groupPreviews`        | long pages, above all with gzip                                           | up to two thirds smaller with gzip                                                          |
-| 16 colour levels       | already on by default                                                     | set it yourself if you list your own `plugins`                                              |
+| Step                   | Do it when                                                                | Effect                                                  |
+| ---------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------- |
+| Serve HTML with brotli | always, if your host can                                                  | the biggest win on long pages                           |
+| `compact: true`        | recommended for the smallest web previews, if a different look is fine    | about a quarter smaller. Only soft ellipses, no corners |
+| `encodeQuotes: true`   | Next.js or other React server rendering. Already on in `next-plugin-sqip` | a third smaller with brotli                             |
+| Inline SVG             | your Content Security Policy forbids data URIs                            | about the same size, but every shape is a DOM element   |
+| `groupPreviews`        | long pages, above all with gzip                                           | up to two thirds smaller with gzip                      |
+| 16 colour levels       | already on by default                                                     | set it yourself if you list your own `plugins`          |
 
 ### Complete example
 
@@ -114,16 +114,16 @@ With **gzip**:
 
 <!-- gzip -->
 
-| Preview  | Embedding        | grid, 10 | grid, 100 | text between, 10 | text between, 100 | far apart, 50 |
-| -------- | ---------------- | -------: | --------: | ---------------: | ----------------: | ------------: |
-| default  | data URI         |      167 |       134 |              209 |               193 |           504 |
-| default  | data URI, base64 |      249 |       176 |              297 |               252 |           823 |
-| default  | inline SVG       |  **159** |   **130** |          **195** |               185 |           423 |
-| default  | groupPreviews    |      174 |       132 |              199 |           **137** |       **161** |
-| 6 shapes | data URI         |      141 |       106 |              175 |               156 |           454 |
-| 6 shapes | data URI, base64 |      212 |       138 |              256 |               207 |           740 |
-| 6 shapes | inline SVG       |  **131** |   **102** |          **163** |               148 |           373 |
-| 6 shapes | groupPreviews    |      148 |       105 |              170 |           **111** |       **135** |
+| Preview | Embedding        | grid, 10 | grid, 100 | text between, 10 | text between, 100 | far apart, 50 |
+| ------- | ---------------- | -------: | --------: | ---------------: | ----------------: | ------------: |
+| default | data URI         |  **147** |   **116** |              182 |               167 |           477 |
+| default | data URI, base64 |      211 |       153 |              254 |               221 |           734 |
+| default | inline SVG       |      149 |       125 |              184 |               174 |           405 |
+| default | groupPreviews    |      156 |   **116** |          **178** |           **121** |       **144** |
+| compact | data URI         |  **111** |    **85** |              138 |               129 |           427 |
+| compact | data URI, base64 |      173 |       112 |              209 |               174 |           668 |
+| compact | inline SVG       |      114 |        93 |              141 |               137 |           356 |
+| compact | groupPreviews    |      119 |    **85** |          **136** |            **90** |       **106** |
 
 <!-- /gzip -->
 
@@ -131,16 +131,16 @@ With **brotli**:
 
 <!-- brotli -->
 
-| Preview  | Embedding        | grid, 10 | grid, 100 | text between, 10 | text between, 100 | far apart, 50 |
-| -------- | ---------------- | -------: | --------: | ---------------: | ----------------: | ------------: |
-| default  | data URI         |      143 |       110 |              163 |               124 |           142 |
-| default  | data URI, base64 |      219 |       148 |              241 |               166 |           188 |
-| default  | inline SVG       |  **137** |       108 |          **154** |               121 |           137 |
-| default  | groupPreviews    |      148 |   **107** |              155 |           **111** |       **122** |
-| 6 shapes | data URI         |      120 |        87 |              142 |               100 |           114 |
-| 6 shapes | data URI, base64 |      187 |       118 |              208 |               132 |           155 |
-| 6 shapes | inline SVG       |  **113** |    **85** |          **130** |                97 |           110 |
-| 6 shapes | groupPreviews    |      125 |    **85** |              132 |            **89** |        **97** |
+| Preview | Embedding        | grid, 10 | grid, 100 | text between, 10 | text between, 100 | far apart, 50 |
+| ------- | ---------------- | -------: | --------: | ---------------: | ----------------: | ------------: |
+| default | data URI         |  **127** |        97 |              144 |               109 |           123 |
+| default | data URI, base64 |      191 |       133 |              211 |               149 |           168 |
+| default | inline SVG       |      130 |       104 |              148 |               117 |           131 |
+| default | groupPreviews    |      134 |    **93** |          **138** |            **97** |       **103** |
+| compact | data URI         |   **95** |        71 |              110 |                83 |            89 |
+| compact | data URI, base64 |      151 |        95 |              169 |               109 |           120 |
+| compact | inline SVG       |       97 |        77 |              112 |                89 |            95 |
+| compact | groupPreviews    |      102 |    **66** |          **105** |            **70** |        **75** |
 
 <!-- /brotli -->
 

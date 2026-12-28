@@ -10,9 +10,6 @@ import { _collections, type CustomPlugin, type XastElement } from 'svgo'
 
 type Point = [number, number]
 
-/** Below this size moving an ellipse by half a unit would be visible. */
-const MIN_ARC_CANVAS = 48
-
 /** Width of a custom shape before its uses scale it. */
 const SYMBOL_WIDTH = 20
 
@@ -49,14 +46,18 @@ function isPreview(root: { children: { type: string }[] }): boolean {
       (i === 0 ? node.name === 'svg' : PREVIEW_ELEMENTS.test(node.name)) &&
       Object.entries(node.attributes).every(
         ([key, value]) =>
-          !/^(style|class|marker.*)$/.test(key) &&
-          (key === 'filter' || !value.includes('url(')) &&
+          !/^(style|class|marker.*|transform-origin|stroke-dash.*)$/.test(
+            key
+          ) &&
+          (!value.includes('url(') ||
+            (key === 'filter' && node.name === 'g')) &&
           (key !== 'id' || node.name === 'filter' || inDefs.has(node))
       )
   )
 }
 
-const canvasSize = ({ attributes }: XastElement): number => {
+/** A canvas on which half a unit does not show, also when it is stretched. */
+const isLarge = ({ attributes }: XastElement): boolean => {
   const [, , width, height] = (
     attributes.viewBox?.split(/[\s,]+/) ?? [
       0,
@@ -65,11 +66,11 @@ const canvasSize = ({ attributes }: XastElement): number => {
       attributes.height
     ]
   ).map(Number)
-  return Math.max(width, height)
+  return Math.max(width, height) >= 48 && Math.min(width, height) >= 12
 }
 
 /** Corners of a path that is one shape with straight edges, else null. */
-function corners(d: string, mustClose = false): Point[] | null {
+function corners(d: string, mustReturn = false): Point[] | null {
   if (!/^m[^mcsqta]*$/i.test(d)) return null
   const tokens = d.match(/[a-z]|[+-]?(?:\d*\.)?\d+(?:e[+-]?\d+)?/gi) ?? []
   const points: Point[] = []
@@ -95,7 +96,7 @@ function corners(d: string, mustClose = false): Point[] | null {
   const [first, last] = [points[0], points[points.length - 1]]
   const returns =
     points.length > 1 && first[0] === last[0] && first[1] === last[1]
-  if (mustClose && !returns && !/z$/i.test(d)) return null
+  if (mustReturn && !returns) return null
   if (returns) points.pop()
   return points.length > 1 ? points : null
 }
@@ -372,7 +373,7 @@ export function symbolPlugin(): CustomPlugin {
       const all = descendants(root)
       // A stroke would get thinner with the shape
       if (!isPreview(root) || all.some((node) => node.attributes.stroke)) return
-      const digits = canvasSize(all[0]) >= MIN_ARC_CANVAS ? 1 : 3
+      const digits = isLarge(all[0]) ? 1 : 3
       for (const { name, children } of all) {
         if (name !== 'defs') continue
         for (const symbol of elements({ children })) {
@@ -432,7 +433,7 @@ export function tidyPlugin(
       }
       const [svg] = elements(root)
       visit(svg, {
-        canArc: roundEllipses && canvasSize(svg) >= MIN_ARC_CANVAS
+        canArc: roundEllipses && isLarge(svg)
       })
     }
   }

@@ -94,10 +94,20 @@ function takeBackground(svg: globalThis.Element): string | undefined {
  * A filter ends a tenth of the size outside of the shapes. True unless that is
  * outside of the canvas, or so far away that nothing visible is cut off.
  */
-function mayCutBlur(shapes: Element[], canvas: number[], blur: number) {
+function mayCutBlur(group: Element, canvas: number[], blur: number) {
+  const shapes = group.find(
+    'rect, ellipse, circle, polygon, path, use, line, polyline, text, image'
+  )
+  const hidden = new Set(
+    group
+      .find('defs *, symbol *, clipPath *, mask *, pattern *')
+      .map((el) => el.node)
+  )
   const xs: number[] = []
   const ys: number[] = []
   for (const shape of shapes) {
+    // Not painted themselves
+    if (hidden.has(shape.node)) continue
     // svgdom only knows the size of straight paths
     if (/a/i.test(shape.node.getAttribute('d') ?? '')) return true
     const { x, y, width, height } = localBBox(shape)
@@ -267,9 +277,6 @@ export default class SVGPlugin extends SqipPlugin {
     // blurred with an opaque background in the wrong color space
     if (background) SVG(background).addTo(canvas)
     if (needsFilter) {
-      const shapes = group.find(
-        'rect, ellipse, circle, polygon, path, use, line, polyline, text, image'
-      )
       const size = viewBox?.map(Number) ?? [
         0,
         0,
@@ -277,9 +284,11 @@ export default class SVGPlugin extends SqipPlugin {
         Number(canvas.node.getAttribute('height')?.trim().replace(/px$/, ''))
       ]
       let region = ''
-      if (mayCutBlur(shapes as unknown as Element[], size, Number(blur))) {
+      if (mayCutBlur(group as Element, size, Number(blur))) {
         const [x, y, w, h] = size
-        const box = [x - w, y - h, 3 * w, 3 * h]
+        const box = [x - w, y - h, 3 * w, 3 * h].map(
+          (value) => Math.round(value * 1000) / 1000
+        )
         region = box.every(Number.isFinite)
           ? ` filterUnits="userSpaceOnUse" x="${box[0]}" y="${box[1]}" width="${box[2]}" height="${box[3]}"`
           : ' x="-9" y="-9" width="19" height="19"'

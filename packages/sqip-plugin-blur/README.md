@@ -29,7 +29,7 @@ npm install sqip sqip-plugin-blur
 
 ### Why an SVG filter?
 
-Safari ignores CSS `blur()` on elements inside an SVG. The default is an SVG filter (`feGaussianBlur`), which looks the same in Chrome, Firefox and Safari. The background stays outside of the filter, because Safari mixes transparent shapes with it in a different color space otherwise.
+Safari ignores CSS `blur()` on elements inside an SVG. The default is an SVG filter (`feGaussianBlur`), which looks the same in Chrome, Firefox and Safari. The background stays outside of the filter, because Safari mixes transparent shapes with it in a different color space otherwise. Where transparent shapes overlap each other, Safari still shows slightly different colors. Opaque shapes, for example with `compact` or `alpha: 255`, look the same everywhere.
 
 - `styleBlur: true` and lengths like `'1rem'` use CSS `blur()`. Safari shows those without blur.
 - `legacyBlur: true` is the SVG filter of earlier versions, without a background and with slightly different colors.

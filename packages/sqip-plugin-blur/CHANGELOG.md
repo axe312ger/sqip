@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.0.0-beta.9](https://github.com/axe312ger/sqip/compare/sqip-plugin-blur%401.0.0-beta.7...sqip-plugin-blur%401.0.0-beta.9) (2026-12-28)
+
+### Bug Fixes
+
+* blur works in Safari: an SVG filter replaces CSS `blur()`, which Safari ignores inside of an SVG. `styleBlur` and lengths like `1rem` still use CSS
+* the background is drawn behind the blurred group instead of in it
+
 # [1.0.0-beta.7](https://github.com/axe312ger/sqip/compare/sqip-plugin-blur%401.0.0-beta.6...sqip-plugin-blur%401.0.0-beta.7) (2026-12-26)
 
 ### Bug Fixes
