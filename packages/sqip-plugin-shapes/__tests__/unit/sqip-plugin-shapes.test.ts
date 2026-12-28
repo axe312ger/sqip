@@ -249,6 +249,28 @@ describe('sqip-plugin-shapes output', () => {
     expect($('[fill-opacity]')).toHaveLength(1)
   })
 
+  it('compact only draws opaque ellipses in short colors, with less text', async () => {
+    const plain = await run({ numberOfShapes: 6 })
+    const { $, buffer } = await run({ numberOfShapes: 6, compact: true })
+    const shapes = $('svg > :not(rect)').toArray()
+    expect(shapes.length).toBeGreaterThan(2)
+    for (const { name, attribs } of shapes) {
+      expect(name).toBe('ellipse')
+      expect(attribs.fill).toMatch(/^#[0-9a-f]{3}$/)
+      expect(attribs['fill-opacity']).toBeUndefined()
+    }
+    expect(buffer.length).toBeLessThan(plain.buffer.length)
+    // Given options win
+    const triangles = await run({
+      compact: true,
+      shape: 'triangle',
+      alpha: 128
+    })
+    expect(triangles.$('path').length).toBeGreaterThan(0)
+    expect(triangles.$('ellipse')).toHaveLength(0)
+    expect(triangles.$('svg > g').attr('fill-opacity')).toBe('.502')
+  })
+
   it('uses palette colours and transparent hex backgrounds', async () => {
     const muted = await run({ shape: 'triangle', background: 'Muted' })
     expect(muted.$('svg > rect').attr('fill')).toBe(
