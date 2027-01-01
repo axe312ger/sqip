@@ -28,7 +28,7 @@
   "devDependencies": {
     "sharp": "^0.35.0",
     "tsx": "^4.19.0",
-    "@types/node": "^22.0.0"
+    "@types/node": "^26.0.0"
   },
   "engines": {
     "node": ">=22.22.0"

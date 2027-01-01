@@ -20,7 +20,7 @@
     "next-plugin-sqip": "file:../../../next-plugin-sqip"
   },
   "devDependencies": {
-    "@types/node": "^22.0.0",
+    "@types/node": "^26.0.0",
     "@types/react": "^19.0.0",
     "typescript": "^5.9.3"
   }
